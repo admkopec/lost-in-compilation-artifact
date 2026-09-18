@@ -1,0 +1,60 @@
+==70086== Memcheck, a memory error detector
+==70086== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==70086== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==70086== Command: ./timecop_sign
+==70086== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xC8 0xC5 0xFE 0x7F 0x8C 0x24
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==70086== valgrind: Unrecognised instruction at address 0x4007e7a.
+==70086==    at 0x4007E7A: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==70086==    by 0x4007E7A: gf256_constant_vect_mult_avx2 (fields_avx2.h:395)
+==70086==    by 0x4007E7A: field_ext_constant_vect_mult (fields.h:163)
+==70086==    by 0x4007E7A: BLC_Commit_memopt (???:338)
+==70086==    by 0x4011B2A: Sign (sign.c:139)
+==70086==    by 0x4011E50: crypto_sign_signature (sign.c:206)
+==70086==    by 0x4011EA4: crypto_sign (sign.c:225)
+==70086==    by 0x40013EC: main (ct_tests/taint_sign.c:38)
+==70086== Your program just tried to execute an instruction that Valgrind
+==70086== did not recognise.  There are two possible reasons for this.
+==70086== 1. Your program has a bug and erroneously jumped to a non-code
+==70086==    location.  If you are running Memcheck and you just saw a
+==70086==    warning about a bad jump, it's probably your program's fault.
+==70086== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==70086==    i.e. it's Valgrind's fault.  If you think this is the case or
+==70086==    you are not sure, please let us know and we'll try to fix it.
+==70086== Either way, Valgrind will now raise a SIGILL signal which will
+==70086== probably kill your program.
+==70086== 
+==70086== Process terminating with default action of signal 4 (SIGILL)
+==70086==  Illegal opcode at address 0x4007E7A
+==70086==    at 0x4007E7A: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==70086==    by 0x4007E7A: gf256_constant_vect_mult_avx2 (fields_avx2.h:395)
+==70086==    by 0x4007E7A: field_ext_constant_vect_mult (fields.h:163)
+==70086==    by 0x4007E7A: BLC_Commit_memopt (???:338)
+==70086==    by 0x4011B2A: Sign (sign.c:139)
+==70086==    by 0x4011E50: crypto_sign_signature (sign.c:206)
+==70086==    by 0x4011EA4: crypto_sign (sign.c:225)
+==70086==    by 0x40013EC: main (ct_tests/taint_sign.c:38)
+==70086== 
+==70086== HEAP SUMMARY:
+==70086==     in use at exit: 13,478 bytes in 2 blocks
+==70086==   total heap usage: 12,843 allocs, 12,841 frees, 10,617,153,702 bytes allocated
+==70086== 
+==70086== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==70086==    at 0x488D3D6: calloc (vg_replace_malloc.c:1616)
+==70086==    by 0x4001348: main (ct_tests/taint_sign.c:30)
+==70086== 
+==70086== 13,445 bytes in 1 blocks are still reachable in loss record 2 of 2
+==70086==    at 0x488D3D6: calloc (vg_replace_malloc.c:1616)
+==70086==    by 0x400135A: main (ct_tests/taint_sign.c:31)
+==70086== 
+==70086== LEAK SUMMARY:
+==70086==    definitely lost: 0 bytes in 0 blocks
+==70086==    indirectly lost: 0 bytes in 0 blocks
+==70086==      possibly lost: 0 bytes in 0 blocks
+==70086==    still reachable: 13,478 bytes in 2 blocks
+==70086==         suppressed: 0 bytes in 0 blocks
+==70086== 
+==70086== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

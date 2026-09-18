@@ -1,0 +1,58 @@
+==34259== Memcheck, a memory error detector
+==34259== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==34259== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==34259== Command: ./timecop_sign
+==34259== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC5 0xED 0xEF 0xD0 0x39
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==34259== valgrind: Unrecognised instruction at address 0x4029f71.
+==34259==    at 0x4029F71: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==34259==    by 0x4029F71: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==34259==    by 0x4029F71: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==34259==    by 0x4029F71: field_base_ext_vect_mult (fields.h:192)
+==34259==    by 0x4029F71: KeyGen (keygen.c:128)
+==34259==    by 0x402A61F: crypto_sign_keypair (keygen.c:158)
+==34259==    by 0x400124F: main (taint_sign.c:35)
+==34259== Your program just tried to execute an instruction that Valgrind
+==34259== did not recognise.  There are two possible reasons for this.
+==34259== 1. Your program has a bug and erroneously jumped to a non-code
+==34259==    location.  If you are running Memcheck and you just saw a
+==34259==    warning about a bad jump, it's probably your program's fault.
+==34259== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==34259==    i.e. it's Valgrind's fault.  If you think this is the case or
+==34259==    you are not sure, please let us know and we'll try to fix it.
+==34259== Either way, Valgrind will now raise a SIGILL signal which will
+==34259== probably kill your program.
+==34259== 
+==34259== Process terminating with default action of signal 4 (SIGILL)
+==34259==  Illegal opcode at address 0x4029F71
+==34259==    at 0x4029F71: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==34259==    by 0x4029F71: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==34259==    by 0x4029F71: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==34259==    by 0x4029F71: field_base_ext_vect_mult (fields.h:192)
+==34259==    by 0x4029F71: KeyGen (keygen.c:128)
+==34259==    by 0x402A61F: crypto_sign_keypair (keygen.c:158)
+==34259==    by 0x400124F: main (taint_sign.c:35)
+==34259== 
+==34259== HEAP SUMMARY:
+==34259==     in use at exit: 14,630 bytes in 2 blocks
+==34259==   total heap usage: 3 allocs, 1 frees, 166,694 bytes allocated
+==34259== 
+==34259== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==34259==    at 0x48A83D6: calloc (vg_replace_malloc.c:1616)
+==34259==    by 0x40011E9: main (taint_sign.c:30)
+==34259== 
+==34259== 14,597 bytes in 1 blocks are still reachable in loss record 2 of 2
+==34259==    at 0x48A83D6: calloc (vg_replace_malloc.c:1616)
+==34259==    by 0x40011FB: main (taint_sign.c:31)
+==34259== 
+==34259== LEAK SUMMARY:
+==34259==    definitely lost: 0 bytes in 0 blocks
+==34259==    indirectly lost: 0 bytes in 0 blocks
+==34259==      possibly lost: 0 bytes in 0 blocks
+==34259==    still reachable: 14,630 bytes in 2 blocks
+==34259==         suppressed: 0 bytes in 0 blocks
+==34259== 
+==34259== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

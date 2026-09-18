@@ -1,0 +1,38 @@
+==96600== Memcheck, a memory error detector
+==96600== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==96600== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==96600== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde5ff/build_valgrind_sha3_gcc-O1/ct_tests/timecop-keygen-ryde-5ff
+==96600== 
+==96600== Conditional jump or move depends on uninitialised value(s)
+==96600==    at 0x4002D21: field_vector_random_full_rank_with_one (field_vector.c:267)
+==96600==    by 0x4002D21: ryde_keygen (keygen.c:63)
+==96600==    by 0x4002E25: crypto_sign_keypair (sign.c:23)
+==96600==    by 0x4002E25: main (taint_crypto_sign_keypair.c:21)
+==96600==  Uninitialised value was created by a client request
+==96600==    at 0x400185B: randombytes (rng.c:125)
+==96600==    by 0x4002144: ryde_keygen (keygen.c:47)
+==96600==    by 0x4002E25: crypto_sign_keypair (sign.c:23)
+==96600==    by 0x4002E25: main (taint_crypto_sign_keypair.c:21)
+==96600== 
+==96600== 
+==96600== HEAP SUMMARY:
+==96600==     in use at exit: 0 bytes in 0 blocks
+==96600==   total heap usage: 6,790 allocs, 6,790 frees, 559,888 bytes allocated
+==96600== 
+==96600== All heap blocks were freed -- no leaks are possible
+==96600== 
+==96600== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==96600== 
+==96600== 1 errors in context 1 of 1:
+==96600== Conditional jump or move depends on uninitialised value(s)
+==96600==    at 0x4002D21: field_vector_random_full_rank_with_one (field_vector.c:267)
+==96600==    by 0x4002D21: ryde_keygen (keygen.c:63)
+==96600==    by 0x4002E25: crypto_sign_keypair (sign.c:23)
+==96600==    by 0x4002E25: main (taint_crypto_sign_keypair.c:21)
+==96600==  Uninitialised value was created by a client request
+==96600==    at 0x400185B: randombytes (rng.c:125)
+==96600==    by 0x4002144: ryde_keygen (keygen.c:47)
+==96600==    by 0x4002E25: crypto_sign_keypair (sign.c:23)
+==96600==    by 0x4002E25: main (taint_crypto_sign_keypair.c:21)
+==96600== 
+==96600== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

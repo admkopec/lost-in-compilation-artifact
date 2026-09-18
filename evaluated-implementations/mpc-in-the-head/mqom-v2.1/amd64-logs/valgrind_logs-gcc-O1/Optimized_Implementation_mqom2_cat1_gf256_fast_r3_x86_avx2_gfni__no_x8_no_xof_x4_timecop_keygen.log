@@ -1,0 +1,74 @@
+==83700== Memcheck, a memory error detector
+==83700== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==83700== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==83700== Command: ./timecop_keygen
+==83700== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC5 0xED 0xEF 0xD0 0x41
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==83700== valgrind: Unrecognised instruction at address 0x4017b2b.
+==83700==    at 0x4017B2B: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==83700==    by 0x4017B2B: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==83700==    by 0x4017B2B: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==83700==    by 0x4017DB1: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==83700==    by 0x4017DB1: field_ext_base_mat_mult (fields.h:202)
+==83700==    by 0x4017DB1: KeyGen (keygen.c:61)
+==83700==    by 0x401807D: crypto_sign_keypair (keygen.c:158)
+==83700==    by 0x40013FF: main (taint_keygen.c:22)
+==83700== Your program just tried to execute an instruction that Valgrind
+==83700== did not recognise.  There are two possible reasons for this.
+==83700== 1. Your program has a bug and erroneously jumped to a non-code
+==83700==    location.  If you are running Memcheck and you just saw a
+==83700==    warning about a bad jump, it's probably your program's fault.
+==83700== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==83700==    i.e. it's Valgrind's fault.  If you think this is the case or
+==83700==    you are not sure, please let us know and we'll try to fix it.
+==83700== Either way, Valgrind will now raise a SIGILL signal which will
+==83700== probably kill your program.
+==83700== 
+==83700== Process terminating with default action of signal 4 (SIGILL)
+==83700==  Illegal opcode at address 0x4017B2B
+==83700==    at 0x4017B2B: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==83700==    by 0x4017B2B: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==83700==    by 0x4017B2B: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==83700==    by 0x4017DB1: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==83700==    by 0x4017DB1: field_ext_base_mat_mult (fields.h:202)
+==83700==    by 0x4017DB1: KeyGen (keygen.c:61)
+==83700==    by 0x401807D: crypto_sign_keypair (keygen.c:158)
+==83700==    by 0x40013FF: main (taint_keygen.c:22)
+==83700== 
+==83700== HEAP SUMMARY:
+==83700==     in use at exit: 113,104 bytes in 4 blocks
+==83700==   total heap usage: 6 allocs, 2 frees, 153,752 bytes allocated
+==83700== 
+==83700== 80 bytes in 1 blocks are still reachable in loss record 1 of 4
+==83700==    at 0x48943D6: calloc (vg_replace_malloc.c:1616)
+==83700==    by 0x4001376: main (taint_keygen.c:17)
+==83700== 
+==83700== 128 bytes in 1 blocks are still reachable in loss record 2 of 4
+==83700==    at 0x48943D6: calloc (vg_replace_malloc.c:1616)
+==83700==    by 0x400138C: main (taint_keygen.c:18)
+==83700== 
+==83700== 2,304 bytes in 1 blocks are still reachable in loss record 3 of 4
+==83700==    at 0x488C7EF: malloc (vg_replace_malloc.c:447)
+==83700==    by 0x4017FFF: mqom_malloc (common.h:43)
+==83700==    by 0x4017FFF: KeyGen (keygen.c:29)
+==83700==    by 0x401807D: crypto_sign_keypair (keygen.c:158)
+==83700==    by 0x40013FF: main (taint_keygen.c:22)
+==83700== 
+==83700== 110,592 bytes in 1 blocks are still reachable in loss record 4 of 4
+==83700==    at 0x488C7EF: malloc (vg_replace_malloc.c:447)
+==83700==    by 0x4017C09: mqom_malloc (common.h:43)
+==83700==    by 0x4017C09: KeyGen (keygen.c:24)
+==83700==    by 0x401807D: crypto_sign_keypair (keygen.c:158)
+==83700==    by 0x40013FF: main (taint_keygen.c:22)
+==83700== 
+==83700== LEAK SUMMARY:
+==83700==    definitely lost: 0 bytes in 0 blocks
+==83700==    indirectly lost: 0 bytes in 0 blocks
+==83700==      possibly lost: 0 bytes in 0 blocks
+==83700==    still reachable: 113,104 bytes in 4 blocks
+==83700==         suppressed: 0 bytes in 0 blocks
+==83700== 
+==83700== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

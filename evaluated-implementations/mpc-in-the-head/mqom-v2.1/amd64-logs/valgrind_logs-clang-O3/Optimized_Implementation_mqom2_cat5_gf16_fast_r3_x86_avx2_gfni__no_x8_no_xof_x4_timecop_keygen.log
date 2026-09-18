@@ -1,0 +1,74 @@
+==52225== Memcheck, a memory error detector
+==52225== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==52225== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==52225== Command: ./timecop_keygen
+==52225== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x44 0x24 0x20 0xC5 0xFD 0x6F
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==52225== valgrind: Unrecognised instruction at address 0x401937d.
+==52225==    at 0x401937D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==52225==    by 0x401937D: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==52225==    by 0x4018FB3: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==52225==    by 0x4018FB3: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==52225==    by 0x4018FB3: field_ext_base_mat_mult (fields.h:202)
+==52225==    by 0x4018FB3: KeyGen (???:61)
+==52225==    by 0x40192BC: crypto_sign_keypair (keygen.c:158)
+==52225==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==52225== Your program just tried to execute an instruction that Valgrind
+==52225== did not recognise.  There are two possible reasons for this.
+==52225== 1. Your program has a bug and erroneously jumped to a non-code
+==52225==    location.  If you are running Memcheck and you just saw a
+==52225==    warning about a bad jump, it's probably your program's fault.
+==52225== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==52225==    i.e. it's Valgrind's fault.  If you think this is the case or
+==52225==    you are not sure, please let us know and we'll try to fix it.
+==52225== Either way, Valgrind will now raise a SIGILL signal which will
+==52225== probably kill your program.
+==52225== 
+==52225== Process terminating with default action of signal 4 (SIGILL)
+==52225==  Illegal opcode at address 0x401937D
+==52225==    at 0x401937D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==52225==    by 0x401937D: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==52225==    by 0x4018FB3: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==52225==    by 0x4018FB3: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==52225==    by 0x4018FB3: field_ext_base_mat_mult (fields.h:202)
+==52225==    by 0x4018FB3: KeyGen (???:61)
+==52225==    by 0x40192BC: crypto_sign_keypair (keygen.c:158)
+==52225==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==52225== 
+==52225== HEAP SUMMARY:
+==52225==     in use at exit: 787,478 bytes in 4 blocks
+==52225==   total heap usage: 6 allocs, 2 frees, 904,972 bytes allocated
+==52225== 
+==52225== 122 bytes in 1 blocks are still reachable in loss record 1 of 4
+==52225==    at 0x48983D6: calloc (vg_replace_malloc.c:1616)
+==52225==    by 0x4001333: main (ct_tests/taint_keygen.c:17)
+==52225== 
+==52225== 180 bytes in 1 blocks are still reachable in loss record 2 of 4
+==52225==    at 0x48983D6: calloc (vg_replace_malloc.c:1616)
+==52225==    by 0x4001349: main (ct_tests/taint_keygen.c:18)
+==52225== 
+==52225== 6,728 bytes in 1 blocks are still reachable in loss record 3 of 4
+==52225==    at 0x48907EF: malloc (vg_replace_malloc.c:447)
+==52225==    by 0x4018DC6: mqom_malloc (common.h:43)
+==52225==    by 0x4018DC6: KeyGen (???:29)
+==52225==    by 0x40192BC: crypto_sign_keypair (keygen.c:158)
+==52225==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==52225== 
+==52225== 780,448 bytes in 1 blocks are still reachable in loss record 4 of 4
+==52225==    at 0x48907EF: malloc (vg_replace_malloc.c:447)
+==52225==    by 0x4018CE3: mqom_malloc (common.h:43)
+==52225==    by 0x4018CE3: KeyGen (???:24)
+==52225==    by 0x40192BC: crypto_sign_keypair (keygen.c:158)
+==52225==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==52225== 
+==52225== LEAK SUMMARY:
+==52225==    definitely lost: 0 bytes in 0 blocks
+==52225==    indirectly lost: 0 bytes in 0 blocks
+==52225==      possibly lost: 0 bytes in 0 blocks
+==52225==    still reachable: 787,478 bytes in 4 blocks
+==52225==         suppressed: 0 bytes in 0 blocks
+==52225== 
+==52225== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

@@ -1,0 +1,66 @@
+==15138== Memcheck, a memory error detector
+==15138== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==15138== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==15138== Command: ./build/bin/timecop_keygen_perk-1-short-aes_keccak
+==15138== 
+==15138== Use of uninitialised value of size 8
+==15138==    at 0x400A624: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==15138==    by 0x400211B: sig_perk_sample_kernel_element (src/keygen.c:101)
+==15138==    by 0x400222B: sig_perk_generate_keypair (src/keygen.c:122)
+==15138==    by 0x4006587: crypto_sign_keypair (src/sign.c:32)
+==15138==    by 0x4000D77: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==15138==  Uninitialised value was created by a client request
+==15138==    at 0x400B100: randombytes (lib/randombytes/rng.c:187)
+==15138==    by 0x40021FB: sig_perk_generate_keypair (src/keygen.c:115)
+==15138==    by 0x4006587: crypto_sign_keypair (src/sign.c:32)
+==15138==    by 0x4000D77: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==15138== 
+==15138== Conditional jump or move depends on uninitialised value(s)
+==15138==    at 0x4008CF4: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==15138==    by 0x4008DCF: sig_perk_perm_set_random (src/permutation.c:41)
+==15138==    by 0x4002237: sig_perk_generate_keypair (src/keygen.c:126)
+==15138==    by 0x4006587: crypto_sign_keypair (src/sign.c:32)
+==15138==    by 0x4000D77: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==15138==  Uninitialised value was created by a client request
+==15138==    at 0x400B100: randombytes (lib/randombytes/rng.c:187)
+==15138==    by 0x40021EF: sig_perk_generate_keypair (src/keygen.c:114)
+==15138==    by 0x4006587: crypto_sign_keypair (src/sign.c:32)
+==15138==    by 0x4000D77: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==15138== 
+==15138== 
+==15138== HEAP SUMMARY:
+==15138==     in use at exit: 0 bytes in 0 blocks
+==15138==   total heap usage: 6,712 allocs, 6,712 frees, 544,824 bytes allocated
+==15138== 
+==15138== All heap blocks were freed -- no leaks are possible
+==15138== 
+==15138== ERROR SUMMARY: 2431 errors from 2 contexts (suppressed: 0 from 0)
+==15138== 
+==15138== 63 errors in context 1 of 2:
+==15138== Conditional jump or move depends on uninitialised value(s)
+==15138==    at 0x4008CF4: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==15138==    by 0x4008DCF: sig_perk_perm_set_random (src/permutation.c:41)
+==15138==    by 0x4002237: sig_perk_generate_keypair (src/keygen.c:126)
+==15138==    by 0x4006587: crypto_sign_keypair (src/sign.c:32)
+==15138==    by 0x4000D77: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==15138==  Uninitialised value was created by a client request
+==15138==    at 0x400B100: randombytes (lib/randombytes/rng.c:187)
+==15138==    by 0x40021EF: sig_perk_generate_keypair (src/keygen.c:114)
+==15138==    by 0x4006587: crypto_sign_keypair (src/sign.c:32)
+==15138==    by 0x4000D77: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==15138== 
+==15138== 
+==15138== 2368 errors in context 2 of 2:
+==15138== Use of uninitialised value of size 8
+==15138==    at 0x400A624: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==15138==    by 0x400211B: sig_perk_sample_kernel_element (src/keygen.c:101)
+==15138==    by 0x400222B: sig_perk_generate_keypair (src/keygen.c:122)
+==15138==    by 0x4006587: crypto_sign_keypair (src/sign.c:32)
+==15138==    by 0x4000D77: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==15138==  Uninitialised value was created by a client request
+==15138==    at 0x400B100: randombytes (lib/randombytes/rng.c:187)
+==15138==    by 0x40021FB: sig_perk_generate_keypair (src/keygen.c:115)
+==15138==    by 0x4006587: crypto_sign_keypair (src/sign.c:32)
+==15138==    by 0x4000D77: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==15138== 
+==15138== ERROR SUMMARY: 2431 errors from 2 contexts (suppressed: 0 from 0)

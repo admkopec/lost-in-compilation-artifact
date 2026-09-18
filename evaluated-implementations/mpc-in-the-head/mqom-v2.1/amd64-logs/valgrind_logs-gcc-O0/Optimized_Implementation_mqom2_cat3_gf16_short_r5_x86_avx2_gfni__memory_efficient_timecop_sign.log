@@ -1,0 +1,58 @@
+==6106== Memcheck, a memory error detector
+==6106== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==6106== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==6106== Command: ./timecop_sign
+==6106== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==6106== valgrind: Unrecognised instruction at address 0x4047068.
+==6106==    at 0x4047068: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==6106==    by 0x4047068: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==6106==    by 0x4048632: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==6106==    by 0x40486B1: field_base_ext_vect_mult (fields.h:192)
+==6106==    by 0x4048874: KeyGen (keygen.c:128)
+==6106==    by 0x4048A3F: crypto_sign_keypair (keygen.c:158)
+==6106==    by 0x4001797: main (taint_sign.c:35)
+==6106== Your program just tried to execute an instruction that Valgrind
+==6106== did not recognise.  There are two possible reasons for this.
+==6106== 1. Your program has a bug and erroneously jumped to a non-code
+==6106==    location.  If you are running Memcheck and you just saw a
+==6106==    warning about a bad jump, it's probably your program's fault.
+==6106== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==6106==    i.e. it's Valgrind's fault.  If you think this is the case or
+==6106==    you are not sure, please let us know and we'll try to fix it.
+==6106== Either way, Valgrind will now raise a SIGILL signal which will
+==6106== probably kill your program.
+==6106== 
+==6106== Process terminating with default action of signal 4 (SIGILL)
+==6106==  Illegal opcode at address 0x4047068
+==6106==    at 0x4047068: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==6106==    by 0x4047068: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==6106==    by 0x4048632: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==6106==    by 0x40486B1: field_base_ext_vect_mult (fields.h:192)
+==6106==    by 0x4048874: KeyGen (keygen.c:128)
+==6106==    by 0x4048A3F: crypto_sign_keypair (keygen.c:158)
+==6106==    by 0x4001797: main (taint_sign.c:35)
+==6106== 
+==6106== HEAP SUMMARY:
+==6106==     in use at exit: 6,562 bytes in 2 blocks
+==6106==   total heap usage: 3 allocs, 1 frees, 162,722 bytes allocated
+==6106== 
+==6106== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==6106==    at 0x49AD3D6: calloc (vg_replace_malloc.c:1616)
+==6106==    by 0x400171E: main (taint_sign.c:30)
+==6106== 
+==6106== 6,529 bytes in 1 blocks are still reachable in loss record 2 of 2
+==6106==    at 0x49AD3D6: calloc (vg_replace_malloc.c:1616)
+==6106==    by 0x400173B: main (taint_sign.c:31)
+==6106== 
+==6106== LEAK SUMMARY:
+==6106==    definitely lost: 0 bytes in 0 blocks
+==6106==    indirectly lost: 0 bytes in 0 blocks
+==6106==      possibly lost: 0 bytes in 0 blocks
+==6106==    still reachable: 6,562 bytes in 2 blocks
+==6106==         suppressed: 0 bytes in 0 blocks
+==6106== 
+==6106== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

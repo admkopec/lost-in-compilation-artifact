@@ -1,0 +1,74 @@
+==93230== Memcheck, a memory error detector
+==93230== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==93230== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==93230== Command: ./timecop_keygen
+==93230== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x65 0xCF 0xD2 0xC5 0xD 0xEF 0xF2 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x3 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==93230== valgrind: Unrecognised instruction at address 0x4019b55.
+==93230==    at 0x4019B55: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==93230==    by 0x4019B55: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==93230==    by 0x4019B55: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==93230==    by 0x4019B55: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==93230==    by 0x4019B55: field_ext_base_mat_mult (fields.h:202)
+==93230==    by 0x4019B55: KeyGen (???:61)
+==93230==    by 0x4019E8C: crypto_sign_keypair (keygen.c:158)
+==93230==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==93230== Your program just tried to execute an instruction that Valgrind
+==93230== did not recognise.  There are two possible reasons for this.
+==93230== 1. Your program has a bug and erroneously jumped to a non-code
+==93230==    location.  If you are running Memcheck and you just saw a
+==93230==    warning about a bad jump, it's probably your program's fault.
+==93230== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==93230==    i.e. it's Valgrind's fault.  If you think this is the case or
+==93230==    you are not sure, please let us know and we'll try to fix it.
+==93230== Either way, Valgrind will now raise a SIGILL signal which will
+==93230== probably kill your program.
+==93230== 
+==93230== Process terminating with default action of signal 4 (SIGILL)
+==93230==  Illegal opcode at address 0x4019B55
+==93230==    at 0x4019B55: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==93230==    by 0x4019B55: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==93230==    by 0x4019B55: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==93230==    by 0x4019B55: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==93230==    by 0x4019B55: field_ext_base_mat_mult (fields.h:202)
+==93230==    by 0x4019B55: KeyGen (???:61)
+==93230==    by 0x4019E8C: crypto_sign_keypair (keygen.c:158)
+==93230==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==93230== 
+==93230== HEAP SUMMARY:
+==93230==     in use at exit: 378,744 bytes in 4 blocks
+==93230==   total heap usage: 6 allocs, 2 frees, 499,344 bytes allocated
+==93230== 
+==93230== 120 bytes in 1 blocks are still reachable in loss record 1 of 4
+==93230==    at 0x48983D6: calloc (vg_replace_malloc.c:1616)
+==93230==    by 0x4001333: main (ct_tests/taint_keygen.c:17)
+==93230== 
+==93230== 192 bytes in 1 blocks are still reachable in loss record 2 of 4
+==93230==    at 0x48983D6: calloc (vg_replace_malloc.c:1616)
+==93230==    by 0x4001349: main (ct_tests/taint_keygen.c:18)
+==93230== 
+==93230== 5,184 bytes in 1 blocks are still reachable in loss record 3 of 4
+==93230==    at 0x48907EF: malloc (vg_replace_malloc.c:447)
+==93230==    by 0x4019486: mqom_malloc (common.h:43)
+==93230==    by 0x4019486: KeyGen (???:29)
+==93230==    by 0x4019E8C: crypto_sign_keypair (keygen.c:158)
+==93230==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==93230== 
+==93230== 373,248 bytes in 1 blocks are still reachable in loss record 4 of 4
+==93230==    at 0x48907EF: malloc (vg_replace_malloc.c:447)
+==93230==    by 0x40193A3: mqom_malloc (common.h:43)
+==93230==    by 0x40193A3: KeyGen (???:24)
+==93230==    by 0x4019E8C: crypto_sign_keypair (keygen.c:158)
+==93230==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==93230== 
+==93230== LEAK SUMMARY:
+==93230==    definitely lost: 0 bytes in 0 blocks
+==93230==    indirectly lost: 0 bytes in 0 blocks
+==93230==      possibly lost: 0 bytes in 0 blocks
+==93230==    still reachable: 378,744 bytes in 4 blocks
+==93230==         suppressed: 0 bytes in 0 blocks
+==93230== 
+==93230== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

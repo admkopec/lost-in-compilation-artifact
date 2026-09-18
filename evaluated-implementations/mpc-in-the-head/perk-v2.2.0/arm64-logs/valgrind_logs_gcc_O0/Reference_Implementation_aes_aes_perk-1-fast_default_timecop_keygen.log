@@ -1,0 +1,92 @@
+==87360== Memcheck, a memory error detector
+==87360== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==87360== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==87360== Command: ./build/bin/timecop_keygen_perk-1-fast-aes_aes
+==87360== 
+==87360== Use of uninitialised value of size 8
+==87360==    at 0x4013B8C: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==87360==    by 0x4003157: sig_perk_sample_kernel_element (keygen.c:101)
+==87360==    by 0x40032E3: sig_perk_generate_keypair (keygen.c:122)
+==87360==    by 0x400C1FB: crypto_sign_keypair (sign.c:32)
+==87360==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==87360==  Uninitialised value was created by a client request
+==87360==    at 0x4015468: randombytes (rng.c:187)
+==87360==    by 0x40032A7: sig_perk_generate_keypair (keygen.c:115)
+==87360==    by 0x400C1FB: crypto_sign_keypair (sign.c:32)
+==87360==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==87360== 
+==87360== Use of uninitialised value of size 8
+==87360==    at 0x4013BD0: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==87360==    by 0x4003157: sig_perk_sample_kernel_element (keygen.c:101)
+==87360==    by 0x40032E3: sig_perk_generate_keypair (keygen.c:122)
+==87360==    by 0x400C1FB: crypto_sign_keypair (sign.c:32)
+==87360==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==87360==  Uninitialised value was created by a client request
+==87360==    at 0x4015468: randombytes (rng.c:187)
+==87360==    by 0x40032A7: sig_perk_generate_keypair (keygen.c:115)
+==87360==    by 0x400C1FB: crypto_sign_keypair (sign.c:32)
+==87360==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==87360== 
+==87360== Conditional jump or move depends on uninitialised value(s)
+==87360==    at 0x40111E4: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==87360==    by 0x4011337: sig_perk_perm_set_random (permutation.c:41)
+==87360==    by 0x40032F3: sig_perk_generate_keypair (keygen.c:126)
+==87360==    by 0x400C1FB: crypto_sign_keypair (sign.c:32)
+==87360==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==87360==  Uninitialised value was created by a client request
+==87360==    at 0x4015468: randombytes (rng.c:187)
+==87360==    by 0x400329B: sig_perk_generate_keypair (keygen.c:114)
+==87360==    by 0x400C1FB: crypto_sign_keypair (sign.c:32)
+==87360==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==87360== 
+==87360== 
+==87360== HEAP SUMMARY:
+==87360==     in use at exit: 0 bytes in 0 blocks
+==87360==   total heap usage: 6,712 allocs, 6,712 frees, 544,824 bytes allocated
+==87360== 
+==87360== All heap blocks were freed -- no leaks are possible
+==87360== 
+==87360== ERROR SUMMARY: 4799 errors from 3 contexts (suppressed: 0 from 0)
+==87360== 
+==87360== 63 errors in context 1 of 3:
+==87360== Conditional jump or move depends on uninitialised value(s)
+==87360==    at 0x40111E4: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==87360==    by 0x4011337: sig_perk_perm_set_random (permutation.c:41)
+==87360==    by 0x40032F3: sig_perk_generate_keypair (keygen.c:126)
+==87360==    by 0x400C1FB: crypto_sign_keypair (sign.c:32)
+==87360==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==87360==  Uninitialised value was created by a client request
+==87360==    at 0x4015468: randombytes (rng.c:187)
+==87360==    by 0x400329B: sig_perk_generate_keypair (keygen.c:114)
+==87360==    by 0x400C1FB: crypto_sign_keypair (sign.c:32)
+==87360==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==87360== 
+==87360== 
+==87360== 2368 errors in context 2 of 3:
+==87360== Use of uninitialised value of size 8
+==87360==    at 0x4013BD0: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==87360==    by 0x4003157: sig_perk_sample_kernel_element (keygen.c:101)
+==87360==    by 0x40032E3: sig_perk_generate_keypair (keygen.c:122)
+==87360==    by 0x400C1FB: crypto_sign_keypair (sign.c:32)
+==87360==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==87360==  Uninitialised value was created by a client request
+==87360==    at 0x4015468: randombytes (rng.c:187)
+==87360==    by 0x40032A7: sig_perk_generate_keypair (keygen.c:115)
+==87360==    by 0x400C1FB: crypto_sign_keypair (sign.c:32)
+==87360==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==87360== 
+==87360== 
+==87360== 2368 errors in context 3 of 3:
+==87360== Use of uninitialised value of size 8
+==87360==    at 0x4013B8C: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==87360==    by 0x4003157: sig_perk_sample_kernel_element (keygen.c:101)
+==87360==    by 0x40032E3: sig_perk_generate_keypair (keygen.c:122)
+==87360==    by 0x400C1FB: crypto_sign_keypair (sign.c:32)
+==87360==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==87360==  Uninitialised value was created by a client request
+==87360==    at 0x4015468: randombytes (rng.c:187)
+==87360==    by 0x40032A7: sig_perk_generate_keypair (keygen.c:115)
+==87360==    by 0x400C1FB: crypto_sign_keypair (sign.c:32)
+==87360==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==87360== 
+==87360== ERROR SUMMARY: 4799 errors from 3 contexts (suppressed: 0 from 0)

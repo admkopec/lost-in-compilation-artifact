@@ -1,0 +1,54 @@
+==10883== Memcheck, a memory error detector
+==10883== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==10883== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==10883== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde1f/build_valgrind_sha3_gcc-Os/ct_tests/timecop-sign-ryde-1f
+==10883== 
+==10883== Conditional jump or move depends on uninitialised value(s)
+==10883==    at 0x4009E00: field_vector_random_full_rank_with_one.constprop.0 (field_vector.c:267)
+==10883==    by 0x400A266: ryde_keygen (keygen.c:63)
+==10883==    by 0x400125B: crypto_sign_keypair (sign.c:23)
+==10883==    by 0x400125B: main (taint_crypto_sign.c:30)
+==10883==  Uninitialised value was created by a client request
+==10883==    at 0x4009BCA: randombytes (rng.c:124)
+==10883==    by 0x400A182: ryde_keygen (keygen.c:48)
+==10883==    by 0x400125B: crypto_sign_keypair (sign.c:23)
+==10883==    by 0x400125B: main (taint_crypto_sign.c:30)
+==10883== 
+==10883== Conditional jump or move depends on uninitialised value(s)
+==10883==    at 0x4009E00: field_vector_random_full_rank_with_one.constprop.0 (field_vector.c:267)
+==10883==    by 0x400A75A: ryde_secret_key_from_string (parsing.c:104)
+==10883==    by 0x400A75A: ryde_sign.constprop.0 (tcith_sign.c:114)
+==10883==    by 0x40012DC: crypto_sign (sign.c:45)
+==10883==    by 0x40012DC: main (taint_crypto_sign.c:33)
+==10883== 
+==10883== 
+==10883== HEAP SUMMARY:
+==10883==     in use at exit: 0 bytes in 0 blocks
+==10883==   total heap usage: 6,802 allocs, 6,802 frees, 565,931 bytes allocated
+==10883== 
+==10883== All heap blocks were freed -- no leaks are possible
+==10883== 
+==10883== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)
+==10883== 
+==10883== 1 errors in context 1 of 2:
+==10883== Conditional jump or move depends on uninitialised value(s)
+==10883==    at 0x4009E00: field_vector_random_full_rank_with_one.constprop.0 (field_vector.c:267)
+==10883==    by 0x400A75A: ryde_secret_key_from_string (parsing.c:104)
+==10883==    by 0x400A75A: ryde_sign.constprop.0 (tcith_sign.c:114)
+==10883==    by 0x40012DC: crypto_sign (sign.c:45)
+==10883==    by 0x40012DC: main (taint_crypto_sign.c:33)
+==10883== 
+==10883== 
+==10883== 1 errors in context 2 of 2:
+==10883== Conditional jump or move depends on uninitialised value(s)
+==10883==    at 0x4009E00: field_vector_random_full_rank_with_one.constprop.0 (field_vector.c:267)
+==10883==    by 0x400A266: ryde_keygen (keygen.c:63)
+==10883==    by 0x400125B: crypto_sign_keypair (sign.c:23)
+==10883==    by 0x400125B: main (taint_crypto_sign.c:30)
+==10883==  Uninitialised value was created by a client request
+==10883==    at 0x4009BCA: randombytes (rng.c:124)
+==10883==    by 0x400A182: ryde_keygen (keygen.c:48)
+==10883==    by 0x400125B: crypto_sign_keypair (sign.c:23)
+==10883==    by 0x400125B: main (taint_crypto_sign.c:30)
+==10883== 
+==10883== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

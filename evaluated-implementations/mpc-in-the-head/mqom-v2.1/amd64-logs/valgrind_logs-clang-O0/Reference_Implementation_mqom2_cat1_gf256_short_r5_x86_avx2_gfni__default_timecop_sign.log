@@ -1,0 +1,74 @@
+==81995== Memcheck, a memory error detector
+==81995== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==81995== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==81995== Command: ./timecop_sign
+==81995== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==81995== valgrind: Unrecognised instruction at address 0x403ddbd.
+==81995==    at 0x403DDBD: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==81995==    by 0x403DCE7: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==81995==    by 0x403D862: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==81995==    by 0x403D806: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==81995==    by 0x403D3B2: field_ext_base_mat_mult (fields.h:202)
+==81995==    by 0x403D0F2: KeyGen (keygen.c:61)
+==81995==    by 0x403D62E: crypto_sign_keypair (keygen.c:158)
+==81995==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==81995== Your program just tried to execute an instruction that Valgrind
+==81995== did not recognise.  There are two possible reasons for this.
+==81995== 1. Your program has a bug and erroneously jumped to a non-code
+==81995==    location.  If you are running Memcheck and you just saw a
+==81995==    warning about a bad jump, it's probably your program's fault.
+==81995== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==81995==    i.e. it's Valgrind's fault.  If you think this is the case or
+==81995==    you are not sure, please let us know and we'll try to fix it.
+==81995== Either way, Valgrind will now raise a SIGILL signal which will
+==81995== probably kill your program.
+==81995== 
+==81995== Process terminating with default action of signal 4 (SIGILL)
+==81995==  Illegal opcode at address 0x403DDBD
+==81995==    at 0x403DDBD: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==81995==    by 0x403DCE7: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==81995==    by 0x403D862: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==81995==    by 0x403D806: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==81995==    by 0x403D3B2: field_ext_base_mat_mult (fields.h:202)
+==81995==    by 0x403D0F2: KeyGen (keygen.c:61)
+==81995==    by 0x403D62E: crypto_sign_keypair (keygen.c:158)
+==81995==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==81995== 
+==81995== HEAP SUMMARY:
+==81995==     in use at exit: 116,118 bytes in 4 blocks
+==81995==   total heap usage: 6 allocs, 2 frees, 196,902 bytes allocated
+==81995== 
+==81995== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==81995==    at 0x49A53D6: calloc (vg_replace_malloc.c:1616)
+==81995==    by 0x40013D5: main (ct_tests/taint_sign.c:30)
+==81995== 
+==81995== 2,304 bytes in 1 blocks are still reachable in loss record 2 of 4
+==81995==    at 0x499D7EF: malloc (vg_replace_malloc.c:447)
+==81995==    by 0x403D274: mqom_malloc (common.h:43)
+==81995==    by 0x403CF68: KeyGen (keygen.c:29)
+==81995==    by 0x403D62E: crypto_sign_keypair (keygen.c:158)
+==81995==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==81995== 
+==81995== 3,189 bytes in 1 blocks are still reachable in loss record 3 of 4
+==81995==    at 0x49A53D6: calloc (vg_replace_malloc.c:1616)
+==81995==    by 0x40013EE: main (ct_tests/taint_sign.c:31)
+==81995== 
+==81995== 110,592 bytes in 1 blocks are still reachable in loss record 4 of 4
+==81995==    at 0x499D7EF: malloc (vg_replace_malloc.c:447)
+==81995==    by 0x403D274: mqom_malloc (common.h:43)
+==81995==    by 0x403CF3D: KeyGen (keygen.c:24)
+==81995==    by 0x403D62E: crypto_sign_keypair (keygen.c:158)
+==81995==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==81995== 
+==81995== LEAK SUMMARY:
+==81995==    definitely lost: 0 bytes in 0 blocks
+==81995==    indirectly lost: 0 bytes in 0 blocks
+==81995==      possibly lost: 0 bytes in 0 blocks
+==81995==    still reachable: 116,118 bytes in 4 blocks
+==81995==         suppressed: 0 bytes in 0 blocks
+==81995== 
+==81995== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

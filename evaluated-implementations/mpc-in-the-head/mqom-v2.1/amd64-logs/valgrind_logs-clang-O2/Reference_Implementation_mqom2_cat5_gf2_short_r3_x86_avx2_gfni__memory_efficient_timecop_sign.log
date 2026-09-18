@@ -1,0 +1,62 @@
+==72596== Memcheck, a memory error detector
+==72596== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==72596== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==72596== Command: ./timecop_sign
+==72596== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x55 0xCF 0xF3 0xC4 0xC2 0x4D 0x0 0xFA
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x5 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==72596== valgrind: Unrecognised instruction at address 0x40095cf.
+==72596==    at 0x40095CF: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==72596==    by 0x40095CF: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==72596==    by 0x40095CF: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:790)
+==72596==    by 0x40095CF: field_ext_constant_vect_mult (fields.h:163)
+==72596==    by 0x40095CF: BLC_Commit_memopt (???:338)
+==72596==    by 0x4018509: Sign (sign.c:139)
+==72596==    by 0x40188DF: crypto_sign_signature (sign.c:206)
+==72596==    by 0x40188DF: crypto_sign (???:225)
+==72596==    by 0x4001445: main (ct_tests/taint_sign.c:38)
+==72596== Your program just tried to execute an instruction that Valgrind
+==72596== did not recognise.  There are two possible reasons for this.
+==72596== 1. Your program has a bug and erroneously jumped to a non-code
+==72596==    location.  If you are running Memcheck and you just saw a
+==72596==    warning about a bad jump, it's probably your program's fault.
+==72596== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==72596==    i.e. it's Valgrind's fault.  If you think this is the case or
+==72596==    you are not sure, please let us know and we'll try to fix it.
+==72596== Either way, Valgrind will now raise a SIGILL signal which will
+==72596== probably kill your program.
+==72596== 
+==72596== Process terminating with default action of signal 4 (SIGILL)
+==72596==  Illegal opcode at address 0x40095CF
+==72596==    at 0x40095CF: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==72596==    by 0x40095CF: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==72596==    by 0x40095CF: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:790)
+==72596==    by 0x40095CF: field_ext_constant_vect_mult (fields.h:163)
+==72596==    by 0x40095CF: BLC_Commit_memopt (???:338)
+==72596==    by 0x4018509: Sign (sign.c:139)
+==72596==    by 0x40188DF: crypto_sign_signature (sign.c:206)
+==72596==    by 0x40188DF: crypto_sign (???:225)
+==72596==    by 0x4001445: main (ct_tests/taint_sign.c:38)
+==72596== 
+==72596== HEAP SUMMARY:
+==72596==     in use at exit: 11,830 bytes in 2 blocks
+==72596==   total heap usage: 6,423 allocs, 6,421 frees, 10,617,152,054 bytes allocated
+==72596== 
+==72596== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==72596==    at 0x48963D6: calloc (vg_replace_malloc.c:1616)
+==72596==    by 0x4001378: main (ct_tests/taint_sign.c:30)
+==72596== 
+==72596== 11,797 bytes in 1 blocks are still reachable in loss record 2 of 2
+==72596==    at 0x48963D6: calloc (vg_replace_malloc.c:1616)
+==72596==    by 0x400138A: main (ct_tests/taint_sign.c:31)
+==72596== 
+==72596== LEAK SUMMARY:
+==72596==    definitely lost: 0 bytes in 0 blocks
+==72596==    indirectly lost: 0 bytes in 0 blocks
+==72596==      possibly lost: 0 bytes in 0 blocks
+==72596==    still reachable: 11,830 bytes in 2 blocks
+==72596==         suppressed: 0 bytes in 0 blocks
+==72596== 
+==72596== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

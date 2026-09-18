@@ -1,0 +1,112 @@
+==24722== Memcheck, a memory error detector
+==24722== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==24722== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==24722== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/mirath_intel/Reference_Implementation/mirath_tcith/mirath_tcith_1a_short/build_valgrind_default/timecop_sign_mirath_tcith_1a_short
+==24722== 
+==24722== Use of uninitialised value of size 8
+==24722==    at 0x400555C: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:84)
+==24722==    by 0x400555C: commit_witness_polynomials (mirath_tcith.c:148)
+==24722==    by 0x4007783: mirath_sign (mirath_sign.c:57)
+==24722==    by 0x743B72A8183158A8: ???
+==24722==  Uninitialised value was created by a client request
+==24722==    at 0x4001770: randombytes (rng.c:191)
+==24722==    by 0x40076FF: mirath_sign (mirath_sign.c:45)
+==24722==    by 0x743B72A8183158A8: ???
+==24722== 
+==24722== Use of uninitialised value of size 8
+==24722==    at 0x40057AC: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:84)
+==24722==    by 0x40057AC: commit_witness_polynomials (mirath_tcith.c:149)
+==24722==    by 0x4007783: mirath_sign (mirath_sign.c:57)
+==24722==    by 0x743B72A8183158A8: ???
+==24722==  Uninitialised value was created by a client request
+==24722==    at 0x4001770: randombytes (rng.c:191)
+==24722==    by 0x40076FF: mirath_sign (mirath_sign.c:45)
+==24722==    by 0x743B72A8183158A8: ???
+==24722== 
+==24722== Use of uninitialised value of size 8
+==24722==    at 0x4006E74: mirath_matrix_ff_mu_add_mu1ff (matrix_ff_mu.h:58)
+==24722==    by 0x4006E74: compute_polynomial_proof (mirath_tcith.c:327)
+==24722==    by 0x400786F: mirath_sign (mirath_sign.c:87)
+==24722==    by 0x743B72A8183158A8: ???
+==24722==  Uninitialised value was created by a client request
+==24722==    at 0x4000DCC: main (taint_crypto_sign.c:32)
+==24722== 
+==24722== Use of uninitialised value of size 8
+==24722==    at 0x4006EE4: mirath_matrix_ff_mu_add_mu1ff (matrix_ff_mu.h:58)
+==24722==    by 0x4006EE4: compute_polynomial_proof (mirath_tcith.c:329)
+==24722==    by 0x400786F: mirath_sign (mirath_sign.c:87)
+==24722==    by 0x743B72A8183158A8: ???
+==24722==  Uninitialised value was created by a client request
+==24722==    at 0x4000DCC: main (taint_crypto_sign.c:32)
+==24722== 
+==24722== Use of uninitialised value of size 8
+==24722==    at 0x4006FB4: mirath_matrix_ff_mu_add_mu1ff (matrix_ff_mu.h:58)
+==24722==    by 0x4006FB4: compute_polynomial_proof (mirath_tcith.c:337)
+==24722==    by 0x400786F: mirath_sign (mirath_sign.c:87)
+==24722==    by 0x743B72A8183158A8: ???
+==24722==  Uninitialised value was created by a stack allocation
+==24722==    at 0x4006CA0: compute_polynomial_proof (mirath_tcith.c:296)
+==24722== 
+==24722== 
+==24722== HEAP SUMMARY:
+==24722==     in use at exit: 0 bytes in 0 blocks
+==24722==   total heap usage: 6,727 allocs, 6,727 frees, 551,068 bytes allocated
+==24722== 
+==24722== All heap blocks were freed -- no leaks are possible
+==24722== 
+==24722== ERROR SUMMARY: 2756160 errors from 5 contexts (suppressed: 0 from 0)
+==24722== 
+==24722== 576 errors in context 1 of 5:
+==24722== Use of uninitialised value of size 8
+==24722==    at 0x4006EE4: mirath_matrix_ff_mu_add_mu1ff (matrix_ff_mu.h:58)
+==24722==    by 0x4006EE4: compute_polynomial_proof (mirath_tcith.c:329)
+==24722==    by 0x400786F: mirath_sign (mirath_sign.c:87)
+==24722==    by 0x743B72A8183158A8: ???
+==24722==  Uninitialised value was created by a client request
+==24722==    at 0x4000DCC: main (taint_crypto_sign.c:32)
+==24722== 
+==24722== 
+==24722== 768 errors in context 2 of 5:
+==24722== Use of uninitialised value of size 8
+==24722==    at 0x4006E74: mirath_matrix_ff_mu_add_mu1ff (matrix_ff_mu.h:58)
+==24722==    by 0x4006E74: compute_polynomial_proof (mirath_tcith.c:327)
+==24722==    by 0x400786F: mirath_sign (mirath_sign.c:87)
+==24722==    by 0x743B72A8183158A8: ???
+==24722==  Uninitialised value was created by a client request
+==24722==    at 0x4000DCC: main (taint_crypto_sign.c:32)
+==24722== 
+==24722== 
+==24722== 2304 errors in context 3 of 5:
+==24722== Use of uninitialised value of size 8
+==24722==    at 0x4006FB4: mirath_matrix_ff_mu_add_mu1ff (matrix_ff_mu.h:58)
+==24722==    by 0x4006FB4: compute_polynomial_proof (mirath_tcith.c:337)
+==24722==    by 0x400786F: mirath_sign (mirath_sign.c:87)
+==24722==    by 0x743B72A8183158A8: ???
+==24722==  Uninitialised value was created by a stack allocation
+==24722==    at 0x4006CA0: compute_polynomial_proof (mirath_tcith.c:296)
+==24722== 
+==24722== 
+==24722== 1179648 errors in context 4 of 5:
+==24722== Use of uninitialised value of size 8
+==24722==    at 0x40057AC: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:84)
+==24722==    by 0x40057AC: commit_witness_polynomials (mirath_tcith.c:149)
+==24722==    by 0x4007783: mirath_sign (mirath_sign.c:57)
+==24722==    by 0x743B72A8183158A8: ???
+==24722==  Uninitialised value was created by a client request
+==24722==    at 0x4001770: randombytes (rng.c:191)
+==24722==    by 0x40076FF: mirath_sign (mirath_sign.c:45)
+==24722==    by 0x743B72A8183158A8: ???
+==24722== 
+==24722== 
+==24722== 1572864 errors in context 5 of 5:
+==24722== Use of uninitialised value of size 8
+==24722==    at 0x400555C: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:84)
+==24722==    by 0x400555C: commit_witness_polynomials (mirath_tcith.c:148)
+==24722==    by 0x4007783: mirath_sign (mirath_sign.c:57)
+==24722==    by 0x743B72A8183158A8: ???
+==24722==  Uninitialised value was created by a client request
+==24722==    at 0x4001770: randombytes (rng.c:191)
+==24722==    by 0x40076FF: mirath_sign (mirath_sign.c:45)
+==24722==    by 0x743B72A8183158A8: ???
+==24722== 
+==24722== ERROR SUMMARY: 2756160 errors from 5 contexts (suppressed: 0 from 0)

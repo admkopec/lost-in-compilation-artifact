@@ -1,0 +1,82 @@
+==8642== Memcheck, a memory error detector
+==8642== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==8642== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==8642== Command: ./build/bin/timecop_sign_perk-3-fast-aes_keccak
+==8642== 
+==8642== Conditional jump or move depends on uninitialised value(s)
+==8642==    at 0x40132C5: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==8642==    by 0x40133D5: sig_perk_perm_set_random (src/permutation.c:41)
+==8642==    by 0x4003CE0: sig_perk_generate_keypair (src/keygen.c:126)
+==8642==    by 0x400D7EB: crypto_sign_keypair (src/sign.c:32)
+==8642==    by 0x4001455: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==8642==  Uninitialised value was created by a client request
+==8642==    at 0x4016A62: randombytes (lib/randombytes/rng.c:187)
+==8642==    by 0x4003C85: sig_perk_generate_keypair (src/keygen.c:114)
+==8642==    by 0x400D7EB: crypto_sign_keypair (src/sign.c:32)
+==8642==    by 0x4001455: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==8642== 
+==8642== Conditional jump or move depends on uninitialised value(s)
+==8642==    at 0x40132C5: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==8642==    by 0x40133D5: sig_perk_perm_set_random (src/permutation.c:41)
+==8642==    by 0x40019BE: sig_perk_private_key_from_bytes (src/parsing.c:126)
+==8642==    by 0x400D90A: crypto_sign (src/sign.c:57)
+==8642==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==8642==  Uninitialised value was created by a client request
+==8642==    at 0x40014B9: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==8642== 
+==8642== Conditional jump or move depends on uninitialised value(s)
+==8642==    at 0x400728E: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==8642==    by 0x400715C: sig_perk_compute_x_prime (src/prove_pkp.c:174)
+==8642==    by 0x40083C8: sig_perk_check_pkp (src/prove_pkp.c:330)
+==8642==    by 0x400ECD6: sig_perk_sign (src/signature.c:148)
+==8642==    by 0x400DA36: crypto_sign (src/sign.c:72)
+==8642==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==8642==  Uninitialised value was created by a client request
+==8642==    at 0x40014B9: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==8642== 
+==8642== 
+==8642== HEAP SUMMARY:
+==8642==     in use at exit: 0 bytes in 0 blocks
+==8642==   total heap usage: 6,823 allocs, 6,823 frees, 577,265 bytes allocated
+==8642== 
+==8642== All heap blocks were freed -- no leaks are possible
+==8642== 
+==8642== ERROR SUMMARY: 8646 errors from 3 contexts (suppressed: 0 from 0)
+==8642== 
+==8642== 91 errors in context 1 of 3:
+==8642== Conditional jump or move depends on uninitialised value(s)
+==8642==    at 0x40132C5: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==8642==    by 0x40133D5: sig_perk_perm_set_random (src/permutation.c:41)
+==8642==    by 0x40019BE: sig_perk_private_key_from_bytes (src/parsing.c:126)
+==8642==    by 0x400D90A: crypto_sign (src/sign.c:57)
+==8642==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==8642==  Uninitialised value was created by a client request
+==8642==    at 0x40014B9: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==8642== 
+==8642== 
+==8642== 91 errors in context 2 of 3:
+==8642== Conditional jump or move depends on uninitialised value(s)
+==8642==    at 0x40132C5: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==8642==    by 0x40133D5: sig_perk_perm_set_random (src/permutation.c:41)
+==8642==    by 0x4003CE0: sig_perk_generate_keypair (src/keygen.c:126)
+==8642==    by 0x400D7EB: crypto_sign_keypair (src/sign.c:32)
+==8642==    by 0x4001455: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==8642==  Uninitialised value was created by a client request
+==8642==    at 0x4016A62: randombytes (lib/randombytes/rng.c:187)
+==8642==    by 0x4003C85: sig_perk_generate_keypair (src/keygen.c:114)
+==8642==    by 0x400D7EB: crypto_sign_keypair (src/sign.c:32)
+==8642==    by 0x4001455: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==8642== 
+==8642== 
+==8642== 8464 errors in context 3 of 3:
+==8642== Conditional jump or move depends on uninitialised value(s)
+==8642==    at 0x400728E: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==8642==    by 0x400715C: sig_perk_compute_x_prime (src/prove_pkp.c:174)
+==8642==    by 0x40083C8: sig_perk_check_pkp (src/prove_pkp.c:330)
+==8642==    by 0x400ECD6: sig_perk_sign (src/signature.c:148)
+==8642==    by 0x400DA36: crypto_sign (src/sign.c:72)
+==8642==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==8642==  Uninitialised value was created by a client request
+==8642==    at 0x40014B9: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==8642== 
+==8642== ERROR SUMMARY: 8646 errors from 3 contexts (suppressed: 0 from 0)

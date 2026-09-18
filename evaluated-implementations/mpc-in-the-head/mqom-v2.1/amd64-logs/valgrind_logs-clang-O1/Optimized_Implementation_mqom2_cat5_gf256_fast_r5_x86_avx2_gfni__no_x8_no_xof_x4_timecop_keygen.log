@@ -1,0 +1,72 @@
+==60341== Memcheck, a memory error detector
+==60341== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==60341== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==60341== Command: ./timecop_keygen
+==60341== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x3D 0xCF 0xC1 0xC5 0xBD 0xEF 0xFF 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x8 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==60341== valgrind: Unrecognised instruction at address 0x40126fb.
+==60341==    at 0x40126FB: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==60341==    by 0x40126FB: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==60341==    by 0x40126FB: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==60341==    by 0x40126FB: field_ext_base_mat_mult (fields.h:202)
+==60341==    by 0x40126FB: KeyGen (???:61)
+==60341==    by 0x4012C7C: crypto_sign_keypair (keygen.c:158)
+==60341==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==60341== Your program just tried to execute an instruction that Valgrind
+==60341== did not recognise.  There are two possible reasons for this.
+==60341== 1. Your program has a bug and erroneously jumped to a non-code
+==60341==    location.  If you are running Memcheck and you just saw a
+==60341==    warning about a bad jump, it's probably your program's fault.
+==60341== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==60341==    i.e. it's Valgrind's fault.  If you think this is the case or
+==60341==    you are not sure, please let us know and we'll try to fix it.
+==60341== Either way, Valgrind will now raise a SIGILL signal which will
+==60341== probably kill your program.
+==60341== 
+==60341== Process terminating with default action of signal 4 (SIGILL)
+==60341==  Illegal opcode at address 0x40126FB
+==60341==    at 0x40126FB: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==60341==    by 0x40126FB: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==60341==    by 0x40126FB: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==60341==    by 0x40126FB: field_ext_base_mat_mult (fields.h:202)
+==60341==    by 0x40126FB: KeyGen (???:61)
+==60341==    by 0x4012C7C: crypto_sign_keypair (keygen.c:158)
+==60341==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==60341== 
+==60341== HEAP SUMMARY:
+==60341==     in use at exit: 894,368 bytes in 4 blocks
+==60341==   total heap usage: 6 allocs, 2 frees, 975,408 bytes allocated
+==60341== 
+==60341== 160 bytes in 1 blocks are still reachable in loss record 1 of 4
+==60341==    at 0x488E3D6: calloc (vg_replace_malloc.c:1616)
+==60341==    by 0x4001343: main (ct_tests/taint_keygen.c:17)
+==60341== 
+==60341== 256 bytes in 1 blocks are still reachable in loss record 2 of 4
+==60341==    at 0x488E3D6: calloc (vg_replace_malloc.c:1616)
+==60341==    by 0x4001359: main (ct_tests/taint_keygen.c:18)
+==60341== 
+==60341== 9,216 bytes in 1 blocks are still reachable in loss record 3 of 4
+==60341==    at 0x48867EF: malloc (vg_replace_malloc.c:447)
+==60341==    by 0x4012306: mqom_malloc (common.h:43)
+==60341==    by 0x4012306: KeyGen (???:29)
+==60341==    by 0x4012C7C: crypto_sign_keypair (keygen.c:158)
+==60341==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==60341== 
+==60341== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==60341==    at 0x48867EF: malloc (vg_replace_malloc.c:447)
+==60341==    by 0x4012235: mqom_malloc (common.h:43)
+==60341==    by 0x4012235: KeyGen (???:24)
+==60341==    by 0x4012C7C: crypto_sign_keypair (keygen.c:158)
+==60341==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==60341== 
+==60341== LEAK SUMMARY:
+==60341==    definitely lost: 0 bytes in 0 blocks
+==60341==    indirectly lost: 0 bytes in 0 blocks
+==60341==      possibly lost: 0 bytes in 0 blocks
+==60341==    still reachable: 894,368 bytes in 4 blocks
+==60341==         suppressed: 0 bytes in 0 blocks
+==60341== 
+==60341== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

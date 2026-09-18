@@ -1,0 +1,138 @@
+diff --git a/src/timecop_declassify.h b/src/timecop_declassify.h
+new file mode 100644
+--- /dev/null
++++ b/src/timecop_declassify.h
+@@ -0,0 +1,14 @@
++#ifndef PERK_TIMECOP_DECLASSIFY_H
++#define PERK_TIMECOP_DECLASSIFY_H
++
++#include <stddef.h>
++
++#ifdef PERK_TIMECOP_CT_CHECK
++void perk_timecop_unpoison(void *address, size_t length);
++#define PERK_TIMECOP_UNPOISON(SRC, LEN) \
++    perk_timecop_unpoison((void *)(SRC), (size_t)(LEN))
++#else
++#define PERK_TIMECOP_UNPOISON(SRC, LEN) ((void)0)
++#endif
++
++#endif /* PERK_TIMECOP_DECLASSIFY_H */
+diff --git a/src/sign.c b/src/sign.c
+--- a/src/sign.c
++++ b/src/sign.c
+@@ -13,6 +13,7 @@
+ #include "signature.h"
+ #include "verbose.h"
+ #include "verify.h"
++#include "timecop_declassify.h"
+ 
+ const size_t pk_offset = (PERK_PRIVATE_KEY_BYTES - PERK_PUBLIC_KEY_BYTES);
+ 
+@@ -63,6 +64,7 @@ int crypto_sign(uint8_t *sm, size_t *smlen, const uint8_t *m, size_t mlen, const
+     sig_perk_hash_update(&state_H1, sk + pk_offset, PERK_PUBLIC_KEY_BYTES);
+     sig_perk_hash_update(&state_H1, m, mlen);
+     sig_perk_hash_final(&state_H1, mu, H1);
++    PERK_TIMECOP_UNPOISON(mu, sizeof(digest_t));
+ 
+     SIG_PERK_VERBOSE_PRINT_uint8_t_array("message m", m, mlen);
+     SIG_PERK_VERBOSE_PRINT_uint8_t_array("mu", mu, sizeof(digest_t));
+@@ -110,5 +112,6 @@ int crypto_sign_open(uint8_t *m, size_t *mlen, const uint8_t *sm, size_t smlen,
+     sig_perk_hash_update(&state_H1, pk, PERK_PUBLIC_KEY_BYTES);
+     sig_perk_hash_update(&state_H1, (uint8_t *)(sm + CRYPTO_BYTES), smlen - CRYPTO_BYTES);
+     sig_perk_hash_final(&state_H1, mu, H1);
++    PERK_TIMECOP_UNPOISON(mu, sizeof(digest_t));
+ 
+     *mlen = smlen - CRYPTO_BYTES;
+diff --git a/src/keygen.c b/src/keygen.c
+--- a/src/keygen.c
++++ b/src/keygen.c
+@@ -15,6 +15,7 @@
+ #include "stdint.h"
+ #include "symmetric.h"
+ #include "verbose.h"
++#include "timecop_declassify.h"
+ 
+ uint16_t read_11bit_in_64bytearray(uint64_t *buffer, uint16_t pos, uint16_t index) {
+     uint16_t val = 0;
+@@ -109,5 +110,6 @@ int sig_perk_keygen(sig_perk_public_key_t *pk, sig_perk_private_key_t *sk) {
+     seed_t seed_kernel = {0};
+ 
+     randombytes(pk->H_seed, sizeof(seed_t));
++    PERK_TIMECOP_UNPOISON(pk->H_seed, sizeof(seed_t));
+     randombytes(sk->perm_seed, sizeof(seed_t));
+     randombytes(seed_kernel, sizeof(seed_t));
+diff --git a/src/signature.c b/src/signature.c
+--- a/src/signature.c
++++ b/src/signature.c
+@@ -17,6 +17,7 @@
+ #include "symmetric.h"
+ #include "verbose.h"
+ #include "voles.h"
++#include "timecop_declassify.h"
+ 
+ void sig_perk_gen_first_challenge(uint8_t ch1[5 * PERK_SECURITY_BYTES + 8], const digest_t mu, const cmt_t h_com,
+                                   const perk_vole_data_t c[PERK_PARAM_TAU - 1], const salt_t salt) {
+@@ -98,6 +99,7 @@ int sig_perk_sign(sig_perk_signature_t *signature, const digest_t mu, const sig_p
+     sig_perk_prg(&state_H3, big_tree[0], PERK_SEED_BYTES);
+     sig_perk_prg(&state_H3, signature->salt, sizeof(signature->salt));
+ 
++    PERK_TIMECOP_UNPOISON(signature->salt, sizeof(signature->salt));
+     SIG_PERK_VERBOSE_PRINT_uint8_t_array("tree root seed", big_tree[0], PERK_SEED_BYTES);
+     SIG_PERK_VERBOSE_PRINT_uint8_t_array("salt", signature->salt, sizeof(signature->salt));
+ 
+@@ -107,37 +109,48 @@ int sig_perk_sign(sig_perk_signature_t *signature, const digest_t mu, const sig_p
+     sig_perk_vole_commit(h_com, signature->c, u, v, signature->salt, (const_ggm_tree_t)big_tree,
+                          (const_cmt_array_t)cmt_array);
+ 
++    PERK_TIMECOP_UNPOISON(h_com, sizeof(cmt_t));
++    PERK_TIMECOP_UNPOISON(signature->c, sizeof(signature->c));
+     SIG_PERK_VERBOSE_PRINT_uint8_t_array("h_com", h_com, sizeof(cmt_t));
+ 
+     // Compute challenge 1
+     sig_perk_gen_first_challenge(ch1, mu, h_com, (const uint8_t(*)[sizeof(perk_vole_data_t)])signature->c,
+                                  signature->salt);
+ 
++    PERK_TIMECOP_UNPOISON(ch1, sizeof(ch1));
+     SIG_PERK_VERBOSE_PRINT_uint8_t_array("ch1", ch1, sizeof(ch1));
+ 
+     // VOLE consistency check
+     sig_perk_vole_hash(signature->u_tilde, ch1, u);
++    PERK_TIMECOP_UNPOISON(signature->u_tilde, sizeof(signature->u_tilde));
+     SIG_PERK_VERBOSE_PRINT_uint8_t_array("u_tilde", signature->u_tilde, sizeof(signature->u_tilde));
+     for (uint16_t i = 0; i < PERK_PARAM_RHO; i++) {
+         sig_perk_vole_hash(v_tilde[i], ch1, v[i]);
+     }
+     sig_perk_compute_h_V(h_V, v_tilde);
+ 
++    PERK_TIMECOP_UNPOISON(h_V, sizeof(h_V));
+     SIG_PERK_VERBOSE_PRINT_uint8_t_array("h_V", h_V, sizeof(h_V));
+ 
+     // Committing to witness and PKP proof
+     sig_perk_vole_permutation(signature->t, beta_array, z_array, col_check_array, sk, u, (const_vole_data_p_t)v);
++    PERK_TIMECOP_UNPOISON(signature->t, sizeof(signature->t));
+     SIG_PERK_VERBOSE_PRINT_uint16_t_array("t", signature->t, PERK_PARAM_N);
+ 
+     // Compute challenge 2
+     sig_perk_gen_second_challenge(ch2, ch1, signature->u_tilde, h_V, signature->t);
++    PERK_TIMECOP_UNPOISON(ch2, sizeof(ch2));
+     SIG_PERK_VERBOSE_PRINT_uint8_t_array("ch2", ch2, sizeof(ch2));
+     sig_perk_check_pkp(&signature->a, col_check_array, beta_array, z_array, (const sig_perk_public_key_t *)pk, u,
+                        (const_vole_data_p_t)v, ch2);
++    PERK_TIMECOP_UNPOISON(&signature->a, sizeof(signature->a));
+     SIG_PERK_VERBOSE_PRINT_f_poly_t_struct(&signature->a);
+ 
+     int ret = open_vector_commitments(signature->ch3, &signature->ctr, signature->pdecom, i_vect,
+                                       (const_ggm_tree_t)big_tree, ch2, &signature->a);
++    PERK_TIMECOP_UNPOISON(&signature->ctr, sizeof(signature->ctr));
++    PERK_TIMECOP_UNPOISON(signature->pdecom, sizeof(signature->pdecom));
++    PERK_TIMECOP_UNPOISON(signature->ch3, sizeof(signature->ch3));
+     SIG_PERK_VERBOSE_PRINT_uint8_t_array("ch3", signature->ch3, sizeof(signature->ch3));
+     SIG_PERK_VERBOSE_PRINT_counter(signature->ctr);
+     SIG_PERK_VERBOSE_PRINT_pdecom_seeds((const node_seed_t *)signature->pdecom);
+@@ -150,5 +163,6 @@ int sig_perk_sign(sig_perk_signature_t *signature, const digest_t mu, const sig_p
+     for (unsigned i = 0; i < PERK_PARAM_TAU; i++) {
+         memcpy(signature->com_e_i[i], cmt_array[i_vect[i] - LEAVES_SEEDS_OFFSET], sizeof(cmt_t));
+     }
++    PERK_TIMECOP_UNPOISON(signature->com_e_i, sizeof(signature->com_e_i));
+ 
+     SIG_PERK_VERBOSE_PRINT_com_e_i((const cmt_t *)signature->com_e_i);

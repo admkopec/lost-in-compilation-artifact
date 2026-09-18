@@ -1,0 +1,78 @@
+==74036== Memcheck, a memory error detector
+==74036== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==74036== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==74036== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde1ff/build_valgrind_default_clang-O1/ct_tests/timecop-sign-ryde-1ff
+==74036== 
+==74036== Use of uninitialised value of size 8
+==74036==    at 0x400F416: cmove_u64 (src/field/field_53.h:48)
+==74036==    by 0x400F416: field_cmov (src/field/field_53.c:123)
+==74036==    by 0x400B496: field_vector_gauss (src/field_vector.c:196)
+==74036==    by 0x400B748: field_vector_get_rank (src/field_vector.c:249)
+==74036==    by 0x400B7AF: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==74036==    by 0x4008D78: ryde_keygen (src/keygen.c:63)
+==74036==    by 0x4001458: crypto_sign_keypair (nist/sign.c:23)
+==74036==    by 0x4001328: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==74036==  Uninitialised value was created by a client request
+==74036==    at 0x400A267: randombytes (src/library/rng/rng.c:125)
+==74036==    by 0x4008C72: ryde_keygen (src/keygen.c:47)
+==74036==    by 0x4001458: crypto_sign_keypair (nist/sign.c:23)
+==74036==    by 0x4001328: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==74036== 
+==74036== Use of uninitialised value of size 8
+==74036==    at 0x400F416: cmove_u64 (src/field/field_53.h:48)
+==74036==    by 0x400F416: field_cmov (src/field/field_53.c:123)
+==74036==    by 0x400B649: field_vector_gauss (src/field_vector.c:221)
+==74036==    by 0x400B748: field_vector_get_rank (src/field_vector.c:249)
+==74036==    by 0x400B7AF: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==74036==    by 0x4008D78: ryde_keygen (src/keygen.c:63)
+==74036==    by 0x4001458: crypto_sign_keypair (nist/sign.c:23)
+==74036==    by 0x4001328: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==74036==  Uninitialised value was created by a client request
+==74036==    at 0x400A267: randombytes (src/library/rng/rng.c:125)
+==74036==    by 0x4008C72: ryde_keygen (src/keygen.c:47)
+==74036==    by 0x4001458: crypto_sign_keypair (nist/sign.c:23)
+==74036==    by 0x4001328: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==74036== 
+==74036== 
+==74036== HEAP SUMMARY:
+==74036==     in use at exit: 0 bytes in 0 blocks
+==74036==   total heap usage: 6,802 allocs, 6,802 frees, 567,310 bytes allocated
+==74036== 
+==74036== All heap blocks were freed -- no leaks are possible
+==74036== 
+==74036== ERROR SUMMARY: 18 errors from 2 contexts (suppressed: 0 from 0)
+==74036== 
+==74036== 6 errors in context 1 of 2:
+==74036== Use of uninitialised value of size 8
+==74036==    at 0x400F416: cmove_u64 (src/field/field_53.h:48)
+==74036==    by 0x400F416: field_cmov (src/field/field_53.c:123)
+==74036==    by 0x400B649: field_vector_gauss (src/field_vector.c:221)
+==74036==    by 0x400B748: field_vector_get_rank (src/field_vector.c:249)
+==74036==    by 0x400B7AF: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==74036==    by 0x4008D78: ryde_keygen (src/keygen.c:63)
+==74036==    by 0x4001458: crypto_sign_keypair (nist/sign.c:23)
+==74036==    by 0x4001328: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==74036==  Uninitialised value was created by a client request
+==74036==    at 0x400A267: randombytes (src/library/rng/rng.c:125)
+==74036==    by 0x4008C72: ryde_keygen (src/keygen.c:47)
+==74036==    by 0x4001458: crypto_sign_keypair (nist/sign.c:23)
+==74036==    by 0x4001328: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==74036== 
+==74036== 
+==74036== 12 errors in context 2 of 2:
+==74036== Use of uninitialised value of size 8
+==74036==    at 0x400F416: cmove_u64 (src/field/field_53.h:48)
+==74036==    by 0x400F416: field_cmov (src/field/field_53.c:123)
+==74036==    by 0x400B496: field_vector_gauss (src/field_vector.c:196)
+==74036==    by 0x400B748: field_vector_get_rank (src/field_vector.c:249)
+==74036==    by 0x400B7AF: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==74036==    by 0x4008D78: ryde_keygen (src/keygen.c:63)
+==74036==    by 0x4001458: crypto_sign_keypair (nist/sign.c:23)
+==74036==    by 0x4001328: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==74036==  Uninitialised value was created by a client request
+==74036==    at 0x400A267: randombytes (src/library/rng/rng.c:125)
+==74036==    by 0x4008C72: ryde_keygen (src/keygen.c:47)
+==74036==    by 0x4001458: crypto_sign_keypair (nist/sign.c:23)
+==74036==    by 0x4001328: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==74036== 
+==74036== ERROR SUMMARY: 18 errors from 2 contexts (suppressed: 0 from 0)

@@ -1,0 +1,74 @@
+==18855== Memcheck, a memory error detector
+==18855== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==18855== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==18855== Command: ./timecop_sign
+==18855== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==18855== valgrind: Unrecognised instruction at address 0x403b21d.
+==18855==    at 0x403B21D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==18855==    by 0x403B147: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==18855==    by 0x403ACC2: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==18855==    by 0x403AC66: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==18855==    by 0x403A812: field_ext_base_mat_mult (fields.h:202)
+==18855==    by 0x403A572: KeyGen (keygen.c:61)
+==18855==    by 0x403AA8E: crypto_sign_keypair (keygen.c:158)
+==18855==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==18855== Your program just tried to execute an instruction that Valgrind
+==18855== did not recognise.  There are two possible reasons for this.
+==18855== 1. Your program has a bug and erroneously jumped to a non-code
+==18855==    location.  If you are running Memcheck and you just saw a
+==18855==    warning about a bad jump, it's probably your program's fault.
+==18855== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==18855==    i.e. it's Valgrind's fault.  If you think this is the case or
+==18855==    you are not sure, please let us know and we'll try to fix it.
+==18855== Either way, Valgrind will now raise a SIGILL signal which will
+==18855== probably kill your program.
+==18855== 
+==18855== Process terminating with default action of signal 4 (SIGILL)
+==18855==  Illegal opcode at address 0x403B21D
+==18855==    at 0x403B21D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==18855==    by 0x403B147: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==18855==    by 0x403ACC2: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==18855==    by 0x403AC66: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==18855==    by 0x403A812: field_ext_base_mat_mult (fields.h:202)
+==18855==    by 0x403A572: KeyGen (keygen.c:61)
+==18855==    by 0x403AA8E: crypto_sign_keypair (keygen.c:158)
+==18855==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==18855== 
+==18855== HEAP SUMMARY:
+==18855==     in use at exit: 906,982 bytes in 4 blocks
+==18855==   total heap usage: 6 allocs, 2 frees, 1,068,550 bytes allocated
+==18855== 
+==18855== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==18855==    at 0x49A23D6: calloc (vg_replace_malloc.c:1616)
+==18855==    by 0x40013D5: main (ct_tests/taint_sign.c:30)
+==18855== 
+==18855== 9,216 bytes in 1 blocks are still reachable in loss record 2 of 4
+==18855==    at 0x499A7EF: malloc (vg_replace_malloc.c:447)
+==18855==    by 0x403A6D4: mqom_malloc (common.h:43)
+==18855==    by 0x403A3E8: KeyGen (keygen.c:29)
+==18855==    by 0x403AA8E: crypto_sign_keypair (keygen.c:158)
+==18855==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==18855== 
+==18855== 12,997 bytes in 1 blocks are still reachable in loss record 3 of 4
+==18855==    at 0x49A23D6: calloc (vg_replace_malloc.c:1616)
+==18855==    by 0x40013EE: main (ct_tests/taint_sign.c:31)
+==18855== 
+==18855== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==18855==    at 0x499A7EF: malloc (vg_replace_malloc.c:447)
+==18855==    by 0x403A6D4: mqom_malloc (common.h:43)
+==18855==    by 0x403A3BD: KeyGen (keygen.c:24)
+==18855==    by 0x403AA8E: crypto_sign_keypair (keygen.c:158)
+==18855==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==18855== 
+==18855== LEAK SUMMARY:
+==18855==    definitely lost: 0 bytes in 0 blocks
+==18855==    indirectly lost: 0 bytes in 0 blocks
+==18855==      possibly lost: 0 bytes in 0 blocks
+==18855==    still reachable: 906,982 bytes in 4 blocks
+==18855==         suppressed: 0 bytes in 0 blocks
+==18855== 
+==18855== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

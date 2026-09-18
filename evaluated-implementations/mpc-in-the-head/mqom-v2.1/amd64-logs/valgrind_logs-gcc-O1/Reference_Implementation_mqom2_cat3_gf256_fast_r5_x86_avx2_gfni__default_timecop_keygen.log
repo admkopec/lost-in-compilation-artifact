@@ -1,0 +1,74 @@
+==79245== Memcheck, a memory error detector
+==79245== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==79245== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==79245== Command: ./timecop_keygen
+==79245== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC5 0xED 0xEF 0xD0 0x41
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==79245== valgrind: Unrecognised instruction at address 0x401eff6.
+==79245==    at 0x401EFF6: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==79245==    by 0x401EFF6: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==79245==    by 0x401EFF6: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==79245==    by 0x401F28B: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==79245==    by 0x401F28B: field_ext_base_mat_mult (fields.h:202)
+==79245==    by 0x401F28B: KeyGen (keygen.c:61)
+==79245==    by 0x401F597: crypto_sign_keypair (keygen.c:158)
+==79245==    by 0x40013FF: main (taint_keygen.c:22)
+==79245== Your program just tried to execute an instruction that Valgrind
+==79245== did not recognise.  There are two possible reasons for this.
+==79245== 1. Your program has a bug and erroneously jumped to a non-code
+==79245==    location.  If you are running Memcheck and you just saw a
+==79245==    warning about a bad jump, it's probably your program's fault.
+==79245== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==79245==    i.e. it's Valgrind's fault.  If you think this is the case or
+==79245==    you are not sure, please let us know and we'll try to fix it.
+==79245== Either way, Valgrind will now raise a SIGILL signal which will
+==79245== probably kill your program.
+==79245== 
+==79245== Process terminating with default action of signal 4 (SIGILL)
+==79245==  Illegal opcode at address 0x401EFF6
+==79245==    at 0x401EFF6: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==79245==    by 0x401EFF6: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==79245==    by 0x401EFF6: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==79245==    by 0x401F28B: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==79245==    by 0x401F28B: field_ext_base_mat_mult (fields.h:202)
+==79245==    by 0x401F28B: KeyGen (keygen.c:61)
+==79245==    by 0x401F597: crypto_sign_keypair (keygen.c:158)
+==79245==    by 0x40013FF: main (taint_keygen.c:22)
+==79245== 
+==79245== HEAP SUMMARY:
+==79245==     in use at exit: 378,744 bytes in 4 blocks
+==79245==   total heap usage: 6 allocs, 2 frees, 439,300 bytes allocated
+==79245== 
+==79245== 120 bytes in 1 blocks are still reachable in loss record 1 of 4
+==79245==    at 0x489C3D6: calloc (vg_replace_malloc.c:1616)
+==79245==    by 0x4001376: main (taint_keygen.c:17)
+==79245== 
+==79245== 192 bytes in 1 blocks are still reachable in loss record 2 of 4
+==79245==    at 0x489C3D6: calloc (vg_replace_malloc.c:1616)
+==79245==    by 0x400138C: main (taint_keygen.c:18)
+==79245== 
+==79245== 5,184 bytes in 1 blocks are still reachable in loss record 3 of 4
+==79245==    at 0x48947EF: malloc (vg_replace_malloc.c:447)
+==79245==    by 0x401F519: mqom_malloc (common.h:43)
+==79245==    by 0x401F519: KeyGen (keygen.c:29)
+==79245==    by 0x401F597: crypto_sign_keypair (keygen.c:158)
+==79245==    by 0x40013FF: main (taint_keygen.c:22)
+==79245== 
+==79245== 373,248 bytes in 1 blocks are still reachable in loss record 4 of 4
+==79245==    at 0x48947EF: malloc (vg_replace_malloc.c:447)
+==79245==    by 0x401F0D4: mqom_malloc (common.h:43)
+==79245==    by 0x401F0D4: KeyGen (keygen.c:24)
+==79245==    by 0x401F597: crypto_sign_keypair (keygen.c:158)
+==79245==    by 0x40013FF: main (taint_keygen.c:22)
+==79245== 
+==79245== LEAK SUMMARY:
+==79245==    definitely lost: 0 bytes in 0 blocks
+==79245==    indirectly lost: 0 bytes in 0 blocks
+==79245==      possibly lost: 0 bytes in 0 blocks
+==79245==    still reachable: 378,744 bytes in 4 blocks
+==79245==         suppressed: 0 bytes in 0 blocks
+==79245== 
+==79245== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

@@ -1,0 +1,74 @@
+==84522== Memcheck, a memory error detector
+==84522== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==84522== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==84522== Command: ./timecop_keygen
+==84522== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x44 0x24 0x40 0xC5 0xFD 0x6F
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==84522== valgrind: Unrecognised instruction at address 0x401763f.
+==84522==    at 0x401763F: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==84522==    by 0x401763F: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==84522==    by 0x4016E4C: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==84522==    by 0x4016E4C: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==84522==    by 0x4016E4C: field_ext_base_mat_mult (fields.h:202)
+==84522==    by 0x4016E4C: KeyGen (???:61)
+==84522==    by 0x4017070: crypto_sign_keypair (keygen.c:158)
+==84522==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==84522== Your program just tried to execute an instruction that Valgrind
+==84522== did not recognise.  There are two possible reasons for this.
+==84522== 1. Your program has a bug and erroneously jumped to a non-code
+==84522==    location.  If you are running Memcheck and you just saw a
+==84522==    warning about a bad jump, it's probably your program's fault.
+==84522== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==84522==    i.e. it's Valgrind's fault.  If you think this is the case or
+==84522==    you are not sure, please let us know and we'll try to fix it.
+==84522== Either way, Valgrind will now raise a SIGILL signal which will
+==84522== probably kill your program.
+==84522== 
+==84522== Process terminating with default action of signal 4 (SIGILL)
+==84522==  Illegal opcode at address 0x401763F
+==84522==    at 0x401763F: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==84522==    by 0x401763F: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==84522==    by 0x4016E4C: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==84522==    by 0x4016E4C: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==84522==    by 0x4016E4C: field_ext_base_mat_mult (fields.h:202)
+==84522==    by 0x4016E4C: KeyGen (???:61)
+==84522==    by 0x4017070: crypto_sign_keypair (keygen.c:158)
+==84522==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==84522== 
+==84522== HEAP SUMMARY:
+==84522==     in use at exit: 300,102 bytes in 4 blocks
+==84522==   total heap usage: 6 allocs, 2 frees, 382,092 bytes allocated
+==84522== 
+==84522== 90 bytes in 1 blocks are still reachable in loss record 1 of 4
+==84522==    at 0x48933D6: calloc (vg_replace_malloc.c:1616)
+==84522==    by 0x4001309: main (ct_tests/taint_keygen.c:17)
+==84522== 
+==84522== 132 bytes in 1 blocks are still reachable in loss record 2 of 4
+==84522==    at 0x48933D6: calloc (vg_replace_malloc.c:1616)
+==84522==    by 0x4001325: main (ct_tests/taint_keygen.c:18)
+==84522== 
+==84522== 3,528 bytes in 1 blocks are still reachable in loss record 3 of 4
+==84522==    at 0x488B7EF: malloc (vg_replace_malloc.c:447)
+==84522==    by 0x4016CBF: mqom_malloc (common.h:43)
+==84522==    by 0x4016CBF: KeyGen (???:29)
+==84522==    by 0x4017070: crypto_sign_keypair (keygen.c:158)
+==84522==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==84522== 
+==84522== 296,352 bytes in 1 blocks are still reachable in loss record 4 of 4
+==84522==    at 0x488B7EF: malloc (vg_replace_malloc.c:447)
+==84522==    by 0x4016C33: mqom_malloc (common.h:43)
+==84522==    by 0x4016C33: KeyGen (???:24)
+==84522==    by 0x4017070: crypto_sign_keypair (keygen.c:158)
+==84522==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==84522== 
+==84522== LEAK SUMMARY:
+==84522==    definitely lost: 0 bytes in 0 blocks
+==84522==    indirectly lost: 0 bytes in 0 blocks
+==84522==      possibly lost: 0 bytes in 0 blocks
+==84522==    still reachable: 300,102 bytes in 4 blocks
+==84522==         suppressed: 0 bytes in 0 blocks
+==84522== 
+==84522== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

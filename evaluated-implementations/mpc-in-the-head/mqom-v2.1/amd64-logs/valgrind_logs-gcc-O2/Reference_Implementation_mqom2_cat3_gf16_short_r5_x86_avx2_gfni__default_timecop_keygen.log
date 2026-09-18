@@ -1,0 +1,76 @@
+==25238== Memcheck, a memory error detector
+==25238== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==25238== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==25238== Command: ./timecop_keygen
+==25238== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC5 0xED 0xEF 0xD0 0x45
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==25238== valgrind: Unrecognised instruction at address 0x4024272.
+==25238==    at 0x4024272: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==25238==    by 0x4024272: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==25238==    by 0x4024272: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==25238==    by 0x4024B7C: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==25238==    by 0x4024B7C: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==25238==    by 0x4024B7C: field_ext_base_mat_mult (fields.h:202)
+==25238==    by 0x4024B7C: KeyGen (keygen.c:61)
+==25238==    by 0x4024E0F: crypto_sign_keypair (keygen.c:158)
+==25238==    by 0x4001201: main (taint_keygen.c:22)
+==25238== Your program just tried to execute an instruction that Valgrind
+==25238== did not recognise.  There are two possible reasons for this.
+==25238== 1. Your program has a bug and erroneously jumped to a non-code
+==25238==    location.  If you are running Memcheck and you just saw a
+==25238==    warning about a bad jump, it's probably your program's fault.
+==25238== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==25238==    i.e. it's Valgrind's fault.  If you think this is the case or
+==25238==    you are not sure, please let us know and we'll try to fix it.
+==25238== Either way, Valgrind will now raise a SIGILL signal which will
+==25238== probably kill your program.
+==25238== 
+==25238== Process terminating with default action of signal 4 (SIGILL)
+==25238==  Illegal opcode at address 0x4024272
+==25238==    at 0x4024272: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==25238==    by 0x4024272: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==25238==    by 0x4024272: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==25238==    by 0x4024B7C: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==25238==    by 0x4024B7C: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==25238==    by 0x4024B7C: field_ext_base_mat_mult (fields.h:202)
+==25238==    by 0x4024B7C: KeyGen (keygen.c:61)
+==25238==    by 0x4024E0F: crypto_sign_keypair (keygen.c:158)
+==25238==    by 0x4001201: main (taint_keygen.c:22)
+==25238== 
+==25238== HEAP SUMMARY:
+==25238==     in use at exit: 300,102 bytes in 4 blocks
+==25238==   total heap usage: 6 allocs, 2 frees, 463,570 bytes allocated
+==25238== 
+==25238== 90 bytes in 1 blocks are still reachable in loss record 1 of 4
+==25238==    at 0x48A13D6: calloc (vg_replace_malloc.c:1616)
+==25238==    by 0x400117D: main (taint_keygen.c:17)
+==25238== 
+==25238== 132 bytes in 1 blocks are still reachable in loss record 2 of 4
+==25238==    at 0x48A13D6: calloc (vg_replace_malloc.c:1616)
+==25238==    by 0x4001193: main (taint_keygen.c:18)
+==25238== 
+==25238== 3,528 bytes in 1 blocks are still reachable in loss record 3 of 4
+==25238==    at 0x48997EF: malloc (vg_replace_malloc.c:447)
+==25238==    by 0x4024879: mqom_malloc (common.h:43)
+==25238==    by 0x4024879: KeyGen (keygen.c:29)
+==25238==    by 0x4024E0F: crypto_sign_keypair (keygen.c:158)
+==25238==    by 0x4001201: main (taint_keygen.c:22)
+==25238== 
+==25238== 296,352 bytes in 1 blocks are still reachable in loss record 4 of 4
+==25238==    at 0x48997EF: malloc (vg_replace_malloc.c:447)
+==25238==    by 0x40247D3: mqom_malloc (common.h:43)
+==25238==    by 0x40247D3: KeyGen (keygen.c:24)
+==25238==    by 0x4024E0F: crypto_sign_keypair (keygen.c:158)
+==25238==    by 0x4001201: main (taint_keygen.c:22)
+==25238== 
+==25238== LEAK SUMMARY:
+==25238==    definitely lost: 0 bytes in 0 blocks
+==25238==    indirectly lost: 0 bytes in 0 blocks
+==25238==      possibly lost: 0 bytes in 0 blocks
+==25238==    still reachable: 300,102 bytes in 4 blocks
+==25238==         suppressed: 0 bytes in 0 blocks
+==25238== 
+==25238== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

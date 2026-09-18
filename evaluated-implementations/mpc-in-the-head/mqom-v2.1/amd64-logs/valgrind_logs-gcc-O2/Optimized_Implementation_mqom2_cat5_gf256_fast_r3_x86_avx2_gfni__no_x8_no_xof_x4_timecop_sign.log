@@ -1,0 +1,74 @@
+==80317== Memcheck, a memory error detector
+==80317== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==80317== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==80317== Command: ./timecop_sign
+==80317== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x41 0x83 0xC1 0x20 0x83
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==80317== valgrind: Unrecognised instruction at address 0x4017151.
+==80317==    at 0x4017151: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==80317==    by 0x4017151: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==80317==    by 0x4017151: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==80317==    by 0x40178F9: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==80317==    by 0x40178F9: field_ext_base_mat_mult (fields.h:202)
+==80317==    by 0x40178F9: KeyGen (keygen.c:61)
+==80317==    by 0x4017BCF: crypto_sign_keypair (keygen.c:158)
+==80317==    by 0x400123F: main (taint_sign.c:35)
+==80317== Your program just tried to execute an instruction that Valgrind
+==80317== did not recognise.  There are two possible reasons for this.
+==80317== 1. Your program has a bug and erroneously jumped to a non-code
+==80317==    location.  If you are running Memcheck and you just saw a
+==80317==    warning about a bad jump, it's probably your program's fault.
+==80317== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==80317==    i.e. it's Valgrind's fault.  If you think this is the case or
+==80317==    you are not sure, please let us know and we'll try to fix it.
+==80317== Either way, Valgrind will now raise a SIGILL signal which will
+==80317== probably kill your program.
+==80317== 
+==80317== Process terminating with default action of signal 4 (SIGILL)
+==80317==  Illegal opcode at address 0x4017151
+==80317==    at 0x4017151: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==80317==    by 0x4017151: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==80317==    by 0x4017151: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==80317==    by 0x40178F9: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==80317==    by 0x40178F9: field_ext_base_mat_mult (fields.h:202)
+==80317==    by 0x40178F9: KeyGen (keygen.c:61)
+==80317==    by 0x4017BCF: crypto_sign_keypair (keygen.c:158)
+==80317==    by 0x400123F: main (taint_sign.c:35)
+==80317== 
+==80317== HEAP SUMMARY:
+==80317==     in use at exit: 911,462 bytes in 4 blocks
+==80317==   total heap usage: 6 allocs, 2 frees, 992,502 bytes allocated
+==80317== 
+==80317== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==80317==    at 0x48943D6: calloc (vg_replace_malloc.c:1616)
+==80317==    by 0x40011D9: main (taint_sign.c:30)
+==80317== 
+==80317== 9,216 bytes in 1 blocks are still reachable in loss record 2 of 4
+==80317==    at 0x488C7EF: malloc (vg_replace_malloc.c:447)
+==80317==    by 0x40175F9: mqom_malloc (common.h:43)
+==80317==    by 0x40175F9: KeyGen (keygen.c:29)
+==80317==    by 0x4017BCF: crypto_sign_keypair (keygen.c:158)
+==80317==    by 0x400123F: main (taint_sign.c:35)
+==80317== 
+==80317== 17,477 bytes in 1 blocks are still reachable in loss record 3 of 4
+==80317==    at 0x48943D6: calloc (vg_replace_malloc.c:1616)
+==80317==    by 0x40011EB: main (taint_sign.c:31)
+==80317== 
+==80317== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==80317==    at 0x488C7EF: malloc (vg_replace_malloc.c:447)
+==80317==    by 0x4017555: mqom_malloc (common.h:43)
+==80317==    by 0x4017555: KeyGen (keygen.c:24)
+==80317==    by 0x4017BCF: crypto_sign_keypair (keygen.c:158)
+==80317==    by 0x400123F: main (taint_sign.c:35)
+==80317== 
+==80317== LEAK SUMMARY:
+==80317==    definitely lost: 0 bytes in 0 blocks
+==80317==    indirectly lost: 0 bytes in 0 blocks
+==80317==      possibly lost: 0 bytes in 0 blocks
+==80317==    still reachable: 911,462 bytes in 4 blocks
+==80317==         suppressed: 0 bytes in 0 blocks
+==80317== 
+==80317== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

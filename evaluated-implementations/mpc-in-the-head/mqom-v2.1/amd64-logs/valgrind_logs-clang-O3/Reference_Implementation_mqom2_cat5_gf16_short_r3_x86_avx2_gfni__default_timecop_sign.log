@@ -1,0 +1,74 @@
+==10086== Memcheck, a memory error detector
+==10086== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==10086== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==10086== Command: ./timecop_sign
+==10086== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xC0 0xC5 0xFD 0x6F 0x8C 0x24
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==10086== valgrind: Unrecognised instruction at address 0x401bc7a.
+==10086==    at 0x401BC7A: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==10086==    by 0x401BC7A: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==10086==    by 0x401B8B3: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==10086==    by 0x401B8B3: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==10086==    by 0x401B8B3: field_ext_base_mat_mult (fields.h:202)
+==10086==    by 0x401B8B3: KeyGen (???:61)
+==10086==    by 0x401BBBC: crypto_sign_keypair (keygen.c:158)
+==10086==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==10086== Your program just tried to execute an instruction that Valgrind
+==10086== did not recognise.  There are two possible reasons for this.
+==10086== 1. Your program has a bug and erroneously jumped to a non-code
+==10086==    location.  If you are running Memcheck and you just saw a
+==10086==    warning about a bad jump, it's probably your program's fault.
+==10086== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==10086==    i.e. it's Valgrind's fault.  If you think this is the case or
+==10086==    you are not sure, please let us know and we'll try to fix it.
+==10086== Either way, Valgrind will now raise a SIGILL signal which will
+==10086== probably kill your program.
+==10086== 
+==10086== Process terminating with default action of signal 4 (SIGILL)
+==10086==  Illegal opcode at address 0x401BC7A
+==10086==    at 0x401BC7A: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==10086==    by 0x401BC7A: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==10086==    by 0x401B8B3: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==10086==    by 0x401B8B3: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==10086==    by 0x401B8B3: field_ext_base_mat_mult (fields.h:202)
+==10086==    by 0x401B8B3: KeyGen (???:61)
+==10086==    by 0x401BBBC: crypto_sign_keypair (keygen.c:158)
+==10086==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==10086== 
+==10086== HEAP SUMMARY:
+==10086==     in use at exit: 799,906 bytes in 4 blocks
+==10086==   total heap usage: 6 allocs, 2 frees, 1,034,894 bytes allocated
+==10086== 
+==10086== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==10086==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==10086==    by 0x4001381: main (ct_tests/taint_sign.c:30)
+==10086== 
+==10086== 6,728 bytes in 1 blocks are still reachable in loss record 2 of 4
+==10086==    at 0x48937EF: malloc (vg_replace_malloc.c:447)
+==10086==    by 0x401B6C6: mqom_malloc (common.h:43)
+==10086==    by 0x401B6C6: KeyGen (???:29)
+==10086==    by 0x401BBBC: crypto_sign_keypair (keygen.c:158)
+==10086==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==10086== 
+==10086== 12,697 bytes in 1 blocks are still reachable in loss record 3 of 4
+==10086==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==10086==    by 0x4001393: main (ct_tests/taint_sign.c:31)
+==10086== 
+==10086== 780,448 bytes in 1 blocks are still reachable in loss record 4 of 4
+==10086==    at 0x48937EF: malloc (vg_replace_malloc.c:447)
+==10086==    by 0x401B5E3: mqom_malloc (common.h:43)
+==10086==    by 0x401B5E3: KeyGen (???:24)
+==10086==    by 0x401BBBC: crypto_sign_keypair (keygen.c:158)
+==10086==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==10086== 
+==10086== LEAK SUMMARY:
+==10086==    definitely lost: 0 bytes in 0 blocks
+==10086==    indirectly lost: 0 bytes in 0 blocks
+==10086==      possibly lost: 0 bytes in 0 blocks
+==10086==    still reachable: 799,906 bytes in 4 blocks
+==10086==         suppressed: 0 bytes in 0 blocks
+==10086== 
+==10086== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

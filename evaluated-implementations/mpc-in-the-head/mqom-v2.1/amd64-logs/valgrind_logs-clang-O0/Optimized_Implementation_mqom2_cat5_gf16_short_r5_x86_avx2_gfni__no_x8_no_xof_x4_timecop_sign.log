@@ -1,0 +1,74 @@
+==57832== Memcheck, a memory error detector
+==57832== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==57832== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==57832== Command: ./timecop_sign
+==57832== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==57832== valgrind: Unrecognised instruction at address 0x403fb0d.
+==57832==    at 0x403FB0D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==57832==    by 0x403EC15: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==57832==    by 0x403E732: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==57832==    by 0x403E6D7: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==57832==    by 0x403E2F2: field_ext_base_mat_mult (fields.h:202)
+==57832==    by 0x403E002: KeyGen (keygen.c:61)
+==57832==    by 0x403E56E: crypto_sign_keypair (keygen.c:158)
+==57832==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==57832== Your program just tried to execute an instruction that Valgrind
+==57832== did not recognise.  There are two possible reasons for this.
+==57832== 1. Your program has a bug and erroneously jumped to a non-code
+==57832==    location.  If you are running Memcheck and you just saw a
+==57832==    warning about a bad jump, it's probably your program's fault.
+==57832== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==57832==    i.e. it's Valgrind's fault.  If you think this is the case or
+==57832==    you are not sure, please let us know and we'll try to fix it.
+==57832== Either way, Valgrind will now raise a SIGILL signal which will
+==57832== probably kill your program.
+==57832== 
+==57832== Process terminating with default action of signal 4 (SIGILL)
+==57832==  Illegal opcode at address 0x403FB0D
+==57832==    at 0x403FB0D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==57832==    by 0x403EC15: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==57832==    by 0x403E732: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==57832==    by 0x403E6D7: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==57832==    by 0x403E2F2: field_ext_base_mat_mult (fields.h:202)
+==57832==    by 0x403E002: KeyGen (keygen.c:61)
+==57832==    by 0x403E56E: crypto_sign_keypair (keygen.c:158)
+==57832==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==57832== 
+==57832== HEAP SUMMARY:
+==57832==     in use at exit: 799,256 bytes in 4 blocks
+==57832==   total heap usage: 6 allocs, 2 frees, 1,034,244 bytes allocated
+==57832== 
+==57832== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==57832==    at 0x49A83D6: calloc (vg_replace_malloc.c:1616)
+==57832==    by 0x40013D5: main (ct_tests/taint_sign.c:30)
+==57832== 
+==57832== 6,728 bytes in 1 blocks are still reachable in loss record 2 of 4
+==57832==    at 0x49A07EF: malloc (vg_replace_malloc.c:447)
+==57832==    by 0x403E164: mqom_malloc (common.h:43)
+==57832==    by 0x403DE78: KeyGen (keygen.c:29)
+==57832==    by 0x403E56E: crypto_sign_keypair (keygen.c:158)
+==57832==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==57832== 
+==57832== 12,047 bytes in 1 blocks are still reachable in loss record 3 of 4
+==57832==    at 0x49A83D6: calloc (vg_replace_malloc.c:1616)
+==57832==    by 0x40013EE: main (ct_tests/taint_sign.c:31)
+==57832== 
+==57832== 780,448 bytes in 1 blocks are still reachable in loss record 4 of 4
+==57832==    at 0x49A07EF: malloc (vg_replace_malloc.c:447)
+==57832==    by 0x403E164: mqom_malloc (common.h:43)
+==57832==    by 0x403DE4D: KeyGen (keygen.c:24)
+==57832==    by 0x403E56E: crypto_sign_keypair (keygen.c:158)
+==57832==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==57832== 
+==57832== LEAK SUMMARY:
+==57832==    definitely lost: 0 bytes in 0 blocks
+==57832==    indirectly lost: 0 bytes in 0 blocks
+==57832==      possibly lost: 0 bytes in 0 blocks
+==57832==    still reachable: 799,256 bytes in 4 blocks
+==57832==         suppressed: 0 bytes in 0 blocks
+==57832== 
+==57832== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

@@ -1,0 +1,60 @@
+==96141== Memcheck, a memory error detector
+==96141== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==96141== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==96141== Command: ./timecop_sign
+==96141== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x3D 0xCF 0xFF 0xC5 0xC1 0xEF 0xE4 0xC5
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x8 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==96141== valgrind: Unrecognised instruction at address 0x4006f93.
+==96141==    at 0x4006F93: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==96141==    by 0x4006F93: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==96141==    by 0x4006F93: field_ext_constant_vect_mult (fields.h:163)
+==96141==    by 0x4006F93: BLC_Commit_default (???:194)
+==96141==    by 0x401D74E: Sign (sign.c:139)
+==96141==    by 0x401DB1F: crypto_sign_signature (sign.c:206)
+==96141==    by 0x401DB1F: crypto_sign (???:225)
+==96141==    by 0x400142D: main (ct_tests/taint_sign.c:38)
+==96141== Your program just tried to execute an instruction that Valgrind
+==96141== did not recognise.  There are two possible reasons for this.
+==96141== 1. Your program has a bug and erroneously jumped to a non-code
+==96141==    location.  If you are running Memcheck and you just saw a
+==96141==    warning about a bad jump, it's probably your program's fault.
+==96141== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==96141==    i.e. it's Valgrind's fault.  If you think this is the case or
+==96141==    you are not sure, please let us know and we'll try to fix it.
+==96141== Either way, Valgrind will now raise a SIGILL signal which will
+==96141== probably kill your program.
+==96141== 
+==96141== Process terminating with default action of signal 4 (SIGILL)
+==96141==  Illegal opcode at address 0x4006F93
+==96141==    at 0x4006F93: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==96141==    by 0x4006F93: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==96141==    by 0x4006F93: field_ext_constant_vect_mult (fields.h:163)
+==96141==    by 0x4006F93: BLC_Commit_default (???:194)
+==96141==    by 0x401D74E: Sign (sign.c:139)
+==96141==    by 0x401DB1F: crypto_sign_signature (sign.c:206)
+==96141==    by 0x401DB1F: crypto_sign (???:225)
+==96141==    by 0x400142D: main (ct_tests/taint_sign.c:38)
+==96141== 
+==96141== HEAP SUMMARY:
+==96141==     in use at exit: 7,642 bytes in 2 blocks
+==96141==   total heap usage: 7 allocs, 5 frees, 2,395,106 bytes allocated
+==96141== 
+==96141== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==96141==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==96141==    by 0x400136F: main (ct_tests/taint_sign.c:30)
+==96141== 
+==96141== 7,609 bytes in 1 blocks are still reachable in loss record 2 of 2
+==96141==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==96141==    by 0x4001381: main (ct_tests/taint_sign.c:31)
+==96141== 
+==96141== LEAK SUMMARY:
+==96141==    definitely lost: 0 bytes in 0 blocks
+==96141==    indirectly lost: 0 bytes in 0 blocks
+==96141==      possibly lost: 0 bytes in 0 blocks
+==96141==    still reachable: 7,642 bytes in 2 blocks
+==96141==         suppressed: 0 bytes in 0 blocks
+==96141== 
+==96141== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

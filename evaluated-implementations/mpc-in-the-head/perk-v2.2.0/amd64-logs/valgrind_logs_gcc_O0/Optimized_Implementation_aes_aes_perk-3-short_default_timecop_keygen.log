@@ -1,0 +1,40 @@
+==47449== Memcheck, a memory error detector
+==47449== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==47449== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==47449== Command: ./build/bin/timecop_keygen_perk-3-short-aes_aes
+==47449== 
+==47449== Conditional jump or move depends on uninitialised value(s)
+==47449==    at 0x4014E48: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==47449==    by 0x4014FC6: sig_perk_perm_set_random (permutation.c:41)
+==47449==    by 0x400442D: sig_perk_generate_keypair (keygen.c:126)
+==47449==    by 0x400E8A6: crypto_sign_keypair (sign.c:32)
+==47449==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==47449==  Uninitialised value was created by a client request
+==47449==    at 0x4018BAD: randombytes (rng.c:186)
+==47449==    by 0x4004393: sig_perk_generate_keypair (keygen.c:114)
+==47449==    by 0x400E8A6: crypto_sign_keypair (sign.c:32)
+==47449==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==47449== 
+==47449== 
+==47449== HEAP SUMMARY:
+==47449==     in use at exit: 0 bytes in 0 blocks
+==47449==   total heap usage: 6,805 allocs, 6,805 frees, 563,238 bytes allocated
+==47449== 
+==47449== All heap blocks were freed -- no leaks are possible
+==47449== 
+==47449== ERROR SUMMARY: 91 errors from 1 contexts (suppressed: 0 from 0)
+==47449== 
+==47449== 91 errors in context 1 of 1:
+==47449== Conditional jump or move depends on uninitialised value(s)
+==47449==    at 0x4014E48: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==47449==    by 0x4014FC6: sig_perk_perm_set_random (permutation.c:41)
+==47449==    by 0x400442D: sig_perk_generate_keypair (keygen.c:126)
+==47449==    by 0x400E8A6: crypto_sign_keypair (sign.c:32)
+==47449==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==47449==  Uninitialised value was created by a client request
+==47449==    at 0x4018BAD: randombytes (rng.c:186)
+==47449==    by 0x4004393: sig_perk_generate_keypair (keygen.c:114)
+==47449==    by 0x400E8A6: crypto_sign_keypair (sign.c:32)
+==47449==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==47449== 
+==47449== ERROR SUMMARY: 91 errors from 1 contexts (suppressed: 0 from 0)

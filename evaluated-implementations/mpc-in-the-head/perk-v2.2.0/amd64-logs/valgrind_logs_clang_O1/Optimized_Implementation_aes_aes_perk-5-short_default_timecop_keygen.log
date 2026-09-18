@@ -1,0 +1,116 @@
+==79896== Memcheck, a memory error detector
+==79896== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==79896== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==79896== Command: ./build/bin/timecop_keygen_perk-5-short-aes_aes
+==79896== 
+==79896== Conditional jump or move depends on uninitialised value(s)
+==79896==    at 0x4013B94: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==79896==    by 0x4013B94: sig_perk_perm_set_random (???:41)
+==79896==    by 0x400397B: sig_perk_generate_keypair (src/keygen.c:126)
+==79896==    by 0x400F158: crypto_sign_keypair (src/sign.c:32)
+==79896==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==79896==  Uninitialised value was created by a client request
+==79896==    at 0x401F9BA: randombytes (lib/randombytes/rng.c:186)
+==79896==    by 0x40038F5: sig_perk_generate_keypair (src/keygen.c:114)
+==79896==    by 0x400F158: crypto_sign_keypair (src/sign.c:32)
+==79896==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==79896== 
+==79896== Conditional jump or move depends on uninitialised value(s)
+==79896==    at 0x4013BAE: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==79896==    by 0x4013BAE: sig_perk_perm_set_random (???:41)
+==79896==    by 0x400397B: sig_perk_generate_keypair (src/keygen.c:126)
+==79896==    by 0x400F158: crypto_sign_keypair (src/sign.c:32)
+==79896==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==79896==  Uninitialised value was created by a client request
+==79896==    at 0x401F9BA: randombytes (lib/randombytes/rng.c:186)
+==79896==    by 0x40038F5: sig_perk_generate_keypair (src/keygen.c:114)
+==79896==    by 0x400F158: crypto_sign_keypair (src/sign.c:32)
+==79896==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==79896== 
+==79896== Conditional jump or move depends on uninitialised value(s)
+==79896==    at 0x4013BC8: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==79896==    by 0x4013BC8: sig_perk_perm_set_random (???:41)
+==79896==    by 0x400397B: sig_perk_generate_keypair (src/keygen.c:126)
+==79896==    by 0x400F158: crypto_sign_keypair (src/sign.c:32)
+==79896==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==79896==  Uninitialised value was created by a client request
+==79896==    at 0x401F9BA: randombytes (lib/randombytes/rng.c:186)
+==79896==    by 0x40038F5: sig_perk_generate_keypair (src/keygen.c:114)
+==79896==    by 0x400F158: crypto_sign_keypair (src/sign.c:32)
+==79896==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==79896== 
+==79896== Conditional jump or move depends on uninitialised value(s)
+==79896==    at 0x4013C07: sig_perk_perm_set_random (src/permutation.c:41)
+==79896==    by 0x400397B: sig_perk_generate_keypair (src/keygen.c:126)
+==79896==    by 0x400F158: crypto_sign_keypair (src/sign.c:32)
+==79896==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==79896==  Uninitialised value was created by a client request
+==79896==    at 0x401F9BA: randombytes (lib/randombytes/rng.c:186)
+==79896==    by 0x40038F5: sig_perk_generate_keypair (src/keygen.c:114)
+==79896==    by 0x400F158: crypto_sign_keypair (src/sign.c:32)
+==79896==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==79896== 
+==79896== 
+==79896== HEAP SUMMARY:
+==79896==     in use at exit: 0 bytes in 0 blocks
+==79896==   total heap usage: 6,805 allocs, 6,805 frees, 563,334 bytes allocated
+==79896== 
+==79896== All heap blocks were freed -- no leaks are possible
+==79896== 
+==79896== ERROR SUMMARY: 118 errors from 4 contexts (suppressed: 0 from 0)
+==79896== 
+==79896== 1 errors in context 1 of 4:
+==79896== Conditional jump or move depends on uninitialised value(s)
+==79896==    at 0x4013C07: sig_perk_perm_set_random (src/permutation.c:41)
+==79896==    by 0x400397B: sig_perk_generate_keypair (src/keygen.c:126)
+==79896==    by 0x400F158: crypto_sign_keypair (src/sign.c:32)
+==79896==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==79896==  Uninitialised value was created by a client request
+==79896==    at 0x401F9BA: randombytes (lib/randombytes/rng.c:186)
+==79896==    by 0x40038F5: sig_perk_generate_keypair (src/keygen.c:114)
+==79896==    by 0x400F158: crypto_sign_keypair (src/sign.c:32)
+==79896==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==79896== 
+==79896== 
+==79896== 39 errors in context 2 of 4:
+==79896== Conditional jump or move depends on uninitialised value(s)
+==79896==    at 0x4013BC8: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==79896==    by 0x4013BC8: sig_perk_perm_set_random (???:41)
+==79896==    by 0x400397B: sig_perk_generate_keypair (src/keygen.c:126)
+==79896==    by 0x400F158: crypto_sign_keypair (src/sign.c:32)
+==79896==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==79896==  Uninitialised value was created by a client request
+==79896==    at 0x401F9BA: randombytes (lib/randombytes/rng.c:186)
+==79896==    by 0x40038F5: sig_perk_generate_keypair (src/keygen.c:114)
+==79896==    by 0x400F158: crypto_sign_keypair (src/sign.c:32)
+==79896==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==79896== 
+==79896== 
+==79896== 39 errors in context 3 of 4:
+==79896== Conditional jump or move depends on uninitialised value(s)
+==79896==    at 0x4013BAE: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==79896==    by 0x4013BAE: sig_perk_perm_set_random (???:41)
+==79896==    by 0x400397B: sig_perk_generate_keypair (src/keygen.c:126)
+==79896==    by 0x400F158: crypto_sign_keypair (src/sign.c:32)
+==79896==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==79896==  Uninitialised value was created by a client request
+==79896==    at 0x401F9BA: randombytes (lib/randombytes/rng.c:186)
+==79896==    by 0x40038F5: sig_perk_generate_keypair (src/keygen.c:114)
+==79896==    by 0x400F158: crypto_sign_keypair (src/sign.c:32)
+==79896==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==79896== 
+==79896== 
+==79896== 39 errors in context 4 of 4:
+==79896== Conditional jump or move depends on uninitialised value(s)
+==79896==    at 0x4013B94: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==79896==    by 0x4013B94: sig_perk_perm_set_random (???:41)
+==79896==    by 0x400397B: sig_perk_generate_keypair (src/keygen.c:126)
+==79896==    by 0x400F158: crypto_sign_keypair (src/sign.c:32)
+==79896==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==79896==  Uninitialised value was created by a client request
+==79896==    at 0x401F9BA: randombytes (lib/randombytes/rng.c:186)
+==79896==    by 0x40038F5: sig_perk_generate_keypair (src/keygen.c:114)
+==79896==    by 0x400F158: crypto_sign_keypair (src/sign.c:32)
+==79896==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==79896== 
+==79896== ERROR SUMMARY: 118 errors from 4 contexts (suppressed: 0 from 0)

@@ -1,0 +1,72 @@
+==58172== Memcheck, a memory error detector
+==58172== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==58172== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==58172== Command: ./timecop_sign
+==58172== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x15 0xCF 0xC0 0xC5 0x1D 0xEF 0xE0 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0xD ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==58172== valgrind: Unrecognised instruction at address 0x4019e1d.
+==58172==    at 0x4019E1D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==58172==    by 0x4019E1D: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==58172==    by 0x4019E1D: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==58172==    by 0x4019E1D: field_ext_base_mat_mult (fields.h:202)
+==58172==    by 0x4019E1D: KeyGen (???:61)
+==58172==    by 0x401A3AC: crypto_sign_keypair (keygen.c:158)
+==58172==    by 0x40013F8: main (ct_tests/taint_sign.c:35)
+==58172== Your program just tried to execute an instruction that Valgrind
+==58172== did not recognise.  There are two possible reasons for this.
+==58172== 1. Your program has a bug and erroneously jumped to a non-code
+==58172==    location.  If you are running Memcheck and you just saw a
+==58172==    warning about a bad jump, it's probably your program's fault.
+==58172== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==58172==    i.e. it's Valgrind's fault.  If you think this is the case or
+==58172==    you are not sure, please let us know and we'll try to fix it.
+==58172== Either way, Valgrind will now raise a SIGILL signal which will
+==58172== probably kill your program.
+==58172== 
+==58172== Process terminating with default action of signal 4 (SIGILL)
+==58172==  Illegal opcode at address 0x4019E1D
+==58172==    at 0x4019E1D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==58172==    by 0x4019E1D: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==58172==    by 0x4019E1D: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==58172==    by 0x4019E1D: field_ext_base_mat_mult (fields.h:202)
+==58172==    by 0x4019E1D: KeyGen (???:61)
+==58172==    by 0x401A3AC: crypto_sign_keypair (keygen.c:158)
+==58172==    by 0x40013F8: main (ct_tests/taint_sign.c:35)
+==58172== 
+==58172== HEAP SUMMARY:
+==58172==     in use at exit: 911,462 bytes in 4 blocks
+==58172==   total heap usage: 6 allocs, 2 frees, 992,502 bytes allocated
+==58172== 
+==58172== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==58172==    at 0x48983D6: calloc (vg_replace_malloc.c:1616)
+==58172==    by 0x4001393: main (ct_tests/taint_sign.c:30)
+==58172== 
+==58172== 9,216 bytes in 1 blocks are still reachable in loss record 2 of 4
+==58172==    at 0x48907EF: malloc (vg_replace_malloc.c:447)
+==58172==    by 0x4019686: mqom_malloc (common.h:43)
+==58172==    by 0x4019686: KeyGen (???:29)
+==58172==    by 0x401A3AC: crypto_sign_keypair (keygen.c:158)
+==58172==    by 0x40013F8: main (ct_tests/taint_sign.c:35)
+==58172== 
+==58172== 17,477 bytes in 1 blocks are still reachable in loss record 3 of 4
+==58172==    at 0x48983D6: calloc (vg_replace_malloc.c:1616)
+==58172==    by 0x40013A5: main (ct_tests/taint_sign.c:31)
+==58172== 
+==58172== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==58172==    at 0x48907EF: malloc (vg_replace_malloc.c:447)
+==58172==    by 0x40195A7: mqom_malloc (common.h:43)
+==58172==    by 0x40195A7: KeyGen (???:24)
+==58172==    by 0x401A3AC: crypto_sign_keypair (keygen.c:158)
+==58172==    by 0x40013F8: main (ct_tests/taint_sign.c:35)
+==58172== 
+==58172== LEAK SUMMARY:
+==58172==    definitely lost: 0 bytes in 0 blocks
+==58172==    indirectly lost: 0 bytes in 0 blocks
+==58172==      possibly lost: 0 bytes in 0 blocks
+==58172==    still reachable: 911,462 bytes in 4 blocks
+==58172==         suppressed: 0 bytes in 0 blocks
+==58172== 
+==58172== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

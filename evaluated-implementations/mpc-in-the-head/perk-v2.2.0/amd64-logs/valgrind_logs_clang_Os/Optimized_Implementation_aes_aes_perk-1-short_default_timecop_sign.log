@@ -1,0 +1,76 @@
+==313== Memcheck, a memory error detector
+==313== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==313== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==313== Command: ./build/bin/timecop_sign_perk-1-short-aes_aes
+==313== 
+==313== Conditional jump or move depends on uninitialised value(s)
+==313==    at 0x4009901: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==313==    by 0x40099F1: sig_perk_perm_set_random (src/permutation.c:41)
+==313==    by 0x40026F0: sig_perk_generate_keypair (src/keygen.c:126)
+==313==    by 0x4006ECA: crypto_sign_keypair (src/sign.c:32)
+==313==    by 0x40013D5: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==313==  Uninitialised value was created by a client request
+==313==    at 0x400B792: randombytes (lib/randombytes/rng.c:186)
+==313==    by 0x4002693: sig_perk_generate_keypair (src/keygen.c:114)
+==313==    by 0x4006ECA: crypto_sign_keypair (src/sign.c:32)
+==313==    by 0x40013D5: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==313== 
+==313== Conditional jump or move depends on uninitialised value(s)
+==313==    at 0x4009901: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==313==    by 0x40099F1: sig_perk_perm_set_random (src/permutation.c:41)
+==313==    by 0x4006FBD: crypto_sign (src/sign.c:57)
+==313==    by 0x4001431: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==313==  Uninitialised value was created by a client request
+==313==    at 0x4001414: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==313== 
+==313== Conditional jump or move depends on uninitialised value(s)
+==313==    at 0x4003E75: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==313==    by 0x4003E75: sig_perk_compute_x_prime (???:174)
+==313==    by 0x4004C63: sig_perk_check_pkp (src/prove_pkp.c:330)
+==313==    by 0x4007E08: sig_perk_sign (src/signature.c:148)
+==313==    by 0x40070B5: crypto_sign (src/sign.c:72)
+==313==    by 0x4001431: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==313== 
+==313== 
+==313== HEAP SUMMARY:
+==313==     in use at exit: 0 bytes in 0 blocks
+==313==   total heap usage: 6,811 allocs, 6,811 frees, 567,739 bytes allocated
+==313== 
+==313== All heap blocks were freed -- no leaks are possible
+==313== 
+==313== ERROR SUMMARY: 4222 errors from 3 contexts (suppressed: 0 from 0)
+==313== 
+==313== 63 errors in context 1 of 3:
+==313== Conditional jump or move depends on uninitialised value(s)
+==313==    at 0x4009901: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==313==    by 0x40099F1: sig_perk_perm_set_random (src/permutation.c:41)
+==313==    by 0x4006FBD: crypto_sign (src/sign.c:57)
+==313==    by 0x4001431: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==313==  Uninitialised value was created by a client request
+==313==    at 0x4001414: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==313== 
+==313== 
+==313== 63 errors in context 2 of 3:
+==313== Conditional jump or move depends on uninitialised value(s)
+==313==    at 0x4009901: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==313==    by 0x40099F1: sig_perk_perm_set_random (src/permutation.c:41)
+==313==    by 0x40026F0: sig_perk_generate_keypair (src/keygen.c:126)
+==313==    by 0x4006ECA: crypto_sign_keypair (src/sign.c:32)
+==313==    by 0x40013D5: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==313==  Uninitialised value was created by a client request
+==313==    at 0x400B792: randombytes (lib/randombytes/rng.c:186)
+==313==    by 0x4002693: sig_perk_generate_keypair (src/keygen.c:114)
+==313==    by 0x4006ECA: crypto_sign_keypair (src/sign.c:32)
+==313==    by 0x40013D5: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==313== 
+==313== 
+==313== 4096 errors in context 3 of 3:
+==313== Conditional jump or move depends on uninitialised value(s)
+==313==    at 0x4003E75: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==313==    by 0x4003E75: sig_perk_compute_x_prime (???:174)
+==313==    by 0x4004C63: sig_perk_check_pkp (src/prove_pkp.c:330)
+==313==    by 0x4007E08: sig_perk_sign (src/signature.c:148)
+==313==    by 0x40070B5: crypto_sign (src/sign.c:72)
+==313==    by 0x4001431: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==313== 
+==313== ERROR SUMMARY: 4222 errors from 3 contexts (suppressed: 0 from 0)

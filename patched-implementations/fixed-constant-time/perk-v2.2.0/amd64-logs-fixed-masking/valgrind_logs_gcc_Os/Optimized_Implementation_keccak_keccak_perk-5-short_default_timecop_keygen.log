@@ -1,0 +1,40 @@
+==33016== Memcheck, a memory error detector
+==33016== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==33016== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==33016== Command: ./build/bin/timecop_keygen_perk-5-short-keccak_keccak
+==33016== 
+==33016== Conditional jump or move depends on uninitialised value(s)
+==33016==    at 0x4008853: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==33016==    by 0x4008916: sig_perk_perm_set_random (permutation.c:41)
+==33016==    by 0x40025ED: sig_perk_generate_keypair (keygen.c:126)
+==33016==    by 0x4006216: crypto_sign_keypair (sign.c:32)
+==33016==    by 0x40011E9: main (taint_crypto_sign_keypair.c:21)
+==33016==  Uninitialised value was created by a client request
+==33016==    at 0x400A444: randombytes (rng.c:187)
+==33016==    by 0x4002593: sig_perk_generate_keypair (keygen.c:114)
+==33016==    by 0x4006216: crypto_sign_keypair (sign.c:32)
+==33016==    by 0x40011E9: main (taint_crypto_sign_keypair.c:21)
+==33016== 
+==33016== 
+==33016== HEAP SUMMARY:
+==33016==     in use at exit: 0 bytes in 0 blocks
+==33016==   total heap usage: 6,805 allocs, 6,805 frees, 563,334 bytes allocated
+==33016== 
+==33016== All heap blocks were freed -- no leaks are possible
+==33016== 
+==33016== ERROR SUMMARY: 117 errors from 1 contexts (suppressed: 0 from 0)
+==33016== 
+==33016== 117 errors in context 1 of 1:
+==33016== Conditional jump or move depends on uninitialised value(s)
+==33016==    at 0x4008853: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==33016==    by 0x4008916: sig_perk_perm_set_random (permutation.c:41)
+==33016==    by 0x40025ED: sig_perk_generate_keypair (keygen.c:126)
+==33016==    by 0x4006216: crypto_sign_keypair (sign.c:32)
+==33016==    by 0x40011E9: main (taint_crypto_sign_keypair.c:21)
+==33016==  Uninitialised value was created by a client request
+==33016==    at 0x400A444: randombytes (rng.c:187)
+==33016==    by 0x4002593: sig_perk_generate_keypair (keygen.c:114)
+==33016==    by 0x4006216: crypto_sign_keypair (sign.c:32)
+==33016==    by 0x40011E9: main (taint_crypto_sign_keypair.c:21)
+==33016== 
+==33016== ERROR SUMMARY: 117 errors from 1 contexts (suppressed: 0 from 0)

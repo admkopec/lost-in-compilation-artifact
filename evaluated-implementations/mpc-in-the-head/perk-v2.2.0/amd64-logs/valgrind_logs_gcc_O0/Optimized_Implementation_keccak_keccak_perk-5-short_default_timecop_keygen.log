@@ -1,0 +1,40 @@
+==50305== Memcheck, a memory error detector
+==50305== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==50305== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==50305== Command: ./build/bin/timecop_keygen_perk-5-short-keccak_keccak
+==50305== 
+==50305== Conditional jump or move depends on uninitialised value(s)
+==50305==    at 0x4010744: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==50305==    by 0x40108D1: sig_perk_perm_set_random (permutation.c:41)
+==50305==    by 0x4004111: sig_perk_generate_keypair (keygen.c:126)
+==50305==    by 0x400C1BC: crypto_sign_keypair (sign.c:32)
+==50305==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==50305==  Uninitialised value was created by a client request
+==50305==    at 0x4014238: randombytes (rng.c:187)
+==50305==    by 0x4004065: sig_perk_generate_keypair (keygen.c:114)
+==50305==    by 0x400C1BC: crypto_sign_keypair (sign.c:32)
+==50305==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==50305== 
+==50305== 
+==50305== HEAP SUMMARY:
+==50305==     in use at exit: 0 bytes in 0 blocks
+==50305==   total heap usage: 6,805 allocs, 6,805 frees, 563,334 bytes allocated
+==50305== 
+==50305== All heap blocks were freed -- no leaks are possible
+==50305== 
+==50305== ERROR SUMMARY: 117 errors from 1 contexts (suppressed: 0 from 0)
+==50305== 
+==50305== 117 errors in context 1 of 1:
+==50305== Conditional jump or move depends on uninitialised value(s)
+==50305==    at 0x4010744: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==50305==    by 0x40108D1: sig_perk_perm_set_random (permutation.c:41)
+==50305==    by 0x4004111: sig_perk_generate_keypair (keygen.c:126)
+==50305==    by 0x400C1BC: crypto_sign_keypair (sign.c:32)
+==50305==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==50305==  Uninitialised value was created by a client request
+==50305==    at 0x4014238: randombytes (rng.c:187)
+==50305==    by 0x4004065: sig_perk_generate_keypair (keygen.c:114)
+==50305==    by 0x400C1BC: crypto_sign_keypair (sign.c:32)
+==50305==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==50305== 
+==50305== ERROR SUMMARY: 117 errors from 1 contexts (suppressed: 0 from 0)

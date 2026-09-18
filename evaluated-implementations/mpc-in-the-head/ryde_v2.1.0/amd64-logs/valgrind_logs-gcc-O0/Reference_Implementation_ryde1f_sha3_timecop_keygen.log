@@ -1,0 +1,38 @@
+==57874== Memcheck, a memory error detector
+==57874== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==57874== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==57874== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde1f/build_valgrind_sha3_gcc-O0/ct_tests/timecop-keygen-ryde-1f
+==57874== 
+==57874== Conditional jump or move depends on uninitialised value(s)
+==57874==    at 0x402ED57: field_vector_random_full_rank_with_one (field_vector.c:267)
+==57874==    by 0x4028A41: ryde_keygen (keygen.c:63)
+==57874==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==57874==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==57874==  Uninitialised value was created by a client request
+==57874==    at 0x402C3EA: randombytes (rng.c:125)
+==57874==    by 0x40288FA: ryde_keygen (keygen.c:47)
+==57874==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==57874==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==57874== 
+==57874== 
+==57874== HEAP SUMMARY:
+==57874==     in use at exit: 0 bytes in 0 blocks
+==57874==   total heap usage: 6,784 allocs, 6,784 frees, 558,505 bytes allocated
+==57874== 
+==57874== All heap blocks were freed -- no leaks are possible
+==57874== 
+==57874== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==57874== 
+==57874== 1 errors in context 1 of 1:
+==57874== Conditional jump or move depends on uninitialised value(s)
+==57874==    at 0x402ED57: field_vector_random_full_rank_with_one (field_vector.c:267)
+==57874==    by 0x4028A41: ryde_keygen (keygen.c:63)
+==57874==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==57874==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==57874==  Uninitialised value was created by a client request
+==57874==    at 0x402C3EA: randombytes (rng.c:125)
+==57874==    by 0x40288FA: ryde_keygen (keygen.c:47)
+==57874==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==57874==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==57874== 
+==57874== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

@@ -1,0 +1,58 @@
+==49850== Memcheck, a memory error detector
+==49850== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==49850== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==49850== Command: ./timecop_keygen
+==49850== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x44 0x24 0x20 0xC5 0xFD 0x6F
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==49850== valgrind: Unrecognised instruction at address 0x400fcf6.
+==49850==    at 0x400FCF6: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==49850==    by 0x400FCF6: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==49850==    by 0x400FCF6: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==49850==    by 0x400FED6: field_base_ext_vect_mult (fields.h:192)
+==49850==    by 0x400FED6: KeyGen (keygen.c:128)
+==49850==    by 0x4010032: crypto_sign_keypair (keygen.c:158)
+==49850==    by 0x40011A9: main (taint_keygen.c:22)
+==49850== Your program just tried to execute an instruction that Valgrind
+==49850== did not recognise.  There are two possible reasons for this.
+==49850== 1. Your program has a bug and erroneously jumped to a non-code
+==49850==    location.  If you are running Memcheck and you just saw a
+==49850==    warning about a bad jump, it's probably your program's fault.
+==49850== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==49850==    i.e. it's Valgrind's fault.  If you think this is the case or
+==49850==    you are not sure, please let us know and we'll try to fix it.
+==49850== Either way, Valgrind will now raise a SIGILL signal which will
+==49850== probably kill your program.
+==49850== 
+==49850== Process terminating with default action of signal 4 (SIGILL)
+==49850==  Illegal opcode at address 0x400FCF6
+==49850==    at 0x400FCF6: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==49850==    by 0x400FCF6: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==49850==    by 0x400FCF6: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==49850==    by 0x400FED6: field_base_ext_vect_mult (fields.h:192)
+==49850==    by 0x400FED6: KeyGen (keygen.c:128)
+==49850==    by 0x4010032: crypto_sign_keypair (keygen.c:158)
+==49850==    by 0x40011A9: main (taint_keygen.c:22)
+==49850== 
+==49850== HEAP SUMMARY:
+==49850==     in use at exit: 222 bytes in 2 blocks
+==49850==   total heap usage: 3 allocs, 1 frees, 78,558 bytes allocated
+==49850== 
+==49850== 90 bytes in 1 blocks are still reachable in loss record 1 of 2
+==49850==    at 0x488C3D6: calloc (vg_replace_malloc.c:1616)
+==49850==    by 0x400112D: main (taint_keygen.c:17)
+==49850== 
+==49850== 132 bytes in 1 blocks are still reachable in loss record 2 of 2
+==49850==    at 0x488C3D6: calloc (vg_replace_malloc.c:1616)
+==49850==    by 0x4001143: main (taint_keygen.c:18)
+==49850== 
+==49850== LEAK SUMMARY:
+==49850==    definitely lost: 0 bytes in 0 blocks
+==49850==    indirectly lost: 0 bytes in 0 blocks
+==49850==      possibly lost: 0 bytes in 0 blocks
+==49850==    still reachable: 222 bytes in 2 blocks
+==49850==         suppressed: 0 bytes in 0 blocks
+==49850== 
+==49850== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

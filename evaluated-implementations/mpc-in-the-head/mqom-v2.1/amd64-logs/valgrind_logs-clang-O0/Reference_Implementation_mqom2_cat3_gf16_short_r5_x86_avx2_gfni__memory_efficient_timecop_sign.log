@@ -1,0 +1,56 @@
+==94391== Memcheck, a memory error detector
+==94391== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==94391== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==94391== Command: ./timecop_sign
+==94391== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==94391== valgrind: Unrecognised instruction at address 0x4043d2d.
+==94391==    at 0x4043D2D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==94391==    by 0x4042E35: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==94391==    by 0x4042802: field_base_ext_vect_mult (fields.h:192)
+==94391==    by 0x4042614: KeyGen (keygen.c:128)
+==94391==    by 0x404294E: crypto_sign_keypair (keygen.c:158)
+==94391==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==94391== Your program just tried to execute an instruction that Valgrind
+==94391== did not recognise.  There are two possible reasons for this.
+==94391== 1. Your program has a bug and erroneously jumped to a non-code
+==94391==    location.  If you are running Memcheck and you just saw a
+==94391==    warning about a bad jump, it's probably your program's fault.
+==94391== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==94391==    i.e. it's Valgrind's fault.  If you think this is the case or
+==94391==    you are not sure, please let us know and we'll try to fix it.
+==94391== Either way, Valgrind will now raise a SIGILL signal which will
+==94391== probably kill your program.
+==94391== 
+==94391== Process terminating with default action of signal 4 (SIGILL)
+==94391==  Illegal opcode at address 0x4043D2D
+==94391==    at 0x4043D2D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==94391==    by 0x4042E35: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==94391==    by 0x4042802: field_base_ext_vect_mult (fields.h:192)
+==94391==    by 0x4042614: KeyGen (keygen.c:128)
+==94391==    by 0x404294E: crypto_sign_keypair (keygen.c:158)
+==94391==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==94391== 
+==94391== HEAP SUMMARY:
+==94391==     in use at exit: 6,562 bytes in 2 blocks
+==94391==   total heap usage: 3 allocs, 1 frees, 162,722 bytes allocated
+==94391== 
+==94391== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==94391==    at 0x49AD3D6: calloc (vg_replace_malloc.c:1616)
+==94391==    by 0x40013D5: main (ct_tests/taint_sign.c:30)
+==94391== 
+==94391== 6,529 bytes in 1 blocks are still reachable in loss record 2 of 2
+==94391==    at 0x49AD3D6: calloc (vg_replace_malloc.c:1616)
+==94391==    by 0x40013EE: main (ct_tests/taint_sign.c:31)
+==94391== 
+==94391== LEAK SUMMARY:
+==94391==    definitely lost: 0 bytes in 0 blocks
+==94391==    indirectly lost: 0 bytes in 0 blocks
+==94391==      possibly lost: 0 bytes in 0 blocks
+==94391==    still reachable: 6,562 bytes in 2 blocks
+==94391==         suppressed: 0 bytes in 0 blocks
+==94391== 
+==94391== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

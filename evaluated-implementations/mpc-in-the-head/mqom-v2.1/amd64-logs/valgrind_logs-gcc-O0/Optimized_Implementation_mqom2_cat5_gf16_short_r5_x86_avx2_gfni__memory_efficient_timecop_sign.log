@@ -1,0 +1,58 @@
+==29470== Memcheck, a memory error detector
+==29470== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==29470== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==29470== Command: ./timecop_sign
+==29470== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==29470== valgrind: Unrecognised instruction at address 0x4043bc3.
+==29470==    at 0x4043BC3: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==29470==    by 0x4043BC3: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==29470==    by 0x404518D: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==29470==    by 0x404520C: field_base_ext_vect_mult (fields.h:192)
+==29470==    by 0x40453D5: KeyGen (keygen.c:128)
+==29470==    by 0x404558F: crypto_sign_keypair (keygen.c:158)
+==29470==    by 0x40017B3: main (taint_sign.c:35)
+==29470== Your program just tried to execute an instruction that Valgrind
+==29470== did not recognise.  There are two possible reasons for this.
+==29470== 1. Your program has a bug and erroneously jumped to a non-code
+==29470==    location.  If you are running Memcheck and you just saw a
+==29470==    warning about a bad jump, it's probably your program's fault.
+==29470== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==29470==    i.e. it's Valgrind's fault.  If you think this is the case or
+==29470==    you are not sure, please let us know and we'll try to fix it.
+==29470== Either way, Valgrind will now raise a SIGILL signal which will
+==29470== probably kill your program.
+==29470== 
+==29470== Process terminating with default action of signal 4 (SIGILL)
+==29470==  Illegal opcode at address 0x4043BC3
+==29470==    at 0x4043BC3: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==29470==    by 0x4043BC3: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==29470==    by 0x404518D: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==29470==    by 0x404520C: field_base_ext_vect_mult (fields.h:192)
+==29470==    by 0x40453D5: KeyGen (keygen.c:128)
+==29470==    by 0x404558F: crypto_sign_keypair (keygen.c:158)
+==29470==    by 0x40017B3: main (taint_sign.c:35)
+==29470== 
+==29470== HEAP SUMMARY:
+==29470==     in use at exit: 12,080 bytes in 2 blocks
+==29470==   total heap usage: 3 allocs, 1 frees, 233,264 bytes allocated
+==29470== 
+==29470== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==29470==    at 0x49A93D6: calloc (vg_replace_malloc.c:1616)
+==29470==    by 0x400172D: main (taint_sign.c:30)
+==29470== 
+==29470== 12,047 bytes in 1 blocks are still reachable in loss record 2 of 2
+==29470==    at 0x49A93D6: calloc (vg_replace_malloc.c:1616)
+==29470==    by 0x400174A: main (taint_sign.c:31)
+==29470== 
+==29470== LEAK SUMMARY:
+==29470==    definitely lost: 0 bytes in 0 blocks
+==29470==    indirectly lost: 0 bytes in 0 blocks
+==29470==      possibly lost: 0 bytes in 0 blocks
+==29470==    still reachable: 12,080 bytes in 2 blocks
+==29470==         suppressed: 0 bytes in 0 blocks
+==29470== 
+==29470== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

@@ -1,0 +1,76 @@
+==34463== Memcheck, a memory error detector
+==34463== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==34463== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==34463== Command: ./timecop_sign
+==34463== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC5 0xED 0xEF 0xD0 0x41
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==34463== valgrind: Unrecognised instruction at address 0x401ecee.
+==34463==    at 0x401ECEE: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==34463==    by 0x401ECEE: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==34463==    by 0x401ECEE: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==34463==    by 0x401EFA6: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==34463==    by 0x401EFA6: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==34463==    by 0x401EFA6: field_ext_base_mat_mult (fields.h:202)
+==34463==    by 0x401EFA6: KeyGen (keygen.c:61)
+==34463==    by 0x401F2BB: crypto_sign_keypair (keygen.c:158)
+==34463==    by 0x4001470: main (taint_sign.c:35)
+==34463== Your program just tried to execute an instruction that Valgrind
+==34463== did not recognise.  There are two possible reasons for this.
+==34463== 1. Your program has a bug and erroneously jumped to a non-code
+==34463==    location.  If you are running Memcheck and you just saw a
+==34463==    warning about a bad jump, it's probably your program's fault.
+==34463== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==34463==    i.e. it's Valgrind's fault.  If you think this is the case or
+==34463==    you are not sure, please let us know and we'll try to fix it.
+==34463== Either way, Valgrind will now raise a SIGILL signal which will
+==34463== probably kill your program.
+==34463== 
+==34463== Process terminating with default action of signal 4 (SIGILL)
+==34463==  Illegal opcode at address 0x401ECEE
+==34463==    at 0x401ECEE: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==34463==    by 0x401ECEE: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==34463==    by 0x401ECEE: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==34463==    by 0x401EFA6: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==34463==    by 0x401EFA6: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==34463==    by 0x401EFA6: field_ext_base_mat_mult (fields.h:202)
+==34463==    by 0x401EFA6: KeyGen (keygen.c:61)
+==34463==    by 0x401F2BB: crypto_sign_keypair (keygen.c:158)
+==34463==    by 0x4001470: main (taint_sign.c:35)
+==34463== 
+==34463== HEAP SUMMARY:
+==34463==     in use at exit: 908,582 bytes in 4 blocks
+==34463==   total heap usage: 6 allocs, 2 frees, 1,070,150 bytes allocated
+==34463== 
+==34463== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==34463==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==34463==    by 0x40013F5: main (taint_sign.c:30)
+==34463== 
+==34463== 9,216 bytes in 1 blocks are still reachable in loss record 2 of 4
+==34463==    at 0x48937EF: malloc (vg_replace_malloc.c:447)
+==34463==    by 0x401F23D: mqom_malloc (common.h:43)
+==34463==    by 0x401F23D: KeyGen (keygen.c:29)
+==34463==    by 0x401F2BB: crypto_sign_keypair (keygen.c:158)
+==34463==    by 0x4001470: main (taint_sign.c:35)
+==34463== 
+==34463== 14,597 bytes in 1 blocks are still reachable in loss record 3 of 4
+==34463==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==34463==    by 0x4001407: main (taint_sign.c:31)
+==34463== 
+==34463== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==34463==    at 0x48937EF: malloc (vg_replace_malloc.c:447)
+==34463==    by 0x401EDDF: mqom_malloc (common.h:43)
+==34463==    by 0x401EDDF: KeyGen (keygen.c:24)
+==34463==    by 0x401F2BB: crypto_sign_keypair (keygen.c:158)
+==34463==    by 0x4001470: main (taint_sign.c:35)
+==34463== 
+==34463== LEAK SUMMARY:
+==34463==    definitely lost: 0 bytes in 0 blocks
+==34463==    indirectly lost: 0 bytes in 0 blocks
+==34463==      possibly lost: 0 bytes in 0 blocks
+==34463==    still reachable: 908,582 bytes in 4 blocks
+==34463==         suppressed: 0 bytes in 0 blocks
+==34463== 
+==34463== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

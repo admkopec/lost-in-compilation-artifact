@@ -1,0 +1,58 @@
+==53219== Memcheck, a memory error detector
+==53219== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==53219== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==53219== Command: ./timecop_sign
+==53219== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC5 0xED 0xEF 0xD0 0x45
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==53219== valgrind: Unrecognised instruction at address 0x40240f8.
+==53219==    at 0x40240F8: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==53219==    by 0x40240F8: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==53219==    by 0x40240F8: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==53219==    by 0x402470C: field_base_ext_vect_mult (fields.h:192)
+==53219==    by 0x402470C: KeyGen (keygen.c:128)
+==53219==    by 0x402484F: crypto_sign_keypair (keygen.c:158)
+==53219==    by 0x4001224: main (taint_sign.c:35)
+==53219== Your program just tried to execute an instruction that Valgrind
+==53219== did not recognise.  There are two possible reasons for this.
+==53219== 1. Your program has a bug and erroneously jumped to a non-code
+==53219==    location.  If you are running Memcheck and you just saw a
+==53219==    warning about a bad jump, it's probably your program's fault.
+==53219== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==53219==    i.e. it's Valgrind's fault.  If you think this is the case or
+==53219==    you are not sure, please let us know and we'll try to fix it.
+==53219== Either way, Valgrind will now raise a SIGILL signal which will
+==53219== probably kill your program.
+==53219== 
+==53219== Process terminating with default action of signal 4 (SIGILL)
+==53219==  Illegal opcode at address 0x40240F8
+==53219==    at 0x40240F8: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==53219==    by 0x40240F8: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==53219==    by 0x40240F8: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==53219==    by 0x402470C: field_base_ext_vect_mult (fields.h:192)
+==53219==    by 0x402470C: KeyGen (keygen.c:128)
+==53219==    by 0x402484F: crypto_sign_keypair (keygen.c:158)
+==53219==    by 0x4001224: main (taint_sign.c:35)
+==53219== 
+==53219== HEAP SUMMARY:
+==53219==     in use at exit: 6,886 bytes in 2 blocks
+==53219==   total heap usage: 3 allocs, 1 frees, 163,046 bytes allocated
+==53219== 
+==53219== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==53219==    at 0x48A23D6: calloc (vg_replace_malloc.c:1616)
+==53219==    by 0x40011D0: main (taint_sign.c:30)
+==53219== 
+==53219== 6,853 bytes in 1 blocks are still reachable in loss record 2 of 2
+==53219==    at 0x48A23D6: calloc (vg_replace_malloc.c:1616)
+==53219==    by 0x40011E2: main (taint_sign.c:31)
+==53219== 
+==53219== LEAK SUMMARY:
+==53219==    definitely lost: 0 bytes in 0 blocks
+==53219==    indirectly lost: 0 bytes in 0 blocks
+==53219==      possibly lost: 0 bytes in 0 blocks
+==53219==    still reachable: 6,886 bytes in 2 blocks
+==53219==         suppressed: 0 bytes in 0 blocks
+==53219== 
+==53219== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

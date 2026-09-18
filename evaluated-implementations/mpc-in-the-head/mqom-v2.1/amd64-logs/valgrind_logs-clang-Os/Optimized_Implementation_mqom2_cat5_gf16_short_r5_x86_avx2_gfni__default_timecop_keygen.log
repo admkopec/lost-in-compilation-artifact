@@ -1,0 +1,74 @@
+==7593== Memcheck, a memory error detector
+==7593== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==7593== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==7593== Command: ./timecop_keygen
+==7593== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xC0 0xC5 0xFD 0x6F 0x8C 0x24
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==7593== valgrind: Unrecognised instruction at address 0x4013b19.
+==7593==    at 0x4013B19: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==7593==    by 0x4013B19: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==7593==    by 0x40133A8: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==7593==    by 0x40133A8: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==7593==    by 0x40133A8: field_ext_base_mat_mult (fields.h:202)
+==7593==    by 0x40133A8: KeyGen (???:61)
+==7593==    by 0x40135DC: crypto_sign_keypair (keygen.c:158)
+==7593==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==7593== Your program just tried to execute an instruction that Valgrind
+==7593== did not recognise.  There are two possible reasons for this.
+==7593== 1. Your program has a bug and erroneously jumped to a non-code
+==7593==    location.  If you are running Memcheck and you just saw a
+==7593==    warning about a bad jump, it's probably your program's fault.
+==7593== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==7593==    i.e. it's Valgrind's fault.  If you think this is the case or
+==7593==    you are not sure, please let us know and we'll try to fix it.
+==7593== Either way, Valgrind will now raise a SIGILL signal which will
+==7593== probably kill your program.
+==7593== 
+==7593== Process terminating with default action of signal 4 (SIGILL)
+==7593==  Illegal opcode at address 0x4013B19
+==7593==    at 0x4013B19: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==7593==    by 0x4013B19: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==7593==    by 0x40133A8: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==7593==    by 0x40133A8: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==7593==    by 0x40133A8: field_ext_base_mat_mult (fields.h:202)
+==7593==    by 0x40133A8: KeyGen (???:61)
+==7593==    by 0x40135DC: crypto_sign_keypair (keygen.c:158)
+==7593==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==7593== 
+==7593== HEAP SUMMARY:
+==7593==     in use at exit: 787,478 bytes in 4 blocks
+==7593==   total heap usage: 6 allocs, 2 frees, 1,022,466 bytes allocated
+==7593== 
+==7593== 122 bytes in 1 blocks are still reachable in loss record 1 of 4
+==7593==    at 0x488F3D6: calloc (vg_replace_malloc.c:1616)
+==7593==    by 0x4001309: main (ct_tests/taint_keygen.c:17)
+==7593== 
+==7593== 180 bytes in 1 blocks are still reachable in loss record 2 of 4
+==7593==    at 0x488F3D6: calloc (vg_replace_malloc.c:1616)
+==7593==    by 0x4001325: main (ct_tests/taint_keygen.c:18)
+==7593== 
+==7593== 6,728 bytes in 1 blocks are still reachable in loss record 3 of 4
+==7593==    at 0x48877EF: malloc (vg_replace_malloc.c:447)
+==7593==    by 0x401320F: mqom_malloc (common.h:43)
+==7593==    by 0x401320F: KeyGen (???:29)
+==7593==    by 0x40135DC: crypto_sign_keypair (keygen.c:158)
+==7593==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==7593== 
+==7593== 780,448 bytes in 1 blocks are still reachable in loss record 4 of 4
+==7593==    at 0x48877EF: malloc (vg_replace_malloc.c:447)
+==7593==    by 0x4013183: mqom_malloc (common.h:43)
+==7593==    by 0x4013183: KeyGen (???:24)
+==7593==    by 0x40135DC: crypto_sign_keypair (keygen.c:158)
+==7593==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==7593== 
+==7593== LEAK SUMMARY:
+==7593==    definitely lost: 0 bytes in 0 blocks
+==7593==    indirectly lost: 0 bytes in 0 blocks
+==7593==      possibly lost: 0 bytes in 0 blocks
+==7593==    still reachable: 787,478 bytes in 4 blocks
+==7593==         suppressed: 0 bytes in 0 blocks
+==7593== 
+==7593== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

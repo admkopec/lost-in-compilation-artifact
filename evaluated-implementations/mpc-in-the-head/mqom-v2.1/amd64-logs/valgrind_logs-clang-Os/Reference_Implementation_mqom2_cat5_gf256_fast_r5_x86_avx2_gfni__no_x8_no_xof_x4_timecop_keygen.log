@@ -1,0 +1,72 @@
+==65404== Memcheck, a memory error detector
+==65404== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==65404== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==65404== Command: ./timecop_keygen
+==65404== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0xD 0xCF 0xE7 0xC4 0x41 0x15 0xEF 0xEC
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0xE ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==65404== valgrind: Unrecognised instruction at address 0x400fd44.
+==65404==    at 0x400FD44: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==65404==    by 0x400FD44: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==65404==    by 0x400FD44: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==65404==    by 0x400FD44: field_ext_base_mat_mult (fields.h:202)
+==65404==    by 0x400FD44: KeyGen (???:61)
+==65404==    by 0x4010184: crypto_sign_keypair (keygen.c:158)
+==65404==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==65404== Your program just tried to execute an instruction that Valgrind
+==65404== did not recognise.  There are two possible reasons for this.
+==65404== 1. Your program has a bug and erroneously jumped to a non-code
+==65404==    location.  If you are running Memcheck and you just saw a
+==65404==    warning about a bad jump, it's probably your program's fault.
+==65404== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==65404==    i.e. it's Valgrind's fault.  If you think this is the case or
+==65404==    you are not sure, please let us know and we'll try to fix it.
+==65404== Either way, Valgrind will now raise a SIGILL signal which will
+==65404== probably kill your program.
+==65404== 
+==65404== Process terminating with default action of signal 4 (SIGILL)
+==65404==  Illegal opcode at address 0x400FD44
+==65404==    at 0x400FD44: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==65404==    by 0x400FD44: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==65404==    by 0x400FD44: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==65404==    by 0x400FD44: field_ext_base_mat_mult (fields.h:202)
+==65404==    by 0x400FD44: KeyGen (???:61)
+==65404==    by 0x4010184: crypto_sign_keypair (keygen.c:158)
+==65404==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==65404== 
+==65404== HEAP SUMMARY:
+==65404==     in use at exit: 894,368 bytes in 4 blocks
+==65404==   total heap usage: 6 allocs, 2 frees, 975,408 bytes allocated
+==65404== 
+==65404== 160 bytes in 1 blocks are still reachable in loss record 1 of 4
+==65404==    at 0x488B3D6: calloc (vg_replace_malloc.c:1616)
+==65404==    by 0x4001309: main (ct_tests/taint_keygen.c:17)
+==65404== 
+==65404== 256 bytes in 1 blocks are still reachable in loss record 2 of 4
+==65404==    at 0x488B3D6: calloc (vg_replace_malloc.c:1616)
+==65404==    by 0x4001325: main (ct_tests/taint_keygen.c:18)
+==65404== 
+==65404== 9,216 bytes in 1 blocks are still reachable in loss record 3 of 4
+==65404==    at 0x48837EF: malloc (vg_replace_malloc.c:447)
+==65404==    by 0x400F88B: mqom_malloc (common.h:43)
+==65404==    by 0x400F88B: KeyGen (???:29)
+==65404==    by 0x4010184: crypto_sign_keypair (keygen.c:158)
+==65404==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==65404== 
+==65404== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==65404==    at 0x48837EF: malloc (vg_replace_malloc.c:447)
+==65404==    by 0x400F7FF: mqom_malloc (common.h:43)
+==65404==    by 0x400F7FF: KeyGen (???:24)
+==65404==    by 0x4010184: crypto_sign_keypair (keygen.c:158)
+==65404==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==65404== 
+==65404== LEAK SUMMARY:
+==65404==    definitely lost: 0 bytes in 0 blocks
+==65404==    indirectly lost: 0 bytes in 0 blocks
+==65404==      possibly lost: 0 bytes in 0 blocks
+==65404==    still reachable: 894,368 bytes in 4 blocks
+==65404==         suppressed: 0 bytes in 0 blocks
+==65404== 
+==65404== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

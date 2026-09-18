@@ -1,0 +1,60 @@
+==47070== Memcheck, a memory error detector
+==47070== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==47070== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==47070== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde1s/build_valgrind_sha3_gcc-Os/ct_tests/timecop-sign-ryde-1s
+==47070== 
+==47070== Conditional jump or move depends on uninitialised value(s)
+==47070==    at 0x400CE1B: field_vector_random_full_rank_with_one.constprop.0 (field_vector.c:267)
+==47070==    by 0x400D3D1: ryde_keygen (keygen.c:63)
+==47070==    by 0x400135B: crypto_sign_keypair (sign.c:23)
+==47070==    by 0x400135B: main (taint_crypto_sign.c:30)
+==47070==  Uninitialised value was created by a client request
+==47070==    at 0x400D1B6: randombytes (rng.c:125)
+==47070==    by 0x400D2F6: ryde_keygen (keygen.c:47)
+==47070==    by 0x400135B: crypto_sign_keypair (sign.c:23)
+==47070==    by 0x400135B: main (taint_crypto_sign.c:30)
+==47070== 
+==47070== Conditional jump or move depends on uninitialised value(s)
+==47070==    at 0x400CE1B: field_vector_random_full_rank_with_one.constprop.0 (field_vector.c:267)
+==47070==    by 0x400D89A: ryde_secret_key_from_string (parsing.c:104)
+==47070==    by 0x400D89A: ryde_sign.constprop.0 (tcith_sign.c:113)
+==47070==    by 0x40013DC: crypto_sign (sign.c:45)
+==47070==    by 0x40013DC: main (taint_crypto_sign.c:33)
+==47070==  Uninitialised value was created by a client request
+==47070==    at 0x40013B3: crypto_sign (sign.c:43)
+==47070==    by 0x40013B3: main (taint_crypto_sign.c:33)
+==47070== 
+==47070== 
+==47070== HEAP SUMMARY:
+==47070==     in use at exit: 0 bytes in 0 blocks
+==47070==   total heap usage: 6,802 allocs, 6,802 frees, 565,449 bytes allocated
+==47070== 
+==47070== All heap blocks were freed -- no leaks are possible
+==47070== 
+==47070== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)
+==47070== 
+==47070== 1 errors in context 1 of 2:
+==47070== Conditional jump or move depends on uninitialised value(s)
+==47070==    at 0x400CE1B: field_vector_random_full_rank_with_one.constprop.0 (field_vector.c:267)
+==47070==    by 0x400D89A: ryde_secret_key_from_string (parsing.c:104)
+==47070==    by 0x400D89A: ryde_sign.constprop.0 (tcith_sign.c:113)
+==47070==    by 0x40013DC: crypto_sign (sign.c:45)
+==47070==    by 0x40013DC: main (taint_crypto_sign.c:33)
+==47070==  Uninitialised value was created by a client request
+==47070==    at 0x40013B3: crypto_sign (sign.c:43)
+==47070==    by 0x40013B3: main (taint_crypto_sign.c:33)
+==47070== 
+==47070== 
+==47070== 1 errors in context 2 of 2:
+==47070== Conditional jump or move depends on uninitialised value(s)
+==47070==    at 0x400CE1B: field_vector_random_full_rank_with_one.constprop.0 (field_vector.c:267)
+==47070==    by 0x400D3D1: ryde_keygen (keygen.c:63)
+==47070==    by 0x400135B: crypto_sign_keypair (sign.c:23)
+==47070==    by 0x400135B: main (taint_crypto_sign.c:30)
+==47070==  Uninitialised value was created by a client request
+==47070==    at 0x400D1B6: randombytes (rng.c:125)
+==47070==    by 0x400D2F6: ryde_keygen (keygen.c:47)
+==47070==    by 0x400135B: crypto_sign_keypair (sign.c:23)
+==47070==    by 0x400135B: main (taint_crypto_sign.c:30)
+==47070== 
+==47070== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

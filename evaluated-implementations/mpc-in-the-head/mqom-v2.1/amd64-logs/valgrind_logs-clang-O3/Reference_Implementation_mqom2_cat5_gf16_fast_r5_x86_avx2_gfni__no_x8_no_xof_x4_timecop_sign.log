@@ -1,0 +1,74 @@
+==8694== Memcheck, a memory error detector
+==8694== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==8694== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==8694== Command: ./timecop_sign
+==8694== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x44 0x24 0x20 0xC5 0xFD 0x6F
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==8694== valgrind: Unrecognised instruction at address 0x4018b1d.
+==8694==    at 0x4018B1D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==8694==    by 0x4018B1D: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==8694==    by 0x4018753: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==8694==    by 0x4018753: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==8694==    by 0x4018753: field_ext_base_mat_mult (fields.h:202)
+==8694==    by 0x4018753: KeyGen (???:61)
+==8694==    by 0x4018A5C: crypto_sign_keypair (keygen.c:158)
+==8694==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==8694== Your program just tried to execute an instruction that Valgrind
+==8694== did not recognise.  There are two possible reasons for this.
+==8694== 1. Your program has a bug and erroneously jumped to a non-code
+==8694==    location.  If you are running Memcheck and you just saw a
+==8694==    warning about a bad jump, it's probably your program's fault.
+==8694== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==8694==    i.e. it's Valgrind's fault.  If you think this is the case or
+==8694==    you are not sure, please let us know and we'll try to fix it.
+==8694== Either way, Valgrind will now raise a SIGILL signal which will
+==8694== probably kill your program.
+==8694== 
+==8694== Process terminating with default action of signal 4 (SIGILL)
+==8694==  Illegal opcode at address 0x4018B1D
+==8694==    at 0x4018B1D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==8694==    by 0x4018B1D: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==8694==    by 0x4018753: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==8694==    by 0x4018753: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==8694==    by 0x4018753: field_ext_base_mat_mult (fields.h:202)
+==8694==    by 0x4018753: KeyGen (???:61)
+==8694==    by 0x4018A5C: crypto_sign_keypair (keygen.c:158)
+==8694==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==8694== 
+==8694== HEAP SUMMARY:
+==8694==     in use at exit: 801,014 bytes in 4 blocks
+==8694==   total heap usage: 6 allocs, 2 frees, 918,508 bytes allocated
+==8694== 
+==8694== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==8694==    at 0x48973D6: calloc (vg_replace_malloc.c:1616)
+==8694==    by 0x4001381: main (ct_tests/taint_sign.c:30)
+==8694== 
+==8694== 6,728 bytes in 1 blocks are still reachable in loss record 2 of 4
+==8694==    at 0x488F7EF: malloc (vg_replace_malloc.c:447)
+==8694==    by 0x4018566: mqom_malloc (common.h:43)
+==8694==    by 0x4018566: KeyGen (???:29)
+==8694==    by 0x4018A5C: crypto_sign_keypair (keygen.c:158)
+==8694==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==8694== 
+==8694== 13,805 bytes in 1 blocks are still reachable in loss record 3 of 4
+==8694==    at 0x48973D6: calloc (vg_replace_malloc.c:1616)
+==8694==    by 0x4001393: main (ct_tests/taint_sign.c:31)
+==8694== 
+==8694== 780,448 bytes in 1 blocks are still reachable in loss record 4 of 4
+==8694==    at 0x488F7EF: malloc (vg_replace_malloc.c:447)
+==8694==    by 0x4018483: mqom_malloc (common.h:43)
+==8694==    by 0x4018483: KeyGen (???:24)
+==8694==    by 0x4018A5C: crypto_sign_keypair (keygen.c:158)
+==8694==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==8694== 
+==8694== LEAK SUMMARY:
+==8694==    definitely lost: 0 bytes in 0 blocks
+==8694==    indirectly lost: 0 bytes in 0 blocks
+==8694==      possibly lost: 0 bytes in 0 blocks
+==8694==    still reachable: 801,014 bytes in 4 blocks
+==8694==         suppressed: 0 bytes in 0 blocks
+==8694== 
+==8694== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

@@ -1,0 +1,74 @@
+==9677== Memcheck, a memory error detector
+==9677== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==9677== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==9677== Command: ./timecop_keygen
+==9677== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==9677== valgrind: Unrecognised instruction at address 0x403df44.
+==9677==    at 0x403DF44: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==9677==    by 0x403DF44: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==9677==    by 0x403E04A: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==9677==    by 0x403E197: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==9677==    by 0x403E20F: field_ext_base_mat_mult (fields.h:202)
+==9677==    by 0x403E424: KeyGen (keygen.c:61)
+==9677==    by 0x403E5FE: crypto_sign_keypair (keygen.c:158)
+==9677==    by 0x4001738: main (taint_keygen.c:22)
+==9677== Your program just tried to execute an instruction that Valgrind
+==9677== did not recognise.  There are two possible reasons for this.
+==9677== 1. Your program has a bug and erroneously jumped to a non-code
+==9677==    location.  If you are running Memcheck and you just saw a
+==9677==    warning about a bad jump, it's probably your program's fault.
+==9677== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==9677==    i.e. it's Valgrind's fault.  If you think this is the case or
+==9677==    you are not sure, please let us know and we'll try to fix it.
+==9677== Either way, Valgrind will now raise a SIGILL signal which will
+==9677== probably kill your program.
+==9677== 
+==9677== Process terminating with default action of signal 4 (SIGILL)
+==9677==  Illegal opcode at address 0x403DF44
+==9677==    at 0x403DF44: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==9677==    by 0x403DF44: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==9677==    by 0x403E04A: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==9677==    by 0x403E197: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==9677==    by 0x403E20F: field_ext_base_mat_mult (fields.h:202)
+==9677==    by 0x403E424: KeyGen (keygen.c:61)
+==9677==    by 0x403E5FE: crypto_sign_keypair (keygen.c:158)
+==9677==    by 0x4001738: main (taint_keygen.c:22)
+==9677== 
+==9677== HEAP SUMMARY:
+==9677==     in use at exit: 378,744 bytes in 4 blocks
+==9677==   total heap usage: 6 allocs, 2 frees, 439,300 bytes allocated
+==9677== 
+==9677== 120 bytes in 1 blocks are still reachable in loss record 1 of 4
+==9677==    at 0x49A23D6: calloc (vg_replace_malloc.c:1616)
+==9677==    by 0x400169C: main (taint_keygen.c:17)
+==9677== 
+==9677== 192 bytes in 1 blocks are still reachable in loss record 2 of 4
+==9677==    at 0x49A23D6: calloc (vg_replace_malloc.c:1616)
+==9677==    by 0x40016B2: main (taint_keygen.c:18)
+==9677== 
+==9677== 5,184 bytes in 1 blocks are still reachable in loss record 3 of 4
+==9677==    at 0x499A7EF: malloc (vg_replace_malloc.c:447)
+==9677==    by 0x403CC26: mqom_malloc (common.h:43)
+==9677==    by 0x403E28C: KeyGen (keygen.c:29)
+==9677==    by 0x403E5FE: crypto_sign_keypair (keygen.c:158)
+==9677==    by 0x4001738: main (taint_keygen.c:22)
+==9677== 
+==9677== 373,248 bytes in 1 blocks are still reachable in loss record 4 of 4
+==9677==    at 0x499A7EF: malloc (vg_replace_malloc.c:447)
+==9677==    by 0x403CC26: mqom_malloc (common.h:43)
+==9677==    by 0x403E268: KeyGen (keygen.c:24)
+==9677==    by 0x403E5FE: crypto_sign_keypair (keygen.c:158)
+==9677==    by 0x4001738: main (taint_keygen.c:22)
+==9677== 
+==9677== LEAK SUMMARY:
+==9677==    definitely lost: 0 bytes in 0 blocks
+==9677==    indirectly lost: 0 bytes in 0 blocks
+==9677==      possibly lost: 0 bytes in 0 blocks
+==9677==    still reachable: 378,744 bytes in 4 blocks
+==9677==         suppressed: 0 bytes in 0 blocks
+==9677== 
+==9677== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

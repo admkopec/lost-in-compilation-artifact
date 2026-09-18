@@ -1,0 +1,76 @@
+==36044== Memcheck, a memory error detector
+==36044== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==36044== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==36044== Command: ./timecop_keygen
+==36044== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x6D 0xCF 0xD3 0xC5 0x35 0xEF 0xCA 0x44
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x2 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==36044== valgrind: Unrecognised instruction at address 0x4026e11.
+==36044==    at 0x4026E11: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==36044==    by 0x4026E11: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==36044==    by 0x4026E11: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==36044==    by 0x4026E11: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==36044==    by 0x4026E11: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==36044==    by 0x4026E11: field_ext_base_mat_mult (fields.h:202)
+==36044==    by 0x4026E11: KeyGen (keygen.c:61)
+==36044==    by 0x4027A0F: crypto_sign_keypair (keygen.c:158)
+==36044==    by 0x40011F1: main (taint_keygen.c:22)
+==36044== Your program just tried to execute an instruction that Valgrind
+==36044== did not recognise.  There are two possible reasons for this.
+==36044== 1. Your program has a bug and erroneously jumped to a non-code
+==36044==    location.  If you are running Memcheck and you just saw a
+==36044==    warning about a bad jump, it's probably your program's fault.
+==36044== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==36044==    i.e. it's Valgrind's fault.  If you think this is the case or
+==36044==    you are not sure, please let us know and we'll try to fix it.
+==36044== Either way, Valgrind will now raise a SIGILL signal which will
+==36044== probably kill your program.
+==36044== 
+==36044== Process terminating with default action of signal 4 (SIGILL)
+==36044==  Illegal opcode at address 0x4026E11
+==36044==    at 0x4026E11: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==36044==    by 0x4026E11: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==36044==    by 0x4026E11: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==36044==    by 0x4026E11: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==36044==    by 0x4026E11: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==36044==    by 0x4026E11: field_ext_base_mat_mult (fields.h:202)
+==36044==    by 0x4026E11: KeyGen (keygen.c:61)
+==36044==    by 0x4027A0F: crypto_sign_keypair (keygen.c:158)
+==36044==    by 0x40011F1: main (taint_keygen.c:22)
+==36044== 
+==36044== HEAP SUMMARY:
+==36044==     in use at exit: 894,368 bytes in 4 blocks
+==36044==   total heap usage: 6 allocs, 2 frees, 1,055,936 bytes allocated
+==36044== 
+==36044== 160 bytes in 1 blocks are still reachable in loss record 1 of 4
+==36044==    at 0x48A53D6: calloc (vg_replace_malloc.c:1616)
+==36044==    by 0x400116D: main (taint_keygen.c:17)
+==36044== 
+==36044== 256 bytes in 1 blocks are still reachable in loss record 2 of 4
+==36044==    at 0x48A53D6: calloc (vg_replace_malloc.c:1616)
+==36044==    by 0x4001183: main (taint_keygen.c:18)
+==36044== 
+==36044== 9,216 bytes in 1 blocks are still reachable in loss record 3 of 4
+==36044==    at 0x489D7EF: malloc (vg_replace_malloc.c:447)
+==36044==    by 0x40260D6: mqom_malloc (common.h:43)
+==36044==    by 0x40260D6: KeyGen (keygen.c:29)
+==36044==    by 0x4027A0F: crypto_sign_keypair (keygen.c:158)
+==36044==    by 0x40011F1: main (taint_keygen.c:22)
+==36044== 
+==36044== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==36044==    at 0x489D7EF: malloc (vg_replace_malloc.c:447)
+==36044==    by 0x4025B85: mqom_malloc (common.h:43)
+==36044==    by 0x4025B85: KeyGen (keygen.c:24)
+==36044==    by 0x4027A0F: crypto_sign_keypair (keygen.c:158)
+==36044==    by 0x40011F1: main (taint_keygen.c:22)
+==36044== 
+==36044== LEAK SUMMARY:
+==36044==    definitely lost: 0 bytes in 0 blocks
+==36044==    indirectly lost: 0 bytes in 0 blocks
+==36044==      possibly lost: 0 bytes in 0 blocks
+==36044==    still reachable: 894,368 bytes in 4 blocks
+==36044==         suppressed: 0 bytes in 0 blocks
+==36044== 
+==36044== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

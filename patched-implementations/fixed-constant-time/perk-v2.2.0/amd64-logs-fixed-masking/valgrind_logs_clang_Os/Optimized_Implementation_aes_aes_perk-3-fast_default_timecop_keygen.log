@@ -1,0 +1,40 @@
+==460== Memcheck, a memory error detector
+==460== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==460== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==460== Command: ./build/bin/timecop_keygen_perk-3-fast-aes_aes
+==460== 
+==460== Conditional jump or move depends on uninitialised value(s)
+==460==    at 0x400C981: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==460==    by 0x400CC29: sig_perk_perm_set_random (src/permutation.c:41)
+==460==    by 0x4002AF5: sig_perk_generate_keypair (src/keygen.c:126)
+==460==    by 0x4009A72: crypto_sign_keypair (src/sign.c:32)
+==460==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==460==  Uninitialised value was created by a client request
+==460==    at 0x400F606: randombytes (lib/randombytes/rng.c:186)
+==460==    by 0x4002A83: sig_perk_generate_keypair (src/keygen.c:114)
+==460==    by 0x4009A72: crypto_sign_keypair (src/sign.c:32)
+==460==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==460== 
+==460== 
+==460== HEAP SUMMARY:
+==460==     in use at exit: 0 bytes in 0 blocks
+==460==   total heap usage: 6,805 allocs, 6,805 frees, 563,238 bytes allocated
+==460== 
+==460== All heap blocks were freed -- no leaks are possible
+==460== 
+==460== ERROR SUMMARY: 91 errors from 1 contexts (suppressed: 0 from 0)
+==460== 
+==460== 91 errors in context 1 of 1:
+==460== Conditional jump or move depends on uninitialised value(s)
+==460==    at 0x400C981: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==460==    by 0x400CC29: sig_perk_perm_set_random (src/permutation.c:41)
+==460==    by 0x4002AF5: sig_perk_generate_keypair (src/keygen.c:126)
+==460==    by 0x4009A72: crypto_sign_keypair (src/sign.c:32)
+==460==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==460==  Uninitialised value was created by a client request
+==460==    at 0x400F606: randombytes (lib/randombytes/rng.c:186)
+==460==    by 0x4002A83: sig_perk_generate_keypair (src/keygen.c:114)
+==460==    by 0x4009A72: crypto_sign_keypair (src/sign.c:32)
+==460==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==460== 
+==460== ERROR SUMMARY: 91 errors from 1 contexts (suppressed: 0 from 0)

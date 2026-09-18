@@ -1,0 +1,74 @@
+==93613== Memcheck, a memory error detector
+==93613== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==93613== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==93613== Command: ./timecop_sign
+==93613== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xC0 0xC5 0xFD 0x6F 0x8C 0x24
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==93613== valgrind: Unrecognised instruction at address 0x401abfb.
+==93613==    at 0x401ABFB: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==93613==    by 0x401ABFB: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==93613==    by 0x401A9F1: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==93613==    by 0x401A9F1: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==93613==    by 0x401A9F1: field_ext_base_mat_mult (fields.h:202)
+==93613==    by 0x401A9F1: KeyGen (???:61)
+==93613==    by 0x401AB1C: crypto_sign_keypair (keygen.c:158)
+==93613==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==93613== Your program just tried to execute an instruction that Valgrind
+==93613== did not recognise.  There are two possible reasons for this.
+==93613== 1. Your program has a bug and erroneously jumped to a non-code
+==93613==    location.  If you are running Memcheck and you just saw a
+==93613==    warning about a bad jump, it's probably your program's fault.
+==93613== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==93613==    i.e. it's Valgrind's fault.  If you think this is the case or
+==93613==    you are not sure, please let us know and we'll try to fix it.
+==93613== Either way, Valgrind will now raise a SIGILL signal which will
+==93613== probably kill your program.
+==93613== 
+==93613== Process terminating with default action of signal 4 (SIGILL)
+==93613==  Illegal opcode at address 0x401ABFB
+==93613==    at 0x401ABFB: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==93613==    by 0x401ABFB: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==93613==    by 0x401A9F1: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==93613==    by 0x401A9F1: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==93613==    by 0x401A9F1: field_ext_base_mat_mult (fields.h:202)
+==93613==    by 0x401A9F1: KeyGen (???:61)
+==93613==    by 0x401AB1C: crypto_sign_keypair (keygen.c:158)
+==93613==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==93613== 
+==93613== HEAP SUMMARY:
+==93613==     in use at exit: 306,442 bytes in 4 blocks
+==93613==   total heap usage: 6 allocs, 2 frees, 469,910 bytes allocated
+==93613== 
+==93613== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==93613==    at 0x48973D6: calloc (vg_replace_malloc.c:1616)
+==93613==    by 0x4001384: main (ct_tests/taint_sign.c:30)
+==93613== 
+==93613== 3,528 bytes in 1 blocks are still reachable in loss record 2 of 4
+==93613==    at 0x488F7EF: malloc (vg_replace_malloc.c:447)
+==93613==    by 0x401A6A1: mqom_malloc (common.h:43)
+==93613==    by 0x401A6A1: KeyGen (???:29)
+==93613==    by 0x401AB1C: crypto_sign_keypair (keygen.c:158)
+==93613==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==93613== 
+==93613== 6,529 bytes in 1 blocks are still reachable in loss record 3 of 4
+==93613==    at 0x48973D6: calloc (vg_replace_malloc.c:1616)
+==93613==    by 0x4001396: main (ct_tests/taint_sign.c:31)
+==93613== 
+==93613== 296,352 bytes in 1 blocks are still reachable in loss record 4 of 4
+==93613==    at 0x488F7EF: malloc (vg_replace_malloc.c:447)
+==93613==    by 0x401A5D3: mqom_malloc (common.h:43)
+==93613==    by 0x401A5D3: KeyGen (???:24)
+==93613==    by 0x401AB1C: crypto_sign_keypair (keygen.c:158)
+==93613==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==93613== 
+==93613== LEAK SUMMARY:
+==93613==    definitely lost: 0 bytes in 0 blocks
+==93613==    indirectly lost: 0 bytes in 0 blocks
+==93613==      possibly lost: 0 bytes in 0 blocks
+==93613==    still reachable: 306,442 bytes in 4 blocks
+==93613==         suppressed: 0 bytes in 0 blocks
+==93613== 
+==93613== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

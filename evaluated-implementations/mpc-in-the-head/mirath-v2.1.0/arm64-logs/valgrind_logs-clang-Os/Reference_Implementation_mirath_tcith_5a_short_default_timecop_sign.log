@@ -1,0 +1,73 @@
+==98327== Memcheck, a memory error detector
+==98327== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==98327== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==98327== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/mirath_intel/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/build_valgrind_default/timecop_sign_mirath_tcith_5a_short
+==98327== 
+==98327== Use of uninitialised value of size 8
+==98327==    at 0x4003190: mirath_matrix_ff_mu_add_multiple_ff (reference/arith/matrix_ff_mu.h:84)
+==98327==    by 0x4003190: commit_witness_polynomials (tcith/mirath_tcith.c:148)
+==98327==    by 0x4005157: mirath_sign (tcith/mirath_sign.c:60)
+==98327==    by 0x4000F17: crypto_sign (sign.c:43)
+==98327==    by 0x4000E37: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==98327==  Uninitialised value was created by a client request
+==98327==    at 0x4001484: randombytes (rng.c:191)
+==98327==    by 0x40050CF: mirath_sign (tcith/mirath_sign.c:48)
+==98327==    by 0x4000F17: crypto_sign (sign.c:43)
+==98327==    by 0x4000E37: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==98327== 
+==98327== Use of uninitialised value of size 8
+==98327==    at 0x40031F0: mirath_matrix_ff_mu_add_multiple_ff (reference/arith/matrix_ff_mu.h:84)
+==98327==    by 0x40031F0: commit_witness_polynomials (tcith/mirath_tcith.c:149)
+==98327==    by 0x4005157: mirath_sign (tcith/mirath_sign.c:60)
+==98327==    by 0x4000F17: crypto_sign (sign.c:43)
+==98327==    by 0x4000E37: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==98327==  Uninitialised value was created by a client request
+==98327==    at 0x4001484: randombytes (rng.c:191)
+==98327==    by 0x40050CF: mirath_sign (tcith/mirath_sign.c:48)
+==98327==    by 0x4000F17: crypto_sign (sign.c:43)
+==98327==    by 0x4000E37: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==98327== 
+==98327== 
+==98327== More than 10000000 total errors detected.  I'm not reporting any more.
+==98327== Final error counts will be inaccurate.  Go fix your program!
+==98327== Rerun with --error-limit=no to disable this cutoff.  Note
+==98327== that errors may occur in your program without prior warning from
+==98327== Valgrind, because errors are no longer being displayed.
+==98327== 
+==98327== 
+==98327== HEAP SUMMARY:
+==98327==     in use at exit: 0 bytes in 0 blocks
+==98327==   total heap usage: 6,742 allocs, 6,742 frees, 564,197 bytes allocated
+==98327== 
+==98327== All heap blocks were freed -- no leaks are possible
+==98327== 
+==98327== ERROR SUMMARY: 10000000 errors from 2 contexts (suppressed: 0 from 0)
+==98327== 
+==98327== 4210480 errors in context 1 of 2:
+==98327== Use of uninitialised value of size 8
+==98327==    at 0x40031F0: mirath_matrix_ff_mu_add_multiple_ff (reference/arith/matrix_ff_mu.h:84)
+==98327==    by 0x40031F0: commit_witness_polynomials (tcith/mirath_tcith.c:149)
+==98327==    by 0x4005157: mirath_sign (tcith/mirath_sign.c:60)
+==98327==    by 0x4000F17: crypto_sign (sign.c:43)
+==98327==    by 0x4000E37: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==98327==  Uninitialised value was created by a client request
+==98327==    at 0x4001484: randombytes (rng.c:191)
+==98327==    by 0x40050CF: mirath_sign (tcith/mirath_sign.c:48)
+==98327==    by 0x4000F17: crypto_sign (sign.c:43)
+==98327==    by 0x4000E37: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==98327== 
+==98327== 
+==98327== 5789520 errors in context 2 of 2:
+==98327== Use of uninitialised value of size 8
+==98327==    at 0x4003190: mirath_matrix_ff_mu_add_multiple_ff (reference/arith/matrix_ff_mu.h:84)
+==98327==    by 0x4003190: commit_witness_polynomials (tcith/mirath_tcith.c:148)
+==98327==    by 0x4005157: mirath_sign (tcith/mirath_sign.c:60)
+==98327==    by 0x4000F17: crypto_sign (sign.c:43)
+==98327==    by 0x4000E37: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==98327==  Uninitialised value was created by a client request
+==98327==    at 0x4001484: randombytes (rng.c:191)
+==98327==    by 0x40050CF: mirath_sign (tcith/mirath_sign.c:48)
+==98327==    by 0x4000F17: crypto_sign (sign.c:43)
+==98327==    by 0x4000E37: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==98327== 
+==98327== ERROR SUMMARY: 10000000 errors from 2 contexts (suppressed: 0 from 0)

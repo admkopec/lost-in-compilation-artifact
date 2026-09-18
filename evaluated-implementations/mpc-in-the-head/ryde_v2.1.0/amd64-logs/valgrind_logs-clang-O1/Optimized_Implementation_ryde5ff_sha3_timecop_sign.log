@@ -1,0 +1,174 @@
+==98325== Memcheck, a memory error detector
+==98325== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==98325== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==98325== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde5ff/build_valgrind_sha3_clang-O1/ct_tests/timecop-sign-ryde-5ff
+==98325== 
+==98325== Use of uninitialised value of size 8
+==98325==    at 0x4010546: cmove_u64 (src/field/field_61.h:48)
+==98325==    by 0x4010546: field_cmov (src/field/field_61.c:123)
+==98325==    by 0x400BAF6: field_vector_gauss (src/field_vector.c:196)
+==98325==    by 0x400BDA8: field_vector_get_rank (src/field_vector.c:249)
+==98325==    by 0x400BE0F: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==98325==    by 0x4008DE2: ryde_keygen (src/keygen.c:63)
+==98325==    by 0x4001478: crypto_sign_keypair (nist/sign.c:23)
+==98325==    by 0x400133F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==98325==  Uninitialised value was created by a client request
+==98325==    at 0x400A617: randombytes (src/library/rng/rng.c:125)
+==98325==    by 0x4008CD2: ryde_keygen (src/keygen.c:47)
+==98325==    by 0x4001478: crypto_sign_keypair (nist/sign.c:23)
+==98325==    by 0x400133F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==98325== 
+==98325== Use of uninitialised value of size 8
+==98325==    at 0x4010546: cmove_u64 (src/field/field_61.h:48)
+==98325==    by 0x4010546: field_cmov (src/field/field_61.c:123)
+==98325==    by 0x400BCA9: field_vector_gauss (src/field_vector.c:221)
+==98325==    by 0x400BDA8: field_vector_get_rank (src/field_vector.c:249)
+==98325==    by 0x400BE0F: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==98325==    by 0x4008DE2: ryde_keygen (src/keygen.c:63)
+==98325==    by 0x4001478: crypto_sign_keypair (nist/sign.c:23)
+==98325==    by 0x400133F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==98325==  Uninitialised value was created by a client request
+==98325==    at 0x400A617: randombytes (src/library/rng/rng.c:125)
+==98325==    by 0x4008CD2: ryde_keygen (src/keygen.c:47)
+==98325==    by 0x4001478: crypto_sign_keypair (nist/sign.c:23)
+==98325==    by 0x400133F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==98325== 
+==98325== Conditional jump or move depends on uninitialised value(s)
+==98325==    at 0x400D142: binary_matrix_mul_by_vector_left (src/binary_matrix.c:185)
+==98325==    by 0x4008E9D: ryde_keygen (src/keygen.c:70)
+==98325==    by 0x4001478: crypto_sign_keypair (nist/sign.c:23)
+==98325==    by 0x400133F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==98325==  Uninitialised value was created by a client request
+==98325==    at 0x400A617: randombytes (src/library/rng/rng.c:125)
+==98325==    by 0x4008CD2: ryde_keygen (src/keygen.c:47)
+==98325==    by 0x4001478: crypto_sign_keypair (nist/sign.c:23)
+==98325==    by 0x400133F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==98325== 
+==98325== Conditional jump or move depends on uninitialised value(s)
+==98325==    at 0x400D142: binary_matrix_mul_by_vector_left (src/binary_matrix.c:185)
+==98325==    by 0x400D9E1: ryde_secret_key_from_string (src/parsing.c:111)
+==98325==    by 0x40096AF: ryde_sign (src/tcith_sign.c:113)
+==98325==    by 0x4001591: crypto_sign (nist/sign.c:45)
+==98325==    by 0x40013AD: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==98325==  Uninitialised value was created by a client request
+==98325==    at 0x400138C: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==98325== 
+==98325== Conditional jump or move depends on uninitialised value(s)
+==98325==    at 0x400D142: binary_matrix_mul_by_vector_left (src/binary_matrix.c:185)
+==98325==    by 0x40096EE: ryde_sign (src/tcith_sign.c:116)
+==98325==    by 0x4001591: crypto_sign (nist/sign.c:45)
+==98325==    by 0x40013AD: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==98325==  Uninitialised value was created by a client request
+==98325==    at 0x400138C: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==98325== 
+==98325== Conditional jump or move depends on uninitialised value(s)
+==98325==    at 0x400C5B7: binary_matrix_mul_by_constant (src/binary_matrix.c:49)
+==98325==    by 0x4009A85: ryde_sign (src/tcith_sign.c:185)
+==98325==    by 0x4001591: crypto_sign (nist/sign.c:45)
+==98325==    by 0x40013AD: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==98325== 
+==98325== Conditional jump or move depends on uninitialised value(s)
+==98325==    at 0x400D142: binary_matrix_mul_by_vector_left (src/binary_matrix.c:185)
+==98325==    by 0x400F49B: ryde_tcith_compute_polynomial_proof (src/tcith.c:382)
+==98325==    by 0x4009E92: ryde_sign (src/tcith_sign.c:253)
+==98325==    by 0x4001591: crypto_sign (nist/sign.c:45)
+==98325==    by 0x40013AD: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==98325==  Uninitialised value was created by a client request
+==98325==    at 0x400138C: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==98325== 
+==98325== 
+==98325== HEAP SUMMARY:
+==98325==     in use at exit: 0 bytes in 0 blocks
+==98325==   total heap usage: 6,817 allocs, 6,817 frees, 586,404 bytes allocated
+==98325== 
+==98325== All heap blocks were freed -- no leaks are possible
+==98325== 
+==98325== ERROR SUMMARY: 725572 errors from 7 contexts (suppressed: 0 from 0)
+==98325== 
+==98325== 30 errors in context 1 of 7:
+==98325== Use of uninitialised value of size 8
+==98325==    at 0x4010546: cmove_u64 (src/field/field_61.h:48)
+==98325==    by 0x4010546: field_cmov (src/field/field_61.c:123)
+==98325==    by 0x400BCA9: field_vector_gauss (src/field_vector.c:221)
+==98325==    by 0x400BDA8: field_vector_get_rank (src/field_vector.c:249)
+==98325==    by 0x400BE0F: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==98325==    by 0x4008DE2: ryde_keygen (src/keygen.c:63)
+==98325==    by 0x4001478: crypto_sign_keypair (nist/sign.c:23)
+==98325==    by 0x400133F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==98325==  Uninitialised value was created by a client request
+==98325==    at 0x400A617: randombytes (src/library/rng/rng.c:125)
+==98325==    by 0x4008CD2: ryde_keygen (src/keygen.c:47)
+==98325==    by 0x4001478: crypto_sign_keypair (nist/sign.c:23)
+==98325==    by 0x400133F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==98325== 
+==98325== 
+==98325== 42 errors in context 2 of 7:
+==98325== Use of uninitialised value of size 8
+==98325==    at 0x4010546: cmove_u64 (src/field/field_61.h:48)
+==98325==    by 0x4010546: field_cmov (src/field/field_61.c:123)
+==98325==    by 0x400BAF6: field_vector_gauss (src/field_vector.c:196)
+==98325==    by 0x400BDA8: field_vector_get_rank (src/field_vector.c:249)
+==98325==    by 0x400BE0F: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==98325==    by 0x4008DE2: ryde_keygen (src/keygen.c:63)
+==98325==    by 0x4001478: crypto_sign_keypair (nist/sign.c:23)
+==98325==    by 0x400133F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==98325==  Uninitialised value was created by a client request
+==98325==    at 0x400A617: randombytes (src/library/rng/rng.c:125)
+==98325==    by 0x4008CD2: ryde_keygen (src/keygen.c:47)
+==98325==    by 0x4001478: crypto_sign_keypair (nist/sign.c:23)
+==98325==    by 0x400133F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==98325== 
+==98325== 
+==98325== 300 errors in context 3 of 7:
+==98325== Conditional jump or move depends on uninitialised value(s)
+==98325==    at 0x400D142: binary_matrix_mul_by_vector_left (src/binary_matrix.c:185)
+==98325==    by 0x40096EE: ryde_sign (src/tcith_sign.c:116)
+==98325==    by 0x4001591: crypto_sign (nist/sign.c:45)
+==98325==    by 0x40013AD: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==98325==  Uninitialised value was created by a client request
+==98325==    at 0x400138C: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==98325== 
+==98325== 
+==98325== 350 errors in context 4 of 7:
+==98325== Conditional jump or move depends on uninitialised value(s)
+==98325==    at 0x400D142: binary_matrix_mul_by_vector_left (src/binary_matrix.c:185)
+==98325==    by 0x400D9E1: ryde_secret_key_from_string (src/parsing.c:111)
+==98325==    by 0x40096AF: ryde_sign (src/tcith_sign.c:113)
+==98325==    by 0x4001591: crypto_sign (nist/sign.c:45)
+==98325==    by 0x40013AD: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==98325==  Uninitialised value was created by a client request
+==98325==    at 0x400138C: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==98325== 
+==98325== 
+==98325== 350 errors in context 5 of 7:
+==98325== Conditional jump or move depends on uninitialised value(s)
+==98325==    at 0x400D142: binary_matrix_mul_by_vector_left (src/binary_matrix.c:185)
+==98325==    by 0x4008E9D: ryde_keygen (src/keygen.c:70)
+==98325==    by 0x4001478: crypto_sign_keypair (nist/sign.c:23)
+==98325==    by 0x400133F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==98325==  Uninitialised value was created by a client request
+==98325==    at 0x400A617: randombytes (src/library/rng/rng.c:125)
+==98325==    by 0x4008CD2: ryde_keygen (src/keygen.c:47)
+==98325==    by 0x4001478: crypto_sign_keypair (nist/sign.c:23)
+==98325==    by 0x400133F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==98325== 
+==98325== 
+==98325== 18900 errors in context 6 of 7:
+==98325== Conditional jump or move depends on uninitialised value(s)
+==98325==    at 0x400D142: binary_matrix_mul_by_vector_left (src/binary_matrix.c:185)
+==98325==    by 0x400F49B: ryde_tcith_compute_polynomial_proof (src/tcith.c:382)
+==98325==    by 0x4009E92: ryde_sign (src/tcith_sign.c:253)
+==98325==    by 0x4001591: crypto_sign (nist/sign.c:45)
+==98325==    by 0x40013AD: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==98325==  Uninitialised value was created by a client request
+==98325==    at 0x400138C: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==98325== 
+==98325== 
+==98325== 705600 errors in context 7 of 7:
+==98325== Conditional jump or move depends on uninitialised value(s)
+==98325==    at 0x400C5B7: binary_matrix_mul_by_constant (src/binary_matrix.c:49)
+==98325==    by 0x4009A85: ryde_sign (src/tcith_sign.c:185)
+==98325==    by 0x4001591: crypto_sign (nist/sign.c:45)
+==98325==    by 0x40013AD: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==98325== 
+==98325== ERROR SUMMARY: 725572 errors from 7 contexts (suppressed: 0 from 0)

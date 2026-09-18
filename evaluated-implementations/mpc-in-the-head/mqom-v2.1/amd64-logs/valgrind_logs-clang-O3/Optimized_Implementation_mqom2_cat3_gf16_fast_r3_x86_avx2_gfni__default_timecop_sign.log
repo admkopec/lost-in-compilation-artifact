@@ -1,0 +1,74 @@
+==33884== Memcheck, a memory error detector
+==33884== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==33884== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==33884== Command: ./timecop_sign
+==33884== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x44 0x24 0x20 0xC5 0xFD 0x6F
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==33884== valgrind: Unrecognised instruction at address 0x401f2ad.
+==33884==    at 0x401F2AD: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==33884==    by 0x401F2AD: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==33884==    by 0x401EEF3: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==33884==    by 0x401EEF3: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==33884==    by 0x401EEF3: field_ext_base_mat_mult (fields.h:202)
+==33884==    by 0x401EEF3: KeyGen (???:61)
+==33884==    by 0x401F1EC: crypto_sign_keypair (keygen.c:158)
+==33884==    by 0x40013CD: main (ct_tests/taint_sign.c:35)
+==33884== Your program just tried to execute an instruction that Valgrind
+==33884== did not recognise.  There are two possible reasons for this.
+==33884== 1. Your program has a bug and erroneously jumped to a non-code
+==33884==    location.  If you are running Memcheck and you just saw a
+==33884==    warning about a bad jump, it's probably your program's fault.
+==33884== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==33884==    i.e. it's Valgrind's fault.  If you think this is the case or
+==33884==    you are not sure, please let us know and we'll try to fix it.
+==33884== Either way, Valgrind will now raise a SIGILL signal which will
+==33884== probably kill your program.
+==33884== 
+==33884== Process terminating with default action of signal 4 (SIGILL)
+==33884==  Illegal opcode at address 0x401F2AD
+==33884==    at 0x401F2AD: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==33884==    by 0x401F2AD: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==33884==    by 0x401EEF3: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==33884==    by 0x401EEF3: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==33884==    by 0x401EEF3: field_ext_base_mat_mult (fields.h:202)
+==33884==    by 0x401EEF3: KeyGen (???:61)
+==33884==    by 0x401F1EC: crypto_sign_keypair (keygen.c:158)
+==33884==    by 0x40013CD: main (ct_tests/taint_sign.c:35)
+==33884== 
+==33884== HEAP SUMMARY:
+==33884==     in use at exit: 308,170 bytes in 4 blocks
+==33884==   total heap usage: 6 allocs, 2 frees, 390,160 bytes allocated
+==33884== 
+==33884== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==33884==    at 0x489E3D6: calloc (vg_replace_malloc.c:1616)
+==33884==    by 0x4001374: main (ct_tests/taint_sign.c:30)
+==33884== 
+==33884== 3,528 bytes in 1 blocks are still reachable in loss record 2 of 4
+==33884==    at 0x48967EF: malloc (vg_replace_malloc.c:447)
+==33884==    by 0x401ED06: mqom_malloc (common.h:43)
+==33884==    by 0x401ED06: KeyGen (???:29)
+==33884==    by 0x401F1EC: crypto_sign_keypair (keygen.c:158)
+==33884==    by 0x40013CD: main (ct_tests/taint_sign.c:35)
+==33884== 
+==33884== 8,257 bytes in 1 blocks are still reachable in loss record 3 of 4
+==33884==    at 0x489E3D6: calloc (vg_replace_malloc.c:1616)
+==33884==    by 0x4001386: main (ct_tests/taint_sign.c:31)
+==33884== 
+==33884== 296,352 bytes in 1 blocks are still reachable in loss record 4 of 4
+==33884==    at 0x48967EF: malloc (vg_replace_malloc.c:447)
+==33884==    by 0x401EC23: mqom_malloc (common.h:43)
+==33884==    by 0x401EC23: KeyGen (???:24)
+==33884==    by 0x401F1EC: crypto_sign_keypair (keygen.c:158)
+==33884==    by 0x40013CD: main (ct_tests/taint_sign.c:35)
+==33884== 
+==33884== LEAK SUMMARY:
+==33884==    definitely lost: 0 bytes in 0 blocks
+==33884==    indirectly lost: 0 bytes in 0 blocks
+==33884==      possibly lost: 0 bytes in 0 blocks
+==33884==    still reachable: 308,170 bytes in 4 blocks
+==33884==         suppressed: 0 bytes in 0 blocks
+==33884== 
+==33884== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

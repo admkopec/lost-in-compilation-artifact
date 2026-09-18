@@ -1,0 +1,60 @@
+==34644== Memcheck, a memory error detector
+==34644== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==34644== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==34644== Command: ./timecop_sign
+==34644== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xD 0x63 0x16 0x3 0x0 0xC4
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==34644== valgrind: Unrecognised instruction at address 0x4008b14.
+==34644==    at 0x4008B14: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==34644==    by 0x4008B14: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==34644==    by 0x4008B14: field_ext_constant_vect_mult (fields.h:163)
+==34644==    by 0x4008B14: BLC_Commit_memopt (???:338)
+==34644==    by 0x4015254: Sign (sign.c:139)
+==34644==    by 0x40155FF: crypto_sign_signature (sign.c:206)
+==34644==    by 0x40155FF: crypto_sign (???:225)
+==34644==    by 0x4001421: main (ct_tests/taint_sign.c:38)
+==34644== Your program just tried to execute an instruction that Valgrind
+==34644== did not recognise.  There are two possible reasons for this.
+==34644== 1. Your program has a bug and erroneously jumped to a non-code
+==34644==    location.  If you are running Memcheck and you just saw a
+==34644==    warning about a bad jump, it's probably your program's fault.
+==34644== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==34644==    i.e. it's Valgrind's fault.  If you think this is the case or
+==34644==    you are not sure, please let us know and we'll try to fix it.
+==34644== Either way, Valgrind will now raise a SIGILL signal which will
+==34644== probably kill your program.
+==34644== 
+==34644== Process terminating with default action of signal 4 (SIGILL)
+==34644==  Illegal opcode at address 0x4008B14
+==34644==    at 0x4008B14: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==34644==    by 0x4008B14: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==34644==    by 0x4008B14: field_ext_constant_vect_mult (fields.h:163)
+==34644==    by 0x4008B14: BLC_Commit_memopt (???:338)
+==34644==    by 0x4015254: Sign (sign.c:139)
+==34644==    by 0x40155FF: crypto_sign_signature (sign.c:206)
+==34644==    by 0x40155FF: crypto_sign (???:225)
+==34644==    by 0x4001421: main (ct_tests/taint_sign.c:38)
+==34644== 
+==34644== HEAP SUMMARY:
+==34644==     in use at exit: 3,210 bytes in 2 blocks
+==34644==   total heap usage: 3,223 allocs, 3,221 frees, 1,343,645,834 bytes allocated
+==34644== 
+==34644== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==34644==    at 0x48933D6: calloc (vg_replace_malloc.c:1616)
+==34644==    by 0x4001369: main (ct_tests/taint_sign.c:30)
+==34644== 
+==34644== 3,177 bytes in 1 blocks are still reachable in loss record 2 of 2
+==34644==    at 0x48933D6: calloc (vg_replace_malloc.c:1616)
+==34644==    by 0x400137B: main (ct_tests/taint_sign.c:31)
+==34644== 
+==34644== LEAK SUMMARY:
+==34644==    definitely lost: 0 bytes in 0 blocks
+==34644==    indirectly lost: 0 bytes in 0 blocks
+==34644==      possibly lost: 0 bytes in 0 blocks
+==34644==    still reachable: 3,210 bytes in 2 blocks
+==34644==         suppressed: 0 bytes in 0 blocks
+==34644== 
+==34644== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

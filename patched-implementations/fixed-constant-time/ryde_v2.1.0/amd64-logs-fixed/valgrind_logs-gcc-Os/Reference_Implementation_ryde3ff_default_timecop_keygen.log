@@ -1,0 +1,38 @@
+==49226== Memcheck, a memory error detector
+==49226== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==49226== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==49226== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde3ff/build_valgrind_default_gcc-Os/ct_tests/timecop-keygen-ryde-3ff
+==49226== 
+==49226== Conditional jump or move depends on uninitialised value(s)
+==49226==    at 0x400C1F8: field_vector_random_full_rank_with_one (field_vector.c:267)
+==49226==    by 0x400C1F8: ryde_keygen (keygen.c:63)
+==49226==    by 0x400124D: crypto_sign_keypair (sign.c:23)
+==49226==    by 0x400124D: main (taint_crypto_sign_keypair.c:21)
+==49226==  Uninitialised value was created by a client request
+==49226==    at 0x400BDA2: randombytes.constprop.0 (rng.c:125)
+==49226==    by 0x400C129: ryde_keygen (keygen.c:47)
+==49226==    by 0x400124D: crypto_sign_keypair (sign.c:23)
+==49226==    by 0x400124D: main (taint_crypto_sign_keypair.c:21)
+==49226== 
+==49226== 
+==49226== HEAP SUMMARY:
+==49226==     in use at exit: 0 bytes in 0 blocks
+==49226==   total heap usage: 6,790 allocs, 6,790 frees, 559,841 bytes allocated
+==49226== 
+==49226== All heap blocks were freed -- no leaks are possible
+==49226== 
+==49226== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==49226== 
+==49226== 1 errors in context 1 of 1:
+==49226== Conditional jump or move depends on uninitialised value(s)
+==49226==    at 0x400C1F8: field_vector_random_full_rank_with_one (field_vector.c:267)
+==49226==    by 0x400C1F8: ryde_keygen (keygen.c:63)
+==49226==    by 0x400124D: crypto_sign_keypair (sign.c:23)
+==49226==    by 0x400124D: main (taint_crypto_sign_keypair.c:21)
+==49226==  Uninitialised value was created by a client request
+==49226==    at 0x400BDA2: randombytes.constprop.0 (rng.c:125)
+==49226==    by 0x400C129: ryde_keygen (keygen.c:47)
+==49226==    by 0x400124D: crypto_sign_keypair (sign.c:23)
+==49226==    by 0x400124D: main (taint_crypto_sign_keypair.c:21)
+==49226== 
+==49226== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

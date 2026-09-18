@@ -1,0 +1,58 @@
+==80961== Memcheck, a memory error detector
+==80961== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==80961== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==80961== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde5f/build_valgrind_default_clang-O0/ct_tests/timecop-sign-ryde-5f
+==80961== 
+==80961== Conditional jump or move depends on uninitialised value(s)
+==80961==    at 0x40270D8: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==80961==    by 0x4023542: ryde_keygen (src/keygen.c:63)
+==80961==    by 0x400152C: crypto_sign_keypair (nist/sign.c:23)
+==80961==    by 0x40013D3: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==80961==  Uninitialised value was created by a client request
+==80961==    at 0x4024D53: randombytes (src/library/rng/rng.c:125)
+==80961==    by 0x402341B: ryde_keygen (src/keygen.c:47)
+==80961==    by 0x400152C: crypto_sign_keypair (nist/sign.c:23)
+==80961==    by 0x40013D3: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==80961== 
+==80961== Conditional jump or move depends on uninitialised value(s)
+==80961==    at 0x40270D8: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==80961==    by 0x4027F95: ryde_secret_key_from_string (src/parsing.c:104)
+==80961==    by 0x4023BC0: ryde_sign (src/tcith_sign.c:113)
+==80961==    by 0x40015E4: crypto_sign (nist/sign.c:45)
+==80961==    by 0x4001461: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==80961==  Uninitialised value was created by a client request
+==80961==    at 0x4001434: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==80961== 
+==80961== 
+==80961== HEAP SUMMARY:
+==80961==     in use at exit: 0 bytes in 0 blocks
+==80961==   total heap usage: 6,817 allocs, 6,817 frees, 580,333 bytes allocated
+==80961== 
+==80961== All heap blocks were freed -- no leaks are possible
+==80961== 
+==80961== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)
+==80961== 
+==80961== 1 errors in context 1 of 2:
+==80961== Conditional jump or move depends on uninitialised value(s)
+==80961==    at 0x40270D8: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==80961==    by 0x4027F95: ryde_secret_key_from_string (src/parsing.c:104)
+==80961==    by 0x4023BC0: ryde_sign (src/tcith_sign.c:113)
+==80961==    by 0x40015E4: crypto_sign (nist/sign.c:45)
+==80961==    by 0x4001461: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==80961==  Uninitialised value was created by a client request
+==80961==    at 0x4001434: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==80961== 
+==80961== 
+==80961== 1 errors in context 2 of 2:
+==80961== Conditional jump or move depends on uninitialised value(s)
+==80961==    at 0x40270D8: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==80961==    by 0x4023542: ryde_keygen (src/keygen.c:63)
+==80961==    by 0x400152C: crypto_sign_keypair (nist/sign.c:23)
+==80961==    by 0x40013D3: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==80961==  Uninitialised value was created by a client request
+==80961==    at 0x4024D53: randombytes (src/library/rng/rng.c:125)
+==80961==    by 0x402341B: ryde_keygen (src/keygen.c:47)
+==80961==    by 0x400152C: crypto_sign_keypair (nist/sign.c:23)
+==80961==    by 0x40013D3: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==80961== 
+==80961== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

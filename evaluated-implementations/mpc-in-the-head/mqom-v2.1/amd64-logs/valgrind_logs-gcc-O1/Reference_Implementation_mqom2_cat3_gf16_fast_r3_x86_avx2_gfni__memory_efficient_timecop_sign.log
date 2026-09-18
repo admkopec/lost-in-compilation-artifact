@@ -1,0 +1,58 @@
+==69832== Memcheck, a memory error detector
+==69832== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==69832== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==69832== Command: ./timecop_sign
+==69832== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x44 0x24 0x20 0xC5 0xFD 0xEF
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==69832== valgrind: Unrecognised instruction at address 0x40219c0.
+==69832==    at 0x40219C0: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==69832==    by 0x40219C0: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==69832==    by 0x40219C0: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==69832==    by 0x4021C1B: field_base_ext_vect_mult (fields.h:192)
+==69832==    by 0x4021C1B: KeyGen (keygen.c:128)
+==69832==    by 0x4021D77: crypto_sign_keypair (keygen.c:158)
+==69832==    by 0x400142D: main (taint_sign.c:35)
+==69832== Your program just tried to execute an instruction that Valgrind
+==69832== did not recognise.  There are two possible reasons for this.
+==69832== 1. Your program has a bug and erroneously jumped to a non-code
+==69832==    location.  If you are running Memcheck and you just saw a
+==69832==    warning about a bad jump, it's probably your program's fault.
+==69832== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==69832==    i.e. it's Valgrind's fault.  If you think this is the case or
+==69832==    you are not sure, please let us know and we'll try to fix it.
+==69832== Either way, Valgrind will now raise a SIGILL signal which will
+==69832== probably kill your program.
+==69832== 
+==69832== Process terminating with default action of signal 4 (SIGILL)
+==69832==  Illegal opcode at address 0x40219C0
+==69832==    at 0x40219C0: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==69832==    by 0x40219C0: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==69832==    by 0x40219C0: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==69832==    by 0x4021C1B: field_base_ext_vect_mult (fields.h:192)
+==69832==    by 0x4021C1B: KeyGen (keygen.c:128)
+==69832==    by 0x4021D77: crypto_sign_keypair (keygen.c:158)
+==69832==    by 0x400142D: main (taint_sign.c:35)
+==69832== 
+==69832== HEAP SUMMARY:
+==69832==     in use at exit: 8,290 bytes in 2 blocks
+==69832==   total heap usage: 3 allocs, 1 frees, 86,626 bytes allocated
+==69832== 
+==69832== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==69832==    at 0x489F3D6: calloc (vg_replace_malloc.c:1616)
+==69832==    by 0x40013CC: main (taint_sign.c:30)
+==69832== 
+==69832== 8,257 bytes in 1 blocks are still reachable in loss record 2 of 2
+==69832==    at 0x489F3D6: calloc (vg_replace_malloc.c:1616)
+==69832==    by 0x40013DE: main (taint_sign.c:31)
+==69832== 
+==69832== LEAK SUMMARY:
+==69832==    definitely lost: 0 bytes in 0 blocks
+==69832==    indirectly lost: 0 bytes in 0 blocks
+==69832==      possibly lost: 0 bytes in 0 blocks
+==69832==    still reachable: 8,290 bytes in 2 blocks
+==69832==         suppressed: 0 bytes in 0 blocks
+==69832== 
+==69832== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

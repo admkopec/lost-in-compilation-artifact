@@ -1,0 +1,62 @@
+==51886== Memcheck, a memory error detector
+==51886== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==51886== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==51886== Command: ./timecop_sign
+==51886== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==51886== valgrind: Unrecognised instruction at address 0x402cc2d.
+==51886==    at 0x402CC2D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==51886==    by 0x402CA0A: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==51886==    by 0x402BF4E: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:784)
+==51886==    by 0x40286C0: field_ext_constant_vect_mult (fields.h:163)
+==51886==    by 0x4027FE2: BLC_Commit_memopt (blc/blc_memopt.c:338)
+==51886==    by 0x4042334: Sign (sign.c:139)
+==51886==    by 0x404286F: crypto_sign_signature (sign.c:206)
+==51886==    by 0x4042908: crypto_sign (sign.c:225)
+==51886==    by 0x40014B9: main (ct_tests/taint_sign.c:38)
+==51886== Your program just tried to execute an instruction that Valgrind
+==51886== did not recognise.  There are two possible reasons for this.
+==51886== 1. Your program has a bug and erroneously jumped to a non-code
+==51886==    location.  If you are running Memcheck and you just saw a
+==51886==    warning about a bad jump, it's probably your program's fault.
+==51886== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==51886==    i.e. it's Valgrind's fault.  If you think this is the case or
+==51886==    you are not sure, please let us know and we'll try to fix it.
+==51886== Either way, Valgrind will now raise a SIGILL signal which will
+==51886== probably kill your program.
+==51886== 
+==51886== Process terminating with default action of signal 4 (SIGILL)
+==51886==  Illegal opcode at address 0x402CC2D
+==51886==    at 0x402CC2D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==51886==    by 0x402CA0A: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==51886==    by 0x402BF4E: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:784)
+==51886==    by 0x40286C0: field_ext_constant_vect_mult (fields.h:163)
+==51886==    by 0x4027FE2: BLC_Commit_memopt (blc/blc_memopt.c:338)
+==51886==    by 0x4042334: Sign (sign.c:139)
+==51886==    by 0x404286F: crypto_sign_signature (sign.c:206)
+==51886==    by 0x4042908: crypto_sign (sign.c:225)
+==51886==    by 0x40014B9: main (ct_tests/taint_sign.c:38)
+==51886== 
+==51886== HEAP SUMMARY:
+==51886==     in use at exit: 6,346 bytes in 2 blocks
+==51886==   total heap usage: 3,618 allocs, 3,616 frees, 4,497,645,770 bytes allocated
+==51886== 
+==51886== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==51886==    at 0x49A83D6: calloc (vg_replace_malloc.c:1616)
+==51886==    by 0x40013D5: main (ct_tests/taint_sign.c:30)
+==51886== 
+==51886== 6,313 bytes in 1 blocks are still reachable in loss record 2 of 2
+==51886==    at 0x49A83D6: calloc (vg_replace_malloc.c:1616)
+==51886==    by 0x40013EE: main (ct_tests/taint_sign.c:31)
+==51886== 
+==51886== LEAK SUMMARY:
+==51886==    definitely lost: 0 bytes in 0 blocks
+==51886==    indirectly lost: 0 bytes in 0 blocks
+==51886==      possibly lost: 0 bytes in 0 blocks
+==51886==    still reachable: 6,346 bytes in 2 blocks
+==51886==         suppressed: 0 bytes in 0 blocks
+==51886== 
+==51886== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

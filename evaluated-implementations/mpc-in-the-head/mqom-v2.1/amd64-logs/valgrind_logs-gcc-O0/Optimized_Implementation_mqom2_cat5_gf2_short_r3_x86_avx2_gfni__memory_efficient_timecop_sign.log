@@ -1,0 +1,64 @@
+==43099== Memcheck, a memory error detector
+==43099== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==43099== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==43099== Command: ./timecop_sign
+==43099== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==43099== valgrind: Unrecognised instruction at address 0x4029553.
+==43099==    at 0x4029553: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==43099==    by 0x4029553: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==43099==    by 0x4029F9F: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==43099==    by 0x402A496: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:790)
+==43099==    by 0x402AF9C: field_ext_constant_vect_mult (fields.h:163)
+==43099==    by 0x402B7C8: BLC_Commit_memopt (blc_memopt.c:338)
+==43099==    by 0x404160D: Sign (sign.c:139)
+==43099==    by 0x4041ACF: crypto_sign_signature (sign.c:206)
+==43099==    by 0x4041B77: crypto_sign (sign.c:225)
+==43099==    by 0x400183D: main (taint_sign.c:38)
+==43099== Your program just tried to execute an instruction that Valgrind
+==43099== did not recognise.  There are two possible reasons for this.
+==43099== 1. Your program has a bug and erroneously jumped to a non-code
+==43099==    location.  If you are running Memcheck and you just saw a
+==43099==    warning about a bad jump, it's probably your program's fault.
+==43099== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==43099==    i.e. it's Valgrind's fault.  If you think this is the case or
+==43099==    you are not sure, please let us know and we'll try to fix it.
+==43099== Either way, Valgrind will now raise a SIGILL signal which will
+==43099== probably kill your program.
+==43099== 
+==43099== Process terminating with default action of signal 4 (SIGILL)
+==43099==  Illegal opcode at address 0x4029553
+==43099==    at 0x4029553: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==43099==    by 0x4029553: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==43099==    by 0x4029F9F: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==43099==    by 0x402A496: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:790)
+==43099==    by 0x402AF9C: field_ext_constant_vect_mult (fields.h:163)
+==43099==    by 0x402B7C8: BLC_Commit_memopt (blc_memopt.c:338)
+==43099==    by 0x404160D: Sign (sign.c:139)
+==43099==    by 0x4041ACF: crypto_sign_signature (sign.c:206)
+==43099==    by 0x4041B77: crypto_sign (sign.c:225)
+==43099==    by 0x400183D: main (taint_sign.c:38)
+==43099== 
+==43099== HEAP SUMMARY:
+==43099==     in use at exit: 11,830 bytes in 2 blocks
+==43099==   total heap usage: 6,423 allocs, 6,421 frees, 10,617,152,054 bytes allocated
+==43099== 
+==43099== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==43099==    at 0x49A53D6: calloc (vg_replace_malloc.c:1616)
+==43099==    by 0x400172B: main (taint_sign.c:30)
+==43099== 
+==43099== 11,797 bytes in 1 blocks are still reachable in loss record 2 of 2
+==43099==    at 0x49A53D6: calloc (vg_replace_malloc.c:1616)
+==43099==    by 0x4001748: main (taint_sign.c:31)
+==43099== 
+==43099== LEAK SUMMARY:
+==43099==    definitely lost: 0 bytes in 0 blocks
+==43099==    indirectly lost: 0 bytes in 0 blocks
+==43099==      possibly lost: 0 bytes in 0 blocks
+==43099==    still reachable: 11,830 bytes in 2 blocks
+==43099==         suppressed: 0 bytes in 0 blocks
+==43099== 
+==43099== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

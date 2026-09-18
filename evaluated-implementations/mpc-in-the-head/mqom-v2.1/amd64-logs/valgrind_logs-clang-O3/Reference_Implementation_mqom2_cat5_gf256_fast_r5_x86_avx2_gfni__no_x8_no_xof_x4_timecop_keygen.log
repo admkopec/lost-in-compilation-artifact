@@ -1,0 +1,72 @@
+==14766== Memcheck, a memory error detector
+==14766== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==14766== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==14766== Command: ./timecop_keygen
+==14766== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x15 0xCF 0xC0 0xC5 0x1D 0xEF 0xE0 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0xD ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==14766== valgrind: Unrecognised instruction at address 0x401787d.
+==14766==    at 0x401787D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==14766==    by 0x401787D: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==14766==    by 0x401787D: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==14766==    by 0x401787D: field_ext_base_mat_mult (fields.h:202)
+==14766==    by 0x401787D: KeyGen (???:61)
+==14766==    by 0x4017E0C: crypto_sign_keypair (keygen.c:158)
+==14766==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==14766== Your program just tried to execute an instruction that Valgrind
+==14766== did not recognise.  There are two possible reasons for this.
+==14766== 1. Your program has a bug and erroneously jumped to a non-code
+==14766==    location.  If you are running Memcheck and you just saw a
+==14766==    warning about a bad jump, it's probably your program's fault.
+==14766== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==14766==    i.e. it's Valgrind's fault.  If you think this is the case or
+==14766==    you are not sure, please let us know and we'll try to fix it.
+==14766== Either way, Valgrind will now raise a SIGILL signal which will
+==14766== probably kill your program.
+==14766== 
+==14766== Process terminating with default action of signal 4 (SIGILL)
+==14766==  Illegal opcode at address 0x401787D
+==14766==    at 0x401787D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==14766==    by 0x401787D: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==14766==    by 0x401787D: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==14766==    by 0x401787D: field_ext_base_mat_mult (fields.h:202)
+==14766==    by 0x401787D: KeyGen (???:61)
+==14766==    by 0x4017E0C: crypto_sign_keypair (keygen.c:158)
+==14766==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==14766== 
+==14766== HEAP SUMMARY:
+==14766==     in use at exit: 894,368 bytes in 4 blocks
+==14766==   total heap usage: 6 allocs, 2 frees, 975,408 bytes allocated
+==14766== 
+==14766== 160 bytes in 1 blocks are still reachable in loss record 1 of 4
+==14766==    at 0x48963D6: calloc (vg_replace_malloc.c:1616)
+==14766==    by 0x4001333: main (ct_tests/taint_keygen.c:17)
+==14766== 
+==14766== 256 bytes in 1 blocks are still reachable in loss record 2 of 4
+==14766==    at 0x48963D6: calloc (vg_replace_malloc.c:1616)
+==14766==    by 0x4001349: main (ct_tests/taint_keygen.c:18)
+==14766== 
+==14766== 9,216 bytes in 1 blocks are still reachable in loss record 3 of 4
+==14766==    at 0x488E7EF: malloc (vg_replace_malloc.c:447)
+==14766==    by 0x40170E6: mqom_malloc (common.h:43)
+==14766==    by 0x40170E6: KeyGen (???:29)
+==14766==    by 0x4017E0C: crypto_sign_keypair (keygen.c:158)
+==14766==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==14766== 
+==14766== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==14766==    at 0x488E7EF: malloc (vg_replace_malloc.c:447)
+==14766==    by 0x4017007: mqom_malloc (common.h:43)
+==14766==    by 0x4017007: KeyGen (???:24)
+==14766==    by 0x4017E0C: crypto_sign_keypair (keygen.c:158)
+==14766==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==14766== 
+==14766== LEAK SUMMARY:
+==14766==    definitely lost: 0 bytes in 0 blocks
+==14766==    indirectly lost: 0 bytes in 0 blocks
+==14766==      possibly lost: 0 bytes in 0 blocks
+==14766==    still reachable: 894,368 bytes in 4 blocks
+==14766==         suppressed: 0 bytes in 0 blocks
+==14766== 
+==14766== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

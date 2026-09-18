@@ -1,0 +1,56 @@
+==77166== Memcheck, a memory error detector
+==77166== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==77166== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==77166== Command: ./timecop_keygen
+==77166== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x3D 0xCF 0xC1 0xC5 0xBD 0xEF 0xC0 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x8 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==77166== valgrind: Unrecognised instruction at address 0x4013fac.
+==77166==    at 0x4013FAC: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==77166==    by 0x4013FAC: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==77166==    by 0x4013FAC: field_base_ext_vect_mult (fields.h:192)
+==77166==    by 0x4013D98: KeyGen (keygen.c:128)
+==77166==    by 0x40142DC: crypto_sign_keypair (keygen.c:158)
+==77166==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==77166== Your program just tried to execute an instruction that Valgrind
+==77166== did not recognise.  There are two possible reasons for this.
+==77166== 1. Your program has a bug and erroneously jumped to a non-code
+==77166==    location.  If you are running Memcheck and you just saw a
+==77166==    warning about a bad jump, it's probably your program's fault.
+==77166== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==77166==    i.e. it's Valgrind's fault.  If you think this is the case or
+==77166==    you are not sure, please let us know and we'll try to fix it.
+==77166== Either way, Valgrind will now raise a SIGILL signal which will
+==77166== probably kill your program.
+==77166== 
+==77166== Process terminating with default action of signal 4 (SIGILL)
+==77166==  Illegal opcode at address 0x4013FAC
+==77166==    at 0x4013FAC: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==77166==    by 0x4013FAC: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==77166==    by 0x4013FAC: field_base_ext_vect_mult (fields.h:192)
+==77166==    by 0x4013D98: KeyGen (keygen.c:128)
+==77166==    by 0x40142DC: crypto_sign_keypair (keygen.c:158)
+==77166==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==77166== 
+==77166== HEAP SUMMARY:
+==77166==     in use at exit: 208 bytes in 2 blocks
+==77166==   total heap usage: 3 allocs, 1 frees, 39,632 bytes allocated
+==77166== 
+==77166== 80 bytes in 1 blocks are still reachable in loss record 1 of 2
+==77166==    at 0x48903D6: calloc (vg_replace_malloc.c:1616)
+==77166==    by 0x4001343: main (ct_tests/taint_keygen.c:17)
+==77166== 
+==77166== 128 bytes in 1 blocks are still reachable in loss record 2 of 2
+==77166==    at 0x48903D6: calloc (vg_replace_malloc.c:1616)
+==77166==    by 0x4001359: main (ct_tests/taint_keygen.c:18)
+==77166== 
+==77166== LEAK SUMMARY:
+==77166==    definitely lost: 0 bytes in 0 blocks
+==77166==    indirectly lost: 0 bytes in 0 blocks
+==77166==      possibly lost: 0 bytes in 0 blocks
+==77166==    still reachable: 208 bytes in 2 blocks
+==77166==         suppressed: 0 bytes in 0 blocks
+==77166== 
+==77166== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

@@ -1,0 +1,41 @@
+make: Entering directory '/home/pqdss_ct_tests/mldsa-native-main'
+  CT_SIGN    ML-DSA-44:   /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_clang_-O1_-g_nolto_aarch64-nosha3_1_44_65_87_sign_keypair/mldsa44/bin/test_ct_sign44
+valgrind --tool=memcheck --vex-guest-max-insns=55 --track-origins=yes --read-var-info=yes --num-callers=50 --keep-stacktraces=alloc-and-free --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=all --error-exitcode=99 -s --variable-latency-errors=yes --max-stackframe=13743760 --main-stacksize=18388608  /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_clang_-O1_-g_nolto_aarch64-nosha3_1_44_65_87_sign_keypair/mldsa44/bin/test_ct_sign44
+==21346== Memcheck, a memory error detector
+==21346== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==21346== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==21346== Command: /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_clang_-O1_-g_nolto_aarch64-nosha3_1_44_65_87_sign_keypair/mldsa44/bin/test_ct_sign44
+==21346== 
+==21346== Conditional jump or move depends on uninitialised value(s)
+==21346==    at 0x400465C: PQCP_MLDSA_NATIVE_MLDSA44_pack_sig_h (mldsa/src/packing.c:119)
+==21346==    by 0x40016DF: mld_attempt_signature_generation (mldsa/src/sign.c:868)
+==21346==    by 0x40016DF: PQCP_MLDSA_NATIVE_MLDSA44_signature_internal (???:1007)
+==21346==    by 0x4001ADB: PQCP_MLDSA_NATIVE_MLDSA44_signature (mldsa/src/sign.c:1091)
+==21346==    by 0x4000B67: main (test/src/test_ct_sign.c:37)
+==21346==  Uninitialised value was created by a client request
+==21346==    at 0x4001AC4: PQCP_MLDSA_NATIVE_MLDSA44_signature (mldsa/src/sign.c:1089)
+==21346==    by 0x4000B67: main (test/src/test_ct_sign.c:37)
+==21346== 
+==21346== 
+==21346== HEAP SUMMARY:
+==21346==     in use at exit: 0 bytes in 0 blocks
+==21346==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==21346== 
+==21346== All heap blocks were freed -- no leaks are possible
+==21346== 
+==21346== ERROR SUMMARY: 1024 errors from 1 contexts (suppressed: 0 from 0)
+==21346== 
+==21346== 1024 errors in context 1 of 1:
+==21346== Conditional jump or move depends on uninitialised value(s)
+==21346==    at 0x400465C: PQCP_MLDSA_NATIVE_MLDSA44_pack_sig_h (mldsa/src/packing.c:119)
+==21346==    by 0x40016DF: mld_attempt_signature_generation (mldsa/src/sign.c:868)
+==21346==    by 0x40016DF: PQCP_MLDSA_NATIVE_MLDSA44_signature_internal (???:1007)
+==21346==    by 0x4001ADB: PQCP_MLDSA_NATIVE_MLDSA44_signature (mldsa/src/sign.c:1091)
+==21346==    by 0x4000B67: main (test/src/test_ct_sign.c:37)
+==21346==  Uninitialised value was created by a client request
+==21346==    at 0x4001AC4: PQCP_MLDSA_NATIVE_MLDSA44_signature (mldsa/src/sign.c:1089)
+==21346==    by 0x4000B67: main (test/src/test_ct_sign.c:37)
+==21346== 
+==21346== ERROR SUMMARY: 1024 errors from 1 contexts (suppressed: 0 from 0)
+make: *** [Makefile:113: run_ct_sign_44] Error 99
+make: Leaving directory '/home/pqdss_ct_tests/mldsa-native-main'

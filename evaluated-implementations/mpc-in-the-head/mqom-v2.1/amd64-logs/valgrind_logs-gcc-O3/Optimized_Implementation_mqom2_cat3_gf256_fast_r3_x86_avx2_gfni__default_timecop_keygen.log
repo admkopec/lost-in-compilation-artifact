@@ -1,0 +1,74 @@
+==6678== Memcheck, a memory error detector
+==6678== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==6678== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==6678== Command: ./timecop_keygen
+==6678== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x83 0xEA 0x20 0x48 0x83
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==6678== valgrind: Unrecognised instruction at address 0x402bbf8.
+==6678==    at 0x402BBF8: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==6678==    by 0x402BBF8: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==6678==    by 0x402BBF8: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==6678==    by 0x402BBF8: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==6678==    by 0x402BBF8: field_ext_base_mat_mult (fields.h:202)
+==6678==    by 0x402BBF8: KeyGen (keygen.c:61)
+==6678==    by 0x402C1FF: crypto_sign_keypair (keygen.c:158)
+==6678==    by 0x4001201: main (taint_keygen.c:22)
+==6678== Your program just tried to execute an instruction that Valgrind
+==6678== did not recognise.  There are two possible reasons for this.
+==6678== 1. Your program has a bug and erroneously jumped to a non-code
+==6678==    location.  If you are running Memcheck and you just saw a
+==6678==    warning about a bad jump, it's probably your program's fault.
+==6678== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==6678==    i.e. it's Valgrind's fault.  If you think this is the case or
+==6678==    you are not sure, please let us know and we'll try to fix it.
+==6678== Either way, Valgrind will now raise a SIGILL signal which will
+==6678== probably kill your program.
+==6678== 
+==6678== Process terminating with default action of signal 4 (SIGILL)
+==6678==  Illegal opcode at address 0x402BBF8
+==6678==    at 0x402BBF8: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==6678==    by 0x402BBF8: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==6678==    by 0x402BBF8: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==6678==    by 0x402BBF8: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==6678==    by 0x402BBF8: field_ext_base_mat_mult (fields.h:202)
+==6678==    by 0x402BBF8: KeyGen (keygen.c:61)
+==6678==    by 0x402C1FF: crypto_sign_keypair (keygen.c:158)
+==6678==    by 0x4001201: main (taint_keygen.c:22)
+==6678== 
+==6678== HEAP SUMMARY:
+==6678==     in use at exit: 378,744 bytes in 4 blocks
+==6678==   total heap usage: 6 allocs, 2 frees, 439,300 bytes allocated
+==6678== 
+==6678== 120 bytes in 1 blocks are still reachable in loss record 1 of 4
+==6678==    at 0x48AA3D6: calloc (vg_replace_malloc.c:1616)
+==6678==    by 0x400117D: main (taint_keygen.c:17)
+==6678== 
+==6678== 192 bytes in 1 blocks are still reachable in loss record 2 of 4
+==6678==    at 0x48AA3D6: calloc (vg_replace_malloc.c:1616)
+==6678==    by 0x4001193: main (taint_keygen.c:18)
+==6678== 
+==6678== 5,184 bytes in 1 blocks are still reachable in loss record 3 of 4
+==6678==    at 0x48A27EF: malloc (vg_replace_malloc.c:447)
+==6678==    by 0x402A861: mqom_malloc (common.h:43)
+==6678==    by 0x402A861: KeyGen (keygen.c:29)
+==6678==    by 0x402C1FF: crypto_sign_keypair (keygen.c:158)
+==6678==    by 0x4001201: main (taint_keygen.c:22)
+==6678== 
+==6678== 373,248 bytes in 1 blocks are still reachable in loss record 4 of 4
+==6678==    at 0x48A27EF: malloc (vg_replace_malloc.c:447)
+==6678==    by 0x402A325: mqom_malloc (common.h:43)
+==6678==    by 0x402A325: KeyGen (keygen.c:24)
+==6678==    by 0x402C1FF: crypto_sign_keypair (keygen.c:158)
+==6678==    by 0x4001201: main (taint_keygen.c:22)
+==6678== 
+==6678== LEAK SUMMARY:
+==6678==    definitely lost: 0 bytes in 0 blocks
+==6678==    indirectly lost: 0 bytes in 0 blocks
+==6678==      possibly lost: 0 bytes in 0 blocks
+==6678==    still reachable: 378,744 bytes in 4 blocks
+==6678==         suppressed: 0 bytes in 0 blocks
+==6678== 
+==6678== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

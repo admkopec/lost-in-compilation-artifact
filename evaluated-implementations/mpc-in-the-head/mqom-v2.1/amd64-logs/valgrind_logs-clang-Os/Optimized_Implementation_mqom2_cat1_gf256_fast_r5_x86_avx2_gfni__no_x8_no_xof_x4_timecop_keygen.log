@@ -1,0 +1,72 @@
+==74022== Memcheck, a memory error detector
+==74022== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==74022== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==74022== Command: ./timecop_keygen
+==74022== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x5 0xCF 0xC1 0xC5 0xD 0xEF 0xF0 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0xF ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==74022== valgrind: Unrecognised instruction at address 0x400f63a.
+==74022==    at 0x400F63A: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==74022==    by 0x400F63A: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==74022==    by 0x400F63A: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==74022==    by 0x400F63A: field_ext_base_mat_mult (fields.h:202)
+==74022==    by 0x400F63A: KeyGen (???:61)
+==74022==    by 0x400F9DE: crypto_sign_keypair (keygen.c:158)
+==74022==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==74022== Your program just tried to execute an instruction that Valgrind
+==74022== did not recognise.  There are two possible reasons for this.
+==74022== 1. Your program has a bug and erroneously jumped to a non-code
+==74022==    location.  If you are running Memcheck and you just saw a
+==74022==    warning about a bad jump, it's probably your program's fault.
+==74022== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==74022==    i.e. it's Valgrind's fault.  If you think this is the case or
+==74022==    you are not sure, please let us know and we'll try to fix it.
+==74022== Either way, Valgrind will now raise a SIGILL signal which will
+==74022== probably kill your program.
+==74022== 
+==74022== Process terminating with default action of signal 4 (SIGILL)
+==74022==  Illegal opcode at address 0x400F63A
+==74022==    at 0x400F63A: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==74022==    by 0x400F63A: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==74022==    by 0x400F63A: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==74022==    by 0x400F63A: field_ext_base_mat_mult (fields.h:202)
+==74022==    by 0x400F63A: KeyGen (???:61)
+==74022==    by 0x400F9DE: crypto_sign_keypair (keygen.c:158)
+==74022==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==74022== 
+==74022== HEAP SUMMARY:
+==74022==     in use at exit: 113,104 bytes in 4 blocks
+==74022==   total heap usage: 6 allocs, 2 frees, 153,752 bytes allocated
+==74022== 
+==74022== 80 bytes in 1 blocks are still reachable in loss record 1 of 4
+==74022==    at 0x488B3D6: calloc (vg_replace_malloc.c:1616)
+==74022==    by 0x4001309: main (ct_tests/taint_keygen.c:17)
+==74022== 
+==74022== 128 bytes in 1 blocks are still reachable in loss record 2 of 4
+==74022==    at 0x488B3D6: calloc (vg_replace_malloc.c:1616)
+==74022==    by 0x4001325: main (ct_tests/taint_keygen.c:18)
+==74022== 
+==74022== 2,304 bytes in 1 blocks are still reachable in loss record 3 of 4
+==74022==    at 0x48837EF: malloc (vg_replace_malloc.c:447)
+==74022==    by 0x400F178: mqom_malloc (common.h:43)
+==74022==    by 0x400F178: KeyGen (???:29)
+==74022==    by 0x400F9DE: crypto_sign_keypair (keygen.c:158)
+==74022==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==74022== 
+==74022== 110,592 bytes in 1 blocks are still reachable in loss record 4 of 4
+==74022==    at 0x48837EF: malloc (vg_replace_malloc.c:447)
+==74022==    by 0x400F0E7: mqom_malloc (common.h:43)
+==74022==    by 0x400F0E7: KeyGen (???:24)
+==74022==    by 0x400F9DE: crypto_sign_keypair (keygen.c:158)
+==74022==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==74022== 
+==74022== LEAK SUMMARY:
+==74022==    definitely lost: 0 bytes in 0 blocks
+==74022==    indirectly lost: 0 bytes in 0 blocks
+==74022==      possibly lost: 0 bytes in 0 blocks
+==74022==    still reachable: 113,104 bytes in 4 blocks
+==74022==         suppressed: 0 bytes in 0 blocks
+==74022== 
+==74022== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

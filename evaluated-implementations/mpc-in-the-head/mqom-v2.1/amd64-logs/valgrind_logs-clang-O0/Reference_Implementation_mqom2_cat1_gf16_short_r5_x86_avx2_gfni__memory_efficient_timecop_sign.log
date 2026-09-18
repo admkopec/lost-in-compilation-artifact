@@ -1,0 +1,56 @@
+==76175== Memcheck, a memory error detector
+==76175== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==76175== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==76175== Command: ./timecop_sign
+==76175== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==76175== valgrind: Unrecognised instruction at address 0x404216d.
+==76175==    at 0x404216D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==76175==    by 0x4041275: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==76175==    by 0x4040C42: field_base_ext_vect_mult (fields.h:192)
+==76175==    by 0x4040A1E: KeyGen (keygen.c:128)
+==76175==    by 0x4040D8E: crypto_sign_keypair (keygen.c:158)
+==76175==    by 0x400141F: main (ct_tests/taint_sign.c:35)
+==76175== Your program just tried to execute an instruction that Valgrind
+==76175== did not recognise.  There are two possible reasons for this.
+==76175== 1. Your program has a bug and erroneously jumped to a non-code
+==76175==    location.  If you are running Memcheck and you just saw a
+==76175==    warning about a bad jump, it's probably your program's fault.
+==76175== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==76175==    i.e. it's Valgrind's fault.  If you think this is the case or
+==76175==    you are not sure, please let us know and we'll try to fix it.
+==76175== Either way, Valgrind will now raise a SIGILL signal which will
+==76175== probably kill your program.
+==76175== 
+==76175== Process terminating with default action of signal 4 (SIGILL)
+==76175==  Illegal opcode at address 0x404216D
+==76175==    at 0x404216D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==76175==    by 0x4041275: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==76175==    by 0x4040C42: field_base_ext_vect_mult (fields.h:192)
+==76175==    by 0x4040A1E: KeyGen (keygen.c:128)
+==76175==    by 0x4040D8E: crypto_sign_keypair (keygen.c:158)
+==76175==    by 0x400141F: main (ct_tests/taint_sign.c:35)
+==76175== 
+==76175== HEAP SUMMARY:
+==76175==     in use at exit: 2,982 bytes in 2 blocks
+==76175==   total heap usage: 3 allocs, 1 frees, 108,966 bytes allocated
+==76175== 
+==76175== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==76175==    at 0x49AA3D6: calloc (vg_replace_malloc.c:1616)
+==76175==    by 0x40013D2: main (ct_tests/taint_sign.c:30)
+==76175== 
+==76175== 2,949 bytes in 1 blocks are still reachable in loss record 2 of 2
+==76175==    at 0x49AA3D6: calloc (vg_replace_malloc.c:1616)
+==76175==    by 0x40013EB: main (ct_tests/taint_sign.c:31)
+==76175== 
+==76175== LEAK SUMMARY:
+==76175==    definitely lost: 0 bytes in 0 blocks
+==76175==    indirectly lost: 0 bytes in 0 blocks
+==76175==      possibly lost: 0 bytes in 0 blocks
+==76175==    still reachable: 2,982 bytes in 2 blocks
+==76175==         suppressed: 0 bytes in 0 blocks
+==76175== 
+==76175== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

@@ -1,0 +1,56 @@
+==21992== Memcheck, a memory error detector
+==21992== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==21992== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==21992== Command: ./timecop_sign
+==21992== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x3D 0xCF 0xC1 0xC5 0xBD 0xEF 0xC0 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x8 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==21992== valgrind: Unrecognised instruction at address 0x40177a8.
+==21992==    at 0x40177A8: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==21992==    by 0x40177A8: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==21992==    by 0x40177A8: field_base_ext_vect_mult (fields.h:192)
+==21992==    by 0x401759E: KeyGen (keygen.c:128)
+==21992==    by 0x4017B5C: crypto_sign_keypair (keygen.c:158)
+==21992==    by 0x40013C2: main (ct_tests/taint_sign.c:35)
+==21992== Your program just tried to execute an instruction that Valgrind
+==21992== did not recognise.  There are two possible reasons for this.
+==21992== 1. Your program has a bug and erroneously jumped to a non-code
+==21992==    location.  If you are running Memcheck and you just saw a
+==21992==    warning about a bad jump, it's probably your program's fault.
+==21992== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==21992==    i.e. it's Valgrind's fault.  If you think this is the case or
+==21992==    you are not sure, please let us know and we'll try to fix it.
+==21992== Either way, Valgrind will now raise a SIGILL signal which will
+==21992== probably kill your program.
+==21992== 
+==21992== Process terminating with default action of signal 4 (SIGILL)
+==21992==  Illegal opcode at address 0x40177A8
+==21992==    at 0x40177A8: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==21992==    by 0x40177A8: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==21992==    by 0x40177A8: field_base_ext_vect_mult (fields.h:192)
+==21992==    by 0x401759E: KeyGen (keygen.c:128)
+==21992==    by 0x4017B5C: crypto_sign_keypair (keygen.c:158)
+==21992==    by 0x40013C2: main (ct_tests/taint_sign.c:35)
+==21992== 
+==21992== HEAP SUMMARY:
+==21992==     in use at exit: 4,230 bytes in 2 blocks
+==21992==   total heap usage: 3 allocs, 1 frees, 43,654 bytes allocated
+==21992== 
+==21992== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==21992==    at 0x48963D6: calloc (vg_replace_malloc.c:1616)
+==21992==    by 0x400136F: main (ct_tests/taint_sign.c:30)
+==21992== 
+==21992== 4,197 bytes in 1 blocks are still reachable in loss record 2 of 2
+==21992==    at 0x48963D6: calloc (vg_replace_malloc.c:1616)
+==21992==    by 0x4001381: main (ct_tests/taint_sign.c:31)
+==21992== 
+==21992== LEAK SUMMARY:
+==21992==    definitely lost: 0 bytes in 0 blocks
+==21992==    indirectly lost: 0 bytes in 0 blocks
+==21992==      possibly lost: 0 bytes in 0 blocks
+==21992==    still reachable: 4,230 bytes in 2 blocks
+==21992==         suppressed: 0 bytes in 0 blocks
+==21992== 
+==21992== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

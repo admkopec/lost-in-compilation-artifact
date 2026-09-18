@@ -1,0 +1,40 @@
+==47857== Memcheck, a memory error detector
+==47857== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==47857== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==47857== Command: ./build/bin/timecop_keygen_perk-5-short-aes_aes
+==47857== 
+==47857== Conditional jump or move depends on uninitialised value(s)
+==47857==    at 0x4014162: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==47857==    by 0x40142EF: sig_perk_perm_set_random (permutation.c:41)
+==47857==    by 0x4004111: sig_perk_generate_keypair (keygen.c:126)
+==47857==    by 0x400DAA8: crypto_sign_keypair (sign.c:32)
+==47857==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==47857==  Uninitialised value was created by a client request
+==47857==    at 0x4017C56: randombytes (rng.c:186)
+==47857==    by 0x4004065: sig_perk_generate_keypair (keygen.c:114)
+==47857==    by 0x400DAA8: crypto_sign_keypair (sign.c:32)
+==47857==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==47857== 
+==47857== 
+==47857== HEAP SUMMARY:
+==47857==     in use at exit: 0 bytes in 0 blocks
+==47857==   total heap usage: 6,805 allocs, 6,805 frees, 563,334 bytes allocated
+==47857== 
+==47857== All heap blocks were freed -- no leaks are possible
+==47857== 
+==47857== ERROR SUMMARY: 117 errors from 1 contexts (suppressed: 0 from 0)
+==47857== 
+==47857== 117 errors in context 1 of 1:
+==47857== Conditional jump or move depends on uninitialised value(s)
+==47857==    at 0x4014162: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==47857==    by 0x40142EF: sig_perk_perm_set_random (permutation.c:41)
+==47857==    by 0x4004111: sig_perk_generate_keypair (keygen.c:126)
+==47857==    by 0x400DAA8: crypto_sign_keypair (sign.c:32)
+==47857==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==47857==  Uninitialised value was created by a client request
+==47857==    at 0x4017C56: randombytes (rng.c:186)
+==47857==    by 0x4004065: sig_perk_generate_keypair (keygen.c:114)
+==47857==    by 0x400DAA8: crypto_sign_keypair (sign.c:32)
+==47857==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==47857== 
+==47857== ERROR SUMMARY: 117 errors from 1 contexts (suppressed: 0 from 0)

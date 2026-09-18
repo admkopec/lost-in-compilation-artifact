@@ -1,0 +1,74 @@
+==70843== Memcheck, a memory error detector
+==70843== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==70843== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==70843== Command: ./timecop_sign
+==70843== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x84 0x24 0x80 0x0 0x0 0x0
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==70843== valgrind: Unrecognised instruction at address 0x40150fe.
+==70843==    at 0x40150FE: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==70843==    by 0x40150FE: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==70843==    by 0x4014F11: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==70843==    by 0x4014F11: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==70843==    by 0x4014F11: field_ext_base_mat_mult (fields.h:202)
+==70843==    by 0x4014F11: KeyGen (???:61)
+==70843==    by 0x401501C: crypto_sign_keypair (keygen.c:158)
+==70843==    by 0x40013C0: main (ct_tests/taint_sign.c:35)
+==70843== Your program just tried to execute an instruction that Valgrind
+==70843== did not recognise.  There are two possible reasons for this.
+==70843== 1. Your program has a bug and erroneously jumped to a non-code
+==70843==    location.  If you are running Memcheck and you just saw a
+==70843==    warning about a bad jump, it's probably your program's fault.
+==70843== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==70843==    i.e. it's Valgrind's fault.  If you think this is the case or
+==70843==    you are not sure, please let us know and we'll try to fix it.
+==70843== Either way, Valgrind will now raise a SIGILL signal which will
+==70843== probably kill your program.
+==70843== 
+==70843== Process terminating with default action of signal 4 (SIGILL)
+==70843==  Illegal opcode at address 0x40150FE
+==70843==    at 0x40150FE: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==70843==    by 0x40150FE: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==70843==    by 0x4014F11: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==70843==    by 0x4014F11: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==70843==    by 0x4014F11: field_ext_base_mat_mult (fields.h:202)
+==70843==    by 0x4014F11: KeyGen (???:61)
+==70843==    by 0x401501C: crypto_sign_keypair (keygen.c:158)
+==70843==    by 0x40013C0: main (ct_tests/taint_sign.c:35)
+==70843== 
+==70843== HEAP SUMMARY:
+==70843==     in use at exit: 92,926 bytes in 4 blocks
+==70843==   total heap usage: 6 allocs, 2 frees, 147,826 bytes allocated
+==70843== 
+==70843== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==70843==    at 0x48913D6: calloc (vg_replace_malloc.c:1616)
+==70843==    by 0x4001376: main (ct_tests/taint_sign.c:30)
+==70843== 
+==70843== 1,568 bytes in 1 blocks are still reachable in loss record 2 of 4
+==70843==    at 0x48897EF: malloc (vg_replace_malloc.c:447)
+==70843==    by 0x4014BD1: mqom_malloc (common.h:43)
+==70843==    by 0x4014BD1: KeyGen (???:29)
+==70843==    by 0x401501C: crypto_sign_keypair (keygen.c:158)
+==70843==    by 0x40013C0: main (ct_tests/taint_sign.c:35)
+==70843== 
+==70843== 3,517 bytes in 1 blocks are still reachable in loss record 3 of 4
+==70843==    at 0x48913D6: calloc (vg_replace_malloc.c:1616)
+==70843==    by 0x4001388: main (ct_tests/taint_sign.c:31)
+==70843== 
+==70843== 87,808 bytes in 1 blocks are still reachable in loss record 4 of 4
+==70843==    at 0x48897EF: malloc (vg_replace_malloc.c:447)
+==70843==    by 0x4014B03: mqom_malloc (common.h:43)
+==70843==    by 0x4014B03: KeyGen (???:24)
+==70843==    by 0x401501C: crypto_sign_keypair (keygen.c:158)
+==70843==    by 0x40013C0: main (ct_tests/taint_sign.c:35)
+==70843== 
+==70843== LEAK SUMMARY:
+==70843==    definitely lost: 0 bytes in 0 blocks
+==70843==    indirectly lost: 0 bytes in 0 blocks
+==70843==      possibly lost: 0 bytes in 0 blocks
+==70843==    still reachable: 92,926 bytes in 4 blocks
+==70843==         suppressed: 0 bytes in 0 blocks
+==70843== 
+==70843== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

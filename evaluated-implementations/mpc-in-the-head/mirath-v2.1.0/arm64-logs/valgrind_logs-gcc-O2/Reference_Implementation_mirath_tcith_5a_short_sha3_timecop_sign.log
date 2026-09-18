@@ -1,0 +1,65 @@
+==28107== Memcheck, a memory error detector
+==28107== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==28107== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==28107== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/mirath_intel/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/build_valgrind_sha3/timecop_sign_mirath_tcith_5a_short
+==28107== 
+==28107== Use of uninitialised value of size 8
+==28107==    at 0x400535C: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:84)
+==28107==    by 0x400535C: commit_witness_polynomials (mirath_tcith.c:148)
+==28107==    by 0x4007B1F: mirath_sign (mirath_sign.c:57)
+==28107==    by 0x4D22F6CE0F713315: ???
+==28107==  Uninitialised value was created by a client request
+==28107==    at 0x4001790: randombytes (rng.c:191)
+==28107==    by 0x4007AA7: mirath_sign (mirath_sign.c:45)
+==28107==    by 0x4D22F6CE0F713315: ???
+==28107== 
+==28107== Use of uninitialised value of size 8
+==28107==    at 0x40055C4: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:84)
+==28107==    by 0x40055C4: commit_witness_polynomials (mirath_tcith.c:149)
+==28107==    by 0x4007B1F: mirath_sign (mirath_sign.c:57)
+==28107==    by 0x4D22F6CE0F713315: ???
+==28107==  Uninitialised value was created by a client request
+==28107==    at 0x4001790: randombytes (rng.c:191)
+==28107==    by 0x4007AA7: mirath_sign (mirath_sign.c:45)
+==28107==    by 0x4D22F6CE0F713315: ???
+==28107== 
+==28107== 
+==28107== More than 10000000 total errors detected.  I'm not reporting any more.
+==28107== Final error counts will be inaccurate.  Go fix your program!
+==28107== Rerun with --error-limit=no to disable this cutoff.  Note
+==28107== that errors may occur in your program without prior warning from
+==28107== Valgrind, because errors are no longer being displayed.
+==28107== 
+==28107== 
+==28107== HEAP SUMMARY:
+==28107==     in use at exit: 0 bytes in 0 blocks
+==28107==   total heap usage: 6,742 allocs, 6,742 frees, 564,197 bytes allocated
+==28107== 
+==28107== All heap blocks were freed -- no leaks are possible
+==28107== 
+==28107== ERROR SUMMARY: 10000000 errors from 2 contexts (suppressed: 0 from 0)
+==28107== 
+==28107== 4210480 errors in context 1 of 2:
+==28107== Use of uninitialised value of size 8
+==28107==    at 0x40055C4: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:84)
+==28107==    by 0x40055C4: commit_witness_polynomials (mirath_tcith.c:149)
+==28107==    by 0x4007B1F: mirath_sign (mirath_sign.c:57)
+==28107==    by 0x4D22F6CE0F713315: ???
+==28107==  Uninitialised value was created by a client request
+==28107==    at 0x4001790: randombytes (rng.c:191)
+==28107==    by 0x4007AA7: mirath_sign (mirath_sign.c:45)
+==28107==    by 0x4D22F6CE0F713315: ???
+==28107== 
+==28107== 
+==28107== 5789520 errors in context 2 of 2:
+==28107== Use of uninitialised value of size 8
+==28107==    at 0x400535C: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:84)
+==28107==    by 0x400535C: commit_witness_polynomials (mirath_tcith.c:148)
+==28107==    by 0x4007B1F: mirath_sign (mirath_sign.c:57)
+==28107==    by 0x4D22F6CE0F713315: ???
+==28107==  Uninitialised value was created by a client request
+==28107==    at 0x4001790: randombytes (rng.c:191)
+==28107==    by 0x4007AA7: mirath_sign (mirath_sign.c:45)
+==28107==    by 0x4D22F6CE0F713315: ???
+==28107== 
+==28107== ERROR SUMMARY: 10000000 errors from 2 contexts (suppressed: 0 from 0)

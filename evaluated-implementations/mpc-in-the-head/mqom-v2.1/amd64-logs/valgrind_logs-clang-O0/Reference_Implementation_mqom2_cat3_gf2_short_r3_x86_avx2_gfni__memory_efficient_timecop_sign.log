@@ -1,0 +1,62 @@
+==5318== Memcheck, a memory error detector
+==5318== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==5318== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==5318== Command: ./timecop_sign
+==5318== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==5318== valgrind: Unrecognised instruction at address 0x402cc2d.
+==5318==    at 0x402CC2D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==5318==    by 0x402CA0A: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==5318==    by 0x402BF4E: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:784)
+==5318==    by 0x40286C0: field_ext_constant_vect_mult (fields.h:163)
+==5318==    by 0x4027FE2: BLC_Commit_memopt (blc/blc_memopt.c:338)
+==5318==    by 0x4041E24: Sign (sign.c:139)
+==5318==    by 0x404235F: crypto_sign_signature (sign.c:206)
+==5318==    by 0x40423F8: crypto_sign (sign.c:225)
+==5318==    by 0x40014B9: main (ct_tests/taint_sign.c:38)
+==5318== Your program just tried to execute an instruction that Valgrind
+==5318== did not recognise.  There are two possible reasons for this.
+==5318== 1. Your program has a bug and erroneously jumped to a non-code
+==5318==    location.  If you are running Memcheck and you just saw a
+==5318==    warning about a bad jump, it's probably your program's fault.
+==5318== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==5318==    i.e. it's Valgrind's fault.  If you think this is the case or
+==5318==    you are not sure, please let us know and we'll try to fix it.
+==5318== Either way, Valgrind will now raise a SIGILL signal which will
+==5318== probably kill your program.
+==5318== 
+==5318== Process terminating with default action of signal 4 (SIGILL)
+==5318==  Illegal opcode at address 0x402CC2D
+==5318==    at 0x402CC2D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==5318==    by 0x402CA0A: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==5318==    by 0x402BF4E: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:784)
+==5318==    by 0x40286C0: field_ext_constant_vect_mult (fields.h:163)
+==5318==    by 0x4027FE2: BLC_Commit_memopt (blc/blc_memopt.c:338)
+==5318==    by 0x4041E24: Sign (sign.c:139)
+==5318==    by 0x404235F: crypto_sign_signature (sign.c:206)
+==5318==    by 0x40423F8: crypto_sign (sign.c:225)
+==5318==    by 0x40014B9: main (ct_tests/taint_sign.c:38)
+==5318== 
+==5318== HEAP SUMMARY:
+==5318==     in use at exit: 6,454 bytes in 2 blocks
+==5318==   total heap usage: 3,618 allocs, 3,616 frees, 4,497,645,878 bytes allocated
+==5318== 
+==5318== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==5318==    at 0x49A83D6: calloc (vg_replace_malloc.c:1616)
+==5318==    by 0x40013D5: main (ct_tests/taint_sign.c:30)
+==5318== 
+==5318== 6,421 bytes in 1 blocks are still reachable in loss record 2 of 2
+==5318==    at 0x49A83D6: calloc (vg_replace_malloc.c:1616)
+==5318==    by 0x40013EE: main (ct_tests/taint_sign.c:31)
+==5318== 
+==5318== LEAK SUMMARY:
+==5318==    definitely lost: 0 bytes in 0 blocks
+==5318==    indirectly lost: 0 bytes in 0 blocks
+==5318==      possibly lost: 0 bytes in 0 blocks
+==5318==    still reachable: 6,454 bytes in 2 blocks
+==5318==         suppressed: 0 bytes in 0 blocks
+==5318== 
+==5318== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

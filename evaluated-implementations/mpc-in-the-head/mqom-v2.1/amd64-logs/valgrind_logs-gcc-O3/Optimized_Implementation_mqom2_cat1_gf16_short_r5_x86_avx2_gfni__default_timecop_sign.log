@@ -1,0 +1,76 @@
+==81067== Memcheck, a memory error detector
+==81067== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==81067== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==81067== Command: ./timecop_sign
+==81067== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x4D 0xCF 0xF0 0xC5 0xF5 0xEF 0xCE 0x41
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x6 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==81067== valgrind: Unrecognised instruction at address 0x402a689.
+==81067==    at 0x402A689: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==81067==    by 0x402A689: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==81067==    by 0x402A689: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==81067==    by 0x402BFF1: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==81067==    by 0x402BFF1: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==81067==    by 0x402BFF1: field_ext_base_mat_mult (fields.h:202)
+==81067==    by 0x402BFF1: KeyGen (keygen.c:61)
+==81067==    by 0x402C76F: crypto_sign_keypair (keygen.c:158)
+==81067==    by 0x4001207: main (taint_sign.c:35)
+==81067== Your program just tried to execute an instruction that Valgrind
+==81067== did not recognise.  There are two possible reasons for this.
+==81067== 1. Your program has a bug and erroneously jumped to a non-code
+==81067==    location.  If you are running Memcheck and you just saw a
+==81067==    warning about a bad jump, it's probably your program's fault.
+==81067== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==81067==    i.e. it's Valgrind's fault.  If you think this is the case or
+==81067==    you are not sure, please let us know and we'll try to fix it.
+==81067== Either way, Valgrind will now raise a SIGILL signal which will
+==81067== probably kill your program.
+==81067== 
+==81067== Process terminating with default action of signal 4 (SIGILL)
+==81067==  Illegal opcode at address 0x402A689
+==81067==    at 0x402A689: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==81067==    by 0x402A689: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==81067==    by 0x402A689: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==81067==    by 0x402BFF1: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==81067==    by 0x402BFF1: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==81067==    by 0x402BFF1: field_ext_base_mat_mult (fields.h:202)
+==81067==    by 0x402BFF1: KeyGen (keygen.c:61)
+==81067==    by 0x402C76F: crypto_sign_keypair (keygen.c:158)
+==81067==    by 0x4001207: main (taint_sign.c:35)
+==81067== 
+==81067== HEAP SUMMARY:
+==81067==     in use at exit: 92,358 bytes in 4 blocks
+==81067==   total heap usage: 6 allocs, 2 frees, 201,646 bytes allocated
+==81067== 
+==81067== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==81067==    at 0x48AA3D6: calloc (vg_replace_malloc.c:1616)
+==81067==    by 0x40011BC: main (taint_sign.c:30)
+==81067== 
+==81067== 1,568 bytes in 1 blocks are still reachable in loss record 2 of 4
+==81067==    at 0x48A27EF: malloc (vg_replace_malloc.c:447)
+==81067==    by 0x402B399: mqom_malloc (common.h:43)
+==81067==    by 0x402B399: KeyGen (keygen.c:29)
+==81067==    by 0x402C76F: crypto_sign_keypair (keygen.c:158)
+==81067==    by 0x4001207: main (taint_sign.c:35)
+==81067== 
+==81067== 2,949 bytes in 1 blocks are still reachable in loss record 3 of 4
+==81067==    at 0x48AA3D6: calloc (vg_replace_malloc.c:1616)
+==81067==    by 0x40011CE: main (taint_sign.c:31)
+==81067== 
+==81067== 87,808 bytes in 1 blocks are still reachable in loss record 4 of 4
+==81067==    at 0x48A27EF: malloc (vg_replace_malloc.c:447)
+==81067==    by 0x402AE66: mqom_malloc (common.h:43)
+==81067==    by 0x402AE66: KeyGen (keygen.c:24)
+==81067==    by 0x402C76F: crypto_sign_keypair (keygen.c:158)
+==81067==    by 0x4001207: main (taint_sign.c:35)
+==81067== 
+==81067== LEAK SUMMARY:
+==81067==    definitely lost: 0 bytes in 0 blocks
+==81067==    indirectly lost: 0 bytes in 0 blocks
+==81067==      possibly lost: 0 bytes in 0 blocks
+==81067==    still reachable: 92,358 bytes in 4 blocks
+==81067==         suppressed: 0 bytes in 0 blocks
+==81067== 
+==81067== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

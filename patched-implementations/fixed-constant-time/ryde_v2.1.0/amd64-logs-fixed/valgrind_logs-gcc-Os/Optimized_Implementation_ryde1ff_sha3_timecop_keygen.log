@@ -1,0 +1,38 @@
+==36477== Memcheck, a memory error detector
+==36477== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==36477== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==36477== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde1ff/build_valgrind_sha3_gcc-Os/ct_tests/timecop-keygen-ryde-1ff
+==36477== 
+==36477== Conditional jump or move depends on uninitialised value(s)
+==36477==    at 0x40019A9: field_vector_random_full_rank_with_one (field_vector.c:267)
+==36477==    by 0x40019A9: ryde_keygen (keygen.c:63)
+==36477==    by 0x40011AC: crypto_sign_keypair (sign.c:23)
+==36477==    by 0x40011AC: main (taint_crypto_sign_keypair.c:21)
+==36477==  Uninitialised value was created by a client request
+==36477==    at 0x40015B4: randombytes.constprop.0 (rng.c:125)
+==36477==    by 0x40018EB: ryde_keygen (keygen.c:47)
+==36477==    by 0x40011AC: crypto_sign_keypair (sign.c:23)
+==36477==    by 0x40011AC: main (taint_crypto_sign_keypair.c:21)
+==36477== 
+==36477== 
+==36477== HEAP SUMMARY:
+==36477==     in use at exit: 0 bytes in 0 blocks
+==36477==   total heap usage: 6,784 allocs, 6,784 frees, 558,505 bytes allocated
+==36477== 
+==36477== All heap blocks were freed -- no leaks are possible
+==36477== 
+==36477== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==36477== 
+==36477== 1 errors in context 1 of 1:
+==36477== Conditional jump or move depends on uninitialised value(s)
+==36477==    at 0x40019A9: field_vector_random_full_rank_with_one (field_vector.c:267)
+==36477==    by 0x40019A9: ryde_keygen (keygen.c:63)
+==36477==    by 0x40011AC: crypto_sign_keypair (sign.c:23)
+==36477==    by 0x40011AC: main (taint_crypto_sign_keypair.c:21)
+==36477==  Uninitialised value was created by a client request
+==36477==    at 0x40015B4: randombytes.constprop.0 (rng.c:125)
+==36477==    by 0x40018EB: ryde_keygen (keygen.c:47)
+==36477==    by 0x40011AC: crypto_sign_keypair (sign.c:23)
+==36477==    by 0x40011AC: main (taint_crypto_sign_keypair.c:21)
+==36477== 
+==36477== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

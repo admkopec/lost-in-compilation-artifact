@@ -1,0 +1,56 @@
+==32134== Memcheck, a memory error detector
+==32134== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==32134== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==32134== Command: ./timecop_sign
+==32134== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x35 0xCF 0xCA 0xC5 0xB5 0xEF 0xC0 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x9 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==32134== valgrind: Unrecognised instruction at address 0x4011d76.
+==32134==    at 0x4011D76: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==32134==    by 0x4011D76: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==32134==    by 0x4011D76: field_base_ext_vect_mult (fields.h:192)
+==32134==    by 0x4011B39: KeyGen (keygen.c:128)
+==32134==    by 0x4011FC7: crypto_sign_keypair (keygen.c:158)
+==32134==    by 0x4001386: main (ct_tests/taint_sign.c:35)
+==32134== Your program just tried to execute an instruction that Valgrind
+==32134== did not recognise.  There are two possible reasons for this.
+==32134== 1. Your program has a bug and erroneously jumped to a non-code
+==32134==    location.  If you are running Memcheck and you just saw a
+==32134==    warning about a bad jump, it's probably your program's fault.
+==32134== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==32134==    i.e. it's Valgrind's fault.  If you think this is the case or
+==32134==    you are not sure, please let us know and we'll try to fix it.
+==32134== Either way, Valgrind will now raise a SIGILL signal which will
+==32134== probably kill your program.
+==32134== 
+==32134== Process terminating with default action of signal 4 (SIGILL)
+==32134==  Illegal opcode at address 0x4011D76
+==32134==    at 0x4011D76: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==32134==    by 0x4011D76: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==32134==    by 0x4011D76: field_base_ext_vect_mult (fields.h:192)
+==32134==    by 0x4011B39: KeyGen (keygen.c:128)
+==32134==    by 0x4011FC7: crypto_sign_keypair (keygen.c:158)
+==32134==    by 0x4001386: main (ct_tests/taint_sign.c:35)
+==32134== 
+==32134== HEAP SUMMARY:
+==32134==     in use at exit: 3,222 bytes in 2 blocks
+==32134==   total heap usage: 3 allocs, 1 frees, 81,558 bytes allocated
+==32134== 
+==32134== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==32134==    at 0x488D3D6: calloc (vg_replace_malloc.c:1616)
+==32134==    by 0x4001342: main (ct_tests/taint_sign.c:30)
+==32134== 
+==32134== 3,189 bytes in 1 blocks are still reachable in loss record 2 of 2
+==32134==    at 0x488D3D6: calloc (vg_replace_malloc.c:1616)
+==32134==    by 0x4001354: main (ct_tests/taint_sign.c:31)
+==32134== 
+==32134== LEAK SUMMARY:
+==32134==    definitely lost: 0 bytes in 0 blocks
+==32134==    indirectly lost: 0 bytes in 0 blocks
+==32134==      possibly lost: 0 bytes in 0 blocks
+==32134==    still reachable: 3,222 bytes in 2 blocks
+==32134==         suppressed: 0 bytes in 0 blocks
+==32134== 
+==32134== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

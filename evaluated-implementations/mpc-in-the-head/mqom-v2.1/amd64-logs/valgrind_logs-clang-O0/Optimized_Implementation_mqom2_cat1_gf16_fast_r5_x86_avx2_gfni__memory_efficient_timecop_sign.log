@@ -1,0 +1,56 @@
+==18490== Memcheck, a memory error detector
+==18490== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==18490== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==18490== Command: ./timecop_sign
+==18490== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==18490== valgrind: Unrecognised instruction at address 0x403da2d.
+==18490==    at 0x403DA2D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==18490==    by 0x403CB45: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==18490==    by 0x403C8F2: field_base_ext_vect_mult (fields.h:192)
+==18490==    by 0x403C6CE: KeyGen (keygen.c:128)
+==18490==    by 0x403C9AE: crypto_sign_keypair (keygen.c:158)
+==18490==    by 0x400141F: main (ct_tests/taint_sign.c:35)
+==18490== Your program just tried to execute an instruction that Valgrind
+==18490== did not recognise.  There are two possible reasons for this.
+==18490== 1. Your program has a bug and erroneously jumped to a non-code
+==18490==    location.  If you are running Memcheck and you just saw a
+==18490==    warning about a bad jump, it's probably your program's fault.
+==18490== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==18490==    i.e. it's Valgrind's fault.  If you think this is the case or
+==18490==    you are not sure, please let us know and we'll try to fix it.
+==18490== Either way, Valgrind will now raise a SIGILL signal which will
+==18490== probably kill your program.
+==18490== 
+==18490== Process terminating with default action of signal 4 (SIGILL)
+==18490==  Illegal opcode at address 0x403DA2D
+==18490==    at 0x403DA2D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==18490==    by 0x403CB45: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==18490==    by 0x403C8F2: field_base_ext_vect_mult (fields.h:192)
+==18490==    by 0x403C6CE: KeyGen (keygen.c:128)
+==18490==    by 0x403C9AE: crypto_sign_keypair (keygen.c:158)
+==18490==    by 0x400141F: main (ct_tests/taint_sign.c:35)
+==18490== 
+==18490== HEAP SUMMARY:
+==18490==     in use at exit: 3,346 bytes in 2 blocks
+==18490==   total heap usage: 3 allocs, 1 frees, 56,594 bytes allocated
+==18490== 
+==18490== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==18490==    at 0x49A63D6: calloc (vg_replace_malloc.c:1616)
+==18490==    by 0x40013D2: main (ct_tests/taint_sign.c:30)
+==18490== 
+==18490== 3,313 bytes in 1 blocks are still reachable in loss record 2 of 2
+==18490==    at 0x49A63D6: calloc (vg_replace_malloc.c:1616)
+==18490==    by 0x40013EB: main (ct_tests/taint_sign.c:31)
+==18490== 
+==18490== LEAK SUMMARY:
+==18490==    definitely lost: 0 bytes in 0 blocks
+==18490==    indirectly lost: 0 bytes in 0 blocks
+==18490==      possibly lost: 0 bytes in 0 blocks
+==18490==    still reachable: 3,346 bytes in 2 blocks
+==18490==         suppressed: 0 bytes in 0 blocks
+==18490== 
+==18490== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

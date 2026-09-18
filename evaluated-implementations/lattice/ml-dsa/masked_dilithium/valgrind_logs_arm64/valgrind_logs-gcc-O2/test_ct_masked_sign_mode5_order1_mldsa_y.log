@@ -1,0 +1,42 @@
+==73486== Memcheck, a memory error detector
+==73486== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==73486== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==73486== Command: /home/pqdss_ct_tests/masked_dilithium-master/build_ctgrind_arm64/gcc_O2_masked_sign_mode5_order1_mldsa_y/test_ct_masked_sign_mode5_order1_mldsa_y
+==73486== 
+disInstr(arm64): unhandled instruction 0xCE023ABA
+disInstr(arm64): 1100'1110 0000'0010 0011'1010 1011'1010
+==73486== valgrind: Unrecognised instruction at address 0x4006de4.
+==73486==    at 0x4006DE4: KeccakF1600_StatePermute_masked (masked_fips202.c:186)
+==73486==    by 0x4008237: keccak_squeezeblocks_masked (masked_fips202.c:552)
+==73486==    by 0x4008237: shake256_squeezeblocks_masked (masked_fips202.c:625)
+==73486==    by 0x4008237: shake256_masked (masked_fips202.c:689)
+==73486==    by 0x4005117: masked_crypto_sign_signature (masked_sign.c:74)
+==73486==    by 0x4000AEB: main (test_ct_masked_sign.c:44)
+==73486== Your program just tried to execute an instruction that Valgrind
+==73486== did not recognise.  There are two possible reasons for this.
+==73486== 1. Your program has a bug and erroneously jumped to a non-code
+==73486==    location.  If you are running Memcheck and you just saw a
+==73486==    warning about a bad jump, it's probably your program's fault.
+==73486== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==73486==    i.e. it's Valgrind's fault.  If you think this is the case or
+==73486==    you are not sure, please let us know and we'll try to fix it.
+==73486== Either way, Valgrind will now raise a SIGILL signal which will
+==73486== probably kill your program.
+==73486== 
+==73486== Process terminating with default action of signal 4 (SIGILL)
+==73486==  Illegal opcode at address 0x4006DE4
+==73486==    at 0x4006DE4: KeccakF1600_StatePermute_masked (masked_fips202.c:186)
+==73486==    by 0x4008237: keccak_squeezeblocks_masked (masked_fips202.c:552)
+==73486==    by 0x4008237: shake256_squeezeblocks_masked (masked_fips202.c:625)
+==73486==    by 0x4008237: shake256_masked (masked_fips202.c:689)
+==73486==    by 0x4005117: masked_crypto_sign_signature (masked_sign.c:74)
+==73486==    by 0x4000AEB: main (test_ct_masked_sign.c:44)
+==73486== 
+==73486== HEAP SUMMARY:
+==73486==     in use at exit: 0 bytes in 0 blocks
+==73486==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==73486== 
+==73486== For a detailed leak analysis, rerun with: --leak-check=full
+==73486== 
+==73486== For lists of detected and suppressed errors, rerun with: -s
+==73486== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

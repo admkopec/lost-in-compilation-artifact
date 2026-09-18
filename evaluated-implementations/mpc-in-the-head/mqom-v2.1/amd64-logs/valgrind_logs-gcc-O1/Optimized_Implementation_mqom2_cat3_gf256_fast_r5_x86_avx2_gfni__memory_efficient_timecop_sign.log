@@ -1,0 +1,58 @@
+==9474== Memcheck, a memory error detector
+==9474== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==9474== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==9474== Command: ./timecop_sign
+==9474== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC5 0xED 0xEF 0xD0 0x41
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==9474== valgrind: Unrecognised instruction at address 0x401f07a.
+==9474==    at 0x401F07A: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==9474==    by 0x401F07A: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==9474==    by 0x401F07A: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==9474==    by 0x401F2A7: field_base_ext_vect_mult (fields.h:192)
+==9474==    by 0x401F2A7: KeyGen (keygen.c:128)
+==9474==    by 0x401F3E8: crypto_sign_keypair (keygen.c:158)
+==9474==    by 0x4001449: main (taint_sign.c:35)
+==9474== Your program just tried to execute an instruction that Valgrind
+==9474== did not recognise.  There are two possible reasons for this.
+==9474== 1. Your program has a bug and erroneously jumped to a non-code
+==9474==    location.  If you are running Memcheck and you just saw a
+==9474==    warning about a bad jump, it's probably your program's fault.
+==9474== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==9474==    i.e. it's Valgrind's fault.  If you think this is the case or
+==9474==    you are not sure, please let us know and we'll try to fix it.
+==9474== Either way, Valgrind will now raise a SIGILL signal which will
+==9474== probably kill your program.
+==9474== 
+==9474== Process terminating with default action of signal 4 (SIGILL)
+==9474==  Illegal opcode at address 0x401F07A
+==9474==    at 0x401F07A: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==9474==    by 0x401F07A: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==9474==    by 0x401F07A: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==9474==    by 0x401F2A7: field_base_ext_vect_mult (fields.h:192)
+==9474==    by 0x401F2A7: KeyGen (keygen.c:128)
+==9474==    by 0x401F3E8: crypto_sign_keypair (keygen.c:158)
+==9474==    by 0x4001449: main (taint_sign.c:35)
+==9474== 
+==9474== HEAP SUMMARY:
+==9474==     in use at exit: 8,614 bytes in 2 blocks
+==9474==   total heap usage: 3 allocs, 1 frees, 66,470 bytes allocated
+==9474== 
+==9474== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==9474==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==9474==    by 0x40013DB: main (taint_sign.c:30)
+==9474== 
+==9474== 8,581 bytes in 1 blocks are still reachable in loss record 2 of 2
+==9474==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==9474==    by 0x40013ED: main (taint_sign.c:31)
+==9474== 
+==9474== LEAK SUMMARY:
+==9474==    definitely lost: 0 bytes in 0 blocks
+==9474==    indirectly lost: 0 bytes in 0 blocks
+==9474==      possibly lost: 0 bytes in 0 blocks
+==9474==    still reachable: 8,614 bytes in 2 blocks
+==9474==         suppressed: 0 bytes in 0 blocks
+==9474== 
+==9474== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

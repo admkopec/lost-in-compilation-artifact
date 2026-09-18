@@ -1,0 +1,58 @@
+==78021== Memcheck, a memory error detector
+==78021== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==78021== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==78021== Command: ./timecop_sign
+==78021== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x44 0x24 0x20 0xC5 0xFD 0xEF
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==78021== valgrind: Unrecognised instruction at address 0x401e42e.
+==78021==    at 0x401E42E: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==78021==    by 0x401E42E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==78021==    by 0x401E42E: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==78021==    by 0x401E677: field_base_ext_vect_mult (fields.h:192)
+==78021==    by 0x401E677: KeyGen (keygen.c:128)
+==78021==    by 0x401E7B1: crypto_sign_keypair (keygen.c:158)
+==78021==    by 0x4001408: main (taint_sign.c:35)
+==78021== Your program just tried to execute an instruction that Valgrind
+==78021== did not recognise.  There are two possible reasons for this.
+==78021== 1. Your program has a bug and erroneously jumped to a non-code
+==78021==    location.  If you are running Memcheck and you just saw a
+==78021==    warning about a bad jump, it's probably your program's fault.
+==78021== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==78021==    i.e. it's Valgrind's fault.  If you think this is the case or
+==78021==    you are not sure, please let us know and we'll try to fix it.
+==78021== Either way, Valgrind will now raise a SIGILL signal which will
+==78021== probably kill your program.
+==78021== 
+==78021== Process terminating with default action of signal 4 (SIGILL)
+==78021==  Illegal opcode at address 0x401E42E
+==78021==    at 0x401E42E: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==78021==    by 0x401E42E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==78021==    by 0x401E42E: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==78021==    by 0x401E677: field_base_ext_vect_mult (fields.h:192)
+==78021==    by 0x401E677: KeyGen (keygen.c:128)
+==78021==    by 0x401E7B1: crypto_sign_keypair (keygen.c:158)
+==78021==    by 0x4001408: main (taint_sign.c:35)
+==78021== 
+==78021== HEAP SUMMARY:
+==78021==     in use at exit: 3,346 bytes in 2 blocks
+==78021==   total heap usage: 3 allocs, 1 frees, 56,594 bytes allocated
+==78021== 
+==78021== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==78021==    at 0x489C3D6: calloc (vg_replace_malloc.c:1616)
+==78021==    by 0x40013B4: main (taint_sign.c:30)
+==78021== 
+==78021== 3,313 bytes in 1 blocks are still reachable in loss record 2 of 2
+==78021==    at 0x489C3D6: calloc (vg_replace_malloc.c:1616)
+==78021==    by 0x40013C6: main (taint_sign.c:31)
+==78021== 
+==78021== LEAK SUMMARY:
+==78021==    definitely lost: 0 bytes in 0 blocks
+==78021==    indirectly lost: 0 bytes in 0 blocks
+==78021==      possibly lost: 0 bytes in 0 blocks
+==78021==    still reachable: 3,346 bytes in 2 blocks
+==78021==         suppressed: 0 bytes in 0 blocks
+==78021== 
+==78021== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

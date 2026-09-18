@@ -1,0 +1,74 @@
+==54144== Memcheck, a memory error detector
+==54144== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==54144== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==54144== Command: ./timecop_sign
+==54144== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x84 0x24 0x80 0x0 0x0 0x0
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==54144== valgrind: Unrecognised instruction at address 0x40168ee.
+==54144==    at 0x40168EE: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==54144==    by 0x40168EE: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==54144==    by 0x40166E1: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==54144==    by 0x40166E1: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==54144==    by 0x40166E1: field_ext_base_mat_mult (fields.h:202)
+==54144==    by 0x40166E1: KeyGen (???:61)
+==54144==    by 0x401680C: crypto_sign_keypair (keygen.c:158)
+==54144==    by 0x40013ED: main (ct_tests/taint_sign.c:35)
+==54144== Your program just tried to execute an instruction that Valgrind
+==54144== did not recognise.  There are two possible reasons for this.
+==54144== 1. Your program has a bug and erroneously jumped to a non-code
+==54144==    location.  If you are running Memcheck and you just saw a
+==54144==    warning about a bad jump, it's probably your program's fault.
+==54144== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==54144==    i.e. it's Valgrind's fault.  If you think this is the case or
+==54144==    you are not sure, please let us know and we'll try to fix it.
+==54144== Either way, Valgrind will now raise a SIGILL signal which will
+==54144== probably kill your program.
+==54144== 
+==54144== Process terminating with default action of signal 4 (SIGILL)
+==54144==  Illegal opcode at address 0x40168EE
+==54144==    at 0x40168EE: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==54144==    by 0x40168EE: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==54144==    by 0x40166E1: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==54144==    by 0x40166E1: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==54144==    by 0x40166E1: field_ext_base_mat_mult (fields.h:202)
+==54144==    by 0x40166E1: KeyGen (???:61)
+==54144==    by 0x401680C: crypto_sign_keypair (keygen.c:158)
+==54144==    by 0x40013ED: main (ct_tests/taint_sign.c:35)
+==54144== 
+==54144== HEAP SUMMARY:
+==54144==     in use at exit: 801,014 bytes in 4 blocks
+==54144==   total heap usage: 6 allocs, 2 frees, 918,508 bytes allocated
+==54144== 
+==54144== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==54144==    at 0x48933D6: calloc (vg_replace_malloc.c:1616)
+==54144==    by 0x4001391: main (ct_tests/taint_sign.c:30)
+==54144== 
+==54144== 6,728 bytes in 1 blocks are still reachable in loss record 2 of 4
+==54144==    at 0x488B7EF: malloc (vg_replace_malloc.c:447)
+==54144==    by 0x4016391: mqom_malloc (common.h:43)
+==54144==    by 0x4016391: KeyGen (???:29)
+==54144==    by 0x401680C: crypto_sign_keypair (keygen.c:158)
+==54144==    by 0x40013ED: main (ct_tests/taint_sign.c:35)
+==54144== 
+==54144== 13,805 bytes in 1 blocks are still reachable in loss record 3 of 4
+==54144==    at 0x48933D6: calloc (vg_replace_malloc.c:1616)
+==54144==    by 0x40013A3: main (ct_tests/taint_sign.c:31)
+==54144== 
+==54144== 780,448 bytes in 1 blocks are still reachable in loss record 4 of 4
+==54144==    at 0x488B7EF: malloc (vg_replace_malloc.c:447)
+==54144==    by 0x40162C3: mqom_malloc (common.h:43)
+==54144==    by 0x40162C3: KeyGen (???:24)
+==54144==    by 0x401680C: crypto_sign_keypair (keygen.c:158)
+==54144==    by 0x40013ED: main (ct_tests/taint_sign.c:35)
+==54144== 
+==54144== LEAK SUMMARY:
+==54144==    definitely lost: 0 bytes in 0 blocks
+==54144==    indirectly lost: 0 bytes in 0 blocks
+==54144==      possibly lost: 0 bytes in 0 blocks
+==54144==    still reachable: 801,014 bytes in 4 blocks
+==54144==         suppressed: 0 bytes in 0 blocks
+==54144== 
+==54144== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

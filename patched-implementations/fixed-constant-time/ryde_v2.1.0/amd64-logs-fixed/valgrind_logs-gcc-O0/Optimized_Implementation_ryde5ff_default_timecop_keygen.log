@@ -1,0 +1,38 @@
+==91278== Memcheck, a memory error detector
+==91278== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==91278== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==91278== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde5ff/build_valgrind_default_gcc-O0/ct_tests/timecop-keygen-ryde-5ff
+==91278== 
+==91278== Conditional jump or move depends on uninitialised value(s)
+==91278==    at 0x410D10F: field_vector_random_full_rank_with_one (field_vector.c:267)
+==91278==    by 0x4106A57: ryde_keygen (keygen.c:63)
+==91278==    by 0x400163E: crypto_sign_keypair (sign.c:23)
+==91278==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==91278==  Uninitialised value was created by a client request
+==91278==    at 0x410A2F1: randombytes (rng.c:125)
+==91278==    by 0x4106902: ryde_keygen (keygen.c:47)
+==91278==    by 0x400163E: crypto_sign_keypair (sign.c:23)
+==91278==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==91278== 
+==91278== 
+==91278== HEAP SUMMARY:
+==91278==     in use at exit: 0 bytes in 0 blocks
+==91278==   total heap usage: 6,790 allocs, 6,790 frees, 559,888 bytes allocated
+==91278== 
+==91278== All heap blocks were freed -- no leaks are possible
+==91278== 
+==91278== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==91278== 
+==91278== 1 errors in context 1 of 1:
+==91278== Conditional jump or move depends on uninitialised value(s)
+==91278==    at 0x410D10F: field_vector_random_full_rank_with_one (field_vector.c:267)
+==91278==    by 0x4106A57: ryde_keygen (keygen.c:63)
+==91278==    by 0x400163E: crypto_sign_keypair (sign.c:23)
+==91278==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==91278==  Uninitialised value was created by a client request
+==91278==    at 0x410A2F1: randombytes (rng.c:125)
+==91278==    by 0x4106902: ryde_keygen (keygen.c:47)
+==91278==    by 0x400163E: crypto_sign_keypair (sign.c:23)
+==91278==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==91278== 
+==91278== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

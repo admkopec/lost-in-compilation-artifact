@@ -1,0 +1,74 @@
+==79407== Memcheck, a memory error detector
+==79407== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==79407== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==79407== Command: ./timecop_sign
+==79407== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC5 0xED 0xEF 0xD0 0x41
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==79407== valgrind: Unrecognised instruction at address 0x401a57b.
+==79407==    at 0x401A57B: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==79407==    by 0x401A57B: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==79407==    by 0x401A57B: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==79407==    by 0x401A810: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==79407==    by 0x401A810: field_ext_base_mat_mult (fields.h:202)
+==79407==    by 0x401A810: KeyGen (keygen.c:61)
+==79407==    by 0x401AB1C: crypto_sign_keypair (keygen.c:158)
+==79407==    by 0x4001449: main (taint_sign.c:35)
+==79407== Your program just tried to execute an instruction that Valgrind
+==79407== did not recognise.  There are two possible reasons for this.
+==79407== 1. Your program has a bug and erroneously jumped to a non-code
+==79407==    location.  If you are running Memcheck and you just saw a
+==79407==    warning about a bad jump, it's probably your program's fault.
+==79407== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==79407==    i.e. it's Valgrind's fault.  If you think this is the case or
+==79407==    you are not sure, please let us know and we'll try to fix it.
+==79407== Either way, Valgrind will now raise a SIGILL signal which will
+==79407== probably kill your program.
+==79407== 
+==79407== Process terminating with default action of signal 4 (SIGILL)
+==79407==  Illegal opcode at address 0x401A57B
+==79407==    at 0x401A57B: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==79407==    by 0x401A57B: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==79407==    by 0x401A57B: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==79407==    by 0x401A810: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==79407==    by 0x401A810: field_ext_base_mat_mult (fields.h:202)
+==79407==    by 0x401A810: KeyGen (keygen.c:61)
+==79407==    by 0x401AB1C: crypto_sign_keypair (keygen.c:158)
+==79407==    by 0x4001449: main (taint_sign.c:35)
+==79407== 
+==79407== HEAP SUMMARY:
+==79407==     in use at exit: 387,046 bytes in 4 blocks
+==79407==   total heap usage: 6 allocs, 2 frees, 447,602 bytes allocated
+==79407== 
+==79407== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==79407==    at 0x48973D6: calloc (vg_replace_malloc.c:1616)
+==79407==    by 0x40013DB: main (taint_sign.c:30)
+==79407== 
+==79407== 5,184 bytes in 1 blocks are still reachable in loss record 2 of 4
+==79407==    at 0x488F7EF: malloc (vg_replace_malloc.c:447)
+==79407==    by 0x401AA9E: mqom_malloc (common.h:43)
+==79407==    by 0x401AA9E: KeyGen (keygen.c:29)
+==79407==    by 0x401AB1C: crypto_sign_keypair (keygen.c:158)
+==79407==    by 0x4001449: main (taint_sign.c:35)
+==79407== 
+==79407== 8,581 bytes in 1 blocks are still reachable in loss record 3 of 4
+==79407==    at 0x48973D6: calloc (vg_replace_malloc.c:1616)
+==79407==    by 0x40013ED: main (taint_sign.c:31)
+==79407== 
+==79407== 373,248 bytes in 1 blocks are still reachable in loss record 4 of 4
+==79407==    at 0x488F7EF: malloc (vg_replace_malloc.c:447)
+==79407==    by 0x401A659: mqom_malloc (common.h:43)
+==79407==    by 0x401A659: KeyGen (keygen.c:24)
+==79407==    by 0x401AB1C: crypto_sign_keypair (keygen.c:158)
+==79407==    by 0x4001449: main (taint_sign.c:35)
+==79407== 
+==79407== LEAK SUMMARY:
+==79407==    definitely lost: 0 bytes in 0 blocks
+==79407==    indirectly lost: 0 bytes in 0 blocks
+==79407==      possibly lost: 0 bytes in 0 blocks
+==79407==    still reachable: 387,046 bytes in 4 blocks
+==79407==         suppressed: 0 bytes in 0 blocks
+==79407== 
+==79407== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

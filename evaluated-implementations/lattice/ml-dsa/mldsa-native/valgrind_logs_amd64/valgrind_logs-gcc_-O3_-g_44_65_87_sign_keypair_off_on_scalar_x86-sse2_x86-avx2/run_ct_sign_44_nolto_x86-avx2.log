@@ -1,0 +1,67 @@
+make: Entering directory '/home/pqdss_ct_tests/mldsa-native-main'
+  CT_SIGN    ML-DSA-44:   /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_gcc_-O3_-g_nolto_x86-avx2_1_44_65_87_sign_keypair/mldsa44/bin/test_ct_sign44
+valgrind --tool=memcheck --vex-guest-max-insns=55 --track-origins=yes --read-var-info=yes --num-callers=50 --keep-stacktraces=alloc-and-free --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=all --error-exitcode=99 -s --variable-latency-errors=yes --max-stackframe=13743760 --main-stacksize=18388608  /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_gcc_-O3_-g_nolto_x86-avx2_1_44_65_87_sign_keypair/mldsa44/bin/test_ct_sign44
+==31486== Memcheck, a memory error detector
+==31486== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==31486== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==31486== Command: /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_gcc_-O3_-g_nolto_x86-avx2_1_44_65_87_sign_keypair/mldsa44/bin/test_ct_sign44
+==31486== 
+==31486== Conditional jump or move depends on uninitialised value(s)
+==31486==    at 0x4006DDA: mld_make_hint (rounding.h:208)
+==31486==    by 0x4006DDA: PQCP_MLDSA_NATIVE_MLDSA44_pack_sig_h (packing.c:118)
+==31486==    by 0x40021DA: mld_attempt_signature_generation (sign.c:868)
+==31486==    by 0x40021DA: PQCP_MLDSA_NATIVE_MLDSA44_signature_internal (sign.c:1007)
+==31486==    by 0x40025F4: PQCP_MLDSA_NATIVE_MLDSA44_signature (sign.c:1091)
+==31486==    by 0x4001219: main (test_ct_sign.c:37)
+==31486==  Uninitialised value was created by a client request
+==31486==    at 0x40025B9: PQCP_MLDSA_NATIVE_MLDSA44_signature (sign.c:1089)
+==31486==    by 0x4001219: main (test_ct_sign.c:37)
+==31486== 
+==31486== Conditional jump or move depends on uninitialised value(s)
+==31486==    at 0x4006DE2: mld_make_hint (rounding.h:208)
+==31486==    by 0x4006DE2: PQCP_MLDSA_NATIVE_MLDSA44_pack_sig_h (packing.c:118)
+==31486==    by 0x40021DA: mld_attempt_signature_generation (sign.c:868)
+==31486==    by 0x40021DA: PQCP_MLDSA_NATIVE_MLDSA44_signature_internal (sign.c:1007)
+==31486==    by 0x40025F4: PQCP_MLDSA_NATIVE_MLDSA44_signature (sign.c:1091)
+==31486==    by 0x4001219: main (test_ct_sign.c:37)
+==31486==  Uninitialised value was created by a client request
+==31486==    at 0x40025B9: PQCP_MLDSA_NATIVE_MLDSA44_signature (sign.c:1089)
+==31486==    by 0x4001219: main (test_ct_sign.c:37)
+==31486== 
+==31486== 
+==31486== HEAP SUMMARY:
+==31486==     in use at exit: 0 bytes in 0 blocks
+==31486==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==31486== 
+==31486== All heap blocks were freed -- no leaks are possible
+==31486== 
+==31486== ERROR SUMMARY: 1983 errors from 2 contexts (suppressed: 0 from 0)
+==31486== 
+==31486== 959 errors in context 1 of 2:
+==31486== Conditional jump or move depends on uninitialised value(s)
+==31486==    at 0x4006DE2: mld_make_hint (rounding.h:208)
+==31486==    by 0x4006DE2: PQCP_MLDSA_NATIVE_MLDSA44_pack_sig_h (packing.c:118)
+==31486==    by 0x40021DA: mld_attempt_signature_generation (sign.c:868)
+==31486==    by 0x40021DA: PQCP_MLDSA_NATIVE_MLDSA44_signature_internal (sign.c:1007)
+==31486==    by 0x40025F4: PQCP_MLDSA_NATIVE_MLDSA44_signature (sign.c:1091)
+==31486==    by 0x4001219: main (test_ct_sign.c:37)
+==31486==  Uninitialised value was created by a client request
+==31486==    at 0x40025B9: PQCP_MLDSA_NATIVE_MLDSA44_signature (sign.c:1089)
+==31486==    by 0x4001219: main (test_ct_sign.c:37)
+==31486== 
+==31486== 
+==31486== 1024 errors in context 2 of 2:
+==31486== Conditional jump or move depends on uninitialised value(s)
+==31486==    at 0x4006DDA: mld_make_hint (rounding.h:208)
+==31486==    by 0x4006DDA: PQCP_MLDSA_NATIVE_MLDSA44_pack_sig_h (packing.c:118)
+==31486==    by 0x40021DA: mld_attempt_signature_generation (sign.c:868)
+==31486==    by 0x40021DA: PQCP_MLDSA_NATIVE_MLDSA44_signature_internal (sign.c:1007)
+==31486==    by 0x40025F4: PQCP_MLDSA_NATIVE_MLDSA44_signature (sign.c:1091)
+==31486==    by 0x4001219: main (test_ct_sign.c:37)
+==31486==  Uninitialised value was created by a client request
+==31486==    at 0x40025B9: PQCP_MLDSA_NATIVE_MLDSA44_signature (sign.c:1089)
+==31486==    by 0x4001219: main (test_ct_sign.c:37)
+==31486== 
+==31486== ERROR SUMMARY: 1983 errors from 2 contexts (suppressed: 0 from 0)
+make: *** [Makefile:113: run_ct_sign_44] Error 99
+make: Leaving directory '/home/pqdss_ct_tests/mldsa-native-main'

@@ -1,0 +1,56 @@
+==92872== Memcheck, a memory error detector
+==92872== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==92872== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==92872== Command: ./timecop_keygen
+==92872== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==92872== valgrind: Unrecognised instruction at address 0x404375d.
+==92872==    at 0x404375D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==92872==    by 0x4042865: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==92872==    by 0x4042232: field_base_ext_vect_mult (fields.h:192)
+==92872==    by 0x4042044: KeyGen (keygen.c:128)
+==92872==    by 0x404237E: crypto_sign_keypair (keygen.c:158)
+==92872==    by 0x4001411: main (ct_tests/taint_keygen.c:22)
+==92872== Your program just tried to execute an instruction that Valgrind
+==92872== did not recognise.  There are two possible reasons for this.
+==92872== 1. Your program has a bug and erroneously jumped to a non-code
+==92872==    location.  If you are running Memcheck and you just saw a
+==92872==    warning about a bad jump, it's probably your program's fault.
+==92872== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==92872==    i.e. it's Valgrind's fault.  If you think this is the case or
+==92872==    you are not sure, please let us know and we'll try to fix it.
+==92872== Either way, Valgrind will now raise a SIGILL signal which will
+==92872== probably kill your program.
+==92872== 
+==92872== Process terminating with default action of signal 4 (SIGILL)
+==92872==  Illegal opcode at address 0x404375D
+==92872==    at 0x404375D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==92872==    by 0x4042865: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==92872==    by 0x4042232: field_base_ext_vect_mult (fields.h:192)
+==92872==    by 0x4042044: KeyGen (keygen.c:128)
+==92872==    by 0x404237E: crypto_sign_keypair (keygen.c:158)
+==92872==    by 0x4001411: main (ct_tests/taint_keygen.c:22)
+==92872== 
+==92872== HEAP SUMMARY:
+==92872==     in use at exit: 222 bytes in 2 blocks
+==92872==   total heap usage: 3 allocs, 1 frees, 156,382 bytes allocated
+==92872== 
+==92872== 90 bytes in 1 blocks are still reachable in loss record 1 of 2
+==92872==    at 0x49AD3D6: calloc (vg_replace_malloc.c:1616)
+==92872==    by 0x4001380: main (ct_tests/taint_keygen.c:17)
+==92872== 
+==92872== 132 bytes in 1 blocks are still reachable in loss record 2 of 2
+==92872==    at 0x49AD3D6: calloc (vg_replace_malloc.c:1616)
+==92872==    by 0x4001396: main (ct_tests/taint_keygen.c:18)
+==92872== 
+==92872== LEAK SUMMARY:
+==92872==    definitely lost: 0 bytes in 0 blocks
+==92872==    indirectly lost: 0 bytes in 0 blocks
+==92872==      possibly lost: 0 bytes in 0 blocks
+==92872==    still reachable: 222 bytes in 2 blocks
+==92872==         suppressed: 0 bytes in 0 blocks
+==92872== 
+==92872== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

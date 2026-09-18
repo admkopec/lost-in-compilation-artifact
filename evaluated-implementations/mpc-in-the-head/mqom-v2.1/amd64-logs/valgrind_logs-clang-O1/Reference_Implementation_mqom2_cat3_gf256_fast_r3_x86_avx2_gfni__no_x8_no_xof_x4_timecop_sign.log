@@ -1,0 +1,72 @@
+==95257== Memcheck, a memory error detector
+==95257== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==95257== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==95257== Command: ./timecop_sign
+==95257== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x35 0xCF 0xCA 0xC4 0x41 0x3D 0xEF 0xC1
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x9 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==95257== valgrind: Unrecognised instruction at address 0x4014eab.
+==95257==    at 0x4014EAB: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==95257==    by 0x4014EAB: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==95257==    by 0x4014EAB: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==95257==    by 0x4014EAB: field_ext_base_mat_mult (fields.h:202)
+==95257==    by 0x4014EAB: KeyGen (???:61)
+==95257==    by 0x401541C: crypto_sign_keypair (keygen.c:158)
+==95257==    by 0x40013ED: main (ct_tests/taint_sign.c:35)
+==95257== Your program just tried to execute an instruction that Valgrind
+==95257== did not recognise.  There are two possible reasons for this.
+==95257== 1. Your program has a bug and erroneously jumped to a non-code
+==95257==    location.  If you are running Memcheck and you just saw a
+==95257==    warning about a bad jump, it's probably your program's fault.
+==95257== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==95257==    i.e. it's Valgrind's fault.  If you think this is the case or
+==95257==    you are not sure, please let us know and we'll try to fix it.
+==95257== Either way, Valgrind will now raise a SIGILL signal which will
+==95257== probably kill your program.
+==95257== 
+==95257== Process terminating with default action of signal 4 (SIGILL)
+==95257==  Illegal opcode at address 0x4014EAB
+==95257==    at 0x4014EAB: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==95257==    by 0x4014EAB: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==95257==    by 0x4014EAB: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==95257==    by 0x4014EAB: field_ext_base_mat_mult (fields.h:202)
+==95257==    by 0x4014EAB: KeyGen (???:61)
+==95257==    by 0x401541C: crypto_sign_keypair (keygen.c:158)
+==95257==    by 0x40013ED: main (ct_tests/taint_sign.c:35)
+==95257== 
+==95257== HEAP SUMMARY:
+==95257==     in use at exit: 388,342 bytes in 4 blocks
+==95257==   total heap usage: 6 allocs, 2 frees, 448,898 bytes allocated
+==95257== 
+==95257== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==95257==    at 0x48913D6: calloc (vg_replace_malloc.c:1616)
+==95257==    by 0x4001391: main (ct_tests/taint_sign.c:30)
+==95257== 
+==95257== 5,184 bytes in 1 blocks are still reachable in loss record 2 of 4
+==95257==    at 0x48897EF: malloc (vg_replace_malloc.c:447)
+==95257==    by 0x4014AC6: mqom_malloc (common.h:43)
+==95257==    by 0x4014AC6: KeyGen (???:29)
+==95257==    by 0x401541C: crypto_sign_keypair (keygen.c:158)
+==95257==    by 0x40013ED: main (ct_tests/taint_sign.c:35)
+==95257== 
+==95257== 9,877 bytes in 1 blocks are still reachable in loss record 3 of 4
+==95257==    at 0x48913D6: calloc (vg_replace_malloc.c:1616)
+==95257==    by 0x40013A3: main (ct_tests/taint_sign.c:31)
+==95257== 
+==95257== 373,248 bytes in 1 blocks are still reachable in loss record 4 of 4
+==95257==    at 0x48897EF: malloc (vg_replace_malloc.c:447)
+==95257==    by 0x40149F5: mqom_malloc (common.h:43)
+==95257==    by 0x40149F5: KeyGen (???:24)
+==95257==    by 0x401541C: crypto_sign_keypair (keygen.c:158)
+==95257==    by 0x40013ED: main (ct_tests/taint_sign.c:35)
+==95257== 
+==95257== LEAK SUMMARY:
+==95257==    definitely lost: 0 bytes in 0 blocks
+==95257==    indirectly lost: 0 bytes in 0 blocks
+==95257==      possibly lost: 0 bytes in 0 blocks
+==95257==    still reachable: 388,342 bytes in 4 blocks
+==95257==         suppressed: 0 bytes in 0 blocks
+==95257== 
+==95257== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

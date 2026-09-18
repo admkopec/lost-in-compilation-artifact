@@ -1,0 +1,56 @@
+==61985== Memcheck, a memory error detector
+==61985== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==61985== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==61985== Command: ./timecop_keygen
+==61985== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x3D 0xCF 0xC1 0xC5 0xBD 0xEF 0xC0 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x8 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==61985== valgrind: Unrecognised instruction at address 0x4015877.
+==61985==    at 0x4015877: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==61985==    by 0x4015877: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==61985==    by 0x4015877: field_base_ext_vect_mult (fields.h:192)
+==61985==    by 0x40155F5: KeyGen (keygen.c:128)
+==61985==    by 0x4015B5C: crypto_sign_keypair (keygen.c:158)
+==61985==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==61985== Your program just tried to execute an instruction that Valgrind
+==61985== did not recognise.  There are two possible reasons for this.
+==61985== 1. Your program has a bug and erroneously jumped to a non-code
+==61985==    location.  If you are running Memcheck and you just saw a
+==61985==    warning about a bad jump, it's probably your program's fault.
+==61985== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==61985==    i.e. it's Valgrind's fault.  If you think this is the case or
+==61985==    you are not sure, please let us know and we'll try to fix it.
+==61985== Either way, Valgrind will now raise a SIGILL signal which will
+==61985== probably kill your program.
+==61985== 
+==61985== Process terminating with default action of signal 4 (SIGILL)
+==61985==  Illegal opcode at address 0x4015877
+==61985==    at 0x4015877: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==61985==    by 0x4015877: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==61985==    by 0x4015877: field_base_ext_vect_mult (fields.h:192)
+==61985==    by 0x40155F5: KeyGen (keygen.c:128)
+==61985==    by 0x4015B5C: crypto_sign_keypair (keygen.c:158)
+==61985==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==61985== 
+==61985== HEAP SUMMARY:
+==61985==     in use at exit: 416 bytes in 2 blocks
+==61985==   total heap usage: 3 allocs, 1 frees, 152,480 bytes allocated
+==61985== 
+==61985== 160 bytes in 1 blocks are still reachable in loss record 1 of 2
+==61985==    at 0x48913D6: calloc (vg_replace_malloc.c:1616)
+==61985==    by 0x4001343: main (ct_tests/taint_keygen.c:17)
+==61985== 
+==61985== 256 bytes in 1 blocks are still reachable in loss record 2 of 2
+==61985==    at 0x48913D6: calloc (vg_replace_malloc.c:1616)
+==61985==    by 0x4001359: main (ct_tests/taint_keygen.c:18)
+==61985== 
+==61985== LEAK SUMMARY:
+==61985==    definitely lost: 0 bytes in 0 blocks
+==61985==    indirectly lost: 0 bytes in 0 blocks
+==61985==      possibly lost: 0 bytes in 0 blocks
+==61985==    still reachable: 416 bytes in 2 blocks
+==61985==         suppressed: 0 bytes in 0 blocks
+==61985== 
+==61985== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

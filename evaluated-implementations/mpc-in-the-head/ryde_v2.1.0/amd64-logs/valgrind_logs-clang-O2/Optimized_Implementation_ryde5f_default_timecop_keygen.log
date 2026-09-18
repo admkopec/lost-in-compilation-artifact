@@ -1,0 +1,102 @@
+==62453== Memcheck, a memory error detector
+==62453== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==62453== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==62453== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde5f/build_valgrind_default_clang-O2/ct_tests/timecop-keygen-ryde-5f
+==62453== 
+==62453== Conditional jump or move depends on uninitialised value(s)
+==62453==    at 0x400174A: cmove_u64 (src/field/field_61.h:48)
+==62453==    by 0x400174A: field_cmov (src/field/field_61.c:123)
+==62453==    by 0x400174A: field_vector_gauss (src/field_vector.c:196)
+==62453==    by 0x400174A: field_vector_get_rank (src/field_vector.c:249)
+==62453==    by 0x400174A: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==62453==    by 0x400174A: ryde_keygen (src/keygen.c:63)
+==62453==    by 0x400174A: crypto_sign_keypair (nist/sign.c:23)
+==62453==    by 0x400174A: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==62453==  Uninitialised value was created by a client request
+==62453==    at 0x4002788: randombytes (src/library/rng/rng.c:125)
+==62453==    by 0x4001493: ryde_keygen (src/keygen.c:47)
+==62453==    by 0x4001493: crypto_sign_keypair (nist/sign.c:23)
+==62453==    by 0x4001493: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==62453== 
+==62453== Conditional jump or move depends on uninitialised value(s)
+==62453==    at 0x40017AB: cmove_u64 (src/field/field_61.h:48)
+==62453==    by 0x40017AB: field_cmov (src/field/field_61.c:123)
+==62453==    by 0x40017AB: field_vector_gauss (src/field_vector.c:221)
+==62453==    by 0x40017AB: field_vector_get_rank (src/field_vector.c:249)
+==62453==    by 0x40017AB: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==62453==    by 0x40017AB: ryde_keygen (src/keygen.c:63)
+==62453==    by 0x40017AB: crypto_sign_keypair (nist/sign.c:23)
+==62453==    by 0x40017AB: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==62453==  Uninitialised value was created by a client request
+==62453==    at 0x4002788: randombytes (src/library/rng/rng.c:125)
+==62453==    by 0x4001493: ryde_keygen (src/keygen.c:47)
+==62453==    by 0x4001493: crypto_sign_keypair (nist/sign.c:23)
+==62453==    by 0x4001493: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==62453== 
+==62453== Conditional jump or move depends on uninitialised value(s)
+==62453==    at 0x400155C: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==62453==    by 0x400155C: ryde_keygen (src/keygen.c:63)
+==62453==    by 0x400155C: crypto_sign_keypair (nist/sign.c:23)
+==62453==    by 0x400155C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==62453==  Uninitialised value was created by a client request
+==62453==    at 0x4002788: randombytes (src/library/rng/rng.c:125)
+==62453==    by 0x4001493: ryde_keygen (src/keygen.c:47)
+==62453==    by 0x4001493: crypto_sign_keypair (nist/sign.c:23)
+==62453==    by 0x4001493: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==62453== 
+==62453== 
+==62453== HEAP SUMMARY:
+==62453==     in use at exit: 0 bytes in 0 blocks
+==62453==   total heap usage: 6,790 allocs, 6,790 frees, 559,888 bytes allocated
+==62453== 
+==62453== All heap blocks were freed -- no leaks are possible
+==62453== 
+==62453== ERROR SUMMARY: 37 errors from 3 contexts (suppressed: 0 from 0)
+==62453== 
+==62453== 1 errors in context 1 of 3:
+==62453== Conditional jump or move depends on uninitialised value(s)
+==62453==    at 0x400155C: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==62453==    by 0x400155C: ryde_keygen (src/keygen.c:63)
+==62453==    by 0x400155C: crypto_sign_keypair (nist/sign.c:23)
+==62453==    by 0x400155C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==62453==  Uninitialised value was created by a client request
+==62453==    at 0x4002788: randombytes (src/library/rng/rng.c:125)
+==62453==    by 0x4001493: ryde_keygen (src/keygen.c:47)
+==62453==    by 0x4001493: crypto_sign_keypair (nist/sign.c:23)
+==62453==    by 0x4001493: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==62453== 
+==62453== 
+==62453== 15 errors in context 2 of 3:
+==62453== Conditional jump or move depends on uninitialised value(s)
+==62453==    at 0x40017AB: cmove_u64 (src/field/field_61.h:48)
+==62453==    by 0x40017AB: field_cmov (src/field/field_61.c:123)
+==62453==    by 0x40017AB: field_vector_gauss (src/field_vector.c:221)
+==62453==    by 0x40017AB: field_vector_get_rank (src/field_vector.c:249)
+==62453==    by 0x40017AB: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==62453==    by 0x40017AB: ryde_keygen (src/keygen.c:63)
+==62453==    by 0x40017AB: crypto_sign_keypair (nist/sign.c:23)
+==62453==    by 0x40017AB: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==62453==  Uninitialised value was created by a client request
+==62453==    at 0x4002788: randombytes (src/library/rng/rng.c:125)
+==62453==    by 0x4001493: ryde_keygen (src/keygen.c:47)
+==62453==    by 0x4001493: crypto_sign_keypair (nist/sign.c:23)
+==62453==    by 0x4001493: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==62453== 
+==62453== 
+==62453== 21 errors in context 3 of 3:
+==62453== Conditional jump or move depends on uninitialised value(s)
+==62453==    at 0x400174A: cmove_u64 (src/field/field_61.h:48)
+==62453==    by 0x400174A: field_cmov (src/field/field_61.c:123)
+==62453==    by 0x400174A: field_vector_gauss (src/field_vector.c:196)
+==62453==    by 0x400174A: field_vector_get_rank (src/field_vector.c:249)
+==62453==    by 0x400174A: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==62453==    by 0x400174A: ryde_keygen (src/keygen.c:63)
+==62453==    by 0x400174A: crypto_sign_keypair (nist/sign.c:23)
+==62453==    by 0x400174A: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==62453==  Uninitialised value was created by a client request
+==62453==    at 0x4002788: randombytes (src/library/rng/rng.c:125)
+==62453==    by 0x4001493: ryde_keygen (src/keygen.c:47)
+==62453==    by 0x4001493: crypto_sign_keypair (nist/sign.c:23)
+==62453==    by 0x4001493: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==62453== 
+==62453== ERROR SUMMARY: 37 errors from 3 contexts (suppressed: 0 from 0)

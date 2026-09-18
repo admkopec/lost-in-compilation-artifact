@@ -1,0 +1,92 @@
+==95585== Memcheck, a memory error detector
+==95585== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==95585== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==95585== Command: ./build/bin/timecop_keygen_perk-5-fast-aes_aes
+==95585== 
+==95585== Use of uninitialised value of size 8
+==95585==    at 0x4014ACC: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==95585==    by 0x4003497: sig_perk_sample_kernel_element (keygen.c:101)
+==95585==    by 0x4003637: sig_perk_generate_keypair (keygen.c:122)
+==95585==    by 0x400CB77: crypto_sign_keypair (sign.c:32)
+==95585==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==95585==  Uninitialised value was created by a client request
+==95585==    at 0x40163A8: randombytes (rng.c:187)
+==95585==    by 0x40035EB: sig_perk_generate_keypair (keygen.c:115)
+==95585==    by 0x400CB77: crypto_sign_keypair (sign.c:32)
+==95585==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==95585== 
+==95585== Use of uninitialised value of size 8
+==95585==    at 0x4014B10: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==95585==    by 0x4003497: sig_perk_sample_kernel_element (keygen.c:101)
+==95585==    by 0x4003637: sig_perk_generate_keypair (keygen.c:122)
+==95585==    by 0x400CB77: crypto_sign_keypair (sign.c:32)
+==95585==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==95585==  Uninitialised value was created by a client request
+==95585==    at 0x40163A8: randombytes (rng.c:187)
+==95585==    by 0x40035EB: sig_perk_generate_keypair (keygen.c:115)
+==95585==    by 0x400CB77: crypto_sign_keypair (sign.c:32)
+==95585==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==95585== 
+==95585== Conditional jump or move depends on uninitialised value(s)
+==95585==    at 0x4011AF8: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==95585==    by 0x4011C5B: sig_perk_perm_set_random (permutation.c:41)
+==95585==    by 0x4003647: sig_perk_generate_keypair (keygen.c:126)
+==95585==    by 0x400CB77: crypto_sign_keypair (sign.c:32)
+==95585==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==95585==  Uninitialised value was created by a client request
+==95585==    at 0x40163A8: randombytes (rng.c:187)
+==95585==    by 0x40035DF: sig_perk_generate_keypair (keygen.c:114)
+==95585==    by 0x400CB77: crypto_sign_keypair (sign.c:32)
+==95585==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==95585== 
+==95585== 
+==95585== HEAP SUMMARY:
+==95585==     in use at exit: 0 bytes in 0 blocks
+==95585==   total heap usage: 6,721 allocs, 6,721 frees, 546,954 bytes allocated
+==95585== 
+==95585== All heap blocks were freed -- no leaks are possible
+==95585== 
+==95585== ERROR SUMMARY: 14041 errors from 3 contexts (suppressed: 0 from 0)
+==95585== 
+==95585== 117 errors in context 1 of 3:
+==95585== Conditional jump or move depends on uninitialised value(s)
+==95585==    at 0x4011AF8: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==95585==    by 0x4011C5B: sig_perk_perm_set_random (permutation.c:41)
+==95585==    by 0x4003647: sig_perk_generate_keypair (keygen.c:126)
+==95585==    by 0x400CB77: crypto_sign_keypair (sign.c:32)
+==95585==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==95585==  Uninitialised value was created by a client request
+==95585==    at 0x40163A8: randombytes (rng.c:187)
+==95585==    by 0x40035DF: sig_perk_generate_keypair (keygen.c:114)
+==95585==    by 0x400CB77: crypto_sign_keypair (sign.c:32)
+==95585==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==95585== 
+==95585== 
+==95585== 6962 errors in context 2 of 3:
+==95585== Use of uninitialised value of size 8
+==95585==    at 0x4014B10: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==95585==    by 0x4003497: sig_perk_sample_kernel_element (keygen.c:101)
+==95585==    by 0x4003637: sig_perk_generate_keypair (keygen.c:122)
+==95585==    by 0x400CB77: crypto_sign_keypair (sign.c:32)
+==95585==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==95585==  Uninitialised value was created by a client request
+==95585==    at 0x40163A8: randombytes (rng.c:187)
+==95585==    by 0x40035EB: sig_perk_generate_keypair (keygen.c:115)
+==95585==    by 0x400CB77: crypto_sign_keypair (sign.c:32)
+==95585==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==95585== 
+==95585== 
+==95585== 6962 errors in context 3 of 3:
+==95585== Use of uninitialised value of size 8
+==95585==    at 0x4014ACC: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==95585==    by 0x4003497: sig_perk_sample_kernel_element (keygen.c:101)
+==95585==    by 0x4003637: sig_perk_generate_keypair (keygen.c:122)
+==95585==    by 0x400CB77: crypto_sign_keypair (sign.c:32)
+==95585==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==95585==  Uninitialised value was created by a client request
+==95585==    at 0x40163A8: randombytes (rng.c:187)
+==95585==    by 0x40035EB: sig_perk_generate_keypair (keygen.c:115)
+==95585==    by 0x400CB77: crypto_sign_keypair (sign.c:32)
+==95585==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==95585== 
+==95585== ERROR SUMMARY: 14041 errors from 3 contexts (suppressed: 0 from 0)

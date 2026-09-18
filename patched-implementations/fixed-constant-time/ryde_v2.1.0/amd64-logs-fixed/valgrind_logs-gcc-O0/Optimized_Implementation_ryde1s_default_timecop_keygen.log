@@ -1,0 +1,38 @@
+==85983== Memcheck, a memory error detector
+==85983== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==85983== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==85983== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde1s/build_valgrind_default_gcc-O0/ct_tests/timecop-keygen-ryde-1s
+==85983== 
+==85983== Conditional jump or move depends on uninitialised value(s)
+==85983==    at 0x410BF4A: field_vector_random_full_rank_with_one (field_vector.c:267)
+==85983==    by 0x4106A30: ryde_keygen (keygen.c:63)
+==85983==    by 0x400163E: crypto_sign_keypair (sign.c:23)
+==85983==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==85983==  Uninitialised value was created by a client request
+==85983==    at 0x410A085: randombytes (rng.c:125)
+==85983==    by 0x41068C6: ryde_keygen (keygen.c:47)
+==85983==    by 0x400163E: crypto_sign_keypair (sign.c:23)
+==85983==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==85983== 
+==85983== 
+==85983== HEAP SUMMARY:
+==85983==     in use at exit: 0 bytes in 0 blocks
+==85983==   total heap usage: 6,784 allocs, 6,784 frees, 558,505 bytes allocated
+==85983== 
+==85983== All heap blocks were freed -- no leaks are possible
+==85983== 
+==85983== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==85983== 
+==85983== 1 errors in context 1 of 1:
+==85983== Conditional jump or move depends on uninitialised value(s)
+==85983==    at 0x410BF4A: field_vector_random_full_rank_with_one (field_vector.c:267)
+==85983==    by 0x4106A30: ryde_keygen (keygen.c:63)
+==85983==    by 0x400163E: crypto_sign_keypair (sign.c:23)
+==85983==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==85983==  Uninitialised value was created by a client request
+==85983==    at 0x410A085: randombytes (rng.c:125)
+==85983==    by 0x41068C6: ryde_keygen (keygen.c:47)
+==85983==    by 0x400163E: crypto_sign_keypair (sign.c:23)
+==85983==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==85983== 
+==85983== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

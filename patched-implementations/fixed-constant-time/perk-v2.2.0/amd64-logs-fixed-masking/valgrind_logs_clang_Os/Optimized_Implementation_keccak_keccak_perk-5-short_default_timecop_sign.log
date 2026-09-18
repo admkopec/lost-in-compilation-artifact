@@ -1,0 +1,70 @@
+==6282== Memcheck, a memory error detector
+==6282== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==6282== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==6282== Command: ./build/bin/timecop_sign_perk-5-short-keccak_keccak
+==6282== 
+==6282== Conditional jump or move depends on uninitialised value(s)
+==6282==    at 0x400A58D: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==6282==    by 0x400A847: sig_perk_perm_set_random (src/permutation.c:41)
+==6282==    by 0x4002CB8: sig_perk_generate_keypair (src/keygen.c:126)
+==6282==    by 0x4007A7F: crypto_sign_keypair (src/sign.c:32)
+==6282==    by 0x400140F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==6282==  Uninitialised value was created by a client request
+==6282==    at 0x400D23E: randombytes (lib/randombytes/rng.c:187)
+==6282==    by 0x4002C34: sig_perk_generate_keypair (src/keygen.c:114)
+==6282==    by 0x4007A7F: crypto_sign_keypair (src/sign.c:32)
+==6282==    by 0x400140F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==6282== 
+==6282== Conditional jump or move depends on uninitialised value(s)
+==6282==    at 0x400A58D: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==6282==    by 0x400A847: sig_perk_perm_set_random (src/permutation.c:41)
+==6282==    by 0x4007B71: crypto_sign (src/sign.c:57)
+==6282==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==6282==  Uninitialised value was created by a client request
+==6282==    at 0x400144E: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==6282== 
+==6282== Conditional jump or move depends on uninitialised value(s)
+==6282==    at 0x40015A6: sig_perk_public_key_from_bytes (src/parsing.c:105)
+==6282==    by 0x4007B80: crypto_sign (src/sign.c:58)
+==6282==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==6282== 
+==6282== 
+==6282== HEAP SUMMARY:
+==6282==     in use at exit: 0 bytes in 0 blocks
+==6282==   total heap usage: 6,826 allocs, 6,826 frees, 582,316 bytes allocated
+==6282== 
+==6282== All heap blocks were freed -- no leaks are possible
+==6282== 
+==6282== ERROR SUMMARY: 235 errors from 3 contexts (suppressed: 0 from 0)
+==6282== 
+==6282== 1 errors in context 1 of 3:
+==6282== Conditional jump or move depends on uninitialised value(s)
+==6282==    at 0x40015A6: sig_perk_public_key_from_bytes (src/parsing.c:105)
+==6282==    by 0x4007B80: crypto_sign (src/sign.c:58)
+==6282==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==6282== 
+==6282== 
+==6282== 117 errors in context 2 of 3:
+==6282== Conditional jump or move depends on uninitialised value(s)
+==6282==    at 0x400A58D: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==6282==    by 0x400A847: sig_perk_perm_set_random (src/permutation.c:41)
+==6282==    by 0x4007B71: crypto_sign (src/sign.c:57)
+==6282==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==6282==  Uninitialised value was created by a client request
+==6282==    at 0x400144E: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==6282== 
+==6282== 
+==6282== 117 errors in context 3 of 3:
+==6282== Conditional jump or move depends on uninitialised value(s)
+==6282==    at 0x400A58D: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==6282==    by 0x400A847: sig_perk_perm_set_random (src/permutation.c:41)
+==6282==    by 0x4002CB8: sig_perk_generate_keypair (src/keygen.c:126)
+==6282==    by 0x4007A7F: crypto_sign_keypair (src/sign.c:32)
+==6282==    by 0x400140F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==6282==  Uninitialised value was created by a client request
+==6282==    at 0x400D23E: randombytes (lib/randombytes/rng.c:187)
+==6282==    by 0x4002C34: sig_perk_generate_keypair (src/keygen.c:114)
+==6282==    by 0x4007A7F: crypto_sign_keypair (src/sign.c:32)
+==6282==    by 0x400140F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==6282== 
+==6282== ERROR SUMMARY: 235 errors from 3 contexts (suppressed: 0 from 0)

@@ -1,0 +1,74 @@
+==53407== Memcheck, a memory error detector
+==53407== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==53407== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==53407== Command: ./timecop_sign
+==53407== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x1D 0xCF 0xC0 0x83 0xE8 0x20 0x48 0x83
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0xC ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==53407== valgrind: Unrecognised instruction at address 0x4027690.
+==53407==    at 0x4027690: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==53407==    by 0x4027690: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==53407==    by 0x4027690: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==53407==    by 0x4027690: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==53407==    by 0x4027690: field_ext_base_mat_mult (fields.h:202)
+==53407==    by 0x4027690: KeyGen (keygen.c:61)
+==53407==    by 0x4027D1F: crypto_sign_keypair (keygen.c:158)
+==53407==    by 0x400121D: main (taint_sign.c:35)
+==53407== Your program just tried to execute an instruction that Valgrind
+==53407== did not recognise.  There are two possible reasons for this.
+==53407== 1. Your program has a bug and erroneously jumped to a non-code
+==53407==    location.  If you are running Memcheck and you just saw a
+==53407==    warning about a bad jump, it's probably your program's fault.
+==53407== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==53407==    i.e. it's Valgrind's fault.  If you think this is the case or
+==53407==    you are not sure, please let us know and we'll try to fix it.
+==53407== Either way, Valgrind will now raise a SIGILL signal which will
+==53407== probably kill your program.
+==53407== 
+==53407== Process terminating with default action of signal 4 (SIGILL)
+==53407==  Illegal opcode at address 0x4027690
+==53407==    at 0x4027690: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==53407==    by 0x4027690: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==53407==    by 0x4027690: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==53407==    by 0x4027690: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==53407==    by 0x4027690: field_ext_base_mat_mult (fields.h:202)
+==53407==    by 0x4027690: KeyGen (keygen.c:61)
+==53407==    by 0x4027D1F: crypto_sign_keypair (keygen.c:158)
+==53407==    by 0x400121D: main (taint_sign.c:35)
+==53407== 
+==53407== HEAP SUMMARY:
+==53407==     in use at exit: 117,126 bytes in 4 blocks
+==53407==   total heap usage: 6 allocs, 2 frees, 157,774 bytes allocated
+==53407== 
+==53407== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==53407==    at 0x48A63D6: calloc (vg_replace_malloc.c:1616)
+==53407==    by 0x40011C5: main (taint_sign.c:30)
+==53407== 
+==53407== 2,304 bytes in 1 blocks are still reachable in loss record 2 of 4
+==53407==    at 0x489E7EF: malloc (vg_replace_malloc.c:447)
+==53407==    by 0x40263C6: mqom_malloc (common.h:43)
+==53407==    by 0x40263C6: KeyGen (keygen.c:29)
+==53407==    by 0x4027D1F: crypto_sign_keypair (keygen.c:158)
+==53407==    by 0x400121D: main (taint_sign.c:35)
+==53407== 
+==53407== 4,197 bytes in 1 blocks are still reachable in loss record 3 of 4
+==53407==    at 0x48A63D6: calloc (vg_replace_malloc.c:1616)
+==53407==    by 0x40011D7: main (taint_sign.c:31)
+==53407== 
+==53407== 110,592 bytes in 1 blocks are still reachable in loss record 4 of 4
+==53407==    at 0x489E7EF: malloc (vg_replace_malloc.c:447)
+==53407==    by 0x4025E95: mqom_malloc (common.h:43)
+==53407==    by 0x4025E95: KeyGen (keygen.c:24)
+==53407==    by 0x4027D1F: crypto_sign_keypair (keygen.c:158)
+==53407==    by 0x400121D: main (taint_sign.c:35)
+==53407== 
+==53407== LEAK SUMMARY:
+==53407==    definitely lost: 0 bytes in 0 blocks
+==53407==    indirectly lost: 0 bytes in 0 blocks
+==53407==      possibly lost: 0 bytes in 0 blocks
+==53407==    still reachable: 117,126 bytes in 4 blocks
+==53407==         suppressed: 0 bytes in 0 blocks
+==53407== 
+==53407== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

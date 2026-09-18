@@ -1,0 +1,38 @@
+==20776== Memcheck, a memory error detector
+==20776== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==20776== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==20776== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde1f/build_valgrind_default_gcc-Os/ct_tests/timecop-keygen-ryde-1f
+==20776== 
+==20776== Conditional jump or move depends on uninitialised value(s)
+==20776==    at 0x400C19F: field_vector_random_full_rank_with_one (field_vector.c:267)
+==20776==    by 0x400C19F: ryde_keygen (keygen.c:63)
+==20776==    by 0x400124D: crypto_sign_keypair (sign.c:23)
+==20776==    by 0x400124D: main (taint_crypto_sign_keypair.c:21)
+==20776==  Uninitialised value was created by a client request
+==20776==    at 0x400BD5E: randombytes.constprop.0 (rng.c:125)
+==20776==    by 0x400C0D7: ryde_keygen (keygen.c:47)
+==20776==    by 0x400124D: crypto_sign_keypair (sign.c:23)
+==20776==    by 0x400124D: main (taint_crypto_sign_keypair.c:21)
+==20776== 
+==20776== 
+==20776== HEAP SUMMARY:
+==20776==     in use at exit: 0 bytes in 0 blocks
+==20776==   total heap usage: 6,784 allocs, 6,784 frees, 558,505 bytes allocated
+==20776== 
+==20776== All heap blocks were freed -- no leaks are possible
+==20776== 
+==20776== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==20776== 
+==20776== 1 errors in context 1 of 1:
+==20776== Conditional jump or move depends on uninitialised value(s)
+==20776==    at 0x400C19F: field_vector_random_full_rank_with_one (field_vector.c:267)
+==20776==    by 0x400C19F: ryde_keygen (keygen.c:63)
+==20776==    by 0x400124D: crypto_sign_keypair (sign.c:23)
+==20776==    by 0x400124D: main (taint_crypto_sign_keypair.c:21)
+==20776==  Uninitialised value was created by a client request
+==20776==    at 0x400BD5E: randombytes.constprop.0 (rng.c:125)
+==20776==    by 0x400C0D7: ryde_keygen (keygen.c:47)
+==20776==    by 0x400124D: crypto_sign_keypair (sign.c:23)
+==20776==    by 0x400124D: main (taint_crypto_sign_keypair.c:21)
+==20776== 
+==20776== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

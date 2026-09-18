@@ -1,0 +1,44 @@
+==74524== Memcheck, a memory error detector
+==74524== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==74524== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==74524== Command: /home/pqdss_ct_tests/masked_dilithium-master/build_ctgrind_arm64/gcc_O3_masked_sign_mode2_order3_randomized_y/test_ct_masked_sign_mode2_order3_randomized_y
+==74524== 
+disInstr(arm64): unhandled instruction 0xCE020400
+disInstr(arm64): 1100'1110 0000'0010 0000'0100 0000'0000
+==74524== valgrind: Unrecognised instruction at address 0x401470c.
+==74524==    at 0x401470C: SecAdd (utils.c:202)
+==74524==    by 0x401BC97: SecAddModp (convba_2014.c:111)
+==74524==    by 0x401CA03: ConvertABModp (convba_2014.c:235)
+==74524==    by 0x4017C33: decompose2 (dilithium_gadgets.c:321)
+==74524==    by 0x400AFDF: masked_decompose (masking_interface.c:162)
+==74524==    by 0x400A217: masked_crypto_sign_signature (masked_sign.c:120)
+==74524==    by 0x4000AE7: main (test_ct_masked_sign.c:44)
+==74524== Your program just tried to execute an instruction that Valgrind
+==74524== did not recognise.  There are two possible reasons for this.
+==74524== 1. Your program has a bug and erroneously jumped to a non-code
+==74524==    location.  If you are running Memcheck and you just saw a
+==74524==    warning about a bad jump, it's probably your program's fault.
+==74524== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==74524==    i.e. it's Valgrind's fault.  If you think this is the case or
+==74524==    you are not sure, please let us know and we'll try to fix it.
+==74524== Either way, Valgrind will now raise a SIGILL signal which will
+==74524== probably kill your program.
+==74524== 
+==74524== Process terminating with default action of signal 4 (SIGILL)
+==74524==  Illegal opcode at address 0x401470C
+==74524==    at 0x401470C: SecAdd (utils.c:202)
+==74524==    by 0x401BC97: SecAddModp (convba_2014.c:111)
+==74524==    by 0x401CA03: ConvertABModp (convba_2014.c:235)
+==74524==    by 0x4017C33: decompose2 (dilithium_gadgets.c:321)
+==74524==    by 0x400AFDF: masked_decompose (masking_interface.c:162)
+==74524==    by 0x400A217: masked_crypto_sign_signature (masked_sign.c:120)
+==74524==    by 0x4000AE7: main (test_ct_masked_sign.c:44)
+==74524== 
+==74524== HEAP SUMMARY:
+==74524==     in use at exit: 0 bytes in 0 blocks
+==74524==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==74524== 
+==74524== For a detailed leak analysis, rerun with: --leak-check=full
+==74524== 
+==74524== For lists of detected and suppressed errors, rerun with: -s
+==74524== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

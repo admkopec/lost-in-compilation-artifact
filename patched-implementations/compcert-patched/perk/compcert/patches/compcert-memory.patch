@@ -1,0 +1,289 @@
+diff -ruN a/src/ggm_tree.c b/src/ggm_tree.c
+--- a/src/ggm_tree.c
++++ b/src/ggm_tree.c
+@@ -171,7 +171,8 @@
+     }
+ 
+     uint32_t parent_node = parent(s_indexes[k]);
+-    uint8_t valid[PARAM_L + 1] = {0};
++    uint8_t valid[PARAM_L + 1];
++    memset(valid, 0, sizeof(valid));
+ 
+     unsigned i;
+     for (i = 0; i < 3; i++) {
+diff -ruN a/src/prove_pkp.c b/src/prove_pkp.c
+--- a/src/prove_pkp.c
++++ b/src/prove_pkp.c
+@@ -9,6 +9,8 @@
+ #include "symmetric.h"
+ #include "symmetric_times4.h"
+ 
++#include <string.h>
++
+ uint16_t sig_perk_extract_bits(const uint8_t *array, size_t bit_offset) {
+     uint32_t result = 0;
+     size_t byte_offset = bit_offset / 8;
+@@ -202,8 +204,10 @@
+     uint64_t
+         rnd_buff[(((PERK_PARAM_N + PERK_PARAM_C * PERK_PARAM_N) + PERK_PARAM_M) * PERK_TOWER_FIELD_EXT * PERK_PARAM_Q +
+                   63) /
+-                 64] = {0};
++                 64];
+ 
++    memset(rnd_buff, 0, sizeof(rnd_buff));
++
+     sig_perk_prg(&state_H4, (uint8_t *)rnd_buff, sizeof(rnd_buff));
+ 
+     nb_coefs = (PERK_PARAM_N + PERK_PARAM_C * PERK_PARAM_N) + PERK_PARAM_M;
+@@ -316,11 +320,17 @@
+                         sig_perk_beta_prime_t beta_array[PERK_PARAM_N][PERK_PARAM_D][PERK_PARAM_BASIS - 1],
+                         sig_perk_share_z_t z_array[PERK_PARAM_N][PERK_PARAM_N], const sig_perk_public_key_t *pk,
+                         const perk_vole_data_t u, const perk_vole_data_t v[], const ch2_t ch2) {
+-    sig_perk_share_t x_prime[PERK_PARAM_N] = {0};
+-    sig_perk_share_t y[PERK_PARAM_M] = {0};
+-    gf2_q_poly alpha[(PERK_PARAM_N + PERK_PARAM_C * PERK_PARAM_N) + PERK_PARAM_M] = {0};
+-    sig_perk_check_ev_t elt_vect_check[PERK_PARAM_N * PERK_PARAM_C] = {0};
+-    sig_perk_f_poly_t f_w = {0};
++    sig_perk_share_t x_prime[PERK_PARAM_N];
++    sig_perk_share_t y[PERK_PARAM_M];
++    gf2_q_poly alpha[(PERK_PARAM_N + PERK_PARAM_C * PERK_PARAM_N) + PERK_PARAM_M];
++    sig_perk_check_ev_t elt_vect_check[PERK_PARAM_N * PERK_PARAM_C];
++    sig_perk_f_poly_t f_w;
++
++    memset(x_prime, 0, sizeof(x_prime));
++    memset(y, 0, sizeof(y));
++    memset(alpha, 0, sizeof(alpha));
++    memset(elt_vect_check, 0, sizeof(elt_vect_check));
++    memset(&f_w, 0, sizeof(f_w));
+ 
+     for (unsigned i = 0; i < PERK_PARAM_N; ++i) {
+         check_elementary_vector(elt_vect_check + (i * PERK_PARAM_C), beta_array[i]);
+diff -ruN a/src/signature.c b/src/signature.c
+--- a/src/signature.c
++++ b/src/signature.c
+@@ -69,20 +69,35 @@
+ 
+ int sig_perk_sign(sig_perk_signature_t *signature, const digest_t mu, const sig_perk_private_key_t *sk,
+                   const sig_perk_public_key_t *pk) {
+-    uint8_t rand[2 * PERK_SEED_BYTES] = {0};
+-    uint8_t ch1[5 * PERK_SECURITY_BYTES + 8] = {0};
+-    sig_perk_beta_prime_t beta_array[PERK_PARAM_N][PERK_PARAM_D][PERK_PARAM_BASIS - 1] = {0};
+-    sig_perk_share_z_t z_array[PERK_PARAM_N][PERK_PARAM_N] = {0};
+-    sig_perk_check_t col_check_array[PERK_PARAM_N] = {0};
+-    cmt_t h_com = {0};
+-    perk_vole_data_t u = {0};
+-    perk_vole_data_t v[PERK_PARAM_RHO] = {0};
+-    ggm_tree_t big_tree = {0};
+-    cmt_array_t cmt_array = {0};
+-    uint8_t v_tilde[PERK_PARAM_RHO][PERK_VOLE_HASH_BYTES] = {0};
+-    ch2_t ch2 = {0};
+-    i_vect_t i_vect = {0};
+-    uint8_t h_V[2 * PERK_SECURITY_BYTES] = {0};
++    uint8_t rand[2 * PERK_SEED_BYTES];
++    uint8_t ch1[5 * PERK_SECURITY_BYTES + 8];
++    sig_perk_beta_prime_t beta_array[PERK_PARAM_N][PERK_PARAM_D][PERK_PARAM_BASIS - 1];
++    sig_perk_share_z_t z_array[PERK_PARAM_N][PERK_PARAM_N];
++    sig_perk_check_t col_check_array[PERK_PARAM_N];
++    cmt_t h_com;
++    perk_vole_data_t u;
++    perk_vole_data_t v[PERK_PARAM_RHO];
++    ggm_tree_t big_tree;
++    cmt_array_t cmt_array;
++    uint8_t v_tilde[PERK_PARAM_RHO][PERK_VOLE_HASH_BYTES];
++    ch2_t ch2;
++    i_vect_t i_vect;
++    uint8_t h_V[2 * PERK_SECURITY_BYTES];
++
++    memset(rand, 0, sizeof(rand));
++    memset(ch1, 0, sizeof(ch1));
++    memset(beta_array, 0, sizeof(beta_array));
++    memset(z_array, 0, sizeof(z_array));
++    memset(col_check_array, 0, sizeof(col_check_array));
++    memset(h_com, 0, sizeof(h_com));
++    memset(u, 0, sizeof(u));
++    memset(v, 0, sizeof(v));
++    memset(big_tree, 0, sizeof(big_tree));
++    memset(cmt_array, 0, sizeof(cmt_array));
++    memset(v_tilde, 0, sizeof(v_tilde));
++    memset(ch2, 0, sizeof(ch2));
++    memset(i_vect, 0, sizeof(i_vect));
++    memset(h_V, 0, sizeof(h_V));
+ 
+     // Sample rand
+     randombytes(rand, 2 * PERK_SEED_BYTES);
+diff -ruN a/src/verify_pkp.c b/src/verify_pkp.c
+--- a/src/verify_pkp.c
++++ b/src/verify_pkp.c
+@@ -4,6 +4,8 @@
+ #include "gf_poly_arithmetic.h"
+ #include "verify_ev_expand.h"
+ 
++#include <string.h>
++
+ void sig_perk_expand_witness(uint8_t t_prime[2 * PERK_PARAM_L_ROW - 6], const uint16_t t) {
+     uint16_t nb_shifts = 0;
+     for (unsigned i = 0; i < 3; ++i) {
+@@ -192,14 +194,23 @@
+ uint8_t sig_perk_verify_check_pkp(const sig_perk_f_poly_t *a, const perk_vole_data_t q[], const gf2_q_poly delta,
+                                   const uint16_t t[PERK_PARAM_N], const sig_perk_public_key_t *pk,
+                                   const ch2_t ch2_bar) {
+-    gf2_q_poly q_beta[PERK_PARAM_N][2 * PERK_PARAM_L_ROW - 6] = {0};
+-    gf2_q_poly q_z[PERK_PARAM_N][PERK_PARAM_N] = {0};
+-    gf2_q_poly q_col_check[PERK_PARAM_N] = {0};
+-    gf2_q_poly q_x_prime[PERK_PARAM_N] = {0};
+-    gf2_q_poly q_y[PERK_PARAM_M] = {0};
+-    gf2_q_poly alpha[(PERK_PARAM_N + PERK_PARAM_C * PERK_PARAM_N) + PERK_PARAM_M] = {0};
+-    gf2_q_poly q_elt_vect_check[PERK_PARAM_N][PERK_PARAM_C] = {0};
+-    gf2_q_poly q_f = {0};
++    gf2_q_poly q_beta[PERK_PARAM_N][2 * PERK_PARAM_L_ROW - 6];
++    gf2_q_poly q_z[PERK_PARAM_N][PERK_PARAM_N];
++    gf2_q_poly q_col_check[PERK_PARAM_N];
++    gf2_q_poly q_x_prime[PERK_PARAM_N];
++    gf2_q_poly q_y[PERK_PARAM_M];
++    gf2_q_poly alpha[(PERK_PARAM_N + PERK_PARAM_C * PERK_PARAM_N) + PERK_PARAM_M];
++    gf2_q_poly q_elt_vect_check[PERK_PARAM_N][PERK_PARAM_C];
++    gf2_q_poly q_f;
++
++    memset(q_beta, 0, sizeof(q_beta));
++    memset(q_z, 0, sizeof(q_z));
++    memset(q_col_check, 0, sizeof(q_col_check));
++    memset(q_x_prime, 0, sizeof(q_x_prime));
++    memset(q_y, 0, sizeof(q_y));
++    memset(alpha, 0, sizeof(alpha));
++    memset(q_elt_vect_check, 0, sizeof(q_elt_vect_check));
++    memset(q_f, 0, sizeof(q_f));
+ 
+     sig_perk_verify_vole_permutation(q_beta, q_z, q_col_check, delta, t, q);
+     for (unsigned i = 0; i < PERK_PARAM_N; ++i) {
+diff -ruN a/src/verify.c b/src/verify.c
+--- a/src/verify.c
++++ b/src/verify.c
+@@ -26,17 +26,23 @@
+ }
+ 
+ int sig_perk_verify(const sig_perk_signature_t *signature, const digest_t mu, const sig_perk_public_key_t *pk) {
+-    uint8_t ch1_bar[5 * PERK_SECURITY_BYTES + 8] = {0};
++    uint8_t ch1_bar[5 * PERK_SECURITY_BYTES + 8];
+     int ret = PERK_FAILURE;
+-    uint8_t h_V[2 * PERK_SECURITY_BYTES] = {0};
++    uint8_t h_V[2 * PERK_SECURITY_BYTES];
+ 
++    memset(ch1_bar, 0, sizeof(ch1_bar));
++    memset(h_V, 0, sizeof(h_V));
++
+     // line 4
+-    i_vect_t i_vect = {0};
++    i_vect_t i_vect;
++    memset(i_vect, 0, sizeof(i_vect));
+     challenge_decode(i_vect, signature->ch3);
+ 
+     //  Reconstruct VOLEs and check commitments
+-    perk_vole_data_t q_prime[PERK_PARAM_RHO] = {0};
+-    cmt_t h_com = {0};
++    perk_vole_data_t q_prime[PERK_PARAM_RHO];
++    cmt_t h_com;
++    memset(q_prime, 0, sizeof(q_prime));
++    memset(h_com, 0, sizeof(h_com));
+     ret = vole_reconstuct(h_com, q_prime, i_vect, (const uint8_t(*)[sizeof(node_seed_t)])signature->pdecom,
+                           signature->com_e_i, signature->salt);
+     if (ret != PERK_SUCCESS) {
+@@ -47,7 +53,8 @@
+     sig_perk_gen_first_challenge(ch1_bar, mu, h_com, signature->c, signature->salt);
+ 
+     // Check VOLE’s consistency
+-    perk_vole_data_t q[PERK_PARAM_RHO] = {0};
++    perk_vole_data_t q[PERK_PARAM_RHO];
++    memset(q, 0, sizeof(q));
+ 
+     // Compute Q
+     for (unsigned i = 0; i < PERK_PARAM_MU1; i++) {
+@@ -78,7 +85,8 @@
+         }
+     }
+ 
+-    uint8_t D_tilde[PERK_PARAM_RHO][PERK_VOLE_HASH_BYTES] = {0};
++    uint8_t D_tilde[PERK_PARAM_RHO][PERK_VOLE_HASH_BYTES];
++    memset(D_tilde, 0, sizeof(D_tilde));
+     uint16_t idx = 0;
+ 
+     // Compute D tilde
+@@ -106,12 +114,14 @@
+     }
+ 
+     // Compute Q tilde
+-    uint8_t Q_tilde[PERK_PARAM_RHO][PERK_VOLE_HASH_BYTES] = {0};
++    uint8_t Q_tilde[PERK_PARAM_RHO][PERK_VOLE_HASH_BYTES];
++    memset(Q_tilde, 0, sizeof(Q_tilde));
+     for (uint16_t i = 0; i < PERK_PARAM_RHO; i++) {
+         sig_perk_vole_hash(Q_tilde[i], ch1_bar, q[i]);
+     }
+ 
+-    uint8_t Q_tilde_xor_D_tilde[PERK_PARAM_RHO][PERK_VOLE_HASH_BYTES] = {0};
++    uint8_t Q_tilde_xor_D_tilde[PERK_PARAM_RHO][PERK_VOLE_HASH_BYTES];
++    memset(Q_tilde_xor_D_tilde, 0, sizeof(Q_tilde_xor_D_tilde));
+ 
+     for (unsigned i = 0; i < PERK_PARAM_RHO; ++i) {
+         for (unsigned j = 0; j < PERK_VOLE_HASH_BYTES; ++j) {
+@@ -121,15 +131,18 @@
+ 
+     sig_perk_compute_h_V(h_V, Q_tilde_xor_D_tilde);
+ 
+-    ch2_t ch2_bar = {0};
++    ch2_t ch2_bar;
++    memset(ch2_bar, 0, sizeof(ch2_bar));
+     sig_perk_gen_second_challenge(ch2_bar, ch1_bar, signature->u_tilde, h_V, signature->t);
+ 
+     // compute ch3_bar
+-    ch3_t ch3_bar = {0};
++    ch3_t ch3_bar;
++    memset(ch3_bar, 0, sizeof(ch3_bar));
+     sig_perk_gen_third_challenge(ch3_bar, ch2_bar, &signature->a, &signature->ctr);
+ 
+     //  Check PKP’s consistency
+-    gf2_q_poly delta = {0};
++    gf2_q_poly delta;
++    memset(delta, 0, sizeof(delta));
+     sig_perk_ivect_to_tower_field(delta, i_vect);
+     uint8_t b_V = sig_perk_verify_check_pkp(&signature->a, (const perk_vole_data_t *)q, delta, signature->t,
+                                             (const sig_perk_public_key_t *)pk, ch2_bar);
+diff -ruN a/src/voles.c b/src/voles.c
+--- a/src/voles.c
++++ b/src/voles.c
+@@ -30,7 +30,8 @@
+     unsigned const N = 1 << k;
+     unsigned const mu = (subtree < PERK_PARAM_TAU_PRIME ? PERK_PARAM_MU1 : PERK_PARAM_MU2);
+ 
+-    perk_vole_data_t r[1 << (PERK_PARAM_KAPPA1 - 1U)] = {0};
++    perk_vole_data_t r[1 << (PERK_PARAM_KAPPA1 - 1U)];
++    memset(r, 0, sizeof(r));
+ 
+     // v0 := · · · := vd−1 := 0
+     // u and v are zeroed by the caller
+@@ -137,10 +138,11 @@
+     unsigned const N = 1 << k;
+     unsigned const mu = (subtree < PERK_PARAM_TAU_PRIME ? PERK_PARAM_MU1 : PERK_PARAM_MU2);
+ 
+-    perk_vole_data_t r[1 << (PERK_PARAM_KAPPA1 - 1U)] = {0};
++    perk_vole_data_t r[1 << (PERK_PARAM_KAPPA1 - 1U)];
+     perk_vole_data_t u;
+ 
+     // v0 := · · · := vd−1 := 0
++    memset(r, 0, sizeof(r));
+     memset(v, 0, sizeof(perk_vole_data_t) * k);
+     memset(u, 0, sizeof(perk_vole_data_t));
+     for (unsigned i = 0; i < N / 4; i++) {
+@@ -184,9 +186,12 @@
+                     const node_seed_t pdecom[PERK_PARAM_T_OPEN], const cmt_t com_e_i[PERK_PARAM_TAU],
+                     const salt_t salt) {
+     //
+-    ggm_tree_t partial_ggm_tree = {0};
+-    cmt_array_t cmt_array = {0};
++    ggm_tree_t partial_ggm_tree;
++    cmt_array_t cmt_array;
+     sig_perk_hash_state_t h_com_state = {0};
++
++    memset(partial_ggm_tree, 0, sizeof(partial_ggm_tree));
++    memset(cmt_array, 0, sizeof(cmt_array));
+ 
+     // Alg 4.3 (VC.Reconstruct)
+     int ret = expand_partial_ggm_tree(partial_ggm_tree, salt, pdecom, i_vect);

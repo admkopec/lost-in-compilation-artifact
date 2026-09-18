@@ -1,0 +1,63 @@
+make: Entering directory '/home/pqdss_ct_tests/mldsa-native-main'
+  CT_SIGN    ML-DSA-44:   /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_clang_-Os_-g_nolto_x86-sse2_1_44_65_87_sign_keypair/mldsa44/bin/test_ct_sign44
+valgrind --tool=memcheck --vex-guest-max-insns=55 --track-origins=yes --read-var-info=yes --num-callers=50 --keep-stacktraces=alloc-and-free --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=all --error-exitcode=99 -s --variable-latency-errors=yes --max-stackframe=13743760 --main-stacksize=18388608  /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_clang_-Os_-g_nolto_x86-sse2_1_44_65_87_sign_keypair/mldsa44/bin/test_ct_sign44
+==18431== Memcheck, a memory error detector
+==18431== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==18431== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==18431== Command: /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_clang_-Os_-g_nolto_x86-sse2_1_44_65_87_sign_keypair/mldsa44/bin/test_ct_sign44
+==18431== 
+==18431== Conditional jump or move depends on uninitialised value(s)
+==18431==    at 0x4003D07: PQCP_MLDSA_NATIVE_MLDSA44_pack_sig_h (mldsa/src/packing.c:119)
+==18431==    by 0x4001D64: mld_attempt_signature_generation (mldsa/src/sign.c:868)
+==18431==    by 0x4001D64: PQCP_MLDSA_NATIVE_MLDSA44_signature_internal (???:1007)
+==18431==    by 0x400211B: PQCP_MLDSA_NATIVE_MLDSA44_signature (mldsa/src/sign.c:1091)
+==18431==    by 0x4001303: main (test/src/test_ct_sign.c:37)
+==18431==  Uninitialised value was created by a client request
+==18431==    at 0x40020EE: PQCP_MLDSA_NATIVE_MLDSA44_signature (mldsa/src/sign.c:1089)
+==18431==    by 0x4001303: main (test/src/test_ct_sign.c:37)
+==18431== 
+==18431== Conditional jump or move depends on uninitialised value(s)
+==18431==    at 0x4003D0C: PQCP_MLDSA_NATIVE_MLDSA44_pack_sig_h (mldsa/src/packing.c:119)
+==18431==    by 0x4001D64: mld_attempt_signature_generation (mldsa/src/sign.c:868)
+==18431==    by 0x4001D64: PQCP_MLDSA_NATIVE_MLDSA44_signature_internal (???:1007)
+==18431==    by 0x400211B: PQCP_MLDSA_NATIVE_MLDSA44_signature (mldsa/src/sign.c:1091)
+==18431==    by 0x4001303: main (test/src/test_ct_sign.c:37)
+==18431==  Uninitialised value was created by a client request
+==18431==    at 0x40020EE: PQCP_MLDSA_NATIVE_MLDSA44_signature (mldsa/src/sign.c:1089)
+==18431==    by 0x4001303: main (test/src/test_ct_sign.c:37)
+==18431== 
+==18431== 
+==18431== HEAP SUMMARY:
+==18431==     in use at exit: 0 bytes in 0 blocks
+==18431==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==18431== 
+==18431== All heap blocks were freed -- no leaks are possible
+==18431== 
+==18431== ERROR SUMMARY: 1024 errors from 2 contexts (suppressed: 0 from 0)
+==18431== 
+==18431== 68 errors in context 1 of 2:
+==18431== Conditional jump or move depends on uninitialised value(s)
+==18431==    at 0x4003D07: PQCP_MLDSA_NATIVE_MLDSA44_pack_sig_h (mldsa/src/packing.c:119)
+==18431==    by 0x4001D64: mld_attempt_signature_generation (mldsa/src/sign.c:868)
+==18431==    by 0x4001D64: PQCP_MLDSA_NATIVE_MLDSA44_signature_internal (???:1007)
+==18431==    by 0x400211B: PQCP_MLDSA_NATIVE_MLDSA44_signature (mldsa/src/sign.c:1091)
+==18431==    by 0x4001303: main (test/src/test_ct_sign.c:37)
+==18431==  Uninitialised value was created by a client request
+==18431==    at 0x40020EE: PQCP_MLDSA_NATIVE_MLDSA44_signature (mldsa/src/sign.c:1089)
+==18431==    by 0x4001303: main (test/src/test_ct_sign.c:37)
+==18431== 
+==18431== 
+==18431== 956 errors in context 2 of 2:
+==18431== Conditional jump or move depends on uninitialised value(s)
+==18431==    at 0x4003D0C: PQCP_MLDSA_NATIVE_MLDSA44_pack_sig_h (mldsa/src/packing.c:119)
+==18431==    by 0x4001D64: mld_attempt_signature_generation (mldsa/src/sign.c:868)
+==18431==    by 0x4001D64: PQCP_MLDSA_NATIVE_MLDSA44_signature_internal (???:1007)
+==18431==    by 0x400211B: PQCP_MLDSA_NATIVE_MLDSA44_signature (mldsa/src/sign.c:1091)
+==18431==    by 0x4001303: main (test/src/test_ct_sign.c:37)
+==18431==  Uninitialised value was created by a client request
+==18431==    at 0x40020EE: PQCP_MLDSA_NATIVE_MLDSA44_signature (mldsa/src/sign.c:1089)
+==18431==    by 0x4001303: main (test/src/test_ct_sign.c:37)
+==18431== 
+==18431== ERROR SUMMARY: 1024 errors from 2 contexts (suppressed: 0 from 0)
+make: *** [Makefile:113: run_ct_sign_44] Error 99
+make: Leaving directory '/home/pqdss_ct_tests/mldsa-native-main'

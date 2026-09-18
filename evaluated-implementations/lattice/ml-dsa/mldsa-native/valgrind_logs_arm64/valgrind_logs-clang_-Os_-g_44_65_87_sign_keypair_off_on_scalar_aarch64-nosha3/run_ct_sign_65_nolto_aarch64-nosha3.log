@@ -1,0 +1,41 @@
+make: Entering directory '/home/pqdss_ct_tests/mldsa-native-main'
+  CT_SIGN    ML-DSA-65:   /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_clang_-Os_-g_nolto_aarch64-nosha3_1_44_65_87_sign_keypair/mldsa65/bin/test_ct_sign65
+valgrind --tool=memcheck --vex-guest-max-insns=55 --track-origins=yes --read-var-info=yes --num-callers=50 --keep-stacktraces=alloc-and-free --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=all --error-exitcode=99 -s --variable-latency-errors=yes --max-stackframe=13743760 --main-stacksize=18388608  /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_clang_-Os_-g_nolto_aarch64-nosha3_1_44_65_87_sign_keypair/mldsa65/bin/test_ct_sign65
+==24041== Memcheck, a memory error detector
+==24041== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==24041== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==24041== Command: /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_clang_-Os_-g_nolto_aarch64-nosha3_1_44_65_87_sign_keypair/mldsa65/bin/test_ct_sign65
+==24041== 
+==24041== Conditional jump or move depends on uninitialised value(s)
+==24041==    at 0x400410C: PQCP_MLDSA_NATIVE_MLDSA65_pack_sig_h (mldsa/src/packing.c:119)
+==24041==    by 0x40015CF: mld_attempt_signature_generation (mldsa/src/sign.c:868)
+==24041==    by 0x40015CF: PQCP_MLDSA_NATIVE_MLDSA65_signature_internal (???:1007)
+==24041==    by 0x40019BF: PQCP_MLDSA_NATIVE_MLDSA65_signature (mldsa/src/sign.c:1091)
+==24041==    by 0x4000B3B: main (test/src/test_ct_sign.c:37)
+==24041==  Uninitialised value was created by a client request
+==24041==    at 0x40019A8: PQCP_MLDSA_NATIVE_MLDSA65_signature (mldsa/src/sign.c:1089)
+==24041==    by 0x4000B3B: main (test/src/test_ct_sign.c:37)
+==24041== 
+==24041== 
+==24041== HEAP SUMMARY:
+==24041==     in use at exit: 0 bytes in 0 blocks
+==24041==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==24041== 
+==24041== All heap blocks were freed -- no leaks are possible
+==24041== 
+==24041== ERROR SUMMARY: 1536 errors from 1 contexts (suppressed: 0 from 0)
+==24041== 
+==24041== 1536 errors in context 1 of 1:
+==24041== Conditional jump or move depends on uninitialised value(s)
+==24041==    at 0x400410C: PQCP_MLDSA_NATIVE_MLDSA65_pack_sig_h (mldsa/src/packing.c:119)
+==24041==    by 0x40015CF: mld_attempt_signature_generation (mldsa/src/sign.c:868)
+==24041==    by 0x40015CF: PQCP_MLDSA_NATIVE_MLDSA65_signature_internal (???:1007)
+==24041==    by 0x40019BF: PQCP_MLDSA_NATIVE_MLDSA65_signature (mldsa/src/sign.c:1091)
+==24041==    by 0x4000B3B: main (test/src/test_ct_sign.c:37)
+==24041==  Uninitialised value was created by a client request
+==24041==    at 0x40019A8: PQCP_MLDSA_NATIVE_MLDSA65_signature (mldsa/src/sign.c:1089)
+==24041==    by 0x4000B3B: main (test/src/test_ct_sign.c:37)
+==24041== 
+==24041== ERROR SUMMARY: 1536 errors from 1 contexts (suppressed: 0 from 0)
+make: *** [Makefile:115: run_ct_sign_65] Error 99
+make: Leaving directory '/home/pqdss_ct_tests/mldsa-native-main'

@@ -1,0 +1,66 @@
+==6375== Memcheck, a memory error detector
+==6375== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==6375== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==6375== Command: ./build/bin/timecop_keygen_perk-5-fast-aes_keccak
+==6375== 
+==6375== Use of uninitialised value of size 8
+==6375==    at 0x4014200: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==6375==    by 0x4002E9F: sig_perk_sample_kernel_element (src/keygen.c:101)
+==6375==    by 0x4002FCF: sig_perk_generate_keypair (src/keygen.c:122)
+==6375==    by 0x400BC5F: crypto_sign_keypair (src/sign.c:32)
+==6375==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==6375==  Uninitialised value was created by a client request
+==6375==    at 0x4015420: randombytes (lib/randombytes/rng.c:187)
+==6375==    by 0x4002F8B: sig_perk_generate_keypair (src/keygen.c:115)
+==6375==    by 0x400BC5F: crypto_sign_keypair (src/sign.c:32)
+==6375==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==6375== 
+==6375== Conditional jump or move depends on uninitialised value(s)
+==6375==    at 0x40114AC: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==6375==    by 0x40114AC: sig_perk_perm_set_random (???:41)
+==6375==    by 0x4002FDB: sig_perk_generate_keypair (src/keygen.c:126)
+==6375==    by 0x400BC5F: crypto_sign_keypair (src/sign.c:32)
+==6375==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==6375==  Uninitialised value was created by a client request
+==6375==    at 0x4015420: randombytes (lib/randombytes/rng.c:187)
+==6375==    by 0x4002F7F: sig_perk_generate_keypair (src/keygen.c:114)
+==6375==    by 0x400BC5F: crypto_sign_keypair (src/sign.c:32)
+==6375==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==6375== 
+==6375== 
+==6375== HEAP SUMMARY:
+==6375==     in use at exit: 0 bytes in 0 blocks
+==6375==   total heap usage: 6,721 allocs, 6,721 frees, 546,954 bytes allocated
+==6375== 
+==6375== All heap blocks were freed -- no leaks are possible
+==6375== 
+==6375== ERROR SUMMARY: 7079 errors from 2 contexts (suppressed: 0 from 0)
+==6375== 
+==6375== 117 errors in context 1 of 2:
+==6375== Conditional jump or move depends on uninitialised value(s)
+==6375==    at 0x40114AC: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==6375==    by 0x40114AC: sig_perk_perm_set_random (???:41)
+==6375==    by 0x4002FDB: sig_perk_generate_keypair (src/keygen.c:126)
+==6375==    by 0x400BC5F: crypto_sign_keypair (src/sign.c:32)
+==6375==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==6375==  Uninitialised value was created by a client request
+==6375==    at 0x4015420: randombytes (lib/randombytes/rng.c:187)
+==6375==    by 0x4002F7F: sig_perk_generate_keypair (src/keygen.c:114)
+==6375==    by 0x400BC5F: crypto_sign_keypair (src/sign.c:32)
+==6375==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==6375== 
+==6375== 
+==6375== 6962 errors in context 2 of 2:
+==6375== Use of uninitialised value of size 8
+==6375==    at 0x4014200: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==6375==    by 0x4002E9F: sig_perk_sample_kernel_element (src/keygen.c:101)
+==6375==    by 0x4002FCF: sig_perk_generate_keypair (src/keygen.c:122)
+==6375==    by 0x400BC5F: crypto_sign_keypair (src/sign.c:32)
+==6375==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==6375==  Uninitialised value was created by a client request
+==6375==    at 0x4015420: randombytes (lib/randombytes/rng.c:187)
+==6375==    by 0x4002F8B: sig_perk_generate_keypair (src/keygen.c:115)
+==6375==    by 0x400BC5F: crypto_sign_keypair (src/sign.c:32)
+==6375==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==6375== 
+==6375== ERROR SUMMARY: 7079 errors from 2 contexts (suppressed: 0 from 0)

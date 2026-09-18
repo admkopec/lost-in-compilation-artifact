@@ -1,0 +1,60 @@
+==34518== Memcheck, a memory error detector
+==34518== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==34518== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==34518== Command: ./timecop_sign
+==34518== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xD 0xBE 0x17 0x3 0x0 0xC4
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==34518== valgrind: Unrecognised instruction at address 0x4006999.
+==34518==    at 0x4006999: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==34518==    by 0x4006999: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==34518==    by 0x4006999: field_ext_constant_vect_mult (fields.h:163)
+==34518==    by 0x4006999: BLC_Commit_default (???:194)
+==34518==    by 0x40132F4: Sign (sign.c:139)
+==34518==    by 0x401369F: crypto_sign_signature (sign.c:206)
+==34518==    by 0x401369F: crypto_sign (???:225)
+==34518==    by 0x4001421: main (ct_tests/taint_sign.c:38)
+==34518== Your program just tried to execute an instruction that Valgrind
+==34518== did not recognise.  There are two possible reasons for this.
+==34518== 1. Your program has a bug and erroneously jumped to a non-code
+==34518==    location.  If you are running Memcheck and you just saw a
+==34518==    warning about a bad jump, it's probably your program's fault.
+==34518== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==34518==    i.e. it's Valgrind's fault.  If you think this is the case or
+==34518==    you are not sure, please let us know and we'll try to fix it.
+==34518== Either way, Valgrind will now raise a SIGILL signal which will
+==34518== probably kill your program.
+==34518== 
+==34518== Process terminating with default action of signal 4 (SIGILL)
+==34518==  Illegal opcode at address 0x4006999
+==34518==    at 0x4006999: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==34518==    by 0x4006999: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==34518==    by 0x4006999: field_ext_constant_vect_mult (fields.h:163)
+==34518==    by 0x4006999: BLC_Commit_default (???:194)
+==34518==    by 0x40132F4: Sign (sign.c:139)
+==34518==    by 0x401369F: crypto_sign_signature (sign.c:206)
+==34518==    by 0x401369F: crypto_sign (???:225)
+==34518==    by 0x4001421: main (ct_tests/taint_sign.c:38)
+==34518== 
+==34518== HEAP SUMMARY:
+==34518==     in use at exit: 3,210 bytes in 2 blocks
+==34518==   total heap usage: 7 allocs, 5 frees, 949,754 bytes allocated
+==34518== 
+==34518== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==34518==    at 0x48913D6: calloc (vg_replace_malloc.c:1616)
+==34518==    by 0x4001369: main (ct_tests/taint_sign.c:30)
+==34518== 
+==34518== 3,177 bytes in 1 blocks are still reachable in loss record 2 of 2
+==34518==    at 0x48913D6: calloc (vg_replace_malloc.c:1616)
+==34518==    by 0x400137B: main (ct_tests/taint_sign.c:31)
+==34518== 
+==34518== LEAK SUMMARY:
+==34518==    definitely lost: 0 bytes in 0 blocks
+==34518==    indirectly lost: 0 bytes in 0 blocks
+==34518==      possibly lost: 0 bytes in 0 blocks
+==34518==    still reachable: 3,210 bytes in 2 blocks
+==34518==         suppressed: 0 bytes in 0 blocks
+==34518== 
+==34518== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

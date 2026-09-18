@@ -1,0 +1,73 @@
+==10757== Memcheck, a memory error detector
+==10757== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==10757== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==10757== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/mirath/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/build_valgrind_default/timecop_sign_mirath_tcith_5a_short
+==10757== 
+==10757== Use of uninitialised value of size 8
+==10757==    at 0x40057D2: mirath_matrix_ff_mu_add_multiple_ff (reference/arith/matrix_ff_mu.h:84)
+==10757==    by 0x400520F: commit_witness_polynomials (tcith/mirath_tcith.c:148)
+==10757==    by 0x400858B: mirath_sign (tcith/mirath_sign.c:58)
+==10757==    by 0x40015E0: crypto_sign (sign.c:43)
+==10757==    by 0x40014A1: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==10757==  Uninitialised value was created by a client request
+==10757==    at 0x4001EBE: randombytes (rng.c:191)
+==10757==    by 0x40084C8: mirath_sign (tcith/mirath_sign.c:46)
+==10757==    by 0x40015E0: crypto_sign (sign.c:43)
+==10757==    by 0x40014A1: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==10757== 
+==10757== Use of uninitialised value of size 8
+==10757==    at 0x40057D2: mirath_matrix_ff_mu_add_multiple_ff (reference/arith/matrix_ff_mu.h:84)
+==10757==    by 0x4005244: commit_witness_polynomials (tcith/mirath_tcith.c:149)
+==10757==    by 0x400858B: mirath_sign (tcith/mirath_sign.c:58)
+==10757==    by 0x40015E0: crypto_sign (sign.c:43)
+==10757==    by 0x40014A1: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==10757==  Uninitialised value was created by a client request
+==10757==    at 0x4001EBE: randombytes (rng.c:191)
+==10757==    by 0x40084C8: mirath_sign (tcith/mirath_sign.c:46)
+==10757==    by 0x40015E0: crypto_sign (sign.c:43)
+==10757==    by 0x40014A1: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==10757== 
+==10757== 
+==10757== More than 10000000 total errors detected.  I'm not reporting any more.
+==10757== Final error counts will be inaccurate.  Go fix your program!
+==10757== Rerun with --error-limit=no to disable this cutoff.  Note
+==10757== that errors may occur in your program without prior warning from
+==10757== Valgrind, because errors are no longer being displayed.
+==10757== 
+==10757== 
+==10757== HEAP SUMMARY:
+==10757==     in use at exit: 0 bytes in 0 blocks
+==10757==   total heap usage: 6,826 allocs, 6,826 frees, 580,577 bytes allocated
+==10757== 
+==10757== All heap blocks were freed -- no leaks are possible
+==10757== 
+==10757== ERROR SUMMARY: 10000000 errors from 2 contexts (suppressed: 0 from 0)
+==10757== 
+==10757== 4210480 errors in context 1 of 2:
+==10757== Use of uninitialised value of size 8
+==10757==    at 0x40057D2: mirath_matrix_ff_mu_add_multiple_ff (reference/arith/matrix_ff_mu.h:84)
+==10757==    by 0x4005244: commit_witness_polynomials (tcith/mirath_tcith.c:149)
+==10757==    by 0x400858B: mirath_sign (tcith/mirath_sign.c:58)
+==10757==    by 0x40015E0: crypto_sign (sign.c:43)
+==10757==    by 0x40014A1: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==10757==  Uninitialised value was created by a client request
+==10757==    at 0x4001EBE: randombytes (rng.c:191)
+==10757==    by 0x40084C8: mirath_sign (tcith/mirath_sign.c:46)
+==10757==    by 0x40015E0: crypto_sign (sign.c:43)
+==10757==    by 0x40014A1: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==10757== 
+==10757== 
+==10757== 5789520 errors in context 2 of 2:
+==10757== Use of uninitialised value of size 8
+==10757==    at 0x40057D2: mirath_matrix_ff_mu_add_multiple_ff (reference/arith/matrix_ff_mu.h:84)
+==10757==    by 0x400520F: commit_witness_polynomials (tcith/mirath_tcith.c:148)
+==10757==    by 0x400858B: mirath_sign (tcith/mirath_sign.c:58)
+==10757==    by 0x40015E0: crypto_sign (sign.c:43)
+==10757==    by 0x40014A1: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==10757==  Uninitialised value was created by a client request
+==10757==    at 0x4001EBE: randombytes (rng.c:191)
+==10757==    by 0x40084C8: mirath_sign (tcith/mirath_sign.c:46)
+==10757==    by 0x40015E0: crypto_sign (sign.c:43)
+==10757==    by 0x40014A1: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==10757== 
+==10757== ERROR SUMMARY: 10000000 errors from 2 contexts (suppressed: 0 from 0)

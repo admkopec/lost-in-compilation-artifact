@@ -1,0 +1,42 @@
+==71940== Memcheck, a memory error detector
+==71940== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==71940== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==71940== Command: /home/pqdss_ct_tests/masked_dilithium-master/build_ctgrind_arm64/gcc_O2_masked_sign_mode2_order3_mldsa_y/test_ct_masked_sign_mode2_order3_mldsa_y
+==71940== 
+disInstr(arm64): unhandled instruction 0xCE000440
+disInstr(arm64): 1100'1110 0000'0000 0000'0100 0100'0000
+==71940== valgrind: Unrecognised instruction at address 0x4007d1c.
+==71940==    at 0x4007D1C: KeccakF1600_StatePermute_masked (masked_fips202.c:186)
+==71940==    by 0x40088D7: keccak_squeezeblocks_masked (masked_fips202.c:552)
+==71940==    by 0x40088D7: shake256_squeezeblocks_masked (masked_fips202.c:625)
+==71940==    by 0x40088D7: shake256_masked (masked_fips202.c:689)
+==71940==    by 0x40050F3: masked_crypto_sign_signature (masked_sign.c:74)
+==71940==    by 0x4000AE7: main (test_ct_masked_sign.c:44)
+==71940== Your program just tried to execute an instruction that Valgrind
+==71940== did not recognise.  There are two possible reasons for this.
+==71940== 1. Your program has a bug and erroneously jumped to a non-code
+==71940==    location.  If you are running Memcheck and you just saw a
+==71940==    warning about a bad jump, it's probably your program's fault.
+==71940== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==71940==    i.e. it's Valgrind's fault.  If you think this is the case or
+==71940==    you are not sure, please let us know and we'll try to fix it.
+==71940== Either way, Valgrind will now raise a SIGILL signal which will
+==71940== probably kill your program.
+==71940== 
+==71940== Process terminating with default action of signal 4 (SIGILL)
+==71940==  Illegal opcode at address 0x4007D1C
+==71940==    at 0x4007D1C: KeccakF1600_StatePermute_masked (masked_fips202.c:186)
+==71940==    by 0x40088D7: keccak_squeezeblocks_masked (masked_fips202.c:552)
+==71940==    by 0x40088D7: shake256_squeezeblocks_masked (masked_fips202.c:625)
+==71940==    by 0x40088D7: shake256_masked (masked_fips202.c:689)
+==71940==    by 0x40050F3: masked_crypto_sign_signature (masked_sign.c:74)
+==71940==    by 0x4000AE7: main (test_ct_masked_sign.c:44)
+==71940== 
+==71940== HEAP SUMMARY:
+==71940==     in use at exit: 0 bytes in 0 blocks
+==71940==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==71940== 
+==71940== For a detailed leak analysis, rerun with: --leak-check=full
+==71940== 
+==71940== For lists of detected and suppressed errors, rerun with: -s
+==71940== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

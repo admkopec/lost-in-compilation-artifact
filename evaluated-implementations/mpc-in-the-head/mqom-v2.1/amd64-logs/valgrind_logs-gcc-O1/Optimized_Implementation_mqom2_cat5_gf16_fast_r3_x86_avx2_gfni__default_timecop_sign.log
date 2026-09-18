@@ -1,0 +1,76 @@
+==22781== Memcheck, a memory error detector
+==22781== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==22781== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==22781== Command: ./timecop_sign
+==22781== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x44 0x24 0x20 0xC5 0xFD 0xEF
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==22781== valgrind: Unrecognised instruction at address 0x401fc85.
+==22781==    at 0x401FC85: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==22781==    by 0x401FC85: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==22781==    by 0x401FC85: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==22781==    by 0x401FF49: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==22781==    by 0x401FF49: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==22781==    by 0x401FF49: field_ext_base_mat_mult (fields.h:202)
+==22781==    by 0x401FF49: KeyGen (keygen.c:61)
+==22781==    by 0x4020225: crypto_sign_keypair (keygen.c:158)
+==22781==    by 0x4001449: main (taint_sign.c:35)
+==22781== Your program just tried to execute an instruction that Valgrind
+==22781== did not recognise.  There are two possible reasons for this.
+==22781== 1. Your program has a bug and erroneously jumped to a non-code
+==22781==    location.  If you are running Memcheck and you just saw a
+==22781==    warning about a bad jump, it's probably your program's fault.
+==22781== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==22781==    i.e. it's Valgrind's fault.  If you think this is the case or
+==22781==    you are not sure, please let us know and we'll try to fix it.
+==22781== Either way, Valgrind will now raise a SIGILL signal which will
+==22781== probably kill your program.
+==22781== 
+==22781== Process terminating with default action of signal 4 (SIGILL)
+==22781==  Illegal opcode at address 0x401FC85
+==22781==    at 0x401FC85: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==22781==    by 0x401FC85: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==22781==    by 0x401FC85: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==22781==    by 0x401FF49: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==22781==    by 0x401FF49: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==22781==    by 0x401FF49: field_ext_base_mat_mult (fields.h:202)
+==22781==    by 0x401FF49: KeyGen (keygen.c:61)
+==22781==    by 0x4020225: crypto_sign_keypair (keygen.c:158)
+==22781==    by 0x4001449: main (taint_sign.c:35)
+==22781== 
+==22781== HEAP SUMMARY:
+==22781==     in use at exit: 801,950 bytes in 4 blocks
+==22781==   total heap usage: 6 allocs, 2 frees, 919,444 bytes allocated
+==22781== 
+==22781== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==22781==    at 0x489D3D6: calloc (vg_replace_malloc.c:1616)
+==22781==    by 0x40013DB: main (taint_sign.c:30)
+==22781== 
+==22781== 6,728 bytes in 1 blocks are still reachable in loss record 2 of 4
+==22781==    at 0x48957EF: malloc (vg_replace_malloc.c:447)
+==22781==    by 0x40201A7: mqom_malloc (common.h:43)
+==22781==    by 0x40201A7: KeyGen (keygen.c:29)
+==22781==    by 0x4020225: crypto_sign_keypair (keygen.c:158)
+==22781==    by 0x4001449: main (taint_sign.c:35)
+==22781== 
+==22781== 14,741 bytes in 1 blocks are still reachable in loss record 3 of 4
+==22781==    at 0x489D3D6: calloc (vg_replace_malloc.c:1616)
+==22781==    by 0x40013ED: main (taint_sign.c:31)
+==22781== 
+==22781== 780,448 bytes in 1 blocks are still reachable in loss record 4 of 4
+==22781==    at 0x48957EF: malloc (vg_replace_malloc.c:447)
+==22781==    by 0x401FDA1: mqom_malloc (common.h:43)
+==22781==    by 0x401FDA1: KeyGen (keygen.c:24)
+==22781==    by 0x4020225: crypto_sign_keypair (keygen.c:158)
+==22781==    by 0x4001449: main (taint_sign.c:35)
+==22781== 
+==22781== LEAK SUMMARY:
+==22781==    definitely lost: 0 bytes in 0 blocks
+==22781==    indirectly lost: 0 bytes in 0 blocks
+==22781==      possibly lost: 0 bytes in 0 blocks
+==22781==    still reachable: 801,950 bytes in 4 blocks
+==22781==         suppressed: 0 bytes in 0 blocks
+==22781== 
+==22781== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

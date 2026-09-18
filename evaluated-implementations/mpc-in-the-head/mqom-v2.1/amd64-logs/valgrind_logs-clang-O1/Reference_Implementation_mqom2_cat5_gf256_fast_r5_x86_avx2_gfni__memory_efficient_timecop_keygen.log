@@ -1,0 +1,56 @@
+==15418== Memcheck, a memory error detector
+==15418== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==15418== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==15418== Command: ./timecop_keygen
+==15418== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x3D 0xCF 0xC1 0xC5 0xBD 0xEF 0xC0 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x8 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==15418== valgrind: Unrecognised instruction at address 0x4014b2c.
+==15418==    at 0x4014B2C: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==15418==    by 0x4014B2C: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==15418==    by 0x4014B2C: field_base_ext_vect_mult (fields.h:192)
+==15418==    by 0x40148C5: KeyGen (keygen.c:128)
+==15418==    by 0x4014E5C: crypto_sign_keypair (keygen.c:158)
+==15418==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==15418== Your program just tried to execute an instruction that Valgrind
+==15418== did not recognise.  There are two possible reasons for this.
+==15418== 1. Your program has a bug and erroneously jumped to a non-code
+==15418==    location.  If you are running Memcheck and you just saw a
+==15418==    warning about a bad jump, it's probably your program's fault.
+==15418== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==15418==    i.e. it's Valgrind's fault.  If you think this is the case or
+==15418==    you are not sure, please let us know and we'll try to fix it.
+==15418== Either way, Valgrind will now raise a SIGILL signal which will
+==15418== probably kill your program.
+==15418== 
+==15418== Process terminating with default action of signal 4 (SIGILL)
+==15418==  Illegal opcode at address 0x4014B2C
+==15418==    at 0x4014B2C: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==15418==    by 0x4014B2C: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==15418==    by 0x4014B2C: field_base_ext_vect_mult (fields.h:192)
+==15418==    by 0x40148C5: KeyGen (keygen.c:128)
+==15418==    by 0x4014E5C: crypto_sign_keypair (keygen.c:158)
+==15418==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==15418== 
+==15418== HEAP SUMMARY:
+==15418==     in use at exit: 416 bytes in 2 blocks
+==15418==   total heap usage: 3 allocs, 1 frees, 76,704 bytes allocated
+==15418== 
+==15418== 160 bytes in 1 blocks are still reachable in loss record 1 of 2
+==15418==    at 0x48913D6: calloc (vg_replace_malloc.c:1616)
+==15418==    by 0x4001343: main (ct_tests/taint_keygen.c:17)
+==15418== 
+==15418== 256 bytes in 1 blocks are still reachable in loss record 2 of 2
+==15418==    at 0x48913D6: calloc (vg_replace_malloc.c:1616)
+==15418==    by 0x4001359: main (ct_tests/taint_keygen.c:18)
+==15418== 
+==15418== LEAK SUMMARY:
+==15418==    definitely lost: 0 bytes in 0 blocks
+==15418==    indirectly lost: 0 bytes in 0 blocks
+==15418==      possibly lost: 0 bytes in 0 blocks
+==15418==    still reachable: 416 bytes in 2 blocks
+==15418==         suppressed: 0 bytes in 0 blocks
+==15418== 
+==15418== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

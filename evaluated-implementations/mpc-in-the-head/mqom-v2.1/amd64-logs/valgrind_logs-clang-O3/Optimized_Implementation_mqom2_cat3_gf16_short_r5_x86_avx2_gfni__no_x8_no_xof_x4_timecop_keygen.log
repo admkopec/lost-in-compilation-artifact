@@ -1,0 +1,74 @@
+==38563== Memcheck, a memory error detector
+==38563== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==38563== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==38563== Command: ./timecop_keygen
+==38563== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xC0 0xC5 0xFD 0x6F 0x8C 0x24
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==38563== valgrind: Unrecognised instruction at address 0x401c88a.
+==38563==    at 0x401C88A: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==38563==    by 0x401C88A: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==38563==    by 0x401C4D3: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==38563==    by 0x401C4D3: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==38563==    by 0x401C4D3: field_ext_base_mat_mult (fields.h:202)
+==38563==    by 0x401C4D3: KeyGen (???:61)
+==38563==    by 0x401C7CC: crypto_sign_keypair (keygen.c:158)
+==38563==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==38563== Your program just tried to execute an instruction that Valgrind
+==38563== did not recognise.  There are two possible reasons for this.
+==38563== 1. Your program has a bug and erroneously jumped to a non-code
+==38563==    location.  If you are running Memcheck and you just saw a
+==38563==    warning about a bad jump, it's probably your program's fault.
+==38563== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==38563==    i.e. it's Valgrind's fault.  If you think this is the case or
+==38563==    you are not sure, please let us know and we'll try to fix it.
+==38563== Either way, Valgrind will now raise a SIGILL signal which will
+==38563== probably kill your program.
+==38563== 
+==38563== Process terminating with default action of signal 4 (SIGILL)
+==38563==  Illegal opcode at address 0x401C88A
+==38563==    at 0x401C88A: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==38563==    by 0x401C88A: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==38563==    by 0x401C4D3: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==38563==    by 0x401C4D3: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==38563==    by 0x401C4D3: field_ext_base_mat_mult (fields.h:202)
+==38563==    by 0x401C4D3: KeyGen (???:61)
+==38563==    by 0x401C7CC: crypto_sign_keypair (keygen.c:158)
+==38563==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==38563== 
+==38563== HEAP SUMMARY:
+==38563==     in use at exit: 300,102 bytes in 4 blocks
+==38563==   total heap usage: 6 allocs, 2 frees, 463,570 bytes allocated
+==38563== 
+==38563== 90 bytes in 1 blocks are still reachable in loss record 1 of 4
+==38563==    at 0x489C3D6: calloc (vg_replace_malloc.c:1616)
+==38563==    by 0x4001333: main (ct_tests/taint_keygen.c:17)
+==38563== 
+==38563== 132 bytes in 1 blocks are still reachable in loss record 2 of 4
+==38563==    at 0x489C3D6: calloc (vg_replace_malloc.c:1616)
+==38563==    by 0x4001349: main (ct_tests/taint_keygen.c:18)
+==38563== 
+==38563== 3,528 bytes in 1 blocks are still reachable in loss record 3 of 4
+==38563==    at 0x48947EF: malloc (vg_replace_malloc.c:447)
+==38563==    by 0x401C2E6: mqom_malloc (common.h:43)
+==38563==    by 0x401C2E6: KeyGen (???:29)
+==38563==    by 0x401C7CC: crypto_sign_keypair (keygen.c:158)
+==38563==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==38563== 
+==38563== 296,352 bytes in 1 blocks are still reachable in loss record 4 of 4
+==38563==    at 0x48947EF: malloc (vg_replace_malloc.c:447)
+==38563==    by 0x401C203: mqom_malloc (common.h:43)
+==38563==    by 0x401C203: KeyGen (???:24)
+==38563==    by 0x401C7CC: crypto_sign_keypair (keygen.c:158)
+==38563==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==38563== 
+==38563== LEAK SUMMARY:
+==38563==    definitely lost: 0 bytes in 0 blocks
+==38563==    indirectly lost: 0 bytes in 0 blocks
+==38563==      possibly lost: 0 bytes in 0 blocks
+==38563==    still reachable: 300,102 bytes in 4 blocks
+==38563==         suppressed: 0 bytes in 0 blocks
+==38563== 
+==38563== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

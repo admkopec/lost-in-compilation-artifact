@@ -1,0 +1,40 @@
+==756== Memcheck, a memory error detector
+==756== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==756== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==756== Command: ./build/bin/timecop_keygen_perk-5-fast-aes_aes
+==756== 
+==756== Conditional jump or move depends on uninitialised value(s)
+==756==    at 0x400C8F5: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==756==    by 0x400CBAF: sig_perk_perm_set_random (src/permutation.c:41)
+==756==    by 0x4002B10: sig_perk_generate_keypair (src/keygen.c:126)
+==756==    by 0x40098BB: crypto_sign_keypair (src/sign.c:32)
+==756==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==756==  Uninitialised value was created by a client request
+==756==    at 0x400F5A6: randombytes (lib/randombytes/rng.c:186)
+==756==    by 0x4002A8C: sig_perk_generate_keypair (src/keygen.c:114)
+==756==    by 0x40098BB: crypto_sign_keypair (src/sign.c:32)
+==756==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==756== 
+==756== 
+==756== HEAP SUMMARY:
+==756==     in use at exit: 0 bytes in 0 blocks
+==756==   total heap usage: 6,805 allocs, 6,805 frees, 563,334 bytes allocated
+==756== 
+==756== All heap blocks were freed -- no leaks are possible
+==756== 
+==756== ERROR SUMMARY: 117 errors from 1 contexts (suppressed: 0 from 0)
+==756== 
+==756== 117 errors in context 1 of 1:
+==756== Conditional jump or move depends on uninitialised value(s)
+==756==    at 0x400C8F5: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==756==    by 0x400CBAF: sig_perk_perm_set_random (src/permutation.c:41)
+==756==    by 0x4002B10: sig_perk_generate_keypair (src/keygen.c:126)
+==756==    by 0x40098BB: crypto_sign_keypair (src/sign.c:32)
+==756==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==756==  Uninitialised value was created by a client request
+==756==    at 0x400F5A6: randombytes (lib/randombytes/rng.c:186)
+==756==    by 0x4002A8C: sig_perk_generate_keypair (src/keygen.c:114)
+==756==    by 0x40098BB: crypto_sign_keypair (src/sign.c:32)
+==756==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==756== 
+==756== ERROR SUMMARY: 117 errors from 1 contexts (suppressed: 0 from 0)

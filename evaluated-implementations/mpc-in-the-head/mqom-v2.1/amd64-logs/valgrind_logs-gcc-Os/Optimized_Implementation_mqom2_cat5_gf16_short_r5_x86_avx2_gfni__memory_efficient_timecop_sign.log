@@ -1,0 +1,58 @@
+==79057== Memcheck, a memory error detector
+==79057== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==79057== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==79057== Command: ./timecop_sign
+==79057== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x6D 0xCF 0xD0 0xC5 0xF5 0xEF 0xCA 0x45
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x2 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==79057== valgrind: Unrecognised instruction at address 0x400f303.
+==79057==    at 0x400F303: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==79057==    by 0x400F303: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==79057==    by 0x400F303: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==79057==    by 0x400F4D5: field_base_ext_vect_mult (fields.h:192)
+==79057==    by 0x400F4D5: KeyGen (keygen.c:128)
+==79057==    by 0x400F62D: crypto_sign_keypair (keygen.c:158)
+==79057==    by 0x4001192: main (taint_sign.c:35)
+==79057== Your program just tried to execute an instruction that Valgrind
+==79057== did not recognise.  There are two possible reasons for this.
+==79057== 1. Your program has a bug and erroneously jumped to a non-code
+==79057==    location.  If you are running Memcheck and you just saw a
+==79057==    warning about a bad jump, it's probably your program's fault.
+==79057== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==79057==    i.e. it's Valgrind's fault.  If you think this is the case or
+==79057==    you are not sure, please let us know and we'll try to fix it.
+==79057== Either way, Valgrind will now raise a SIGILL signal which will
+==79057== probably kill your program.
+==79057== 
+==79057== Process terminating with default action of signal 4 (SIGILL)
+==79057==  Illegal opcode at address 0x400F303
+==79057==    at 0x400F303: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==79057==    by 0x400F303: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==79057==    by 0x400F303: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==79057==    by 0x400F4D5: field_base_ext_vect_mult (fields.h:192)
+==79057==    by 0x400F4D5: KeyGen (keygen.c:128)
+==79057==    by 0x400F62D: crypto_sign_keypair (keygen.c:158)
+==79057==    by 0x4001192: main (taint_sign.c:35)
+==79057== 
+==79057== HEAP SUMMARY:
+==79057==     in use at exit: 12,080 bytes in 2 blocks
+==79057==   total heap usage: 3 allocs, 1 frees, 233,264 bytes allocated
+==79057== 
+==79057== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==79057==    at 0x488C3D6: calloc (vg_replace_malloc.c:1616)
+==79057==    by 0x4001155: main (taint_sign.c:30)
+==79057== 
+==79057== 12,047 bytes in 1 blocks are still reachable in loss record 2 of 2
+==79057==    at 0x488C3D6: calloc (vg_replace_malloc.c:1616)
+==79057==    by 0x4001167: main (taint_sign.c:31)
+==79057== 
+==79057== LEAK SUMMARY:
+==79057==    definitely lost: 0 bytes in 0 blocks
+==79057==    indirectly lost: 0 bytes in 0 blocks
+==79057==      possibly lost: 0 bytes in 0 blocks
+==79057==    still reachable: 12,080 bytes in 2 blocks
+==79057==         suppressed: 0 bytes in 0 blocks
+==79057== 
+==79057== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

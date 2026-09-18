@@ -1,0 +1,324 @@
+==70195== Memcheck, a memory error detector
+==70195== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==70195== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==70195== Command: /home/pqdss_ct_tests/ml-dsa-master/build_valgrind_g__Release_-O1_-g_lto_native_44_65_87_sign_keypair/ml_dsa_87_ct_sign
+==70195== 
+==70195== Conditional jump or move depends on uninitialised value(s)
+==70195==    at 0x40310FF: decompose<523776> (reduction.hpp:58)
+==70195==    by 0x40310FF: highbits<523776> (reduction.hpp:70)
+==70195==    by 0x40310FF: highbits<523776> (poly.hpp:67)
+==70195==    by 0x40310FF: highbits<8, 523776> (polyvec.hpp:169)
+==70195==    by 0x40310FF: sign_core<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:229)
+==70195==    by 0x40310FF: sign_internal<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:350)
+==70195==    by 0x40310FF: sign<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:385)
+==70195==    by 0x40310FF: ml_dsa_87::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4896ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 4627ul>) (ml_dsa_87.hpp:55)
+==70195==    by 0x4046F85: main (taint_crypto_sign.cpp:47)
+==70195==  Uninitialised value was created by a client request
+==70195==    at 0x4046F40: main (taint_crypto_sign.cpp:46)
+==70195== 
+==70195== Conditional jump or move depends on uninitialised value(s)
+==70195==    at 0x403CBDF: operator<=> (field.hpp:154)
+==70195==    by 0x403CBDF: infinity_norm (poly.hpp:98)
+==70195==    by 0x403CBDF: infinity_norm<7> (polyvec.hpp:207)
+==70195==    by 0x403CBDF: sign_core<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:257)
+==70195==    by 0x403CBDF: sign_internal<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:350)
+==70195==    by 0x403CBDF: sign<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:385)
+==70195==    by 0x403CBDF: ml_dsa_87::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4896ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 4627ul>) (ml_dsa_87.hpp:55)
+==70195==    by 0x4046F85: main (taint_crypto_sign.cpp:47)
+==70195==  Uninitialised value was created by a client request
+==70195==    at 0x4046F40: main (taint_crypto_sign.cpp:46)
+==70195== 
+==70195== Use of uninitialised value of size 8
+==70195==    at 0x403CBB8: max<ml_dsa_field::zq_t> (stl_algobase.h:262)
+==70195==    by 0x403CBB8: infinity_norm (poly.hpp:101)
+==70195==    by 0x403CBB8: infinity_norm<7> (polyvec.hpp:207)
+==70195==    by 0x403CBB8: sign_core<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:257)
+==70195==    by 0x403CBB8: sign_internal<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:350)
+==70195==    by 0x403CBB8: sign<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:385)
+==70195==    by 0x403CBB8: ml_dsa_87::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4896ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 4627ul>) (ml_dsa_87.hpp:55)
+==70195==    by 0x4046F85: main (taint_crypto_sign.cpp:47)
+==70195==  Uninitialised value was created by a client request
+==70195==    at 0x4046F40: main (taint_crypto_sign.cpp:46)
+==70195== 
+==70195== Conditional jump or move depends on uninitialised value(s)
+==70195==    at 0x403CC72: operator<=> (field.hpp:154)
+==70195==    by 0x403CC72: infinity_norm (poly.hpp:98)
+==70195==    by 0x403CC72: infinity_norm<8> (polyvec.hpp:207)
+==70195==    by 0x403CC72: sign_core<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:258)
+==70195==    by 0x403CC72: sign_internal<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:350)
+==70195==    by 0x403CC72: sign<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:385)
+==70195==    by 0x403CC72: ml_dsa_87::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4896ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 4627ul>) (ml_dsa_87.hpp:55)
+==70195==    by 0x4046F85: main (taint_crypto_sign.cpp:47)
+==70195==  Uninitialised value was created by a client request
+==70195==    at 0x4046F40: main (taint_crypto_sign.cpp:46)
+==70195== 
+==70195== Use of uninitialised value of size 8
+==70195==    at 0x403CC4D: max<ml_dsa_field::zq_t> (stl_algobase.h:262)
+==70195==    by 0x403CC4D: infinity_norm (poly.hpp:101)
+==70195==    by 0x403CC4D: infinity_norm<8> (polyvec.hpp:207)
+==70195==    by 0x403CC4D: sign_core<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:258)
+==70195==    by 0x403CC4D: sign_internal<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:350)
+==70195==    by 0x403CC4D: sign<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:385)
+==70195==    by 0x403CC4D: ml_dsa_87::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4896ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 4627ul>) (ml_dsa_87.hpp:55)
+==70195==    by 0x4046F85: main (taint_crypto_sign.cpp:47)
+==70195==  Uninitialised value was created by a client request
+==70195==    at 0x4046F40: main (taint_crypto_sign.cpp:46)
+==70195== 
+==70195== Conditional jump or move depends on uninitialised value(s)
+==70195==    at 0x403CCAD: operator<=> (field.hpp:154)
+==70195==    by 0x403CCAD: sign_core<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:259)
+==70195==    by 0x403CCAD: sign_internal<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:350)
+==70195==    by 0x403CCAD: sign<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:385)
+==70195==    by 0x403CCAD: ml_dsa_87::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4896ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 4627ul>) (ml_dsa_87.hpp:55)
+==70195==    by 0x4046F85: main (taint_crypto_sign.cpp:47)
+==70195==  Uninitialised value was created by a client request
+==70195==    at 0x4046F40: main (taint_crypto_sign.cpp:46)
+==70195== 
+==70195== Conditional jump or move depends on uninitialised value(s)
+==70195==    at 0x403CD4F: operator<=> (field.hpp:154)
+==70195==    by 0x403CD4F: sign_core<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:260)
+==70195==    by 0x403CD4F: sign_internal<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:350)
+==70195==    by 0x403CD4F: sign<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:385)
+==70195==    by 0x403CD4F: ml_dsa_87::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4896ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 4627ul>) (ml_dsa_87.hpp:55)
+==70195==    by 0x4046F85: main (taint_crypto_sign.cpp:47)
+==70195==  Uninitialised value was created by a client request
+==70195==    at 0x4046F40: main (taint_crypto_sign.cpp:46)
+==70195== 
+==70195== Conditional jump or move depends on uninitialised value(s)
+==70195==    at 0x403D854: decompose<523776> (reduction.hpp:58)
+==70195==    by 0x403D854: highbits<523776> (reduction.hpp:70)
+==70195==    by 0x403D854: make_hint<523776> (reduction.hpp:93)
+==70195==    by 0x403D854: make_hint<523776> (poly.hpp:116)
+==70195==    by 0x403D854: make_hint<8, 523776> (polyvec.hpp:223)
+==70195==    by 0x403D854: sign_core<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:275)
+==70195==    by 0x403D854: sign_internal<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:350)
+==70195==    by 0x403D854: sign<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:385)
+==70195==    by 0x403D854: ml_dsa_87::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4896ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 4627ul>) (ml_dsa_87.hpp:55)
+==70195==    by 0x4046F85: main (taint_crypto_sign.cpp:47)
+==70195==  Uninitialised value was created by a client request
+==70195==    at 0x4046F40: main (taint_crypto_sign.cpp:46)
+==70195== 
+==70195== Conditional jump or move depends on uninitialised value(s)
+==70195==    at 0x403D8D0: decompose<523776> (reduction.hpp:58)
+==70195==    by 0x403D8D0: highbits<523776> (reduction.hpp:70)
+==70195==    by 0x403D8D0: make_hint<523776> (reduction.hpp:94)
+==70195==    by 0x403D8D0: make_hint<523776> (poly.hpp:116)
+==70195==    by 0x403D8D0: make_hint<8, 523776> (polyvec.hpp:223)
+==70195==    by 0x403D8D0: sign_core<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:275)
+==70195==    by 0x403D8D0: sign_internal<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:350)
+==70195==    by 0x403D8D0: sign<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:385)
+==70195==    by 0x403D8D0: ml_dsa_87::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4896ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 4627ul>) (ml_dsa_87.hpp:55)
+==70195==    by 0x4046F85: main (taint_crypto_sign.cpp:47)
+==70195==  Uninitialised value was created by a client request
+==70195==    at 0x4046F40: main (taint_crypto_sign.cpp:46)
+==70195== 
+==70195== Conditional jump or move depends on uninitialised value(s)
+==70195==    at 0x403D985: operator<=> (field.hpp:154)
+==70195==    by 0x403D985: infinity_norm (poly.hpp:98)
+==70195==    by 0x403D985: infinity_norm<8> (polyvec.hpp:207)
+==70195==    by 0x403D985: sign_core<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:277)
+==70195==    by 0x403D985: sign_internal<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:350)
+==70195==    by 0x403D985: sign<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:385)
+==70195==    by 0x403D985: ml_dsa_87::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4896ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 4627ul>) (ml_dsa_87.hpp:55)
+==70195==    by 0x4046F85: main (taint_crypto_sign.cpp:47)
+==70195==  Uninitialised value was created by a client request
+==70195==    at 0x4046F40: main (taint_crypto_sign.cpp:46)
+==70195== 
+==70195== Use of uninitialised value of size 8
+==70195==    at 0x403D95E: max<ml_dsa_field::zq_t> (stl_algobase.h:262)
+==70195==    by 0x403D95E: infinity_norm (poly.hpp:101)
+==70195==    by 0x403D95E: infinity_norm<8> (polyvec.hpp:207)
+==70195==    by 0x403D95E: sign_core<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:277)
+==70195==    by 0x403D95E: sign_internal<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:350)
+==70195==    by 0x403D95E: sign<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:385)
+==70195==    by 0x403D95E: ml_dsa_87::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4896ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 4627ul>) (ml_dsa_87.hpp:55)
+==70195==    by 0x4046F85: main (taint_crypto_sign.cpp:47)
+==70195==  Uninitialised value was created by a client request
+==70195==    at 0x4046F40: main (taint_crypto_sign.cpp:46)
+==70195== 
+==70195== Conditional jump or move depends on uninitialised value(s)
+==70195==    at 0x403D9FA: operator<=> (field.hpp:154)
+==70195==    by 0x403D9FA: sign_core<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:279)
+==70195==    by 0x403D9FA: sign_internal<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:350)
+==70195==    by 0x403D9FA: sign<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:385)
+==70195==    by 0x403D9FA: ml_dsa_87::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4896ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 4627ul>) (ml_dsa_87.hpp:55)
+==70195==    by 0x4046F85: main (taint_crypto_sign.cpp:47)
+==70195==  Uninitialised value was created by a client request
+==70195==    at 0x4046F40: main (taint_crypto_sign.cpp:46)
+==70195== 
+==70195== 
+==70195== HEAP SUMMARY:
+==70195==     in use at exit: 0 bytes in 0 blocks
+==70195==   total heap usage: 3 allocs, 3 frees, 73,796 bytes allocated
+==70195== 
+==70195== All heap blocks were freed -- no leaks are possible
+==70195== 
+==70195== ERROR SUMMARY: 17923 errors from 12 contexts (suppressed: 0 from 0)
+==70195== 
+==70195== 1 errors in context 1 of 12:
+==70195== Conditional jump or move depends on uninitialised value(s)
+==70195==    at 0x403D9FA: operator<=> (field.hpp:154)
+==70195==    by 0x403D9FA: sign_core<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:279)
+==70195==    by 0x403D9FA: sign_internal<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:350)
+==70195==    by 0x403D9FA: sign<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:385)
+==70195==    by 0x403D9FA: ml_dsa_87::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4896ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 4627ul>) (ml_dsa_87.hpp:55)
+==70195==    by 0x4046F85: main (taint_crypto_sign.cpp:47)
+==70195==  Uninitialised value was created by a client request
+==70195==    at 0x4046F40: main (taint_crypto_sign.cpp:46)
+==70195== 
+==70195== 
+==70195== 1 errors in context 2 of 12:
+==70195== Conditional jump or move depends on uninitialised value(s)
+==70195==    at 0x403CD4F: operator<=> (field.hpp:154)
+==70195==    by 0x403CD4F: sign_core<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:260)
+==70195==    by 0x403CD4F: sign_internal<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:350)
+==70195==    by 0x403CD4F: sign<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:385)
+==70195==    by 0x403CD4F: ml_dsa_87::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4896ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 4627ul>) (ml_dsa_87.hpp:55)
+==70195==    by 0x4046F85: main (taint_crypto_sign.cpp:47)
+==70195==  Uninitialised value was created by a client request
+==70195==    at 0x4046F40: main (taint_crypto_sign.cpp:46)
+==70195== 
+==70195== 
+==70195== 1 errors in context 3 of 12:
+==70195== Conditional jump or move depends on uninitialised value(s)
+==70195==    at 0x403CCAD: operator<=> (field.hpp:154)
+==70195==    by 0x403CCAD: sign_core<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:259)
+==70195==    by 0x403CCAD: sign_internal<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:350)
+==70195==    by 0x403CCAD: sign<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:385)
+==70195==    by 0x403CCAD: ml_dsa_87::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4896ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 4627ul>) (ml_dsa_87.hpp:55)
+==70195==    by 0x4046F85: main (taint_crypto_sign.cpp:47)
+==70195==  Uninitialised value was created by a client request
+==70195==    at 0x4046F40: main (taint_crypto_sign.cpp:46)
+==70195== 
+==70195== 
+==70195== 1792 errors in context 4 of 12:
+==70195== Use of uninitialised value of size 8
+==70195==    at 0x403CBB8: max<ml_dsa_field::zq_t> (stl_algobase.h:262)
+==70195==    by 0x403CBB8: infinity_norm (poly.hpp:101)
+==70195==    by 0x403CBB8: infinity_norm<7> (polyvec.hpp:207)
+==70195==    by 0x403CBB8: sign_core<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:257)
+==70195==    by 0x403CBB8: sign_internal<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:350)
+==70195==    by 0x403CBB8: sign<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:385)
+==70195==    by 0x403CBB8: ml_dsa_87::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4896ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 4627ul>) (ml_dsa_87.hpp:55)
+==70195==    by 0x4046F85: main (taint_crypto_sign.cpp:47)
+==70195==  Uninitialised value was created by a client request
+==70195==    at 0x4046F40: main (taint_crypto_sign.cpp:46)
+==70195== 
+==70195== 
+==70195== 1792 errors in context 5 of 12:
+==70195== Conditional jump or move depends on uninitialised value(s)
+==70195==    at 0x403CBDF: operator<=> (field.hpp:154)
+==70195==    by 0x403CBDF: infinity_norm (poly.hpp:98)
+==70195==    by 0x403CBDF: infinity_norm<7> (polyvec.hpp:207)
+==70195==    by 0x403CBDF: sign_core<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:257)
+==70195==    by 0x403CBDF: sign_internal<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:350)
+==70195==    by 0x403CBDF: sign<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:385)
+==70195==    by 0x403CBDF: ml_dsa_87::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4896ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 4627ul>) (ml_dsa_87.hpp:55)
+==70195==    by 0x4046F85: main (taint_crypto_sign.cpp:47)
+==70195==  Uninitialised value was created by a client request
+==70195==    at 0x4046F40: main (taint_crypto_sign.cpp:46)
+==70195== 
+==70195== 
+==70195== 2048 errors in context 6 of 12:
+==70195== Use of uninitialised value of size 8
+==70195==    at 0x403D95E: max<ml_dsa_field::zq_t> (stl_algobase.h:262)
+==70195==    by 0x403D95E: infinity_norm (poly.hpp:101)
+==70195==    by 0x403D95E: infinity_norm<8> (polyvec.hpp:207)
+==70195==    by 0x403D95E: sign_core<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:277)
+==70195==    by 0x403D95E: sign_internal<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:350)
+==70195==    by 0x403D95E: sign<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:385)
+==70195==    by 0x403D95E: ml_dsa_87::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4896ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 4627ul>) (ml_dsa_87.hpp:55)
+==70195==    by 0x4046F85: main (taint_crypto_sign.cpp:47)
+==70195==  Uninitialised value was created by a client request
+==70195==    at 0x4046F40: main (taint_crypto_sign.cpp:46)
+==70195== 
+==70195== 
+==70195== 2048 errors in context 7 of 12:
+==70195== Conditional jump or move depends on uninitialised value(s)
+==70195==    at 0x403D985: operator<=> (field.hpp:154)
+==70195==    by 0x403D985: infinity_norm (poly.hpp:98)
+==70195==    by 0x403D985: infinity_norm<8> (polyvec.hpp:207)
+==70195==    by 0x403D985: sign_core<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:277)
+==70195==    by 0x403D985: sign_internal<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:350)
+==70195==    by 0x403D985: sign<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:385)
+==70195==    by 0x403D985: ml_dsa_87::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4896ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 4627ul>) (ml_dsa_87.hpp:55)
+==70195==    by 0x4046F85: main (taint_crypto_sign.cpp:47)
+==70195==  Uninitialised value was created by a client request
+==70195==    at 0x4046F40: main (taint_crypto_sign.cpp:46)
+==70195== 
+==70195== 
+==70195== 2048 errors in context 8 of 12:
+==70195== Conditional jump or move depends on uninitialised value(s)
+==70195==    at 0x403D8D0: decompose<523776> (reduction.hpp:58)
+==70195==    by 0x403D8D0: highbits<523776> (reduction.hpp:70)
+==70195==    by 0x403D8D0: make_hint<523776> (reduction.hpp:94)
+==70195==    by 0x403D8D0: make_hint<523776> (poly.hpp:116)
+==70195==    by 0x403D8D0: make_hint<8, 523776> (polyvec.hpp:223)
+==70195==    by 0x403D8D0: sign_core<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:275)
+==70195==    by 0x403D8D0: sign_internal<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:350)
+==70195==    by 0x403D8D0: sign<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:385)
+==70195==    by 0x403D8D0: ml_dsa_87::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4896ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 4627ul>) (ml_dsa_87.hpp:55)
+==70195==    by 0x4046F85: main (taint_crypto_sign.cpp:47)
+==70195==  Uninitialised value was created by a client request
+==70195==    at 0x4046F40: main (taint_crypto_sign.cpp:46)
+==70195== 
+==70195== 
+==70195== 2048 errors in context 9 of 12:
+==70195== Conditional jump or move depends on uninitialised value(s)
+==70195==    at 0x403D854: decompose<523776> (reduction.hpp:58)
+==70195==    by 0x403D854: highbits<523776> (reduction.hpp:70)
+==70195==    by 0x403D854: make_hint<523776> (reduction.hpp:93)
+==70195==    by 0x403D854: make_hint<523776> (poly.hpp:116)
+==70195==    by 0x403D854: make_hint<8, 523776> (polyvec.hpp:223)
+==70195==    by 0x403D854: sign_core<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:275)
+==70195==    by 0x403D854: sign_internal<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:350)
+==70195==    by 0x403D854: sign<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:385)
+==70195==    by 0x403D854: ml_dsa_87::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4896ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 4627ul>) (ml_dsa_87.hpp:55)
+==70195==    by 0x4046F85: main (taint_crypto_sign.cpp:47)
+==70195==  Uninitialised value was created by a client request
+==70195==    at 0x4046F40: main (taint_crypto_sign.cpp:46)
+==70195== 
+==70195== 
+==70195== 2048 errors in context 10 of 12:
+==70195== Use of uninitialised value of size 8
+==70195==    at 0x403CC4D: max<ml_dsa_field::zq_t> (stl_algobase.h:262)
+==70195==    by 0x403CC4D: infinity_norm (poly.hpp:101)
+==70195==    by 0x403CC4D: infinity_norm<8> (polyvec.hpp:207)
+==70195==    by 0x403CC4D: sign_core<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:258)
+==70195==    by 0x403CC4D: sign_internal<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:350)
+==70195==    by 0x403CC4D: sign<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:385)
+==70195==    by 0x403CC4D: ml_dsa_87::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4896ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 4627ul>) (ml_dsa_87.hpp:55)
+==70195==    by 0x4046F85: main (taint_crypto_sign.cpp:47)
+==70195==  Uninitialised value was created by a client request
+==70195==    at 0x4046F40: main (taint_crypto_sign.cpp:46)
+==70195== 
+==70195== 
+==70195== 2048 errors in context 11 of 12:
+==70195== Conditional jump or move depends on uninitialised value(s)
+==70195==    at 0x403CC72: operator<=> (field.hpp:154)
+==70195==    by 0x403CC72: infinity_norm (poly.hpp:98)
+==70195==    by 0x403CC72: infinity_norm<8> (polyvec.hpp:207)
+==70195==    by 0x403CC72: sign_core<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:258)
+==70195==    by 0x403CC72: sign_internal<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:350)
+==70195==    by 0x403CC72: sign<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:385)
+==70195==    by 0x403CC72: ml_dsa_87::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4896ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 4627ul>) (ml_dsa_87.hpp:55)
+==70195==    by 0x4046F85: main (taint_crypto_sign.cpp:47)
+==70195==  Uninitialised value was created by a client request
+==70195==    at 0x4046F40: main (taint_crypto_sign.cpp:46)
+==70195== 
+==70195== 
+==70195== 2048 errors in context 12 of 12:
+==70195== Conditional jump or move depends on uninitialised value(s)
+==70195==    at 0x40310FF: decompose<523776> (reduction.hpp:58)
+==70195==    by 0x40310FF: highbits<523776> (reduction.hpp:70)
+==70195==    by 0x40310FF: highbits<523776> (poly.hpp:67)
+==70195==    by 0x40310FF: highbits<8, 523776> (polyvec.hpp:169)
+==70195==    by 0x40310FF: sign_core<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:229)
+==70195==    by 0x40310FF: sign_internal<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:350)
+==70195==    by 0x40310FF: sign<8, 7, 13, 2, 524288, 261888, 60, 120, 75, 256> (ml_dsa.hpp:385)
+==70195==    by 0x40310FF: ml_dsa_87::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4896ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 4627ul>) (ml_dsa_87.hpp:55)
+==70195==    by 0x4046F85: main (taint_crypto_sign.cpp:47)
+==70195==  Uninitialised value was created by a client request
+==70195==    at 0x4046F40: main (taint_crypto_sign.cpp:46)
+==70195== 
+==70195== ERROR SUMMARY: 17923 errors from 12 contexts (suppressed: 0 from 0)

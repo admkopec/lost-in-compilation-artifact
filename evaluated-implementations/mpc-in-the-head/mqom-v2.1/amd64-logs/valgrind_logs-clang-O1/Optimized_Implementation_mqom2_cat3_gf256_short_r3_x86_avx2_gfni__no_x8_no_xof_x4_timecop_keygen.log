@@ -1,0 +1,74 @@
+==43643== Memcheck, a memory error detector
+==43643== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==43643== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==43643== Command: ./timecop_keygen
+==43643== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x3D 0xCF 0xC1 0xC5 0xBD 0xEF 0xFF 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x8 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==43643== valgrind: Unrecognised instruction at address 0x40163b6.
+==43643==    at 0x40163B6: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==43643==    by 0x40163B6: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==43643==    by 0x40163B6: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==43643==    by 0x40163B6: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==43643==    by 0x40163B6: field_ext_base_mat_mult (fields.h:202)
+==43643==    by 0x40163B6: KeyGen (???:61)
+==43643==    by 0x40168FC: crypto_sign_keypair (keygen.c:158)
+==43643==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==43643== Your program just tried to execute an instruction that Valgrind
+==43643== did not recognise.  There are two possible reasons for this.
+==43643== 1. Your program has a bug and erroneously jumped to a non-code
+==43643==    location.  If you are running Memcheck and you just saw a
+==43643==    warning about a bad jump, it's probably your program's fault.
+==43643== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==43643==    i.e. it's Valgrind's fault.  If you think this is the case or
+==43643==    you are not sure, please let us know and we'll try to fix it.
+==43643== Either way, Valgrind will now raise a SIGILL signal which will
+==43643== probably kill your program.
+==43643== 
+==43643== Process terminating with default action of signal 4 (SIGILL)
+==43643==  Illegal opcode at address 0x40163B6
+==43643==    at 0x40163B6: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==43643==    by 0x40163B6: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==43643==    by 0x40163B6: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==43643==    by 0x40163B6: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==43643==    by 0x40163B6: field_ext_base_mat_mult (fields.h:202)
+==43643==    by 0x40163B6: KeyGen (???:61)
+==43643==    by 0x40168FC: crypto_sign_keypair (keygen.c:158)
+==43643==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==43643== 
+==43643== HEAP SUMMARY:
+==43643==     in use at exit: 378,744 bytes in 4 blocks
+==43643==   total heap usage: 6 allocs, 2 frees, 499,344 bytes allocated
+==43643== 
+==43643== 120 bytes in 1 blocks are still reachable in loss record 1 of 4
+==43643==    at 0x48923D6: calloc (vg_replace_malloc.c:1616)
+==43643==    by 0x4001343: main (ct_tests/taint_keygen.c:17)
+==43643== 
+==43643== 192 bytes in 1 blocks are still reachable in loss record 2 of 4
+==43643==    at 0x48923D6: calloc (vg_replace_malloc.c:1616)
+==43643==    by 0x4001359: main (ct_tests/taint_keygen.c:18)
+==43643== 
+==43643== 5,184 bytes in 1 blocks are still reachable in loss record 3 of 4
+==43643==    at 0x488A7EF: malloc (vg_replace_malloc.c:447)
+==43643==    by 0x4015FA6: mqom_malloc (common.h:43)
+==43643==    by 0x4015FA6: KeyGen (???:29)
+==43643==    by 0x40168FC: crypto_sign_keypair (keygen.c:158)
+==43643==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==43643== 
+==43643== 373,248 bytes in 1 blocks are still reachable in loss record 4 of 4
+==43643==    at 0x488A7EF: malloc (vg_replace_malloc.c:447)
+==43643==    by 0x4015ED5: mqom_malloc (common.h:43)
+==43643==    by 0x4015ED5: KeyGen (???:24)
+==43643==    by 0x40168FC: crypto_sign_keypair (keygen.c:158)
+==43643==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==43643== 
+==43643== LEAK SUMMARY:
+==43643==    definitely lost: 0 bytes in 0 blocks
+==43643==    indirectly lost: 0 bytes in 0 blocks
+==43643==      possibly lost: 0 bytes in 0 blocks
+==43643==    still reachable: 378,744 bytes in 4 blocks
+==43643==         suppressed: 0 bytes in 0 blocks
+==43643== 
+==43643== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

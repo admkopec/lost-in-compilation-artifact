@@ -1,0 +1,64 @@
+==21360== Memcheck, a memory error detector
+==21360== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==21360== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==21360== Command: ./timecop_sign
+==21360== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==21360== valgrind: Unrecognised instruction at address 0x40237c5.
+==21360==    at 0x40237C5: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==21360==    by 0x40237C5: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==21360==    by 0x4024211: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==21360==    by 0x40246BB: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:784)
+==21360==    by 0x402520E: field_ext_constant_vect_mult (fields.h:163)
+==21360==    by 0x402647E: BLC_Commit_default (blc_default.c:194)
+==21360==    by 0x4044F3B: Sign (sign.c:139)
+==21360==    by 0x40453EE: crypto_sign_signature (sign.c:206)
+==21360==    by 0x4045496: crypto_sign (sign.c:225)
+==21360==    by 0x400182F: main (taint_sign.c:38)
+==21360== Your program just tried to execute an instruction that Valgrind
+==21360== did not recognise.  There are two possible reasons for this.
+==21360== 1. Your program has a bug and erroneously jumped to a non-code
+==21360==    location.  If you are running Memcheck and you just saw a
+==21360==    warning about a bad jump, it's probably your program's fault.
+==21360== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==21360==    i.e. it's Valgrind's fault.  If you think this is the case or
+==21360==    you are not sure, please let us know and we'll try to fix it.
+==21360== Either way, Valgrind will now raise a SIGILL signal which will
+==21360== probably kill your program.
+==21360== 
+==21360== Process terminating with default action of signal 4 (SIGILL)
+==21360==  Illegal opcode at address 0x40237C5
+==21360==    at 0x40237C5: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==21360==    by 0x40237C5: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==21360==    by 0x4024211: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==21360==    by 0x40246BB: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:784)
+==21360==    by 0x402520E: field_ext_constant_vect_mult (fields.h:163)
+==21360==    by 0x402647E: BLC_Commit_default (blc_default.c:194)
+==21360==    by 0x4044F3B: Sign (sign.c:139)
+==21360==    by 0x40453EE: crypto_sign_signature (sign.c:206)
+==21360==    by 0x4045496: crypto_sign (sign.c:225)
+==21360==    by 0x400182F: main (taint_sign.c:38)
+==21360== 
+==21360== HEAP SUMMARY:
+==21360==     in use at exit: 6,346 bytes in 2 blocks
+==21360==   total heap usage: 7 allocs, 5 frees, 3,045,050 bytes allocated
+==21360== 
+==21360== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==21360==    at 0x49A83D6: calloc (vg_replace_malloc.c:1616)
+==21360==    by 0x400171E: main (taint_sign.c:30)
+==21360== 
+==21360== 6,313 bytes in 1 blocks are still reachable in loss record 2 of 2
+==21360==    at 0x49A83D6: calloc (vg_replace_malloc.c:1616)
+==21360==    by 0x400173B: main (taint_sign.c:31)
+==21360== 
+==21360== LEAK SUMMARY:
+==21360==    definitely lost: 0 bytes in 0 blocks
+==21360==    indirectly lost: 0 bytes in 0 blocks
+==21360==      possibly lost: 0 bytes in 0 blocks
+==21360==    still reachable: 6,346 bytes in 2 blocks
+==21360==         suppressed: 0 bytes in 0 blocks
+==21360== 
+==21360== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

@@ -1,0 +1,38 @@
+==71135== Memcheck, a memory error detector
+==71135== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==71135== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==71135== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde5s/build_valgrind_sha3_gcc-O0/ct_tests/timecop-keygen-ryde-5s
+==71135== 
+==71135== Conditional jump or move depends on uninitialised value(s)
+==71135==    at 0x402F3CA: field_vector_random_full_rank_with_one (field_vector.c:267)
+==71135==    by 0x4028A85: ryde_keygen (keygen.c:63)
+==71135==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==71135==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==71135==  Uninitialised value was created by a client request
+==71135==    at 0x402CA43: randombytes (rng.c:125)
+==71135==    by 0x402893E: ryde_keygen (keygen.c:47)
+==71135==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==71135==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==71135== 
+==71135== 
+==71135== HEAP SUMMARY:
+==71135==     in use at exit: 0 bytes in 0 blocks
+==71135==   total heap usage: 6,790 allocs, 6,790 frees, 559,888 bytes allocated
+==71135== 
+==71135== All heap blocks were freed -- no leaks are possible
+==71135== 
+==71135== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==71135== 
+==71135== 1 errors in context 1 of 1:
+==71135== Conditional jump or move depends on uninitialised value(s)
+==71135==    at 0x402F3CA: field_vector_random_full_rank_with_one (field_vector.c:267)
+==71135==    by 0x4028A85: ryde_keygen (keygen.c:63)
+==71135==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==71135==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==71135==  Uninitialised value was created by a client request
+==71135==    at 0x402CA43: randombytes (rng.c:125)
+==71135==    by 0x402893E: ryde_keygen (keygen.c:47)
+==71135==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==71135==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==71135== 
+==71135== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

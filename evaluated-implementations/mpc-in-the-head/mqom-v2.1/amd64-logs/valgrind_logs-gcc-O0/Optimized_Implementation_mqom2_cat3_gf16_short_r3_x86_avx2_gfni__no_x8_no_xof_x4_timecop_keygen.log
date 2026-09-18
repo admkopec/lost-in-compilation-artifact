@@ -1,0 +1,76 @@
+==3997== Memcheck, a memory error detector
+==3997== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==3997== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==3997== Command: ./timecop_keygen
+==3997== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==3997== valgrind: Unrecognised instruction at address 0x4042f3e.
+==3997==    at 0x4042F3E: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==3997==    by 0x4042F3E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==3997==    by 0x4044508: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==3997==    by 0x4044587: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==3997==    by 0x4044647: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==3997==    by 0x40446C0: field_ext_base_mat_mult (fields.h:202)
+==3997==    by 0x40448CF: KeyGen (keygen.c:61)
+==3997==    by 0x4044AAB: crypto_sign_keypair (keygen.c:158)
+==3997==    by 0x4001738: main (taint_keygen.c:22)
+==3997== Your program just tried to execute an instruction that Valgrind
+==3997== did not recognise.  There are two possible reasons for this.
+==3997== 1. Your program has a bug and erroneously jumped to a non-code
+==3997==    location.  If you are running Memcheck and you just saw a
+==3997==    warning about a bad jump, it's probably your program's fault.
+==3997== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==3997==    i.e. it's Valgrind's fault.  If you think this is the case or
+==3997==    you are not sure, please let us know and we'll try to fix it.
+==3997== Either way, Valgrind will now raise a SIGILL signal which will
+==3997== probably kill your program.
+==3997== 
+==3997== Process terminating with default action of signal 4 (SIGILL)
+==3997==  Illegal opcode at address 0x4042F3E
+==3997==    at 0x4042F3E: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==3997==    by 0x4042F3E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==3997==    by 0x4044508: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==3997==    by 0x4044587: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==3997==    by 0x4044647: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==3997==    by 0x40446C0: field_ext_base_mat_mult (fields.h:202)
+==3997==    by 0x40448CF: KeyGen (keygen.c:61)
+==3997==    by 0x4044AAB: crypto_sign_keypair (keygen.c:158)
+==3997==    by 0x4001738: main (taint_keygen.c:22)
+==3997== 
+==3997== HEAP SUMMARY:
+==3997==     in use at exit: 300,102 bytes in 4 blocks
+==3997==   total heap usage: 6 allocs, 2 frees, 463,570 bytes allocated
+==3997== 
+==3997== 90 bytes in 1 blocks are still reachable in loss record 1 of 4
+==3997==    at 0x49A93D6: calloc (vg_replace_malloc.c:1616)
+==3997==    by 0x400169C: main (taint_keygen.c:17)
+==3997== 
+==3997== 132 bytes in 1 blocks are still reachable in loss record 2 of 4
+==3997==    at 0x49A93D6: calloc (vg_replace_malloc.c:1616)
+==3997==    by 0x40016B2: main (taint_keygen.c:18)
+==3997== 
+==3997== 3,528 bytes in 1 blocks are still reachable in loss record 3 of 4
+==3997==    at 0x49A17EF: malloc (vg_replace_malloc.c:447)
+==3997==    by 0x40412BC: mqom_malloc (common.h:43)
+==3997==    by 0x404473D: KeyGen (keygen.c:29)
+==3997==    by 0x4044AAB: crypto_sign_keypair (keygen.c:158)
+==3997==    by 0x4001738: main (taint_keygen.c:22)
+==3997== 
+==3997== 296,352 bytes in 1 blocks are still reachable in loss record 4 of 4
+==3997==    at 0x49A17EF: malloc (vg_replace_malloc.c:447)
+==3997==    by 0x40412BC: mqom_malloc (common.h:43)
+==3997==    by 0x4044719: KeyGen (keygen.c:24)
+==3997==    by 0x4044AAB: crypto_sign_keypair (keygen.c:158)
+==3997==    by 0x4001738: main (taint_keygen.c:22)
+==3997== 
+==3997== LEAK SUMMARY:
+==3997==    definitely lost: 0 bytes in 0 blocks
+==3997==    indirectly lost: 0 bytes in 0 blocks
+==3997==      possibly lost: 0 bytes in 0 blocks
+==3997==    still reachable: 300,102 bytes in 4 blocks
+==3997==         suppressed: 0 bytes in 0 blocks
+==3997== 
+==3997== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

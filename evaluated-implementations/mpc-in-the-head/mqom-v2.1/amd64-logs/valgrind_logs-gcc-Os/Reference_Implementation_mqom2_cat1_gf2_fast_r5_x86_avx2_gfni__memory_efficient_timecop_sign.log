@@ -1,0 +1,94 @@
+==14404== Memcheck, a memory error detector
+==14404== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==14404== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==14404== Command: ./timecop_sign
+==14404== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC2 0x5D 0x49 0x8D 0x65 0xF0
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==14404== valgrind: Unrecognised instruction at address 0x4007091.
+==14404==    at 0x4007091: store_incomplete_m256 (fields_avx2.h:400)
+==14404==    by 0x4007091: gf256_constant_vect_mult_avx2.constprop.0 (fields_avx2.h:389)
+==14404==    by 0x4007544: field_ext_constant_vect_mult (fields.h:163)
+==14404==    by 0x4007544: BLC_Commit_memopt (blc_memopt.c:338)
+==14404==    by 0x1FFEFFF3EF: ???
+==14404==    by 0x1FFEFFF0BF: ???
+==14404==    by 0x400EB94: Sign (sign.c:139)
+==14404==    by 0x1FFEFFF0BF: ???
+==14404==    by 0x1FFEFFF1CF: ???
+==14404==    by 0x1FFEFFF1CF: ???
+==14404==    by 0x1FFF000217: ???
+==14404==    by 0x4AB3D14: ???
+==14404==    by 0x1FFF000123: ???
+==14404==    by 0x1FFEFFF4FF: ???
+==14404==    by 0x1FFEFFF673: ???
+==14404==    by 0x4AB30E0: ???
+==14404==    by 0x1FFEFFEFD7: ???
+==14404==    by 0x27FFF: ???
+==14404==    by 0xFFFFFFFFFFFFFFFE: ???
+==14404==    by 0xFFFFFFFFFFFFFFFE: ???
+==14404==    by 0x1FEFFF: ???
+==14404==    by 0x1FE081: ???
+==14404==    by 0x1FE081: ???
+==14404==    by 0xFFF: ???
+==14404==    by 0x1AFFFF: ???
+==14404== Your program just tried to execute an instruction that Valgrind
+==14404== did not recognise.  There are two possible reasons for this.
+==14404== 1. Your program has a bug and erroneously jumped to a non-code
+==14404==    location.  If you are running Memcheck and you just saw a
+==14404==    warning about a bad jump, it's probably your program's fault.
+==14404== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==14404==    i.e. it's Valgrind's fault.  If you think this is the case or
+==14404==    you are not sure, please let us know and we'll try to fix it.
+==14404== Either way, Valgrind will now raise a SIGILL signal which will
+==14404== probably kill your program.
+==14404== 
+==14404== Process terminating with default action of signal 4 (SIGILL)
+==14404==  Illegal opcode at address 0x4007091
+==14404==    at 0x4007091: store_incomplete_m256 (fields_avx2.h:400)
+==14404==    by 0x4007091: gf256_constant_vect_mult_avx2.constprop.0 (fields_avx2.h:389)
+==14404==    by 0x4007544: field_ext_constant_vect_mult (fields.h:163)
+==14404==    by 0x4007544: BLC_Commit_memopt (blc_memopt.c:338)
+==14404==    by 0x1FFEFFF3EF: ???
+==14404==    by 0x1FFEFFF0BF: ???
+==14404==    by 0x400EB94: Sign (sign.c:139)
+==14404==    by 0x1FFEFFF0BF: ???
+==14404==    by 0x1FFEFFF1CF: ???
+==14404==    by 0x1FFEFFF1CF: ???
+==14404==    by 0x1FFF000217: ???
+==14404==    by 0x4AB3D14: ???
+==14404==    by 0x1FFF000123: ???
+==14404==    by 0x1FFEFFF4FF: ???
+==14404==    by 0x1FFEFFF673: ???
+==14404==    by 0x4AB30E0: ???
+==14404==    by 0x1FFEFFEFD7: ???
+==14404==    by 0x27FFF: ???
+==14404==    by 0xFFFFFFFFFFFFFFFE: ???
+==14404==    by 0xFFFFFFFFFFFFFFFE: ???
+==14404==    by 0x1FEFFF: ???
+==14404==    by 0x1FE081: ???
+==14404==    by 0x1FE081: ???
+==14404==    by 0xFFF: ???
+==14404==    by 0x1AFFFF: ???
+==14404== 
+==14404== HEAP SUMMARY:
+==14404==     in use at exit: 3,210 bytes in 2 blocks
+==14404==   total heap usage: 3,223 allocs, 3,221 frees, 1,343,645,834 bytes allocated
+==14404== 
+==14404== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==14404==    at 0x488B3D6: calloc (vg_replace_malloc.c:1616)
+==14404==    by 0x400115C: main (taint_sign.c:30)
+==14404== 
+==14404== 3,177 bytes in 1 blocks are still reachable in loss record 2 of 2
+==14404==    at 0x488B3D6: calloc (vg_replace_malloc.c:1616)
+==14404==    by 0x400116E: main (taint_sign.c:31)
+==14404== 
+==14404== LEAK SUMMARY:
+==14404==    definitely lost: 0 bytes in 0 blocks
+==14404==    indirectly lost: 0 bytes in 0 blocks
+==14404==      possibly lost: 0 bytes in 0 blocks
+==14404==    still reachable: 3,210 bytes in 2 blocks
+==14404==         suppressed: 0 bytes in 0 blocks
+==14404== 
+==14404== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

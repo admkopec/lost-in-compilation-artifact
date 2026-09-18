@@ -1,0 +1,72 @@
+==76915== Memcheck, a memory error detector
+==76915== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==76915== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==76915== Command: ./timecop_sign
+==76915== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x35 0xCF 0xCA 0xC4 0x41 0x3D 0xEF 0xC1
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x9 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==76915== valgrind: Unrecognised instruction at address 0x401418b.
+==76915==    at 0x401418B: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==76915==    by 0x401418B: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==76915==    by 0x401418B: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==76915==    by 0x401418B: field_ext_base_mat_mult (fields.h:202)
+==76915==    by 0x401418B: KeyGen (???:61)
+==76915==    by 0x401467C: crypto_sign_keypair (keygen.c:158)
+==76915==    by 0x40013D2: main (ct_tests/taint_sign.c:35)
+==76915== Your program just tried to execute an instruction that Valgrind
+==76915== did not recognise.  There are two possible reasons for this.
+==76915== 1. Your program has a bug and erroneously jumped to a non-code
+==76915==    location.  If you are running Memcheck and you just saw a
+==76915==    warning about a bad jump, it's probably your program's fault.
+==76915== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==76915==    i.e. it's Valgrind's fault.  If you think this is the case or
+==76915==    you are not sure, please let us know and we'll try to fix it.
+==76915== Either way, Valgrind will now raise a SIGILL signal which will
+==76915== probably kill your program.
+==76915== 
+==76915== Process terminating with default action of signal 4 (SIGILL)
+==76915==  Illegal opcode at address 0x401418B
+==76915==    at 0x401418B: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==76915==    by 0x401418B: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==76915==    by 0x401418B: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==76915==    by 0x401418B: field_ext_base_mat_mult (fields.h:202)
+==76915==    by 0x401418B: KeyGen (???:61)
+==76915==    by 0x401467C: crypto_sign_keypair (keygen.c:158)
+==76915==    by 0x40013D2: main (ct_tests/taint_sign.c:35)
+==76915== 
+==76915== HEAP SUMMARY:
+==76915==     in use at exit: 117,126 bytes in 4 blocks
+==76915==   total heap usage: 6 allocs, 2 frees, 157,774 bytes allocated
+==76915== 
+==76915== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==76915==    at 0x48903D6: calloc (vg_replace_malloc.c:1616)
+==76915==    by 0x400137F: main (ct_tests/taint_sign.c:30)
+==76915== 
+==76915== 2,304 bytes in 1 blocks are still reachable in loss record 2 of 4
+==76915==    at 0x48887EF: malloc (vg_replace_malloc.c:447)
+==76915==    by 0x4013DB6: mqom_malloc (common.h:43)
+==76915==    by 0x4013DB6: KeyGen (???:29)
+==76915==    by 0x401467C: crypto_sign_keypair (keygen.c:158)
+==76915==    by 0x40013D2: main (ct_tests/taint_sign.c:35)
+==76915== 
+==76915== 4,197 bytes in 1 blocks are still reachable in loss record 3 of 4
+==76915==    at 0x48903D6: calloc (vg_replace_malloc.c:1616)
+==76915==    by 0x4001391: main (ct_tests/taint_sign.c:31)
+==76915== 
+==76915== 110,592 bytes in 1 blocks are still reachable in loss record 4 of 4
+==76915==    at 0x48887EF: malloc (vg_replace_malloc.c:447)
+==76915==    by 0x4013CE5: mqom_malloc (common.h:43)
+==76915==    by 0x4013CE5: KeyGen (???:24)
+==76915==    by 0x401467C: crypto_sign_keypair (keygen.c:158)
+==76915==    by 0x40013D2: main (ct_tests/taint_sign.c:35)
+==76915== 
+==76915== LEAK SUMMARY:
+==76915==    definitely lost: 0 bytes in 0 blocks
+==76915==    indirectly lost: 0 bytes in 0 blocks
+==76915==      possibly lost: 0 bytes in 0 blocks
+==76915==    still reachable: 117,126 bytes in 4 blocks
+==76915==         suppressed: 0 bytes in 0 blocks
+==76915== 
+==76915== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

@@ -1,0 +1,42 @@
+==71728== Memcheck, a memory error detector
+==71728== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==71728== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==71728== Command: /home/pqdss_ct_tests/masked_dilithium-master/build_ctgrind_arm64/gcc_O2_masked_sign_mode2_order1_mldsa_y/test_ct_masked_sign_mode2_order1_mldsa_y
+==71728== 
+disInstr(arm64): unhandled instruction 0xCE023ABA
+disInstr(arm64): 1100'1110 0000'0010 0011'1010 1011'1010
+==71728== valgrind: Unrecognised instruction at address 0x4006d64.
+==71728==    at 0x4006D64: KeccakF1600_StatePermute_masked (masked_fips202.c:186)
+==71728==    by 0x40081B7: keccak_squeezeblocks_masked (masked_fips202.c:552)
+==71728==    by 0x40081B7: shake256_squeezeblocks_masked (masked_fips202.c:625)
+==71728==    by 0x40081B7: shake256_masked (masked_fips202.c:689)
+==71728==    by 0x40050AF: masked_crypto_sign_signature (masked_sign.c:74)
+==71728==    by 0x4000AE7: main (test_ct_masked_sign.c:44)
+==71728== Your program just tried to execute an instruction that Valgrind
+==71728== did not recognise.  There are two possible reasons for this.
+==71728== 1. Your program has a bug and erroneously jumped to a non-code
+==71728==    location.  If you are running Memcheck and you just saw a
+==71728==    warning about a bad jump, it's probably your program's fault.
+==71728== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==71728==    i.e. it's Valgrind's fault.  If you think this is the case or
+==71728==    you are not sure, please let us know and we'll try to fix it.
+==71728== Either way, Valgrind will now raise a SIGILL signal which will
+==71728== probably kill your program.
+==71728== 
+==71728== Process terminating with default action of signal 4 (SIGILL)
+==71728==  Illegal opcode at address 0x4006D64
+==71728==    at 0x4006D64: KeccakF1600_StatePermute_masked (masked_fips202.c:186)
+==71728==    by 0x40081B7: keccak_squeezeblocks_masked (masked_fips202.c:552)
+==71728==    by 0x40081B7: shake256_squeezeblocks_masked (masked_fips202.c:625)
+==71728==    by 0x40081B7: shake256_masked (masked_fips202.c:689)
+==71728==    by 0x40050AF: masked_crypto_sign_signature (masked_sign.c:74)
+==71728==    by 0x4000AE7: main (test_ct_masked_sign.c:44)
+==71728== 
+==71728== HEAP SUMMARY:
+==71728==     in use at exit: 0 bytes in 0 blocks
+==71728==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==71728== 
+==71728== For a detailed leak analysis, rerun with: --leak-check=full
+==71728== 
+==71728== For lists of detected and suppressed errors, rerun with: -s
+==71728== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

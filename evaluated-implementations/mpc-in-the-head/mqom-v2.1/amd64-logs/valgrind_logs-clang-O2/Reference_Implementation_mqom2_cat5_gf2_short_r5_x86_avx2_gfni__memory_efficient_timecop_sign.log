@@ -1,0 +1,62 @@
+==74114== Memcheck, a memory error detector
+==74114== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==74114== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==74114== Command: ./timecop_sign
+==74114== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x6D 0xCF 0xD9 0xC4 0xE2 0x65 0x0 0xE6
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x2 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==74114== valgrind: Unrecognised instruction at address 0x40098e6.
+==74114==    at 0x40098E6: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==74114==    by 0x40098E6: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==74114==    by 0x40098E6: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:790)
+==74114==    by 0x40098E6: field_ext_constant_vect_mult (fields.h:163)
+==74114==    by 0x40098E6: BLC_Commit_memopt (???:338)
+==74114==    by 0x4018F39: Sign (sign.c:139)
+==74114==    by 0x40192EF: crypto_sign_signature (sign.c:206)
+==74114==    by 0x40192EF: crypto_sign (???:225)
+==74114==    by 0x4001445: main (ct_tests/taint_sign.c:38)
+==74114== Your program just tried to execute an instruction that Valgrind
+==74114== did not recognise.  There are two possible reasons for this.
+==74114== 1. Your program has a bug and erroneously jumped to a non-code
+==74114==    location.  If you are running Memcheck and you just saw a
+==74114==    warning about a bad jump, it's probably your program's fault.
+==74114== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==74114==    i.e. it's Valgrind's fault.  If you think this is the case or
+==74114==    you are not sure, please let us know and we'll try to fix it.
+==74114== Either way, Valgrind will now raise a SIGILL signal which will
+==74114== probably kill your program.
+==74114== 
+==74114== Process terminating with default action of signal 4 (SIGILL)
+==74114==  Illegal opcode at address 0x40098E6
+==74114==    at 0x40098E6: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==74114==    by 0x40098E6: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==74114==    by 0x40098E6: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:790)
+==74114==    by 0x40098E6: field_ext_constant_vect_mult (fields.h:163)
+==74114==    by 0x40098E6: BLC_Commit_memopt (???:338)
+==74114==    by 0x4018F39: Sign (sign.c:139)
+==74114==    by 0x40192EF: crypto_sign_signature (sign.c:206)
+==74114==    by 0x40192EF: crypto_sign (???:225)
+==74114==    by 0x4001445: main (ct_tests/taint_sign.c:38)
+==74114== 
+==74114== HEAP SUMMARY:
+==74114==     in use at exit: 11,630 bytes in 2 blocks
+==74114==   total heap usage: 6,423 allocs, 6,421 frees, 10,617,151,854 bytes allocated
+==74114== 
+==74114== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==74114==    at 0x48963D6: calloc (vg_replace_malloc.c:1616)
+==74114==    by 0x4001378: main (ct_tests/taint_sign.c:30)
+==74114== 
+==74114== 11,597 bytes in 1 blocks are still reachable in loss record 2 of 2
+==74114==    at 0x48963D6: calloc (vg_replace_malloc.c:1616)
+==74114==    by 0x400138A: main (ct_tests/taint_sign.c:31)
+==74114== 
+==74114== LEAK SUMMARY:
+==74114==    definitely lost: 0 bytes in 0 blocks
+==74114==    indirectly lost: 0 bytes in 0 blocks
+==74114==      possibly lost: 0 bytes in 0 blocks
+==74114==    still reachable: 11,630 bytes in 2 blocks
+==74114==         suppressed: 0 bytes in 0 blocks
+==74114== 
+==74114== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

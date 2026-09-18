@@ -1,0 +1,76 @@
+==80666== Memcheck, a memory error detector
+==80666== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==80666== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==80666== Command: ./timecop_keygen
+==80666== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xC2 0x6D 0xCF 0xD2 0xC5 0xE5 0xEF 0xDA 0x44
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x2 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==80666== valgrind: Unrecognised instruction at address 0x402ef31.
+==80666==    at 0x402EF31: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==80666==    by 0x402EF31: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==80666==    by 0x402EF31: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==80666==    by 0x402EF31: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==80666==    by 0x402EF31: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==80666==    by 0x402EF31: field_ext_base_mat_mult (fields.h:202)
+==80666==    by 0x402EF31: KeyGen (keygen.c:61)
+==80666==    by 0x402FA9F: crypto_sign_keypair (keygen.c:158)
+==80666==    by 0x4001201: main (taint_keygen.c:22)
+==80666== Your program just tried to execute an instruction that Valgrind
+==80666== did not recognise.  There are two possible reasons for this.
+==80666== 1. Your program has a bug and erroneously jumped to a non-code
+==80666==    location.  If you are running Memcheck and you just saw a
+==80666==    warning about a bad jump, it's probably your program's fault.
+==80666== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==80666==    i.e. it's Valgrind's fault.  If you think this is the case or
+==80666==    you are not sure, please let us know and we'll try to fix it.
+==80666== Either way, Valgrind will now raise a SIGILL signal which will
+==80666== probably kill your program.
+==80666== 
+==80666== Process terminating with default action of signal 4 (SIGILL)
+==80666==  Illegal opcode at address 0x402EF31
+==80666==    at 0x402EF31: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==80666==    by 0x402EF31: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==80666==    by 0x402EF31: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==80666==    by 0x402EF31: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==80666==    by 0x402EF31: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==80666==    by 0x402EF31: field_ext_base_mat_mult (fields.h:202)
+==80666==    by 0x402EF31: KeyGen (keygen.c:61)
+==80666==    by 0x402FA9F: crypto_sign_keypair (keygen.c:158)
+==80666==    by 0x4001201: main (taint_keygen.c:22)
+==80666== 
+==80666== HEAP SUMMARY:
+==80666==     in use at exit: 378,744 bytes in 4 blocks
+==80666==   total heap usage: 6 allocs, 2 frees, 499,344 bytes allocated
+==80666== 
+==80666== 120 bytes in 1 blocks are still reachable in loss record 1 of 4
+==80666==    at 0x48AE3D6: calloc (vg_replace_malloc.c:1616)
+==80666==    by 0x400117D: main (taint_keygen.c:17)
+==80666== 
+==80666== 192 bytes in 1 blocks are still reachable in loss record 2 of 4
+==80666==    at 0x48AE3D6: calloc (vg_replace_malloc.c:1616)
+==80666==    by 0x4001193: main (taint_keygen.c:18)
+==80666== 
+==80666== 5,184 bytes in 1 blocks are still reachable in loss record 3 of 4
+==80666==    at 0x48A67EF: malloc (vg_replace_malloc.c:447)
+==80666==    by 0x402E1FA: mqom_malloc (common.h:43)
+==80666==    by 0x402E1FA: KeyGen (keygen.c:29)
+==80666==    by 0x402FA9F: crypto_sign_keypair (keygen.c:158)
+==80666==    by 0x4001201: main (taint_keygen.c:22)
+==80666== 
+==80666== 373,248 bytes in 1 blocks are still reachable in loss record 4 of 4
+==80666==    at 0x48A67EF: malloc (vg_replace_malloc.c:447)
+==80666==    by 0x402DCC5: mqom_malloc (common.h:43)
+==80666==    by 0x402DCC5: KeyGen (keygen.c:24)
+==80666==    by 0x402FA9F: crypto_sign_keypair (keygen.c:158)
+==80666==    by 0x4001201: main (taint_keygen.c:22)
+==80666== 
+==80666== LEAK SUMMARY:
+==80666==    definitely lost: 0 bytes in 0 blocks
+==80666==    indirectly lost: 0 bytes in 0 blocks
+==80666==      possibly lost: 0 bytes in 0 blocks
+==80666==    still reachable: 378,744 bytes in 4 blocks
+==80666==         suppressed: 0 bytes in 0 blocks
+==80666== 
+==80666== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

@@ -1,0 +1,56 @@
+==40734== Memcheck, a memory error detector
+==40734== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==40734== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==40734== Command: ./timecop_sign
+==40734== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x3D 0xCF 0xC1 0xC5 0xBD 0xEF 0xC0 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x8 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==40734== valgrind: Unrecognised instruction at address 0x4017cac.
+==40734==    at 0x4017CAC: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==40734==    by 0x4017CAC: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==40734==    by 0x4017CAC: field_base_ext_vect_mult (fields.h:192)
+==40734==    by 0x4017A65: KeyGen (keygen.c:128)
+==40734==    by 0x4017FDC: crypto_sign_keypair (keygen.c:158)
+==40734==    by 0x40013ED: main (ct_tests/taint_sign.c:35)
+==40734== Your program just tried to execute an instruction that Valgrind
+==40734== did not recognise.  There are two possible reasons for this.
+==40734== 1. Your program has a bug and erroneously jumped to a non-code
+==40734==    location.  If you are running Memcheck and you just saw a
+==40734==    warning about a bad jump, it's probably your program's fault.
+==40734== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==40734==    i.e. it's Valgrind's fault.  If you think this is the case or
+==40734==    you are not sure, please let us know and we'll try to fix it.
+==40734== Either way, Valgrind will now raise a SIGILL signal which will
+==40734== probably kill your program.
+==40734== 
+==40734== Process terminating with default action of signal 4 (SIGILL)
+==40734==  Illegal opcode at address 0x4017CAC
+==40734==    at 0x4017CAC: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==40734==    by 0x4017CAC: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==40734==    by 0x4017CAC: field_base_ext_vect_mult (fields.h:192)
+==40734==    by 0x4017A65: KeyGen (keygen.c:128)
+==40734==    by 0x4017FDC: crypto_sign_keypair (keygen.c:158)
+==40734==    by 0x40013ED: main (ct_tests/taint_sign.c:35)
+==40734== 
+==40734== HEAP SUMMARY:
+==40734==     in use at exit: 9,910 bytes in 2 blocks
+==40734==   total heap usage: 3 allocs, 1 frees, 67,766 bytes allocated
+==40734== 
+==40734== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==40734==    at 0x48943D6: calloc (vg_replace_malloc.c:1616)
+==40734==    by 0x4001391: main (ct_tests/taint_sign.c:30)
+==40734== 
+==40734== 9,877 bytes in 1 blocks are still reachable in loss record 2 of 2
+==40734==    at 0x48943D6: calloc (vg_replace_malloc.c:1616)
+==40734==    by 0x40013A3: main (ct_tests/taint_sign.c:31)
+==40734== 
+==40734== LEAK SUMMARY:
+==40734==    definitely lost: 0 bytes in 0 blocks
+==40734==    indirectly lost: 0 bytes in 0 blocks
+==40734==      possibly lost: 0 bytes in 0 blocks
+==40734==    still reachable: 9,910 bytes in 2 blocks
+==40734==         suppressed: 0 bytes in 0 blocks
+==40734== 
+==40734== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

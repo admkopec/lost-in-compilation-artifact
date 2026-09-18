@@ -1,0 +1,82 @@
+==47858== Memcheck, a memory error detector
+==47858== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==47858== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==47858== Command: ./build/bin/timecop_sign_perk-5-short-aes_aes
+==47858== 
+==47858== Conditional jump or move depends on uninitialised value(s)
+==47858==    at 0x4014401: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==47858==    by 0x401458E: sig_perk_perm_set_random (permutation.c:41)
+==47858==    by 0x40043B0: sig_perk_generate_keypair (keygen.c:126)
+==47858==    by 0x400DD47: crypto_sign_keypair (sign.c:32)
+==47858==    by 0x400176C: main (taint_crypto_sign.c:30)
+==47858==  Uninitialised value was created by a client request
+==47858==    at 0x4017EF5: randombytes (rng.c:186)
+==47858==    by 0x4004304: sig_perk_generate_keypair (keygen.c:114)
+==47858==    by 0x400DD47: crypto_sign_keypair (sign.c:32)
+==47858==    by 0x400176C: main (taint_crypto_sign.c:30)
+==47858== 
+==47858== Conditional jump or move depends on uninitialised value(s)
+==47858==    at 0x4014401: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==47858==    by 0x401458E: sig_perk_perm_set_random (permutation.c:41)
+==47858==    by 0x4001E78: sig_perk_private_key_from_bytes (parsing.c:126)
+==47858==    by 0x400DED9: crypto_sign (sign.c:57)
+==47858==    by 0x40017F9: main (taint_crypto_sign.c:33)
+==47858==  Uninitialised value was created by a client request
+==47858==    at 0x40017C6: main (taint_crypto_sign.c:32)
+==47858== 
+==47858== Conditional jump or move depends on uninitialised value(s)
+==47858==    at 0x4008FCB: sig_perk_scal_mul_share1 (prove_pkp.c:146)
+==47858==    by 0x4009296: sig_perk_compute_x_prime (prove_pkp.c:174)
+==47858==    by 0x400A23E: sig_perk_check_pkp (prove_pkp.c:330)
+==47858==    by 0x400F8F2: sig_perk_sign (signature.c:148)
+==47858==    by 0x400E051: crypto_sign (sign.c:72)
+==47858==    by 0x40017F9: main (taint_crypto_sign.c:33)
+==47858==  Uninitialised value was created by a client request
+==47858==    at 0x40017C6: main (taint_crypto_sign.c:32)
+==47858== 
+==47858== 
+==47858== HEAP SUMMARY:
+==47858==     in use at exit: 0 bytes in 0 blocks
+==47858==   total heap usage: 6,826 allocs, 6,826 frees, 582,316 bytes allocated
+==47858== 
+==47858== All heap blocks were freed -- no leaks are possible
+==47858== 
+==47858== ERROR SUMMARY: 14158 errors from 3 contexts (suppressed: 0 from 0)
+==47858== 
+==47858== 117 errors in context 1 of 3:
+==47858== Conditional jump or move depends on uninitialised value(s)
+==47858==    at 0x4014401: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==47858==    by 0x401458E: sig_perk_perm_set_random (permutation.c:41)
+==47858==    by 0x4001E78: sig_perk_private_key_from_bytes (parsing.c:126)
+==47858==    by 0x400DED9: crypto_sign (sign.c:57)
+==47858==    by 0x40017F9: main (taint_crypto_sign.c:33)
+==47858==  Uninitialised value was created by a client request
+==47858==    at 0x40017C6: main (taint_crypto_sign.c:32)
+==47858== 
+==47858== 
+==47858== 117 errors in context 2 of 3:
+==47858== Conditional jump or move depends on uninitialised value(s)
+==47858==    at 0x4014401: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==47858==    by 0x401458E: sig_perk_perm_set_random (permutation.c:41)
+==47858==    by 0x40043B0: sig_perk_generate_keypair (keygen.c:126)
+==47858==    by 0x400DD47: crypto_sign_keypair (sign.c:32)
+==47858==    by 0x400176C: main (taint_crypto_sign.c:30)
+==47858==  Uninitialised value was created by a client request
+==47858==    at 0x4017EF5: randombytes (rng.c:186)
+==47858==    by 0x4004304: sig_perk_generate_keypair (keygen.c:114)
+==47858==    by 0x400DD47: crypto_sign_keypair (sign.c:32)
+==47858==    by 0x400176C: main (taint_crypto_sign.c:30)
+==47858== 
+==47858== 
+==47858== 13924 errors in context 3 of 3:
+==47858== Conditional jump or move depends on uninitialised value(s)
+==47858==    at 0x4008FCB: sig_perk_scal_mul_share1 (prove_pkp.c:146)
+==47858==    by 0x4009296: sig_perk_compute_x_prime (prove_pkp.c:174)
+==47858==    by 0x400A23E: sig_perk_check_pkp (prove_pkp.c:330)
+==47858==    by 0x400F8F2: sig_perk_sign (signature.c:148)
+==47858==    by 0x400E051: crypto_sign (sign.c:72)
+==47858==    by 0x40017F9: main (taint_crypto_sign.c:33)
+==47858==  Uninitialised value was created by a client request
+==47858==    at 0x40017C6: main (taint_crypto_sign.c:32)
+==47858== 
+==47858== ERROR SUMMARY: 14158 errors from 3 contexts (suppressed: 0 from 0)

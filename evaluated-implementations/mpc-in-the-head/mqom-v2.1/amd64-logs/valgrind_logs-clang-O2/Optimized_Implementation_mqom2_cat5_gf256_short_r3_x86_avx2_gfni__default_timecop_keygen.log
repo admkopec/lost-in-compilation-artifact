@@ -1,0 +1,74 @@
+==11621== Memcheck, a memory error detector
+==11621== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==11621== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==11621== Command: ./timecop_keygen
+==11621== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x6D 0xCF 0xC9 0xC5 0xD 0xEF 0xF1 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x2 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==11621== valgrind: Unrecognised instruction at address 0x4016c35.
+==11621==    at 0x4016C35: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==11621==    by 0x4016C35: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==11621==    by 0x4016C35: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==11621==    by 0x4016C35: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==11621==    by 0x4016C35: field_ext_base_mat_mult (fields.h:202)
+==11621==    by 0x4016C35: KeyGen (???:61)
+==11621==    by 0x4016F7C: crypto_sign_keypair (keygen.c:158)
+==11621==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==11621== Your program just tried to execute an instruction that Valgrind
+==11621== did not recognise.  There are two possible reasons for this.
+==11621== 1. Your program has a bug and erroneously jumped to a non-code
+==11621==    location.  If you are running Memcheck and you just saw a
+==11621==    warning about a bad jump, it's probably your program's fault.
+==11621== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==11621==    i.e. it's Valgrind's fault.  If you think this is the case or
+==11621==    you are not sure, please let us know and we'll try to fix it.
+==11621== Either way, Valgrind will now raise a SIGILL signal which will
+==11621== probably kill your program.
+==11621== 
+==11621== Process terminating with default action of signal 4 (SIGILL)
+==11621==  Illegal opcode at address 0x4016C35
+==11621==    at 0x4016C35: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==11621==    by 0x4016C35: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==11621==    by 0x4016C35: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==11621==    by 0x4016C35: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==11621==    by 0x4016C35: field_ext_base_mat_mult (fields.h:202)
+==11621==    by 0x4016C35: KeyGen (???:61)
+==11621==    by 0x4016F7C: crypto_sign_keypair (keygen.c:158)
+==11621==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==11621== 
+==11621== HEAP SUMMARY:
+==11621==     in use at exit: 894,368 bytes in 4 blocks
+==11621==   total heap usage: 6 allocs, 2 frees, 1,055,936 bytes allocated
+==11621== 
+==11621== 160 bytes in 1 blocks are still reachable in loss record 1 of 4
+==11621==    at 0x48953D6: calloc (vg_replace_malloc.c:1616)
+==11621==    by 0x4001333: main (ct_tests/taint_keygen.c:17)
+==11621== 
+==11621== 256 bytes in 1 blocks are still reachable in loss record 2 of 4
+==11621==    at 0x48953D6: calloc (vg_replace_malloc.c:1616)
+==11621==    by 0x4001349: main (ct_tests/taint_keygen.c:18)
+==11621== 
+==11621== 9,216 bytes in 1 blocks are still reachable in loss record 3 of 4
+==11621==    at 0x488D7EF: malloc (vg_replace_malloc.c:447)
+==11621==    by 0x4016546: mqom_malloc (common.h:43)
+==11621==    by 0x4016546: KeyGen (???:29)
+==11621==    by 0x4016F7C: crypto_sign_keypair (keygen.c:158)
+==11621==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==11621== 
+==11621== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==11621==    at 0x488D7EF: malloc (vg_replace_malloc.c:447)
+==11621==    by 0x4016463: mqom_malloc (common.h:43)
+==11621==    by 0x4016463: KeyGen (???:24)
+==11621==    by 0x4016F7C: crypto_sign_keypair (keygen.c:158)
+==11621==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==11621== 
+==11621== LEAK SUMMARY:
+==11621==    definitely lost: 0 bytes in 0 blocks
+==11621==    indirectly lost: 0 bytes in 0 blocks
+==11621==      possibly lost: 0 bytes in 0 blocks
+==11621==    still reachable: 894,368 bytes in 4 blocks
+==11621==         suppressed: 0 bytes in 0 blocks
+==11621== 
+==11621== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

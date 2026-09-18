@@ -1,0 +1,76 @@
+==75878== Memcheck, a memory error detector
+==75878== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==75878== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==75878== Command: ./timecop_sign
+==75878== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==75878== valgrind: Unrecognised instruction at address 0x4047251.
+==75878==    at 0x4047251: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==75878==    by 0x4047251: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==75878==    by 0x404881B: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==75878==    by 0x404889A: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==75878==    by 0x404895A: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==75878==    by 0x40489D3: field_ext_base_mat_mult (fields.h:202)
+==75878==    by 0x4048BE2: KeyGen (keygen.c:61)
+==75878==    by 0x4048DBE: crypto_sign_keypair (keygen.c:158)
+==75878==    by 0x4001797: main (taint_sign.c:35)
+==75878== Your program just tried to execute an instruction that Valgrind
+==75878== did not recognise.  There are two possible reasons for this.
+==75878== 1. Your program has a bug and erroneously jumped to a non-code
+==75878==    location.  If you are running Memcheck and you just saw a
+==75878==    warning about a bad jump, it's probably your program's fault.
+==75878== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==75878==    i.e. it's Valgrind's fault.  If you think this is the case or
+==75878==    you are not sure, please let us know and we'll try to fix it.
+==75878== Either way, Valgrind will now raise a SIGILL signal which will
+==75878== probably kill your program.
+==75878== 
+==75878== Process terminating with default action of signal 4 (SIGILL)
+==75878==  Illegal opcode at address 0x4047251
+==75878==    at 0x4047251: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==75878==    by 0x4047251: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==75878==    by 0x404881B: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==75878==    by 0x404889A: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==75878==    by 0x404895A: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==75878==    by 0x40489D3: field_ext_base_mat_mult (fields.h:202)
+==75878==    by 0x4048BE2: KeyGen (keygen.c:61)
+==75878==    by 0x4048DBE: crypto_sign_keypair (keygen.c:158)
+==75878==    by 0x4001797: main (taint_sign.c:35)
+==75878== 
+==75878== HEAP SUMMARY:
+==75878==     in use at exit: 306,442 bytes in 4 blocks
+==75878==   total heap usage: 6 allocs, 2 frees, 469,910 bytes allocated
+==75878== 
+==75878== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==75878==    at 0x49AD3D6: calloc (vg_replace_malloc.c:1616)
+==75878==    by 0x400171E: main (taint_sign.c:30)
+==75878== 
+==75878== 3,528 bytes in 1 blocks are still reachable in loss record 2 of 4
+==75878==    at 0x49A57EF: malloc (vg_replace_malloc.c:447)
+==75878==    by 0x40455CF: mqom_malloc (common.h:43)
+==75878==    by 0x4048A50: KeyGen (keygen.c:29)
+==75878==    by 0x4048DBE: crypto_sign_keypair (keygen.c:158)
+==75878==    by 0x4001797: main (taint_sign.c:35)
+==75878== 
+==75878== 6,529 bytes in 1 blocks are still reachable in loss record 3 of 4
+==75878==    at 0x49AD3D6: calloc (vg_replace_malloc.c:1616)
+==75878==    by 0x400173B: main (taint_sign.c:31)
+==75878== 
+==75878== 296,352 bytes in 1 blocks are still reachable in loss record 4 of 4
+==75878==    at 0x49A57EF: malloc (vg_replace_malloc.c:447)
+==75878==    by 0x40455CF: mqom_malloc (common.h:43)
+==75878==    by 0x4048A2C: KeyGen (keygen.c:24)
+==75878==    by 0x4048DBE: crypto_sign_keypair (keygen.c:158)
+==75878==    by 0x4001797: main (taint_sign.c:35)
+==75878== 
+==75878== LEAK SUMMARY:
+==75878==    definitely lost: 0 bytes in 0 blocks
+==75878==    indirectly lost: 0 bytes in 0 blocks
+==75878==      possibly lost: 0 bytes in 0 blocks
+==75878==    still reachable: 306,442 bytes in 4 blocks
+==75878==         suppressed: 0 bytes in 0 blocks
+==75878== 
+==75878== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

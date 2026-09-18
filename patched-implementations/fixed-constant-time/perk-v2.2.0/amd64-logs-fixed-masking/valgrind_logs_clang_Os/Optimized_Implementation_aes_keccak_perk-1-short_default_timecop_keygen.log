@@ -1,0 +1,40 @@
+==1418== Memcheck, a memory error detector
+==1418== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==1418== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==1418== Command: ./build/bin/timecop_keygen_perk-1-short-aes_keccak
+==1418== 
+==1418== Conditional jump or move depends on uninitialised value(s)
+==1418==    at 0x4009399: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==1418==    by 0x4009489: sig_perk_perm_set_random (src/permutation.c:41)
+==1418==    by 0x4002584: sig_perk_generate_keypair (src/keygen.c:126)
+==1418==    by 0x4006962: crypto_sign_keypair (src/sign.c:32)
+==1418==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==1418==  Uninitialised value was created by a client request
+==1418==    at 0x400B22A: randombytes (lib/randombytes/rng.c:187)
+==1418==    by 0x4002527: sig_perk_generate_keypair (src/keygen.c:114)
+==1418==    by 0x4006962: crypto_sign_keypair (src/sign.c:32)
+==1418==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==1418== 
+==1418== 
+==1418== HEAP SUMMARY:
+==1418==     in use at exit: 0 bytes in 0 blocks
+==1418==   total heap usage: 6,796 allocs, 6,796 frees, 561,204 bytes allocated
+==1418== 
+==1418== All heap blocks were freed -- no leaks are possible
+==1418== 
+==1418== ERROR SUMMARY: 63 errors from 1 contexts (suppressed: 0 from 0)
+==1418== 
+==1418== 63 errors in context 1 of 1:
+==1418== Conditional jump or move depends on uninitialised value(s)
+==1418==    at 0x4009399: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==1418==    by 0x4009489: sig_perk_perm_set_random (src/permutation.c:41)
+==1418==    by 0x4002584: sig_perk_generate_keypair (src/keygen.c:126)
+==1418==    by 0x4006962: crypto_sign_keypair (src/sign.c:32)
+==1418==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==1418==  Uninitialised value was created by a client request
+==1418==    at 0x400B22A: randombytes (lib/randombytes/rng.c:187)
+==1418==    by 0x4002527: sig_perk_generate_keypair (src/keygen.c:114)
+==1418==    by 0x4006962: crypto_sign_keypair (src/sign.c:32)
+==1418==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==1418== 
+==1418== ERROR SUMMARY: 63 errors from 1 contexts (suppressed: 0 from 0)

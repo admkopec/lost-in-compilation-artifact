@@ -1,0 +1,56 @@
+==92365== Memcheck, a memory error detector
+==92365== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==92365== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==92365== Command: ./timecop_sign
+==92365== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x25 0xCF 0xDC 0xC5 0xA5 0xEF 0xC0 0x48
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0xB ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==92365== valgrind: Unrecognised instruction at address 0x40166e4.
+==92365==    at 0x40166E4: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==92365==    by 0x40166E4: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==92365==    by 0x40166E4: field_base_ext_vect_mult (fields.h:192)
+==92365==    by 0x4016208: KeyGen (keygen.c:128)
+==92365==    by 0x40167B5: crypto_sign_keypair (keygen.c:158)
+==92365==    by 0x400139D: main (ct_tests/taint_sign.c:35)
+==92365== Your program just tried to execute an instruction that Valgrind
+==92365== did not recognise.  There are two possible reasons for this.
+==92365== 1. Your program has a bug and erroneously jumped to a non-code
+==92365==    location.  If you are running Memcheck and you just saw a
+==92365==    warning about a bad jump, it's probably your program's fault.
+==92365== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==92365==    i.e. it's Valgrind's fault.  If you think this is the case or
+==92365==    you are not sure, please let us know and we'll try to fix it.
+==92365== Either way, Valgrind will now raise a SIGILL signal which will
+==92365== probably kill your program.
+==92365== 
+==92365== Process terminating with default action of signal 4 (SIGILL)
+==92365==  Illegal opcode at address 0x40166E4
+==92365==    at 0x40166E4: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==92365==    by 0x40166E4: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==92365==    by 0x40166E4: field_base_ext_vect_mult (fields.h:192)
+==92365==    by 0x4016208: KeyGen (keygen.c:128)
+==92365==    by 0x40167B5: crypto_sign_keypair (keygen.c:158)
+==92365==    by 0x400139D: main (ct_tests/taint_sign.c:35)
+==92365== 
+==92365== HEAP SUMMARY:
+==92365==     in use at exit: 8,614 bytes in 2 blocks
+==92365==   total heap usage: 3 allocs, 1 frees, 66,470 bytes allocated
+==92365== 
+==92365== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==92365==    at 0x48923D6: calloc (vg_replace_malloc.c:1616)
+==92365==    by 0x4001354: main (ct_tests/taint_sign.c:30)
+==92365== 
+==92365== 8,581 bytes in 1 blocks are still reachable in loss record 2 of 2
+==92365==    at 0x48923D6: calloc (vg_replace_malloc.c:1616)
+==92365==    by 0x4001366: main (ct_tests/taint_sign.c:31)
+==92365== 
+==92365== LEAK SUMMARY:
+==92365==    definitely lost: 0 bytes in 0 blocks
+==92365==    indirectly lost: 0 bytes in 0 blocks
+==92365==      possibly lost: 0 bytes in 0 blocks
+==92365==    still reachable: 8,614 bytes in 2 blocks
+==92365==         suppressed: 0 bytes in 0 blocks
+==92365== 
+==92365== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

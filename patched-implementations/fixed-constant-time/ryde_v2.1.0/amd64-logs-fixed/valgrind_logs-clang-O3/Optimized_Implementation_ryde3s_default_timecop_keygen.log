@@ -1,0 +1,102 @@
+==7489== Memcheck, a memory error detector
+==7489== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==7489== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==7489== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde3s/build_valgrind_default_clang-O3/ct_tests/timecop-keygen-ryde-3s
+==7489== 
+==7489== Conditional jump or move depends on uninitialised value(s)
+==7489==    at 0x4001650: cmove_u64 (src/field/field_61.h:49)
+==7489==    by 0x4001650: field_cmov (src/field/field_61.c:123)
+==7489==    by 0x4001650: field_vector_gauss (src/field_vector.c:196)
+==7489==    by 0x4001650: field_vector_get_rank (src/field_vector.c:249)
+==7489==    by 0x4001650: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==7489==    by 0x4001650: ryde_keygen (src/keygen.c:63)
+==7489==    by 0x4001650: crypto_sign_keypair (nist/sign.c:23)
+==7489==    by 0x4001650: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==7489==  Uninitialised value was created by a client request
+==7489==    at 0x4002E75: randombytes (src/library/rng/rng.c:125)
+==7489==    by 0x400142C: ryde_keygen (src/keygen.c:47)
+==7489==    by 0x400142C: crypto_sign_keypair (nist/sign.c:23)
+==7489==    by 0x400142C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==7489== 
+==7489== Conditional jump or move depends on uninitialised value(s)
+==7489==    at 0x400169D: cmove_u64 (src/field/field_61.h:49)
+==7489==    by 0x400169D: field_cmov (src/field/field_61.c:123)
+==7489==    by 0x400169D: field_vector_gauss (src/field_vector.c:221)
+==7489==    by 0x400169D: field_vector_get_rank (src/field_vector.c:249)
+==7489==    by 0x400169D: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==7489==    by 0x400169D: ryde_keygen (src/keygen.c:63)
+==7489==    by 0x400169D: crypto_sign_keypair (nist/sign.c:23)
+==7489==    by 0x400169D: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==7489==  Uninitialised value was created by a client request
+==7489==    at 0x4002E75: randombytes (src/library/rng/rng.c:125)
+==7489==    by 0x400142C: ryde_keygen (src/keygen.c:47)
+==7489==    by 0x400142C: crypto_sign_keypair (nist/sign.c:23)
+==7489==    by 0x400142C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==7489== 
+==7489== Conditional jump or move depends on uninitialised value(s)
+==7489==    at 0x40014FC: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==7489==    by 0x40014FC: ryde_keygen (src/keygen.c:63)
+==7489==    by 0x40014FC: crypto_sign_keypair (nist/sign.c:23)
+==7489==    by 0x40014FC: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==7489==  Uninitialised value was created by a client request
+==7489==    at 0x4002E75: randombytes (src/library/rng/rng.c:125)
+==7489==    by 0x400142C: ryde_keygen (src/keygen.c:47)
+==7489==    by 0x400142C: crypto_sign_keypair (nist/sign.c:23)
+==7489==    by 0x400142C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==7489== 
+==7489== 
+==7489== HEAP SUMMARY:
+==7489==     in use at exit: 0 bytes in 0 blocks
+==7489==   total heap usage: 6,790 allocs, 6,790 frees, 559,841 bytes allocated
+==7489== 
+==7489== All heap blocks were freed -- no leaks are possible
+==7489== 
+==7489== ERROR SUMMARY: 17 errors from 3 contexts (suppressed: 0 from 0)
+==7489== 
+==7489== 1 errors in context 1 of 3:
+==7489== Conditional jump or move depends on uninitialised value(s)
+==7489==    at 0x40014FC: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==7489==    by 0x40014FC: ryde_keygen (src/keygen.c:63)
+==7489==    by 0x40014FC: crypto_sign_keypair (nist/sign.c:23)
+==7489==    by 0x40014FC: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==7489==  Uninitialised value was created by a client request
+==7489==    at 0x4002E75: randombytes (src/library/rng/rng.c:125)
+==7489==    by 0x400142C: ryde_keygen (src/keygen.c:47)
+==7489==    by 0x400142C: crypto_sign_keypair (nist/sign.c:23)
+==7489==    by 0x400142C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==7489== 
+==7489== 
+==7489== 6 errors in context 2 of 3:
+==7489== Conditional jump or move depends on uninitialised value(s)
+==7489==    at 0x400169D: cmove_u64 (src/field/field_61.h:49)
+==7489==    by 0x400169D: field_cmov (src/field/field_61.c:123)
+==7489==    by 0x400169D: field_vector_gauss (src/field_vector.c:221)
+==7489==    by 0x400169D: field_vector_get_rank (src/field_vector.c:249)
+==7489==    by 0x400169D: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==7489==    by 0x400169D: ryde_keygen (src/keygen.c:63)
+==7489==    by 0x400169D: crypto_sign_keypair (nist/sign.c:23)
+==7489==    by 0x400169D: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==7489==  Uninitialised value was created by a client request
+==7489==    at 0x4002E75: randombytes (src/library/rng/rng.c:125)
+==7489==    by 0x400142C: ryde_keygen (src/keygen.c:47)
+==7489==    by 0x400142C: crypto_sign_keypair (nist/sign.c:23)
+==7489==    by 0x400142C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==7489== 
+==7489== 
+==7489== 10 errors in context 3 of 3:
+==7489== Conditional jump or move depends on uninitialised value(s)
+==7489==    at 0x4001650: cmove_u64 (src/field/field_61.h:49)
+==7489==    by 0x4001650: field_cmov (src/field/field_61.c:123)
+==7489==    by 0x4001650: field_vector_gauss (src/field_vector.c:196)
+==7489==    by 0x4001650: field_vector_get_rank (src/field_vector.c:249)
+==7489==    by 0x4001650: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==7489==    by 0x4001650: ryde_keygen (src/keygen.c:63)
+==7489==    by 0x4001650: crypto_sign_keypair (nist/sign.c:23)
+==7489==    by 0x4001650: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==7489==  Uninitialised value was created by a client request
+==7489==    at 0x4002E75: randombytes (src/library/rng/rng.c:125)
+==7489==    by 0x400142C: ryde_keygen (src/keygen.c:47)
+==7489==    by 0x400142C: crypto_sign_keypair (nist/sign.c:23)
+==7489==    by 0x400142C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==7489== 
+==7489== ERROR SUMMARY: 17 errors from 3 contexts (suppressed: 0 from 0)

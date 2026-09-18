@@ -1,0 +1,27 @@
+==71432== Memcheck, a memory error detector
+==71432== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==71432== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==71432== Command: /home/pqdss_ct_tests/masked_dilithium-master/build_ctgrind_arm64/gcc_O1_masked_sign_mode5_order7_randomized_y/test_ct_masked_sign_mode5_order7_randomized_y
+==71432== 
+==71432== Conditional jump or move depends on uninitialised value(s)
+==71432==    at 0x400365C: pqcrystals_dilithium3_ref_make_hint (rounding.c:69)
+==71432==    by 0x400287F: pqcrystals_dilithium3_ref_poly_make_hint (poly.c:250)
+==71432==    by 0x4002343: pqcrystals_dilithium3_ref_polyveck_make_hint (polyvec.c:393)
+==71432==    by 0x400509B: masked_crypto_sign_signature (masked_sign.c:191)
+==71432==    by 0xFFF715110038DAC1: ???
+==71432==  Uninitialised value was created by a client request
+==71432==    at 0x400A154: rand32 (random.c:35)
+==71432==    by 0x400CBA7: gen_y_fast (fastdilithium_gadgets.c:263)
+==71432==    by 0x40053A3: masked_sample_y (masking_interface.c:42)
+==71432==    by 0x4004E77: masked_crypto_sign_signature (masked_sign.c:95)
+==71432==    by 0x6785B80065C638: ???
+==71432== 
+==71432== 
+==71432== HEAP SUMMARY:
+==71432==     in use at exit: 0 bytes in 0 blocks
+==71432==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==71432== 
+==71432== For a detailed leak analysis, rerun with: --leak-check=full
+==71432== 
+==71432== For lists of detected and suppressed errors, rerun with: -s
+==71432== ERROR SUMMARY: 2048 errors from 1 contexts (suppressed: 0 from 0)

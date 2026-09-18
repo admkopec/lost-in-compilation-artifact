@@ -1,0 +1,38 @@
+==55756== Memcheck, a memory error detector
+==55756== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==55756== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==55756== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde5ff/build_valgrind_sha3_gcc-O0/ct_tests/timecop-keygen-ryde-5ff
+==55756== 
+==55756== Conditional jump or move depends on uninitialised value(s)
+==55756==    at 0x410D0AA: field_vector_random_full_rank_with_one (field_vector.c:267)
+==55756==    by 0x4106A69: ryde_keygen (keygen.c:63)
+==55756==    by 0x400163E: crypto_sign_keypair (sign.c:23)
+==55756==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==55756==  Uninitialised value was created by a client request
+==55756==    at 0x410A28C: randombytes (rng.c:125)
+==55756==    by 0x4106914: ryde_keygen (keygen.c:47)
+==55756==    by 0x400163E: crypto_sign_keypair (sign.c:23)
+==55756==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==55756== 
+==55756== 
+==55756== HEAP SUMMARY:
+==55756==     in use at exit: 0 bytes in 0 blocks
+==55756==   total heap usage: 6,790 allocs, 6,790 frees, 559,888 bytes allocated
+==55756== 
+==55756== All heap blocks were freed -- no leaks are possible
+==55756== 
+==55756== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==55756== 
+==55756== 1 errors in context 1 of 1:
+==55756== Conditional jump or move depends on uninitialised value(s)
+==55756==    at 0x410D0AA: field_vector_random_full_rank_with_one (field_vector.c:267)
+==55756==    by 0x4106A69: ryde_keygen (keygen.c:63)
+==55756==    by 0x400163E: crypto_sign_keypair (sign.c:23)
+==55756==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==55756==  Uninitialised value was created by a client request
+==55756==    at 0x410A28C: randombytes (rng.c:125)
+==55756==    by 0x4106914: ryde_keygen (keygen.c:47)
+==55756==    by 0x400163E: crypto_sign_keypair (sign.c:23)
+==55756==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==55756== 
+==55756== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

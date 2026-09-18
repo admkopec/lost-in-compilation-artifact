@@ -1,0 +1,34 @@
+diff --git a/reference/arith/ff_mu.h b/reference/arith/ff_mu.h
+--- a/reference/arith/ff_mu.h
++++ b/reference/arith/ff_mu.h
+@@ -4,6 +4,12 @@
+ #include <stdint.h>
+ #include "data_type.h"
+ 
++#if defined(MIRATH_FIXED_BARRIER)
++#define MIRATH_MASK_BARRIER(value) __asm__ volatile("" : "+r"(value))
++#else
++#define MIRATH_MASK_BARRIER(value) ((void)0)
++#endif
++
+ /// AES modulus
+ #define MODULUS 0x1B
+ 
+@@ -18,11 +24,15 @@ static inline ff_mu_t mirath_ff_mu_add(const ff_mu_t a, const ff_mu_t b) {
+ 
+ /// \return a*b
+ static inline ff_mu_t mirath_ff_mu_mult(const ff_mu_t a, const ff_mu_t b) {
+-    ff_mu_t result = -(a & 1) & b;
++    ff_mu_t mask = -(a & 1);
++    MIRATH_MASK_BARRIER(mask);
++    ff_mu_t result = mask & b;
+     ff_mu_t tmp = b;
+     for(int i=1 ; i<8 ; i++) {
+         tmp = (tmp << 1) ^ (-(tmp >> 7) & MODULUS);
+-        result = result ^ (-(a >> i & 1) & tmp);
++        mask = -(a >> i & 1);
++        MIRATH_MASK_BARRIER(mask);
++        result = result ^ (mask & tmp);
+     }
+     return result;
+ }

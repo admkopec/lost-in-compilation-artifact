@@ -1,0 +1,56 @@
+==24562== Memcheck, a memory error detector
+==24562== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==24562== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==24562== Command: ./timecop_sign
+==24562== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==24562== valgrind: Unrecognised instruction at address 0x4038d3d.
+==24562==    at 0x4038D3D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==24562==    by 0x4038C6C: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==24562==    by 0x4038AD2: field_base_ext_vect_mult (fields.h:192)
+==24562==    by 0x4038904: KeyGen (keygen.c:128)
+==24562==    by 0x4038B5E: crypto_sign_keypair (keygen.c:158)
+==24562==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==24562== Your program just tried to execute an instruction that Valgrind
+==24562== did not recognise.  There are two possible reasons for this.
+==24562== 1. Your program has a bug and erroneously jumped to a non-code
+==24562==    location.  If you are running Memcheck and you just saw a
+==24562==    warning about a bad jump, it's probably your program's fault.
+==24562== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==24562==    i.e. it's Valgrind's fault.  If you think this is the case or
+==24562==    you are not sure, please let us know and we'll try to fix it.
+==24562== Either way, Valgrind will now raise a SIGILL signal which will
+==24562== probably kill your program.
+==24562== 
+==24562== Process terminating with default action of signal 4 (SIGILL)
+==24562==  Illegal opcode at address 0x4038D3D
+==24562==    at 0x4038D3D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==24562==    by 0x4038C6C: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==24562==    by 0x4038AD2: field_base_ext_vect_mult (fields.h:192)
+==24562==    by 0x4038904: KeyGen (keygen.c:128)
+==24562==    by 0x4038B5E: crypto_sign_keypair (keygen.c:158)
+==24562==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==24562== 
+==24562== HEAP SUMMARY:
+==24562==     in use at exit: 3,686 bytes in 2 blocks
+==24562==   total heap usage: 3 allocs, 1 frees, 43,110 bytes allocated
+==24562== 
+==24562== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==24562==    at 0x49A03D6: calloc (vg_replace_malloc.c:1616)
+==24562==    by 0x40013D5: main (ct_tests/taint_sign.c:30)
+==24562== 
+==24562== 3,653 bytes in 1 blocks are still reachable in loss record 2 of 2
+==24562==    at 0x49A03D6: calloc (vg_replace_malloc.c:1616)
+==24562==    by 0x40013EE: main (ct_tests/taint_sign.c:31)
+==24562== 
+==24562== LEAK SUMMARY:
+==24562==    definitely lost: 0 bytes in 0 blocks
+==24562==    indirectly lost: 0 bytes in 0 blocks
+==24562==      possibly lost: 0 bytes in 0 blocks
+==24562==    still reachable: 3,686 bytes in 2 blocks
+==24562==         suppressed: 0 bytes in 0 blocks
+==24562== 
+==24562== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

@@ -1,0 +1,62 @@
+==996== Memcheck, a memory error detector
+==996== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==996== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==996== Command: ./timecop_sign
+==996== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x65 0xCF 0xE2 0xC4 0xC2 0x5D 0x0 0xE9
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x3 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==996== valgrind: Unrecognised instruction at address 0x4006d56.
+==996==    at 0x4006D56: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==996==    by 0x4006D56: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==996==    by 0x4006D56: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:784)
+==996==    by 0x4006D56: field_ext_constant_vect_mult (fields.h:163)
+==996==    by 0x4006D56: BLC_Commit_default (???:194)
+==996==    by 0x401D12E: Sign (sign.c:139)
+==996==    by 0x401D4EF: crypto_sign_signature (sign.c:206)
+==996==    by 0x401D4EF: crypto_sign (???:225)
+==996==    by 0x400142D: main (ct_tests/taint_sign.c:38)
+==996== Your program just tried to execute an instruction that Valgrind
+==996== did not recognise.  There are two possible reasons for this.
+==996== 1. Your program has a bug and erroneously jumped to a non-code
+==996==    location.  If you are running Memcheck and you just saw a
+==996==    warning about a bad jump, it's probably your program's fault.
+==996== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==996==    i.e. it's Valgrind's fault.  If you think this is the case or
+==996==    you are not sure, please let us know and we'll try to fix it.
+==996== Either way, Valgrind will now raise a SIGILL signal which will
+==996== probably kill your program.
+==996== 
+==996== Process terminating with default action of signal 4 (SIGILL)
+==996==  Illegal opcode at address 0x4006D56
+==996==    at 0x4006D56: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==996==    by 0x4006D56: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==996==    by 0x4006D56: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:784)
+==996==    by 0x4006D56: field_ext_constant_vect_mult (fields.h:163)
+==996==    by 0x4006D56: BLC_Commit_default (???:194)
+==996==    by 0x401D12E: Sign (sign.c:139)
+==996==    by 0x401D4EF: crypto_sign_signature (sign.c:206)
+==996==    by 0x401D4EF: crypto_sign (???:225)
+==996==    by 0x400142D: main (ct_tests/taint_sign.c:38)
+==996== 
+==996== HEAP SUMMARY:
+==996==     in use at exit: 6,346 bytes in 2 blocks
+==996==   total heap usage: 7 allocs, 5 frees, 3,045,050 bytes allocated
+==996== 
+==996== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==996==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==996==    by 0x400136F: main (ct_tests/taint_sign.c:30)
+==996== 
+==996== 6,313 bytes in 1 blocks are still reachable in loss record 2 of 2
+==996==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==996==    by 0x4001381: main (ct_tests/taint_sign.c:31)
+==996== 
+==996== LEAK SUMMARY:
+==996==    definitely lost: 0 bytes in 0 blocks
+==996==    indirectly lost: 0 bytes in 0 blocks
+==996==      possibly lost: 0 bytes in 0 blocks
+==996==    still reachable: 6,346 bytes in 2 blocks
+==996==         suppressed: 0 bytes in 0 blocks
+==996== 
+==996== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

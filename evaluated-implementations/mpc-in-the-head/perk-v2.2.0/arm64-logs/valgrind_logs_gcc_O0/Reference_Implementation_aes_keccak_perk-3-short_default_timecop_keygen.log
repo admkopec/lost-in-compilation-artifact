@@ -1,0 +1,92 @@
+==1570== Memcheck, a memory error detector
+==1570== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==1570== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==1570== Command: ./build/bin/timecop_keygen_perk-3-short-aes_keccak
+==1570== 
+==1570== Use of uninitialised value of size 8
+==1570==    at 0x4014E90: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==1570==    by 0x400341B: sig_perk_sample_kernel_element (keygen.c:101)
+==1570==    by 0x40035BB: sig_perk_generate_keypair (keygen.c:122)
+==1570==    by 0x400CB4B: crypto_sign_keypair (sign.c:32)
+==1570==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==1570==  Uninitialised value was created by a client request
+==1570==    at 0x401676C: randombytes (rng.c:187)
+==1570==    by 0x400356F: sig_perk_generate_keypair (keygen.c:115)
+==1570==    by 0x400CB4B: crypto_sign_keypair (sign.c:32)
+==1570==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==1570== 
+==1570== Use of uninitialised value of size 8
+==1570==    at 0x4014ED4: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==1570==    by 0x400341B: sig_perk_sample_kernel_element (keygen.c:101)
+==1570==    by 0x40035BB: sig_perk_generate_keypair (keygen.c:122)
+==1570==    by 0x400CB4B: crypto_sign_keypair (sign.c:32)
+==1570==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==1570==  Uninitialised value was created by a client request
+==1570==    at 0x401676C: randombytes (rng.c:187)
+==1570==    by 0x400356F: sig_perk_generate_keypair (keygen.c:115)
+==1570==    by 0x400CB4B: crypto_sign_keypair (sign.c:32)
+==1570==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==1570== 
+==1570== Conditional jump or move depends on uninitialised value(s)
+==1570==    at 0x4011EA0: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==1570==    by 0x4012003: sig_perk_perm_set_random (permutation.c:41)
+==1570==    by 0x40035CB: sig_perk_generate_keypair (keygen.c:126)
+==1570==    by 0x400CB4B: crypto_sign_keypair (sign.c:32)
+==1570==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==1570==  Uninitialised value was created by a client request
+==1570==    at 0x401676C: randombytes (rng.c:187)
+==1570==    by 0x4003563: sig_perk_generate_keypair (keygen.c:114)
+==1570==    by 0x400CB4B: crypto_sign_keypair (sign.c:32)
+==1570==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==1570== 
+==1570== 
+==1570== HEAP SUMMARY:
+==1570==     in use at exit: 0 bytes in 0 blocks
+==1570==   total heap usage: 6,721 allocs, 6,721 frees, 546,858 bytes allocated
+==1570== 
+==1570== All heap blocks were freed -- no leaks are possible
+==1570== 
+==1570== ERROR SUMMARY: 9107 errors from 3 contexts (suppressed: 0 from 0)
+==1570== 
+==1570== 91 errors in context 1 of 3:
+==1570== Conditional jump or move depends on uninitialised value(s)
+==1570==    at 0x4011EA0: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==1570==    by 0x4012003: sig_perk_perm_set_random (permutation.c:41)
+==1570==    by 0x40035CB: sig_perk_generate_keypair (keygen.c:126)
+==1570==    by 0x400CB4B: crypto_sign_keypair (sign.c:32)
+==1570==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==1570==  Uninitialised value was created by a client request
+==1570==    at 0x401676C: randombytes (rng.c:187)
+==1570==    by 0x4003563: sig_perk_generate_keypair (keygen.c:114)
+==1570==    by 0x400CB4B: crypto_sign_keypair (sign.c:32)
+==1570==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==1570== 
+==1570== 
+==1570== 4508 errors in context 2 of 3:
+==1570== Use of uninitialised value of size 8
+==1570==    at 0x4014ED4: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==1570==    by 0x400341B: sig_perk_sample_kernel_element (keygen.c:101)
+==1570==    by 0x40035BB: sig_perk_generate_keypair (keygen.c:122)
+==1570==    by 0x400CB4B: crypto_sign_keypair (sign.c:32)
+==1570==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==1570==  Uninitialised value was created by a client request
+==1570==    at 0x401676C: randombytes (rng.c:187)
+==1570==    by 0x400356F: sig_perk_generate_keypair (keygen.c:115)
+==1570==    by 0x400CB4B: crypto_sign_keypair (sign.c:32)
+==1570==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==1570== 
+==1570== 
+==1570== 4508 errors in context 3 of 3:
+==1570== Use of uninitialised value of size 8
+==1570==    at 0x4014E90: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==1570==    by 0x400341B: sig_perk_sample_kernel_element (keygen.c:101)
+==1570==    by 0x40035BB: sig_perk_generate_keypair (keygen.c:122)
+==1570==    by 0x400CB4B: crypto_sign_keypair (sign.c:32)
+==1570==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==1570==  Uninitialised value was created by a client request
+==1570==    at 0x401676C: randombytes (rng.c:187)
+==1570==    by 0x400356F: sig_perk_generate_keypair (keygen.c:115)
+==1570==    by 0x400CB4B: crypto_sign_keypair (sign.c:32)
+==1570==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==1570== 
+==1570== ERROR SUMMARY: 9107 errors from 3 contexts (suppressed: 0 from 0)

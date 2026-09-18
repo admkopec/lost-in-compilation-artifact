@@ -1,0 +1,38 @@
+==78620== Memcheck, a memory error detector
+==78620== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==78620== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==78620== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde1f/build_valgrind_default_clang-O0/ct_tests/timecop-keygen-ryde-1f
+==78620== 
+==78620== Conditional jump or move depends on uninitialised value(s)
+==78620==    at 0x40023E8: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==78620==    by 0x4001592: ryde_keygen (src/keygen.c:63)
+==78620==    by 0x400134C: crypto_sign_keypair (nist/sign.c:23)
+==78620==    by 0x40012A1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==78620==  Uninitialised value was created by a client request
+==78620==    at 0x40019C3: randombytes (src/library/rng/rng.c:124)
+==78620==    by 0x400146B: ryde_keygen (src/keygen.c:48)
+==78620==    by 0x400134C: crypto_sign_keypair (nist/sign.c:23)
+==78620==    by 0x40012A1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==78620== 
+==78620== 
+==78620== HEAP SUMMARY:
+==78620==     in use at exit: 0 bytes in 0 blocks
+==78620==   total heap usage: 6,784 allocs, 6,784 frees, 558,505 bytes allocated
+==78620== 
+==78620== All heap blocks were freed -- no leaks are possible
+==78620== 
+==78620== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==78620== 
+==78620== 1 errors in context 1 of 1:
+==78620== Conditional jump or move depends on uninitialised value(s)
+==78620==    at 0x40023E8: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==78620==    by 0x4001592: ryde_keygen (src/keygen.c:63)
+==78620==    by 0x400134C: crypto_sign_keypair (nist/sign.c:23)
+==78620==    by 0x40012A1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==78620==  Uninitialised value was created by a client request
+==78620==    at 0x40019C3: randombytes (src/library/rng/rng.c:124)
+==78620==    by 0x400146B: ryde_keygen (src/keygen.c:48)
+==78620==    by 0x400134C: crypto_sign_keypair (nist/sign.c:23)
+==78620==    by 0x40012A1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==78620== 
+==78620== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

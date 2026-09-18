@@ -1,0 +1,116 @@
+==22010== Memcheck, a memory error detector
+==22010== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==22010== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==22010== Command: ./build/bin/timecop_keygen_perk-5-fast-aes_aes
+==22010== 
+==22010== Conditional jump or move depends on uninitialised value(s)
+==22010==    at 0x4013D54: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==22010==    by 0x4013D54: sig_perk_perm_set_random (???:41)
+==22010==    by 0x400397B: sig_perk_generate_keypair (src/keygen.c:126)
+==22010==    by 0x400F298: crypto_sign_keypair (src/sign.c:32)
+==22010==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==22010==  Uninitialised value was created by a client request
+==22010==    at 0x401FC2A: randombytes (lib/randombytes/rng.c:186)
+==22010==    by 0x40038F5: sig_perk_generate_keypair (src/keygen.c:114)
+==22010==    by 0x400F298: crypto_sign_keypair (src/sign.c:32)
+==22010==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==22010== 
+==22010== Conditional jump or move depends on uninitialised value(s)
+==22010==    at 0x4013D6E: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==22010==    by 0x4013D6E: sig_perk_perm_set_random (???:41)
+==22010==    by 0x400397B: sig_perk_generate_keypair (src/keygen.c:126)
+==22010==    by 0x400F298: crypto_sign_keypair (src/sign.c:32)
+==22010==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==22010==  Uninitialised value was created by a client request
+==22010==    at 0x401FC2A: randombytes (lib/randombytes/rng.c:186)
+==22010==    by 0x40038F5: sig_perk_generate_keypair (src/keygen.c:114)
+==22010==    by 0x400F298: crypto_sign_keypair (src/sign.c:32)
+==22010==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==22010== 
+==22010== Conditional jump or move depends on uninitialised value(s)
+==22010==    at 0x4013D88: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==22010==    by 0x4013D88: sig_perk_perm_set_random (???:41)
+==22010==    by 0x400397B: sig_perk_generate_keypair (src/keygen.c:126)
+==22010==    by 0x400F298: crypto_sign_keypair (src/sign.c:32)
+==22010==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==22010==  Uninitialised value was created by a client request
+==22010==    at 0x401FC2A: randombytes (lib/randombytes/rng.c:186)
+==22010==    by 0x40038F5: sig_perk_generate_keypair (src/keygen.c:114)
+==22010==    by 0x400F298: crypto_sign_keypair (src/sign.c:32)
+==22010==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==22010== 
+==22010== Conditional jump or move depends on uninitialised value(s)
+==22010==    at 0x4013DC7: sig_perk_perm_set_random (src/permutation.c:41)
+==22010==    by 0x400397B: sig_perk_generate_keypair (src/keygen.c:126)
+==22010==    by 0x400F298: crypto_sign_keypair (src/sign.c:32)
+==22010==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==22010==  Uninitialised value was created by a client request
+==22010==    at 0x401FC2A: randombytes (lib/randombytes/rng.c:186)
+==22010==    by 0x40038F5: sig_perk_generate_keypair (src/keygen.c:114)
+==22010==    by 0x400F298: crypto_sign_keypair (src/sign.c:32)
+==22010==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==22010== 
+==22010== 
+==22010== HEAP SUMMARY:
+==22010==     in use at exit: 0 bytes in 0 blocks
+==22010==   total heap usage: 6,805 allocs, 6,805 frees, 563,334 bytes allocated
+==22010== 
+==22010== All heap blocks were freed -- no leaks are possible
+==22010== 
+==22010== ERROR SUMMARY: 118 errors from 4 contexts (suppressed: 0 from 0)
+==22010== 
+==22010== 1 errors in context 1 of 4:
+==22010== Conditional jump or move depends on uninitialised value(s)
+==22010==    at 0x4013DC7: sig_perk_perm_set_random (src/permutation.c:41)
+==22010==    by 0x400397B: sig_perk_generate_keypair (src/keygen.c:126)
+==22010==    by 0x400F298: crypto_sign_keypair (src/sign.c:32)
+==22010==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==22010==  Uninitialised value was created by a client request
+==22010==    at 0x401FC2A: randombytes (lib/randombytes/rng.c:186)
+==22010==    by 0x40038F5: sig_perk_generate_keypair (src/keygen.c:114)
+==22010==    by 0x400F298: crypto_sign_keypair (src/sign.c:32)
+==22010==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==22010== 
+==22010== 
+==22010== 39 errors in context 2 of 4:
+==22010== Conditional jump or move depends on uninitialised value(s)
+==22010==    at 0x4013D88: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==22010==    by 0x4013D88: sig_perk_perm_set_random (???:41)
+==22010==    by 0x400397B: sig_perk_generate_keypair (src/keygen.c:126)
+==22010==    by 0x400F298: crypto_sign_keypair (src/sign.c:32)
+==22010==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==22010==  Uninitialised value was created by a client request
+==22010==    at 0x401FC2A: randombytes (lib/randombytes/rng.c:186)
+==22010==    by 0x40038F5: sig_perk_generate_keypair (src/keygen.c:114)
+==22010==    by 0x400F298: crypto_sign_keypair (src/sign.c:32)
+==22010==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==22010== 
+==22010== 
+==22010== 39 errors in context 3 of 4:
+==22010== Conditional jump or move depends on uninitialised value(s)
+==22010==    at 0x4013D6E: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==22010==    by 0x4013D6E: sig_perk_perm_set_random (???:41)
+==22010==    by 0x400397B: sig_perk_generate_keypair (src/keygen.c:126)
+==22010==    by 0x400F298: crypto_sign_keypair (src/sign.c:32)
+==22010==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==22010==  Uninitialised value was created by a client request
+==22010==    at 0x401FC2A: randombytes (lib/randombytes/rng.c:186)
+==22010==    by 0x40038F5: sig_perk_generate_keypair (src/keygen.c:114)
+==22010==    by 0x400F298: crypto_sign_keypair (src/sign.c:32)
+==22010==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==22010== 
+==22010== 
+==22010== 39 errors in context 4 of 4:
+==22010== Conditional jump or move depends on uninitialised value(s)
+==22010==    at 0x4013D54: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==22010==    by 0x4013D54: sig_perk_perm_set_random (???:41)
+==22010==    by 0x400397B: sig_perk_generate_keypair (src/keygen.c:126)
+==22010==    by 0x400F298: crypto_sign_keypair (src/sign.c:32)
+==22010==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==22010==  Uninitialised value was created by a client request
+==22010==    at 0x401FC2A: randombytes (lib/randombytes/rng.c:186)
+==22010==    by 0x40038F5: sig_perk_generate_keypair (src/keygen.c:114)
+==22010==    by 0x400F298: crypto_sign_keypair (src/sign.c:32)
+==22010==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==22010== 
+==22010== ERROR SUMMARY: 118 errors from 4 contexts (suppressed: 0 from 0)

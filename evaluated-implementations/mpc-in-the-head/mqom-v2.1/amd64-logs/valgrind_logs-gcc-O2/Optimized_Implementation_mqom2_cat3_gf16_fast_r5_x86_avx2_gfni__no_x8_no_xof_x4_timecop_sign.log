@@ -1,0 +1,76 @@
+==51111== Memcheck, a memory error detector
+==51111== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==51111== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==51111== Command: ./timecop_sign
+==51111== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x44 0x24 0x60 0x41 0x83 0xEF
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==51111== valgrind: Unrecognised instruction at address 0x401dcdd.
+==51111==    at 0x401DCDD: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==51111==    by 0x401DCDD: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==51111==    by 0x401DCDD: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==51111==    by 0x401E611: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==51111==    by 0x401E611: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==51111==    by 0x401E611: field_ext_base_mat_mult (fields.h:202)
+==51111==    by 0x401E611: KeyGen (keygen.c:61)
+==51111==    by 0x401E8AF: crypto_sign_keypair (keygen.c:158)
+==51111==    by 0x4001214: main (taint_sign.c:35)
+==51111== Your program just tried to execute an instruction that Valgrind
+==51111== did not recognise.  There are two possible reasons for this.
+==51111== 1. Your program has a bug and erroneously jumped to a non-code
+==51111==    location.  If you are running Memcheck and you just saw a
+==51111==    warning about a bad jump, it's probably your program's fault.
+==51111== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==51111==    i.e. it's Valgrind's fault.  If you think this is the case or
+==51111==    you are not sure, please let us know and we'll try to fix it.
+==51111== Either way, Valgrind will now raise a SIGILL signal which will
+==51111== probably kill your program.
+==51111== 
+==51111== Process terminating with default action of signal 4 (SIGILL)
+==51111==  Illegal opcode at address 0x401DCDD
+==51111==    at 0x401DCDD: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==51111==    by 0x401DCDD: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==51111==    by 0x401DCDD: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==51111==    by 0x401E611: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==51111==    by 0x401E611: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==51111==    by 0x401E611: field_ext_base_mat_mult (fields.h:202)
+==51111==    by 0x401E611: KeyGen (keygen.c:61)
+==51111==    by 0x401E8AF: crypto_sign_keypair (keygen.c:158)
+==51111==    by 0x4001214: main (taint_sign.c:35)
+==51111== 
+==51111== HEAP SUMMARY:
+==51111==     in use at exit: 307,684 bytes in 4 blocks
+==51111==   total heap usage: 6 allocs, 2 frees, 389,674 bytes allocated
+==51111== 
+==51111== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==51111==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==51111==    by 0x40011C0: main (taint_sign.c:30)
+==51111== 
+==51111== 3,528 bytes in 1 blocks are still reachable in loss record 2 of 4
+==51111==    at 0x48937EF: malloc (vg_replace_malloc.c:447)
+==51111==    by 0x401E2F1: mqom_malloc (common.h:43)
+==51111==    by 0x401E2F1: KeyGen (keygen.c:29)
+==51111==    by 0x401E8AF: crypto_sign_keypair (keygen.c:158)
+==51111==    by 0x4001214: main (taint_sign.c:35)
+==51111== 
+==51111== 7,771 bytes in 1 blocks are still reachable in loss record 3 of 4
+==51111==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==51111==    by 0x40011D2: main (taint_sign.c:31)
+==51111== 
+==51111== 296,352 bytes in 1 blocks are still reachable in loss record 4 of 4
+==51111==    at 0x48937EF: malloc (vg_replace_malloc.c:447)
+==51111==    by 0x401E245: mqom_malloc (common.h:43)
+==51111==    by 0x401E245: KeyGen (keygen.c:24)
+==51111==    by 0x401E8AF: crypto_sign_keypair (keygen.c:158)
+==51111==    by 0x4001214: main (taint_sign.c:35)
+==51111== 
+==51111== LEAK SUMMARY:
+==51111==    definitely lost: 0 bytes in 0 blocks
+==51111==    indirectly lost: 0 bytes in 0 blocks
+==51111==      possibly lost: 0 bytes in 0 blocks
+==51111==    still reachable: 307,684 bytes in 4 blocks
+==51111==         suppressed: 0 bytes in 0 blocks
+==51111== 
+==51111== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

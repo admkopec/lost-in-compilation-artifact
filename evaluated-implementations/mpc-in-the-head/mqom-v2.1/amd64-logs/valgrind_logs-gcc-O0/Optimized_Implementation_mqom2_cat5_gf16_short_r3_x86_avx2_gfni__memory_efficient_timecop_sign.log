@@ -1,0 +1,58 @@
+==27523== Memcheck, a memory error detector
+==27523== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==27523== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==27523== Command: ./timecop_sign
+==27523== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==27523== valgrind: Unrecognised instruction at address 0x4043571.
+==27523==    at 0x4043571: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==27523==    by 0x4043571: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==27523==    by 0x4044B3B: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==27523==    by 0x4044BBA: field_base_ext_vect_mult (fields.h:192)
+==27523==    by 0x4044D83: KeyGen (keygen.c:128)
+==27523==    by 0x4044F3D: crypto_sign_keypair (keygen.c:158)
+==27523==    by 0x40017B3: main (taint_sign.c:35)
+==27523== Your program just tried to execute an instruction that Valgrind
+==27523== did not recognise.  There are two possible reasons for this.
+==27523== 1. Your program has a bug and erroneously jumped to a non-code
+==27523==    location.  If you are running Memcheck and you just saw a
+==27523==    warning about a bad jump, it's probably your program's fault.
+==27523== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==27523==    i.e. it's Valgrind's fault.  If you think this is the case or
+==27523==    you are not sure, please let us know and we'll try to fix it.
+==27523== Either way, Valgrind will now raise a SIGILL signal which will
+==27523== probably kill your program.
+==27523== 
+==27523== Process terminating with default action of signal 4 (SIGILL)
+==27523==  Illegal opcode at address 0x4043571
+==27523==    at 0x4043571: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==27523==    by 0x4043571: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==27523==    by 0x4044B3B: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==27523==    by 0x4044BBA: field_base_ext_vect_mult (fields.h:192)
+==27523==    by 0x4044D83: KeyGen (keygen.c:128)
+==27523==    by 0x4044F3D: crypto_sign_keypair (keygen.c:158)
+==27523==    by 0x40017B3: main (taint_sign.c:35)
+==27523== 
+==27523== HEAP SUMMARY:
+==27523==     in use at exit: 12,730 bytes in 2 blocks
+==27523==   total heap usage: 3 allocs, 1 frees, 233,914 bytes allocated
+==27523== 
+==27523== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==27523==    at 0x49A93D6: calloc (vg_replace_malloc.c:1616)
+==27523==    by 0x400172D: main (taint_sign.c:30)
+==27523== 
+==27523== 12,697 bytes in 1 blocks are still reachable in loss record 2 of 2
+==27523==    at 0x49A93D6: calloc (vg_replace_malloc.c:1616)
+==27523==    by 0x400174A: main (taint_sign.c:31)
+==27523== 
+==27523== LEAK SUMMARY:
+==27523==    definitely lost: 0 bytes in 0 blocks
+==27523==    indirectly lost: 0 bytes in 0 blocks
+==27523==      possibly lost: 0 bytes in 0 blocks
+==27523==    still reachable: 12,730 bytes in 2 blocks
+==27523==         suppressed: 0 bytes in 0 blocks
+==27523== 
+==27523== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

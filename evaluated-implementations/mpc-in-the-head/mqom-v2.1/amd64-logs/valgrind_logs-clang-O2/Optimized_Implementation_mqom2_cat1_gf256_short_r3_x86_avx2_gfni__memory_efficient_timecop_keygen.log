@@ -1,0 +1,56 @@
+==75140== Memcheck, a memory error detector
+==75140== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==75140== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==75140== Command: ./timecop_keygen
+==75140== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x35 0xCF 0xCA 0xC5 0xB5 0xEF 0xC0 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x9 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==75140== valgrind: Unrecognised instruction at address 0x4014ec4.
+==75140==    at 0x4014EC4: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==75140==    by 0x4014EC4: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==75140==    by 0x4014EC4: field_base_ext_vect_mult (fields.h:192)
+==75140==    by 0x4014CA6: KeyGen (keygen.c:128)
+==75140==    by 0x40151BC: crypto_sign_keypair (keygen.c:158)
+==75140==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==75140== Your program just tried to execute an instruction that Valgrind
+==75140== did not recognise.  There are two possible reasons for this.
+==75140== 1. Your program has a bug and erroneously jumped to a non-code
+==75140==    location.  If you are running Memcheck and you just saw a
+==75140==    warning about a bad jump, it's probably your program's fault.
+==75140== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==75140==    i.e. it's Valgrind's fault.  If you think this is the case or
+==75140==    you are not sure, please let us know and we'll try to fix it.
+==75140== Either way, Valgrind will now raise a SIGILL signal which will
+==75140== probably kill your program.
+==75140== 
+==75140== Process terminating with default action of signal 4 (SIGILL)
+==75140==  Illegal opcode at address 0x4014EC4
+==75140==    at 0x4014EC4: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==75140==    by 0x4014EC4: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==75140==    by 0x4014EC4: field_base_ext_vect_mult (fields.h:192)
+==75140==    by 0x4014CA6: KeyGen (keygen.c:128)
+==75140==    by 0x40151BC: crypto_sign_keypair (keygen.c:158)
+==75140==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==75140== 
+==75140== HEAP SUMMARY:
+==75140==     in use at exit: 208 bytes in 2 blocks
+==75140==   total heap usage: 3 allocs, 1 frees, 78,544 bytes allocated
+==75140== 
+==75140== 80 bytes in 1 blocks are still reachable in loss record 1 of 2
+==75140==    at 0x48943D6: calloc (vg_replace_malloc.c:1616)
+==75140==    by 0x4001333: main (ct_tests/taint_keygen.c:17)
+==75140== 
+==75140== 128 bytes in 1 blocks are still reachable in loss record 2 of 2
+==75140==    at 0x48943D6: calloc (vg_replace_malloc.c:1616)
+==75140==    by 0x4001349: main (ct_tests/taint_keygen.c:18)
+==75140== 
+==75140== LEAK SUMMARY:
+==75140==    definitely lost: 0 bytes in 0 blocks
+==75140==    indirectly lost: 0 bytes in 0 blocks
+==75140==      possibly lost: 0 bytes in 0 blocks
+==75140==    still reachable: 208 bytes in 2 blocks
+==75140==         suppressed: 0 bytes in 0 blocks
+==75140== 
+==75140== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

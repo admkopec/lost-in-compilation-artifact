@@ -1,0 +1,66 @@
+==4941== Memcheck, a memory error detector
+==4941== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==4941== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==4941== Command: ./build/bin/timecop_keygen_perk-3-fast-aes_aes
+==4941== 
+==4941== Use of uninitialised value of size 8
+==4941==    at 0x4019058: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==4941==    by 0x4004F67: sig_perk_sample_kernel_element (src/keygen.c:101)
+==4941==    by 0x400508B: sig_perk_generate_keypair (src/keygen.c:122)
+==4941==    by 0x401030B: crypto_sign_keypair (src/sign.c:32)
+==4941==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4941==  Uninitialised value was created by a client request
+==4941==    at 0x401A278: randombytes (lib/randombytes/rng.c:187)
+==4941==    by 0x400504F: sig_perk_generate_keypair (src/keygen.c:115)
+==4941==    by 0x401030B: crypto_sign_keypair (src/sign.c:32)
+==4941==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4941== 
+==4941== Conditional jump or move depends on uninitialised value(s)
+==4941==    at 0x4014CB8: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==4941==    by 0x4014E2B: sig_perk_perm_set_random (src/permutation.c:41)
+==4941==    by 0x4005097: sig_perk_generate_keypair (src/keygen.c:126)
+==4941==    by 0x401030B: crypto_sign_keypair (src/sign.c:32)
+==4941==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4941==  Uninitialised value was created by a client request
+==4941==    at 0x401A278: randombytes (lib/randombytes/rng.c:187)
+==4941==    by 0x4005043: sig_perk_generate_keypair (src/keygen.c:114)
+==4941==    by 0x401030B: crypto_sign_keypair (src/sign.c:32)
+==4941==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4941== 
+==4941== 
+==4941== HEAP SUMMARY:
+==4941==     in use at exit: 0 bytes in 0 blocks
+==4941==   total heap usage: 6,721 allocs, 6,721 frees, 546,858 bytes allocated
+==4941== 
+==4941== All heap blocks were freed -- no leaks are possible
+==4941== 
+==4941== ERROR SUMMARY: 4599 errors from 2 contexts (suppressed: 0 from 0)
+==4941== 
+==4941== 91 errors in context 1 of 2:
+==4941== Conditional jump or move depends on uninitialised value(s)
+==4941==    at 0x4014CB8: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==4941==    by 0x4014E2B: sig_perk_perm_set_random (src/permutation.c:41)
+==4941==    by 0x4005097: sig_perk_generate_keypair (src/keygen.c:126)
+==4941==    by 0x401030B: crypto_sign_keypair (src/sign.c:32)
+==4941==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4941==  Uninitialised value was created by a client request
+==4941==    at 0x401A278: randombytes (lib/randombytes/rng.c:187)
+==4941==    by 0x4005043: sig_perk_generate_keypair (src/keygen.c:114)
+==4941==    by 0x401030B: crypto_sign_keypair (src/sign.c:32)
+==4941==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4941== 
+==4941== 
+==4941== 4508 errors in context 2 of 2:
+==4941== Use of uninitialised value of size 8
+==4941==    at 0x4019058: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==4941==    by 0x4004F67: sig_perk_sample_kernel_element (src/keygen.c:101)
+==4941==    by 0x400508B: sig_perk_generate_keypair (src/keygen.c:122)
+==4941==    by 0x401030B: crypto_sign_keypair (src/sign.c:32)
+==4941==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4941==  Uninitialised value was created by a client request
+==4941==    at 0x401A278: randombytes (lib/randombytes/rng.c:187)
+==4941==    by 0x400504F: sig_perk_generate_keypair (src/keygen.c:115)
+==4941==    by 0x401030B: crypto_sign_keypair (src/sign.c:32)
+==4941==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4941== 
+==4941== ERROR SUMMARY: 4599 errors from 2 contexts (suppressed: 0 from 0)

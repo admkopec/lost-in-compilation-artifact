@@ -1,0 +1,92 @@
+==52741== Memcheck, a memory error detector
+==52741== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==52741== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==52741== Command: ./build/bin/timecop_keygen_perk-5-short-aes_aes
+==52741== 
+==52741== Use of uninitialised value of size 8
+==52741==    at 0x401412A: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52741==    by 0x4003785: sig_perk_sample_kernel_element (keygen.c:101)
+==52741==    by 0x4003986: sig_perk_generate_keypair (keygen.c:122)
+==52741==    by 0x400C8AE: crypto_sign_keypair (sign.c:32)
+==52741==    by 0x400164B: main (taint_crypto_sign_keypair.c:21)
+==52741==  Uninitialised value was created by a client request
+==52741==    at 0x40157C5: randombytes (rng.c:187)
+==52741==    by 0x4003925: sig_perk_generate_keypair (keygen.c:115)
+==52741==    by 0x400C8AE: crypto_sign_keypair (sign.c:32)
+==52741==    by 0x400164B: main (taint_crypto_sign_keypair.c:21)
+==52741== 
+==52741== Use of uninitialised value of size 8
+==52741==    at 0x4014161: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52741==    by 0x4003785: sig_perk_sample_kernel_element (keygen.c:101)
+==52741==    by 0x4003986: sig_perk_generate_keypair (keygen.c:122)
+==52741==    by 0x400C8AE: crypto_sign_keypair (sign.c:32)
+==52741==    by 0x400164B: main (taint_crypto_sign_keypair.c:21)
+==52741==  Uninitialised value was created by a client request
+==52741==    at 0x40157C5: randombytes (rng.c:187)
+==52741==    by 0x4003925: sig_perk_generate_keypair (keygen.c:115)
+==52741==    by 0x400C8AE: crypto_sign_keypair (sign.c:32)
+==52741==    by 0x400164B: main (taint_crypto_sign_keypair.c:21)
+==52741== 
+==52741== Conditional jump or move depends on uninitialised value(s)
+==52741==    at 0x40116C9: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==52741==    by 0x4011827: sig_perk_perm_set_random (permutation.c:41)
+==52741==    by 0x40039A3: sig_perk_generate_keypair (keygen.c:126)
+==52741==    by 0x400C8AE: crypto_sign_keypair (sign.c:32)
+==52741==    by 0x400164B: main (taint_crypto_sign_keypair.c:21)
+==52741==  Uninitialised value was created by a client request
+==52741==    at 0x40157C5: randombytes (rng.c:187)
+==52741==    by 0x4003911: sig_perk_generate_keypair (keygen.c:114)
+==52741==    by 0x400C8AE: crypto_sign_keypair (sign.c:32)
+==52741==    by 0x400164B: main (taint_crypto_sign_keypair.c:21)
+==52741== 
+==52741== 
+==52741== HEAP SUMMARY:
+==52741==     in use at exit: 0 bytes in 0 blocks
+==52741==   total heap usage: 6,805 allocs, 6,805 frees, 563,334 bytes allocated
+==52741== 
+==52741== All heap blocks were freed -- no leaks are possible
+==52741== 
+==52741== ERROR SUMMARY: 14041 errors from 3 contexts (suppressed: 0 from 0)
+==52741== 
+==52741== 117 errors in context 1 of 3:
+==52741== Conditional jump or move depends on uninitialised value(s)
+==52741==    at 0x40116C9: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==52741==    by 0x4011827: sig_perk_perm_set_random (permutation.c:41)
+==52741==    by 0x40039A3: sig_perk_generate_keypair (keygen.c:126)
+==52741==    by 0x400C8AE: crypto_sign_keypair (sign.c:32)
+==52741==    by 0x400164B: main (taint_crypto_sign_keypair.c:21)
+==52741==  Uninitialised value was created by a client request
+==52741==    at 0x40157C5: randombytes (rng.c:187)
+==52741==    by 0x4003911: sig_perk_generate_keypair (keygen.c:114)
+==52741==    by 0x400C8AE: crypto_sign_keypair (sign.c:32)
+==52741==    by 0x400164B: main (taint_crypto_sign_keypair.c:21)
+==52741== 
+==52741== 
+==52741== 6962 errors in context 2 of 3:
+==52741== Use of uninitialised value of size 8
+==52741==    at 0x4014161: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52741==    by 0x4003785: sig_perk_sample_kernel_element (keygen.c:101)
+==52741==    by 0x4003986: sig_perk_generate_keypair (keygen.c:122)
+==52741==    by 0x400C8AE: crypto_sign_keypair (sign.c:32)
+==52741==    by 0x400164B: main (taint_crypto_sign_keypair.c:21)
+==52741==  Uninitialised value was created by a client request
+==52741==    at 0x40157C5: randombytes (rng.c:187)
+==52741==    by 0x4003925: sig_perk_generate_keypair (keygen.c:115)
+==52741==    by 0x400C8AE: crypto_sign_keypair (sign.c:32)
+==52741==    by 0x400164B: main (taint_crypto_sign_keypair.c:21)
+==52741== 
+==52741== 
+==52741== 6962 errors in context 3 of 3:
+==52741== Use of uninitialised value of size 8
+==52741==    at 0x401412A: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52741==    by 0x4003785: sig_perk_sample_kernel_element (keygen.c:101)
+==52741==    by 0x4003986: sig_perk_generate_keypair (keygen.c:122)
+==52741==    by 0x400C8AE: crypto_sign_keypair (sign.c:32)
+==52741==    by 0x400164B: main (taint_crypto_sign_keypair.c:21)
+==52741==  Uninitialised value was created by a client request
+==52741==    at 0x40157C5: randombytes (rng.c:187)
+==52741==    by 0x4003925: sig_perk_generate_keypair (keygen.c:115)
+==52741==    by 0x400C8AE: crypto_sign_keypair (sign.c:32)
+==52741==    by 0x400164B: main (taint_crypto_sign_keypair.c:21)
+==52741== 
+==52741== ERROR SUMMARY: 14041 errors from 3 contexts (suppressed: 0 from 0)

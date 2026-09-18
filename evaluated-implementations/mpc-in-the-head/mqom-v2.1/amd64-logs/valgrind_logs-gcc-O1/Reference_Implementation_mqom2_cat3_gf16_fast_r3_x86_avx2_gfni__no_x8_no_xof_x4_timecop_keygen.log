@@ -1,0 +1,76 @@
+==69670== Memcheck, a memory error detector
+==69670== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==69670== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==69670== Command: ./timecop_keygen
+==69670== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x44 0x24 0x20 0xC5 0xFD 0xEF
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==69670== valgrind: Unrecognised instruction at address 0x401cde8.
+==69670==    at 0x401CDE8: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==69670==    by 0x401CDE8: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==69670==    by 0x401CDE8: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==69670==    by 0x401D0AC: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==69670==    by 0x401D0AC: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==69670==    by 0x401D0AC: field_ext_base_mat_mult (fields.h:202)
+==69670==    by 0x401D0AC: KeyGen (keygen.c:61)
+==69670==    by 0x401D39B: crypto_sign_keypair (keygen.c:158)
+==69670==    by 0x40013FF: main (taint_keygen.c:22)
+==69670== Your program just tried to execute an instruction that Valgrind
+==69670== did not recognise.  There are two possible reasons for this.
+==69670== 1. Your program has a bug and erroneously jumped to a non-code
+==69670==    location.  If you are running Memcheck and you just saw a
+==69670==    warning about a bad jump, it's probably your program's fault.
+==69670== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==69670==    i.e. it's Valgrind's fault.  If you think this is the case or
+==69670==    you are not sure, please let us know and we'll try to fix it.
+==69670== Either way, Valgrind will now raise a SIGILL signal which will
+==69670== probably kill your program.
+==69670== 
+==69670== Process terminating with default action of signal 4 (SIGILL)
+==69670==  Illegal opcode at address 0x401CDE8
+==69670==    at 0x401CDE8: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==69670==    by 0x401CDE8: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==69670==    by 0x401CDE8: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==69670==    by 0x401D0AC: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==69670==    by 0x401D0AC: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==69670==    by 0x401D0AC: field_ext_base_mat_mult (fields.h:202)
+==69670==    by 0x401D0AC: KeyGen (keygen.c:61)
+==69670==    by 0x401D39B: crypto_sign_keypair (keygen.c:158)
+==69670==    by 0x40013FF: main (taint_keygen.c:22)
+==69670== 
+==69670== HEAP SUMMARY:
+==69670==     in use at exit: 300,102 bytes in 4 blocks
+==69670==   total heap usage: 6 allocs, 2 frees, 382,092 bytes allocated
+==69670== 
+==69670== 90 bytes in 1 blocks are still reachable in loss record 1 of 4
+==69670==    at 0x489A3D6: calloc (vg_replace_malloc.c:1616)
+==69670==    by 0x4001376: main (taint_keygen.c:17)
+==69670== 
+==69670== 132 bytes in 1 blocks are still reachable in loss record 2 of 4
+==69670==    at 0x489A3D6: calloc (vg_replace_malloc.c:1616)
+==69670==    by 0x400138C: main (taint_keygen.c:18)
+==69670== 
+==69670== 3,528 bytes in 1 blocks are still reachable in loss record 3 of 4
+==69670==    at 0x48927EF: malloc (vg_replace_malloc.c:447)
+==69670==    by 0x401D31D: mqom_malloc (common.h:43)
+==69670==    by 0x401D31D: KeyGen (keygen.c:29)
+==69670==    by 0x401D39B: crypto_sign_keypair (keygen.c:158)
+==69670==    by 0x40013FF: main (taint_keygen.c:22)
+==69670== 
+==69670== 296,352 bytes in 1 blocks are still reachable in loss record 4 of 4
+==69670==    at 0x48927EF: malloc (vg_replace_malloc.c:447)
+==69670==    by 0x401CF04: mqom_malloc (common.h:43)
+==69670==    by 0x401CF04: KeyGen (keygen.c:24)
+==69670==    by 0x401D39B: crypto_sign_keypair (keygen.c:158)
+==69670==    by 0x40013FF: main (taint_keygen.c:22)
+==69670== 
+==69670== LEAK SUMMARY:
+==69670==    definitely lost: 0 bytes in 0 blocks
+==69670==    indirectly lost: 0 bytes in 0 blocks
+==69670==      possibly lost: 0 bytes in 0 blocks
+==69670==    still reachable: 300,102 bytes in 4 blocks
+==69670==         suppressed: 0 bytes in 0 blocks
+==69670== 
+==69670== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

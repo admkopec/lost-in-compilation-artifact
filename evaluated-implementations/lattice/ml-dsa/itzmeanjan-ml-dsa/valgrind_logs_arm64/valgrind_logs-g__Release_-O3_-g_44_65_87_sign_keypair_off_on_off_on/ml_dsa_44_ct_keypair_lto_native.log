@@ -1,0 +1,59 @@
+==54307== Memcheck, a memory error detector
+==54307== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==54307== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==54307== Command: /home/pqdss_ct_tests/ml-dsa-master/build_valgrind_g__Release_-O3_-g_lto_native_44_65_87_sign_keypair/ml_dsa_44_ct_keypair
+==54307== 
+
+vex: priv/host_arm64_defs.c:2832 (genSpill_ARM64): Assertion `offsetB < 4096' failed.
+vex storage: T total 407422184 bytes allocated
+vex storage: P total 0 bytes allocated
+
+valgrind: the 'impossible' happened:
+   LibVEX called failure_exit().
+
+host stacktrace:
+==54307==    at 0x58043524: show_sched_status_wrk (m_libcassert.c:427)
+==54307==    by 0x58043673: report_and_quit (m_libcassert.c:498)
+==54307==    by 0x580438C7: panic (m_libcassert.c:577)
+==54307==    by 0x580438C7: vgPlain_core_panic_at (m_libcassert.c:582)
+==54307==    by 0x580438DF: vgPlain_core_panic (m_libcassert.c:587)
+==54307==    by 0x58058F9B: failure_exit (m_translate.c:761)
+==54307==    by 0x58143677: vex_assert_fail (main_util.c:245)
+==54307==    by 0x581A40E3: genSpill_ARM64 (host_arm64_defs.c:2832)
+==54307==    by 0x5819AD9B: spill_vreg (host_generic_reg_alloc3.c:339)
+==54307==    by 0x5819C5DF: doRegisterAllocation_v3 (host_generic_reg_alloc3.c:1138)
+==54307==    by 0x581420DB: libvex_BackEnd (main_main.c:1191)
+==54307==    by 0x581420DB: LibVEX_Translate (main_main.c:1294)
+==54307==    by 0x5805B58F: vgPlain_translate (m_translate.c:1835)
+==54307==    by 0x5809896B: handle_chain_me (scheduler.c:1172)
+==54307==    by 0x5809B62F: vgPlain_scheduler (scheduler.c:1562)
+==54307==    by 0x580F5EBB: thread_wrapper (syswrap-linux.c:102)
+==54307==    by 0x580F5EBB: run_a_thread_NORETURN (syswrap-linux.c:154)
+==54307==    by 0xFFFFFFFFFFFFFFFF: ???
+
+sched status:
+  running_tid=1
+
+Thread 1: status = VgTs_Runnable (lwpid 54307)
+==54307==    at 0x400C828: raw (field.hpp:46)
+==54307==    by 0x400C828: encode<3> (bit_packing.hpp:36)
+==54307==    by 0x400C828: encode<4, 3> (polyvec.hpp:141)
+==54307==    by 0x400C828: keygen<4, 4, 13, 2> (ml_dsa.hpp:125)
+==54307==    by 0x400C828: ml_dsa_44::keygen(std::span<unsigned char const, 32ul>, std::span<unsigned char, 1312ul>, std::span<unsigned char, 2560ul>) (ml_dsa_44.hpp:37)
+==54307==    by 0x4001D63: main (taint_crypto_sign_keypair.cpp:32)
+client stack range: [0x1FFEFF2000 0x1FFF000FFF] client SP: 0x1FFEFF2CA0
+valgrind stack range: [0x1008EBC000 0x1008FBBFFF] top usage: 19376 of 1048576
+
+
+Note: see also the FAQ in the source distribution.
+It contains workarounds to several common problems.
+In particular, if Valgrind aborted or crashed after
+identifying problems in your program, there's a good chance
+that fixing those problems will prevent Valgrind aborting or
+crashing, especially if it happened in m_mallocfree.c.
+
+If that doesn't help, please report this bug to: www.valgrind.org
+
+In the bug report, send all the above text, the valgrind
+version, and what OS and version you are using.  Thanks.
+

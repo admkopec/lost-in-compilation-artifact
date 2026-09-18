@@ -1,0 +1,58 @@
+==24138== Memcheck, a memory error detector
+==24138== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==24138== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==24138== Command: ./timecop_keygen
+==24138== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x6D 0xCF 0xD0 0xC5 0xF5 0xEF 0xCA 0x45
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x2 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==24138== valgrind: Unrecognised instruction at address 0x400ffd6.
+==24138==    at 0x400FFD6: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==24138==    by 0x400FFD6: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==24138==    by 0x400FFD6: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==24138==    by 0x40101A8: field_base_ext_vect_mult (fields.h:192)
+==24138==    by 0x40101A8: KeyGen (keygen.c:128)
+==24138==    by 0x40102FD: crypto_sign_keypair (keygen.c:158)
+==24138==    by 0x40011A9: main (taint_keygen.c:22)
+==24138== Your program just tried to execute an instruction that Valgrind
+==24138== did not recognise.  There are two possible reasons for this.
+==24138== 1. Your program has a bug and erroneously jumped to a non-code
+==24138==    location.  If you are running Memcheck and you just saw a
+==24138==    warning about a bad jump, it's probably your program's fault.
+==24138== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==24138==    i.e. it's Valgrind's fault.  If you think this is the case or
+==24138==    you are not sure, please let us know and we'll try to fix it.
+==24138== Either way, Valgrind will now raise a SIGILL signal which will
+==24138== probably kill your program.
+==24138== 
+==24138== Process terminating with default action of signal 4 (SIGILL)
+==24138==  Illegal opcode at address 0x400FFD6
+==24138==    at 0x400FFD6: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==24138==    by 0x400FFD6: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==24138==    by 0x400FFD6: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==24138==    by 0x40101A8: field_base_ext_vect_mult (fields.h:192)
+==24138==    by 0x40101A8: KeyGen (keygen.c:128)
+==24138==    by 0x40102FD: crypto_sign_keypair (keygen.c:158)
+==24138==    by 0x40011A9: main (taint_keygen.c:22)
+==24138== 
+==24138== HEAP SUMMARY:
+==24138==     in use at exit: 222 bytes in 2 blocks
+==24138==   total heap usage: 3 allocs, 1 frees, 156,382 bytes allocated
+==24138== 
+==24138== 90 bytes in 1 blocks are still reachable in loss record 1 of 2
+==24138==    at 0x488C3D6: calloc (vg_replace_malloc.c:1616)
+==24138==    by 0x400112D: main (taint_keygen.c:17)
+==24138== 
+==24138== 132 bytes in 1 blocks are still reachable in loss record 2 of 2
+==24138==    at 0x488C3D6: calloc (vg_replace_malloc.c:1616)
+==24138==    by 0x4001143: main (taint_keygen.c:18)
+==24138== 
+==24138== LEAK SUMMARY:
+==24138==    definitely lost: 0 bytes in 0 blocks
+==24138==    indirectly lost: 0 bytes in 0 blocks
+==24138==      possibly lost: 0 bytes in 0 blocks
+==24138==    still reachable: 222 bytes in 2 blocks
+==24138==         suppressed: 0 bytes in 0 blocks
+==24138== 
+==24138== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

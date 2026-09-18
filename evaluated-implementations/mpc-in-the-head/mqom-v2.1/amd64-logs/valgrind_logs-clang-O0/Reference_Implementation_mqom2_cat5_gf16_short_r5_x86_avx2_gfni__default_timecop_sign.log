@@ -1,0 +1,74 @@
+==12656== Memcheck, a memory error detector
+==12656== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==12656== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==12656== Command: ./timecop_sign
+==12656== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==12656== valgrind: Unrecognised instruction at address 0x4042b2d.
+==12656==    at 0x4042B2D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==12656==    by 0x4041C35: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==12656==    by 0x4041752: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==12656==    by 0x40416F7: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==12656==    by 0x4041312: field_ext_base_mat_mult (fields.h:202)
+==12656==    by 0x4041022: KeyGen (keygen.c:61)
+==12656==    by 0x404158E: crypto_sign_keypair (keygen.c:158)
+==12656==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==12656== Your program just tried to execute an instruction that Valgrind
+==12656== did not recognise.  There are two possible reasons for this.
+==12656== 1. Your program has a bug and erroneously jumped to a non-code
+==12656==    location.  If you are running Memcheck and you just saw a
+==12656==    warning about a bad jump, it's probably your program's fault.
+==12656== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==12656==    i.e. it's Valgrind's fault.  If you think this is the case or
+==12656==    you are not sure, please let us know and we'll try to fix it.
+==12656== Either way, Valgrind will now raise a SIGILL signal which will
+==12656== probably kill your program.
+==12656== 
+==12656== Process terminating with default action of signal 4 (SIGILL)
+==12656==  Illegal opcode at address 0x4042B2D
+==12656==    at 0x4042B2D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==12656==    by 0x4041C35: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==12656==    by 0x4041752: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==12656==    by 0x40416F7: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==12656==    by 0x4041312: field_ext_base_mat_mult (fields.h:202)
+==12656==    by 0x4041022: KeyGen (keygen.c:61)
+==12656==    by 0x404158E: crypto_sign_keypair (keygen.c:158)
+==12656==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==12656== 
+==12656== HEAP SUMMARY:
+==12656==     in use at exit: 799,256 bytes in 4 blocks
+==12656==   total heap usage: 6 allocs, 2 frees, 1,034,244 bytes allocated
+==12656== 
+==12656== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==12656==    at 0x49AB3D6: calloc (vg_replace_malloc.c:1616)
+==12656==    by 0x40013D5: main (ct_tests/taint_sign.c:30)
+==12656== 
+==12656== 6,728 bytes in 1 blocks are still reachable in loss record 2 of 4
+==12656==    at 0x49A37EF: malloc (vg_replace_malloc.c:447)
+==12656==    by 0x4041184: mqom_malloc (common.h:43)
+==12656==    by 0x4040E98: KeyGen (keygen.c:29)
+==12656==    by 0x404158E: crypto_sign_keypair (keygen.c:158)
+==12656==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==12656== 
+==12656== 12,047 bytes in 1 blocks are still reachable in loss record 3 of 4
+==12656==    at 0x49AB3D6: calloc (vg_replace_malloc.c:1616)
+==12656==    by 0x40013EE: main (ct_tests/taint_sign.c:31)
+==12656== 
+==12656== 780,448 bytes in 1 blocks are still reachable in loss record 4 of 4
+==12656==    at 0x49A37EF: malloc (vg_replace_malloc.c:447)
+==12656==    by 0x4041184: mqom_malloc (common.h:43)
+==12656==    by 0x4040E6D: KeyGen (keygen.c:24)
+==12656==    by 0x404158E: crypto_sign_keypair (keygen.c:158)
+==12656==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==12656== 
+==12656== LEAK SUMMARY:
+==12656==    definitely lost: 0 bytes in 0 blocks
+==12656==    indirectly lost: 0 bytes in 0 blocks
+==12656==      possibly lost: 0 bytes in 0 blocks
+==12656==    still reachable: 799,256 bytes in 4 blocks
+==12656==         suppressed: 0 bytes in 0 blocks
+==12656== 
+==12656== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

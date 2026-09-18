@@ -1,0 +1,66 @@
+==8477== Memcheck, a memory error detector
+==8477== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==8477== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==8477== Command: ./build/bin/timecop_keygen_perk-1-short-aes_aes
+==8477== 
+==8477== Use of uninitialised value of size 8
+==8477==    at 0x400AF0C: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==8477==    by 0x4002859: sig_perk_sample_kernel_element (src/keygen.c:101)
+==8477==    by 0x4002969: sig_perk_generate_keypair (src/keygen.c:122)
+==8477==    by 0x4006EA3: crypto_sign_keypair (src/sign.c:32)
+==8477==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==8477==  Uninitialised value was created by a client request
+==8477==    at 0x400B861: randombytes (lib/randombytes/rng.c:187)
+==8477==    by 0x400291C: sig_perk_generate_keypair (src/keygen.c:115)
+==8477==    by 0x4006EA3: crypto_sign_keypair (src/sign.c:32)
+==8477==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==8477== 
+==8477== Conditional jump or move depends on uninitialised value(s)
+==8477==    at 0x40096C3: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==8477==    by 0x400979A: sig_perk_perm_set_random (src/permutation.c:41)
+==8477==    by 0x4002978: sig_perk_generate_keypair (src/keygen.c:126)
+==8477==    by 0x4006EA3: crypto_sign_keypair (src/sign.c:32)
+==8477==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==8477==  Uninitialised value was created by a client request
+==8477==    at 0x400B861: randombytes (lib/randombytes/rng.c:187)
+==8477==    by 0x400290F: sig_perk_generate_keypair (src/keygen.c:114)
+==8477==    by 0x4006EA3: crypto_sign_keypair (src/sign.c:32)
+==8477==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==8477== 
+==8477== 
+==8477== HEAP SUMMARY:
+==8477==     in use at exit: 0 bytes in 0 blocks
+==8477==   total heap usage: 6,796 allocs, 6,796 frees, 561,204 bytes allocated
+==8477== 
+==8477== All heap blocks were freed -- no leaks are possible
+==8477== 
+==8477== ERROR SUMMARY: 2431 errors from 2 contexts (suppressed: 0 from 0)
+==8477== 
+==8477== 63 errors in context 1 of 2:
+==8477== Conditional jump or move depends on uninitialised value(s)
+==8477==    at 0x40096C3: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==8477==    by 0x400979A: sig_perk_perm_set_random (src/permutation.c:41)
+==8477==    by 0x4002978: sig_perk_generate_keypair (src/keygen.c:126)
+==8477==    by 0x4006EA3: crypto_sign_keypair (src/sign.c:32)
+==8477==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==8477==  Uninitialised value was created by a client request
+==8477==    at 0x400B861: randombytes (lib/randombytes/rng.c:187)
+==8477==    by 0x400290F: sig_perk_generate_keypair (src/keygen.c:114)
+==8477==    by 0x4006EA3: crypto_sign_keypair (src/sign.c:32)
+==8477==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==8477== 
+==8477== 
+==8477== 2368 errors in context 2 of 2:
+==8477== Use of uninitialised value of size 8
+==8477==    at 0x400AF0C: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==8477==    by 0x4002859: sig_perk_sample_kernel_element (src/keygen.c:101)
+==8477==    by 0x4002969: sig_perk_generate_keypair (src/keygen.c:122)
+==8477==    by 0x4006EA3: crypto_sign_keypair (src/sign.c:32)
+==8477==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==8477==  Uninitialised value was created by a client request
+==8477==    at 0x400B861: randombytes (lib/randombytes/rng.c:187)
+==8477==    by 0x400291C: sig_perk_generate_keypair (src/keygen.c:115)
+==8477==    by 0x4006EA3: crypto_sign_keypair (src/sign.c:32)
+==8477==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==8477== 
+==8477== ERROR SUMMARY: 2431 errors from 2 contexts (suppressed: 0 from 0)

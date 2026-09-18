@@ -1,0 +1,102 @@
+==22508== Memcheck, a memory error detector
+==22508== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==22508== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==22508== Command: ./build/bin/timecop_sign_perk-5-fast-aes_keccak
+==22508== 
+==22508== Conditional jump or move depends on uninitialised value(s)
+==22508==    at 0x40093AE: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==22508==    by 0x4009471: sig_perk_perm_set_random (permutation.c:41)
+==22508==    by 0x4002720: sig_perk_generate_keypair (keygen.c:126)
+==22508==    by 0x4006704: crypto_sign_keypair (sign.c:32)
+==22508==    by 0x4001218: main (taint_crypto_sign.c:30)
+==22508==  Uninitialised value was created by a client request
+==22508==    at 0x400AF9F: randombytes (rng.c:187)
+==22508==    by 0x40026C6: sig_perk_generate_keypair (keygen.c:114)
+==22508==    by 0x4006704: crypto_sign_keypair (sign.c:32)
+==22508==    by 0x4001218: main (taint_crypto_sign.c:30)
+==22508== 
+==22508== Conditional jump or move depends on uninitialised value(s)
+==22508==    at 0x40093AE: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==22508==    by 0x4009471: sig_perk_perm_set_random (permutation.c:41)
+==22508==    by 0x4006845: crypto_sign (sign.c:57)
+==22508==    by 0x400127D: main (taint_crypto_sign.c:33)
+==22508==  Uninitialised value was created by a client request
+==22508==    at 0x400125C: main (taint_crypto_sign.c:32)
+==22508== 
+==22508== Conditional jump or move depends on uninitialised value(s)
+==22508==    at 0x4001711: sig_perk_public_key_from_bytes (parsing.c:105)
+==22508==    by 0x4006859: crypto_sign (sign.c:58)
+==22508==    by 0x400127D: main (taint_crypto_sign.c:33)
+==22508==  Uninitialised value was created by a client request
+==22508==    at 0x400AF9F: randombytes (rng.c:187)
+==22508==    by 0x40026C6: sig_perk_generate_keypair (keygen.c:114)
+==22508==    by 0x4006704: crypto_sign_keypair (sign.c:32)
+==22508==    by 0x4001218: main (taint_crypto_sign.c:30)
+==22508== 
+==22508== Conditional jump or move depends on uninitialised value(s)
+==22508==    at 0x40045E1: sig_perk_scal_mul_share1 (prove_pkp.c:146)
+==22508==    by 0x40045E1: sig_perk_compute_x_prime (prove_pkp.c:174)
+==22508==    by 0x400505B: sig_perk_check_pkp (prove_pkp.c:330)
+==22508==    by 0x400783C: sig_perk_sign (signature.c:148)
+==22508==    by 0x400692D: crypto_sign (sign.c:72)
+==22508==    by 0x400127D: main (taint_crypto_sign.c:33)
+==22508==  Uninitialised value was created by a client request
+==22508==    at 0x400125C: main (taint_crypto_sign.c:32)
+==22508== 
+==22508== 
+==22508== HEAP SUMMARY:
+==22508==     in use at exit: 0 bytes in 0 blocks
+==22508==   total heap usage: 6,826 allocs, 6,826 frees, 585,702 bytes allocated
+==22508== 
+==22508== All heap blocks were freed -- no leaks are possible
+==22508== 
+==22508== ERROR SUMMARY: 14159 errors from 4 contexts (suppressed: 0 from 0)
+==22508== 
+==22508== 1 errors in context 1 of 4:
+==22508== Conditional jump or move depends on uninitialised value(s)
+==22508==    at 0x4001711: sig_perk_public_key_from_bytes (parsing.c:105)
+==22508==    by 0x4006859: crypto_sign (sign.c:58)
+==22508==    by 0x400127D: main (taint_crypto_sign.c:33)
+==22508==  Uninitialised value was created by a client request
+==22508==    at 0x400AF9F: randombytes (rng.c:187)
+==22508==    by 0x40026C6: sig_perk_generate_keypair (keygen.c:114)
+==22508==    by 0x4006704: crypto_sign_keypair (sign.c:32)
+==22508==    by 0x4001218: main (taint_crypto_sign.c:30)
+==22508== 
+==22508== 
+==22508== 117 errors in context 2 of 4:
+==22508== Conditional jump or move depends on uninitialised value(s)
+==22508==    at 0x40093AE: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==22508==    by 0x4009471: sig_perk_perm_set_random (permutation.c:41)
+==22508==    by 0x4006845: crypto_sign (sign.c:57)
+==22508==    by 0x400127D: main (taint_crypto_sign.c:33)
+==22508==  Uninitialised value was created by a client request
+==22508==    at 0x400125C: main (taint_crypto_sign.c:32)
+==22508== 
+==22508== 
+==22508== 117 errors in context 3 of 4:
+==22508== Conditional jump or move depends on uninitialised value(s)
+==22508==    at 0x40093AE: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==22508==    by 0x4009471: sig_perk_perm_set_random (permutation.c:41)
+==22508==    by 0x4002720: sig_perk_generate_keypair (keygen.c:126)
+==22508==    by 0x4006704: crypto_sign_keypair (sign.c:32)
+==22508==    by 0x4001218: main (taint_crypto_sign.c:30)
+==22508==  Uninitialised value was created by a client request
+==22508==    at 0x400AF9F: randombytes (rng.c:187)
+==22508==    by 0x40026C6: sig_perk_generate_keypair (keygen.c:114)
+==22508==    by 0x4006704: crypto_sign_keypair (sign.c:32)
+==22508==    by 0x4001218: main (taint_crypto_sign.c:30)
+==22508== 
+==22508== 
+==22508== 13924 errors in context 4 of 4:
+==22508== Conditional jump or move depends on uninitialised value(s)
+==22508==    at 0x40045E1: sig_perk_scal_mul_share1 (prove_pkp.c:146)
+==22508==    by 0x40045E1: sig_perk_compute_x_prime (prove_pkp.c:174)
+==22508==    by 0x400505B: sig_perk_check_pkp (prove_pkp.c:330)
+==22508==    by 0x400783C: sig_perk_sign (signature.c:148)
+==22508==    by 0x400692D: crypto_sign (sign.c:72)
+==22508==    by 0x400127D: main (taint_crypto_sign.c:33)
+==22508==  Uninitialised value was created by a client request
+==22508==    at 0x400125C: main (taint_crypto_sign.c:32)
+==22508== 
+==22508== ERROR SUMMARY: 14159 errors from 4 contexts (suppressed: 0 from 0)

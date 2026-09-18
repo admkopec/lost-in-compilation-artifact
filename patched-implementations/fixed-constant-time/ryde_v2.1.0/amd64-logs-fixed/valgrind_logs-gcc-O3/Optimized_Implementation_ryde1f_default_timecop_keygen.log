@@ -1,0 +1,38 @@
+==18920== Memcheck, a memory error detector
+==18920== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==18920== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==18920== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde1f/build_valgrind_default_gcc-O3/ct_tests/timecop-keygen-ryde-1f
+==18920== 
+==18920== Conditional jump or move depends on uninitialised value(s)
+==18920==    at 0x4002080: field_vector_random_full_rank_with_one (field_vector.c:267)
+==18920==    by 0x4002080: ryde_keygen (keygen.c:63)
+==18920==    by 0x40011B4: crypto_sign_keypair (sign.c:23)
+==18920==    by 0x40011B4: main (taint_crypto_sign_keypair.c:21)
+==18920==  Uninitialised value was created by a client request
+==18920==    at 0x4001811: randombytes.constprop.0 (rng.c:124)
+==18920==    by 0x4001CC3: ryde_keygen (keygen.c:48)
+==18920==    by 0x40011B4: crypto_sign_keypair (sign.c:23)
+==18920==    by 0x40011B4: main (taint_crypto_sign_keypair.c:21)
+==18920== 
+==18920== 
+==18920== HEAP SUMMARY:
+==18920==     in use at exit: 0 bytes in 0 blocks
+==18920==   total heap usage: 6,784 allocs, 6,784 frees, 558,505 bytes allocated
+==18920== 
+==18920== All heap blocks were freed -- no leaks are possible
+==18920== 
+==18920== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==18920== 
+==18920== 1 errors in context 1 of 1:
+==18920== Conditional jump or move depends on uninitialised value(s)
+==18920==    at 0x4002080: field_vector_random_full_rank_with_one (field_vector.c:267)
+==18920==    by 0x4002080: ryde_keygen (keygen.c:63)
+==18920==    by 0x40011B4: crypto_sign_keypair (sign.c:23)
+==18920==    by 0x40011B4: main (taint_crypto_sign_keypair.c:21)
+==18920==  Uninitialised value was created by a client request
+==18920==    at 0x4001811: randombytes.constprop.0 (rng.c:124)
+==18920==    by 0x4001CC3: ryde_keygen (keygen.c:48)
+==18920==    by 0x40011B4: crypto_sign_keypair (sign.c:23)
+==18920==    by 0x40011B4: main (taint_crypto_sign_keypair.c:21)
+==18920== 
+==18920== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

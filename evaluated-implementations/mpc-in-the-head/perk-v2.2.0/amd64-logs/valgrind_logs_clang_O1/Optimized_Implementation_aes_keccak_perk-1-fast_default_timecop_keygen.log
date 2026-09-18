@@ -1,0 +1,116 @@
+==80044== Memcheck, a memory error detector
+==80044== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==80044== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==80044== Command: ./build/bin/timecop_keygen_perk-1-fast-aes_keccak
+==80044== 
+==80044== Conditional jump or move depends on uninitialised value(s)
+==80044==    at 0x400F76D: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==80044==    by 0x400F76D: sig_perk_perm_set_random (???:41)
+==80044==    by 0x4002E31: sig_perk_generate_keypair (src/keygen.c:126)
+==80044==    by 0x400C149: crypto_sign_keypair (src/sign.c:32)
+==80044==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80044==  Uninitialised value was created by a client request
+==80044==    at 0x40141EA: randombytes (lib/randombytes/rng.c:187)
+==80044==    by 0x4002DD1: sig_perk_generate_keypair (src/keygen.c:114)
+==80044==    by 0x400C149: crypto_sign_keypair (src/sign.c:32)
+==80044==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80044== 
+==80044== Conditional jump or move depends on uninitialised value(s)
+==80044==    at 0x400F780: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==80044==    by 0x400F780: sig_perk_perm_set_random (???:41)
+==80044==    by 0x4002E31: sig_perk_generate_keypair (src/keygen.c:126)
+==80044==    by 0x400C149: crypto_sign_keypair (src/sign.c:32)
+==80044==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80044==  Uninitialised value was created by a client request
+==80044==    at 0x40141EA: randombytes (lib/randombytes/rng.c:187)
+==80044==    by 0x4002DD1: sig_perk_generate_keypair (src/keygen.c:114)
+==80044==    by 0x400C149: crypto_sign_keypair (src/sign.c:32)
+==80044==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80044== 
+==80044== Conditional jump or move depends on uninitialised value(s)
+==80044==    at 0x400F792: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==80044==    by 0x400F792: sig_perk_perm_set_random (???:41)
+==80044==    by 0x4002E31: sig_perk_generate_keypair (src/keygen.c:126)
+==80044==    by 0x400C149: crypto_sign_keypair (src/sign.c:32)
+==80044==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80044==  Uninitialised value was created by a client request
+==80044==    at 0x40141EA: randombytes (lib/randombytes/rng.c:187)
+==80044==    by 0x4002DD1: sig_perk_generate_keypair (src/keygen.c:114)
+==80044==    by 0x400C149: crypto_sign_keypair (src/sign.c:32)
+==80044==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80044== 
+==80044== Conditional jump or move depends on uninitialised value(s)
+==80044==    at 0x400F80D: sig_perk_perm_set_random (src/permutation.c:41)
+==80044==    by 0x4002E31: sig_perk_generate_keypair (src/keygen.c:126)
+==80044==    by 0x400C149: crypto_sign_keypair (src/sign.c:32)
+==80044==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80044==  Uninitialised value was created by a client request
+==80044==    at 0x40141EA: randombytes (lib/randombytes/rng.c:187)
+==80044==    by 0x4002DD1: sig_perk_generate_keypair (src/keygen.c:114)
+==80044==    by 0x400C149: crypto_sign_keypair (src/sign.c:32)
+==80044==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80044== 
+==80044== 
+==80044== HEAP SUMMARY:
+==80044==     in use at exit: 0 bytes in 0 blocks
+==80044==   total heap usage: 6,796 allocs, 6,796 frees, 561,204 bytes allocated
+==80044== 
+==80044== All heap blocks were freed -- no leaks are possible
+==80044== 
+==80044== ERROR SUMMARY: 64 errors from 4 contexts (suppressed: 0 from 0)
+==80044== 
+==80044== 1 errors in context 1 of 4:
+==80044== Conditional jump or move depends on uninitialised value(s)
+==80044==    at 0x400F80D: sig_perk_perm_set_random (src/permutation.c:41)
+==80044==    by 0x4002E31: sig_perk_generate_keypair (src/keygen.c:126)
+==80044==    by 0x400C149: crypto_sign_keypair (src/sign.c:32)
+==80044==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80044==  Uninitialised value was created by a client request
+==80044==    at 0x40141EA: randombytes (lib/randombytes/rng.c:187)
+==80044==    by 0x4002DD1: sig_perk_generate_keypair (src/keygen.c:114)
+==80044==    by 0x400C149: crypto_sign_keypair (src/sign.c:32)
+==80044==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80044== 
+==80044== 
+==80044== 21 errors in context 2 of 4:
+==80044== Conditional jump or move depends on uninitialised value(s)
+==80044==    at 0x400F792: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==80044==    by 0x400F792: sig_perk_perm_set_random (???:41)
+==80044==    by 0x4002E31: sig_perk_generate_keypair (src/keygen.c:126)
+==80044==    by 0x400C149: crypto_sign_keypair (src/sign.c:32)
+==80044==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80044==  Uninitialised value was created by a client request
+==80044==    at 0x40141EA: randombytes (lib/randombytes/rng.c:187)
+==80044==    by 0x4002DD1: sig_perk_generate_keypair (src/keygen.c:114)
+==80044==    by 0x400C149: crypto_sign_keypair (src/sign.c:32)
+==80044==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80044== 
+==80044== 
+==80044== 21 errors in context 3 of 4:
+==80044== Conditional jump or move depends on uninitialised value(s)
+==80044==    at 0x400F780: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==80044==    by 0x400F780: sig_perk_perm_set_random (???:41)
+==80044==    by 0x4002E31: sig_perk_generate_keypair (src/keygen.c:126)
+==80044==    by 0x400C149: crypto_sign_keypair (src/sign.c:32)
+==80044==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80044==  Uninitialised value was created by a client request
+==80044==    at 0x40141EA: randombytes (lib/randombytes/rng.c:187)
+==80044==    by 0x4002DD1: sig_perk_generate_keypair (src/keygen.c:114)
+==80044==    by 0x400C149: crypto_sign_keypair (src/sign.c:32)
+==80044==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80044== 
+==80044== 
+==80044== 21 errors in context 4 of 4:
+==80044== Conditional jump or move depends on uninitialised value(s)
+==80044==    at 0x400F76D: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==80044==    by 0x400F76D: sig_perk_perm_set_random (???:41)
+==80044==    by 0x4002E31: sig_perk_generate_keypair (src/keygen.c:126)
+==80044==    by 0x400C149: crypto_sign_keypair (src/sign.c:32)
+==80044==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80044==  Uninitialised value was created by a client request
+==80044==    at 0x40141EA: randombytes (lib/randombytes/rng.c:187)
+==80044==    by 0x4002DD1: sig_perk_generate_keypair (src/keygen.c:114)
+==80044==    by 0x400C149: crypto_sign_keypair (src/sign.c:32)
+==80044==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80044== 
+==80044== ERROR SUMMARY: 64 errors from 4 contexts (suppressed: 0 from 0)

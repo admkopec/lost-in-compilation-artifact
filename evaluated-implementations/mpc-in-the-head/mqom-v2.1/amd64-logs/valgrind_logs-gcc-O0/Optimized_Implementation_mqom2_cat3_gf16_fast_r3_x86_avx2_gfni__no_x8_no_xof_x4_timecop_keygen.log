@@ -1,0 +1,76 @@
+==99802== Memcheck, a memory error detector
+==99802== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==99802== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==99802== Command: ./timecop_keygen
+==99802== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==99802== valgrind: Unrecognised instruction at address 0x403f05d.
+==99802==    at 0x403F05D: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==99802==    by 0x403F05D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==99802==    by 0x404029E: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==99802==    by 0x4040312: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==99802==    by 0x40403C1: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==99802==    by 0x4040439: field_ext_base_mat_mult (fields.h:202)
+==99802==    by 0x4040639: KeyGen (keygen.c:61)
+==99802==    by 0x404081A: crypto_sign_keypair (keygen.c:158)
+==99802==    by 0x4001738: main (taint_keygen.c:22)
+==99802== Your program just tried to execute an instruction that Valgrind
+==99802== did not recognise.  There are two possible reasons for this.
+==99802== 1. Your program has a bug and erroneously jumped to a non-code
+==99802==    location.  If you are running Memcheck and you just saw a
+==99802==    warning about a bad jump, it's probably your program's fault.
+==99802== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==99802==    i.e. it's Valgrind's fault.  If you think this is the case or
+==99802==    you are not sure, please let us know and we'll try to fix it.
+==99802== Either way, Valgrind will now raise a SIGILL signal which will
+==99802== probably kill your program.
+==99802== 
+==99802== Process terminating with default action of signal 4 (SIGILL)
+==99802==  Illegal opcode at address 0x403F05D
+==99802==    at 0x403F05D: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==99802==    by 0x403F05D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==99802==    by 0x404029E: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==99802==    by 0x4040312: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==99802==    by 0x40403C1: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==99802==    by 0x4040439: field_ext_base_mat_mult (fields.h:202)
+==99802==    by 0x4040639: KeyGen (keygen.c:61)
+==99802==    by 0x404081A: crypto_sign_keypair (keygen.c:158)
+==99802==    by 0x4001738: main (taint_keygen.c:22)
+==99802== 
+==99802== HEAP SUMMARY:
+==99802==     in use at exit: 300,102 bytes in 4 blocks
+==99802==   total heap usage: 6 allocs, 2 frees, 382,092 bytes allocated
+==99802== 
+==99802== 90 bytes in 1 blocks are still reachable in loss record 1 of 4
+==99802==    at 0x49A43D6: calloc (vg_replace_malloc.c:1616)
+==99802==    by 0x400169C: main (taint_keygen.c:17)
+==99802== 
+==99802== 132 bytes in 1 blocks are still reachable in loss record 2 of 4
+==99802==    at 0x49A43D6: calloc (vg_replace_malloc.c:1616)
+==99802==    by 0x40016B2: main (taint_keygen.c:18)
+==99802== 
+==99802== 3,528 bytes in 1 blocks are still reachable in loss record 3 of 4
+==99802==    at 0x499C7EF: malloc (vg_replace_malloc.c:447)
+==99802==    by 0x403D4A3: mqom_malloc (common.h:43)
+==99802==    by 0x40404B6: KeyGen (keygen.c:29)
+==99802==    by 0x404081A: crypto_sign_keypair (keygen.c:158)
+==99802==    by 0x4001738: main (taint_keygen.c:22)
+==99802== 
+==99802== 296,352 bytes in 1 blocks are still reachable in loss record 4 of 4
+==99802==    at 0x499C7EF: malloc (vg_replace_malloc.c:447)
+==99802==    by 0x403D4A3: mqom_malloc (common.h:43)
+==99802==    by 0x4040492: KeyGen (keygen.c:24)
+==99802==    by 0x404081A: crypto_sign_keypair (keygen.c:158)
+==99802==    by 0x4001738: main (taint_keygen.c:22)
+==99802== 
+==99802== LEAK SUMMARY:
+==99802==    definitely lost: 0 bytes in 0 blocks
+==99802==    indirectly lost: 0 bytes in 0 blocks
+==99802==      possibly lost: 0 bytes in 0 blocks
+==99802==    still reachable: 300,102 bytes in 4 blocks
+==99802==         suppressed: 0 bytes in 0 blocks
+==99802== 
+==99802== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

@@ -1,0 +1,74 @@
+==63251== Memcheck, a memory error detector
+==63251== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==63251== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==63251== Command: ./timecop_keygen
+==63251== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x3D 0xCF 0xC1 0xC5 0xBD 0xEF 0xFF 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x8 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==63251== valgrind: Unrecognised instruction at address 0x4015ea6.
+==63251==    at 0x4015EA6: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==63251==    by 0x4015EA6: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==63251==    by 0x4015EA6: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==63251==    by 0x4015EA6: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==63251==    by 0x4015EA6: field_ext_base_mat_mult (fields.h:202)
+==63251==    by 0x4015EA6: KeyGen (???:61)
+==63251==    by 0x401641C: crypto_sign_keypair (keygen.c:158)
+==63251==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==63251== Your program just tried to execute an instruction that Valgrind
+==63251== did not recognise.  There are two possible reasons for this.
+==63251== 1. Your program has a bug and erroneously jumped to a non-code
+==63251==    location.  If you are running Memcheck and you just saw a
+==63251==    warning about a bad jump, it's probably your program's fault.
+==63251== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==63251==    i.e. it's Valgrind's fault.  If you think this is the case or
+==63251==    you are not sure, please let us know and we'll try to fix it.
+==63251== Either way, Valgrind will now raise a SIGILL signal which will
+==63251== probably kill your program.
+==63251== 
+==63251== Process terminating with default action of signal 4 (SIGILL)
+==63251==  Illegal opcode at address 0x4015EA6
+==63251==    at 0x4015EA6: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==63251==    by 0x4015EA6: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==63251==    by 0x4015EA6: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==63251==    by 0x4015EA6: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==63251==    by 0x4015EA6: field_ext_base_mat_mult (fields.h:202)
+==63251==    by 0x4015EA6: KeyGen (???:61)
+==63251==    by 0x401641C: crypto_sign_keypair (keygen.c:158)
+==63251==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==63251== 
+==63251== HEAP SUMMARY:
+==63251==     in use at exit: 894,368 bytes in 4 blocks
+==63251==   total heap usage: 6 allocs, 2 frees, 1,055,936 bytes allocated
+==63251== 
+==63251== 160 bytes in 1 blocks are still reachable in loss record 1 of 4
+==63251==    at 0x48923D6: calloc (vg_replace_malloc.c:1616)
+==63251==    by 0x4001343: main (ct_tests/taint_keygen.c:17)
+==63251== 
+==63251== 256 bytes in 1 blocks are still reachable in loss record 2 of 4
+==63251==    at 0x48923D6: calloc (vg_replace_malloc.c:1616)
+==63251==    by 0x4001359: main (ct_tests/taint_keygen.c:18)
+==63251== 
+==63251== 9,216 bytes in 1 blocks are still reachable in loss record 3 of 4
+==63251==    at 0x488A7EF: malloc (vg_replace_malloc.c:447)
+==63251==    by 0x4015A96: mqom_malloc (common.h:43)
+==63251==    by 0x4015A96: KeyGen (???:29)
+==63251==    by 0x401641C: crypto_sign_keypair (keygen.c:158)
+==63251==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==63251== 
+==63251== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==63251==    at 0x488A7EF: malloc (vg_replace_malloc.c:447)
+==63251==    by 0x40159C5: mqom_malloc (common.h:43)
+==63251==    by 0x40159C5: KeyGen (???:24)
+==63251==    by 0x401641C: crypto_sign_keypair (keygen.c:158)
+==63251==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==63251== 
+==63251== LEAK SUMMARY:
+==63251==    definitely lost: 0 bytes in 0 blocks
+==63251==    indirectly lost: 0 bytes in 0 blocks
+==63251==      possibly lost: 0 bytes in 0 blocks
+==63251==    still reachable: 894,368 bytes in 4 blocks
+==63251==         suppressed: 0 bytes in 0 blocks
+==63251== 
+==63251== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

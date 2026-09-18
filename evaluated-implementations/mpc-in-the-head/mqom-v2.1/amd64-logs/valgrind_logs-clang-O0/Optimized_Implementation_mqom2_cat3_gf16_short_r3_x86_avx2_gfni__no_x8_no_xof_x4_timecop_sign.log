@@ -1,0 +1,74 @@
+==38098== Memcheck, a memory error detector
+==38098== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==38098== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==38098== Command: ./timecop_sign
+==38098== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==38098== valgrind: Unrecognised instruction at address 0x403ff6d.
+==38098==    at 0x403FF6D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==38098==    by 0x403F075: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==38098==    by 0x403EB92: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==38098==    by 0x403EB37: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==38098==    by 0x403E752: field_ext_base_mat_mult (fields.h:202)
+==38098==    by 0x403E472: KeyGen (keygen.c:61)
+==38098==    by 0x403E9CE: crypto_sign_keypair (keygen.c:158)
+==38098==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==38098== Your program just tried to execute an instruction that Valgrind
+==38098== did not recognise.  There are two possible reasons for this.
+==38098== 1. Your program has a bug and erroneously jumped to a non-code
+==38098==    location.  If you are running Memcheck and you just saw a
+==38098==    warning about a bad jump, it's probably your program's fault.
+==38098== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==38098==    i.e. it's Valgrind's fault.  If you think this is the case or
+==38098==    you are not sure, please let us know and we'll try to fix it.
+==38098== Either way, Valgrind will now raise a SIGILL signal which will
+==38098== probably kill your program.
+==38098== 
+==38098== Process terminating with default action of signal 4 (SIGILL)
+==38098==  Illegal opcode at address 0x403FF6D
+==38098==    at 0x403FF6D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==38098==    by 0x403F075: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==38098==    by 0x403EB92: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==38098==    by 0x403EB37: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==38098==    by 0x403E752: field_ext_base_mat_mult (fields.h:202)
+==38098==    by 0x403E472: KeyGen (keygen.c:61)
+==38098==    by 0x403E9CE: crypto_sign_keypair (keygen.c:158)
+==38098==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==38098== 
+==38098== HEAP SUMMARY:
+==38098==     in use at exit: 306,766 bytes in 4 blocks
+==38098==   total heap usage: 6 allocs, 2 frees, 470,234 bytes allocated
+==38098== 
+==38098== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==38098==    at 0x49A93D6: calloc (vg_replace_malloc.c:1616)
+==38098==    by 0x40013D5: main (ct_tests/taint_sign.c:30)
+==38098== 
+==38098== 3,528 bytes in 1 blocks are still reachable in loss record 2 of 4
+==38098==    at 0x49A17EF: malloc (vg_replace_malloc.c:447)
+==38098==    by 0x403E5C4: mqom_malloc (common.h:43)
+==38098==    by 0x403E2E8: KeyGen (keygen.c:29)
+==38098==    by 0x403E9CE: crypto_sign_keypair (keygen.c:158)
+==38098==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==38098== 
+==38098== 6,853 bytes in 1 blocks are still reachable in loss record 3 of 4
+==38098==    at 0x49A93D6: calloc (vg_replace_malloc.c:1616)
+==38098==    by 0x40013EE: main (ct_tests/taint_sign.c:31)
+==38098== 
+==38098== 296,352 bytes in 1 blocks are still reachable in loss record 4 of 4
+==38098==    at 0x49A17EF: malloc (vg_replace_malloc.c:447)
+==38098==    by 0x403E5C4: mqom_malloc (common.h:43)
+==38098==    by 0x403E2BD: KeyGen (keygen.c:24)
+==38098==    by 0x403E9CE: crypto_sign_keypair (keygen.c:158)
+==38098==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==38098== 
+==38098== LEAK SUMMARY:
+==38098==    definitely lost: 0 bytes in 0 blocks
+==38098==    indirectly lost: 0 bytes in 0 blocks
+==38098==      possibly lost: 0 bytes in 0 blocks
+==38098==    still reachable: 306,766 bytes in 4 blocks
+==38098==         suppressed: 0 bytes in 0 blocks
+==38098== 
+==38098== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

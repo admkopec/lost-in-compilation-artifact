@@ -1,0 +1,116 @@
+==80784== Memcheck, a memory error detector
+==80784== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==80784== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==80784== Command: ./build/bin/timecop_keygen_perk-5-short-aes_keccak
+==80784== 
+==80784== Conditional jump or move depends on uninitialised value(s)
+==80784==    at 0x4013B14: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==80784==    by 0x4013B14: sig_perk_perm_set_random (???:41)
+==80784==    by 0x400397B: sig_perk_generate_keypair (src/keygen.c:126)
+==80784==    by 0x400F0D8: crypto_sign_keypair (src/sign.c:32)
+==80784==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80784==  Uninitialised value was created by a client request
+==80784==    at 0x401F93A: randombytes (lib/randombytes/rng.c:187)
+==80784==    by 0x40038F5: sig_perk_generate_keypair (src/keygen.c:114)
+==80784==    by 0x400F0D8: crypto_sign_keypair (src/sign.c:32)
+==80784==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80784== 
+==80784== Conditional jump or move depends on uninitialised value(s)
+==80784==    at 0x4013B2E: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==80784==    by 0x4013B2E: sig_perk_perm_set_random (???:41)
+==80784==    by 0x400397B: sig_perk_generate_keypair (src/keygen.c:126)
+==80784==    by 0x400F0D8: crypto_sign_keypair (src/sign.c:32)
+==80784==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80784==  Uninitialised value was created by a client request
+==80784==    at 0x401F93A: randombytes (lib/randombytes/rng.c:187)
+==80784==    by 0x40038F5: sig_perk_generate_keypair (src/keygen.c:114)
+==80784==    by 0x400F0D8: crypto_sign_keypair (src/sign.c:32)
+==80784==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80784== 
+==80784== Conditional jump or move depends on uninitialised value(s)
+==80784==    at 0x4013B48: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==80784==    by 0x4013B48: sig_perk_perm_set_random (???:41)
+==80784==    by 0x400397B: sig_perk_generate_keypair (src/keygen.c:126)
+==80784==    by 0x400F0D8: crypto_sign_keypair (src/sign.c:32)
+==80784==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80784==  Uninitialised value was created by a client request
+==80784==    at 0x401F93A: randombytes (lib/randombytes/rng.c:187)
+==80784==    by 0x40038F5: sig_perk_generate_keypair (src/keygen.c:114)
+==80784==    by 0x400F0D8: crypto_sign_keypair (src/sign.c:32)
+==80784==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80784== 
+==80784== Conditional jump or move depends on uninitialised value(s)
+==80784==    at 0x4013B87: sig_perk_perm_set_random (src/permutation.c:41)
+==80784==    by 0x400397B: sig_perk_generate_keypair (src/keygen.c:126)
+==80784==    by 0x400F0D8: crypto_sign_keypair (src/sign.c:32)
+==80784==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80784==  Uninitialised value was created by a client request
+==80784==    at 0x401F93A: randombytes (lib/randombytes/rng.c:187)
+==80784==    by 0x40038F5: sig_perk_generate_keypair (src/keygen.c:114)
+==80784==    by 0x400F0D8: crypto_sign_keypair (src/sign.c:32)
+==80784==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80784== 
+==80784== 
+==80784== HEAP SUMMARY:
+==80784==     in use at exit: 0 bytes in 0 blocks
+==80784==   total heap usage: 6,805 allocs, 6,805 frees, 563,334 bytes allocated
+==80784== 
+==80784== All heap blocks were freed -- no leaks are possible
+==80784== 
+==80784== ERROR SUMMARY: 118 errors from 4 contexts (suppressed: 0 from 0)
+==80784== 
+==80784== 1 errors in context 1 of 4:
+==80784== Conditional jump or move depends on uninitialised value(s)
+==80784==    at 0x4013B87: sig_perk_perm_set_random (src/permutation.c:41)
+==80784==    by 0x400397B: sig_perk_generate_keypair (src/keygen.c:126)
+==80784==    by 0x400F0D8: crypto_sign_keypair (src/sign.c:32)
+==80784==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80784==  Uninitialised value was created by a client request
+==80784==    at 0x401F93A: randombytes (lib/randombytes/rng.c:187)
+==80784==    by 0x40038F5: sig_perk_generate_keypair (src/keygen.c:114)
+==80784==    by 0x400F0D8: crypto_sign_keypair (src/sign.c:32)
+==80784==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80784== 
+==80784== 
+==80784== 39 errors in context 2 of 4:
+==80784== Conditional jump or move depends on uninitialised value(s)
+==80784==    at 0x4013B48: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==80784==    by 0x4013B48: sig_perk_perm_set_random (???:41)
+==80784==    by 0x400397B: sig_perk_generate_keypair (src/keygen.c:126)
+==80784==    by 0x400F0D8: crypto_sign_keypair (src/sign.c:32)
+==80784==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80784==  Uninitialised value was created by a client request
+==80784==    at 0x401F93A: randombytes (lib/randombytes/rng.c:187)
+==80784==    by 0x40038F5: sig_perk_generate_keypair (src/keygen.c:114)
+==80784==    by 0x400F0D8: crypto_sign_keypair (src/sign.c:32)
+==80784==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80784== 
+==80784== 
+==80784== 39 errors in context 3 of 4:
+==80784== Conditional jump or move depends on uninitialised value(s)
+==80784==    at 0x4013B2E: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==80784==    by 0x4013B2E: sig_perk_perm_set_random (???:41)
+==80784==    by 0x400397B: sig_perk_generate_keypair (src/keygen.c:126)
+==80784==    by 0x400F0D8: crypto_sign_keypair (src/sign.c:32)
+==80784==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80784==  Uninitialised value was created by a client request
+==80784==    at 0x401F93A: randombytes (lib/randombytes/rng.c:187)
+==80784==    by 0x40038F5: sig_perk_generate_keypair (src/keygen.c:114)
+==80784==    by 0x400F0D8: crypto_sign_keypair (src/sign.c:32)
+==80784==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80784== 
+==80784== 
+==80784== 39 errors in context 4 of 4:
+==80784== Conditional jump or move depends on uninitialised value(s)
+==80784==    at 0x4013B14: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==80784==    by 0x4013B14: sig_perk_perm_set_random (???:41)
+==80784==    by 0x400397B: sig_perk_generate_keypair (src/keygen.c:126)
+==80784==    by 0x400F0D8: crypto_sign_keypair (src/sign.c:32)
+==80784==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80784==  Uninitialised value was created by a client request
+==80784==    at 0x401F93A: randombytes (lib/randombytes/rng.c:187)
+==80784==    by 0x40038F5: sig_perk_generate_keypair (src/keygen.c:114)
+==80784==    by 0x400F0D8: crypto_sign_keypair (src/sign.c:32)
+==80784==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==80784== 
+==80784== ERROR SUMMARY: 118 errors from 4 contexts (suppressed: 0 from 0)

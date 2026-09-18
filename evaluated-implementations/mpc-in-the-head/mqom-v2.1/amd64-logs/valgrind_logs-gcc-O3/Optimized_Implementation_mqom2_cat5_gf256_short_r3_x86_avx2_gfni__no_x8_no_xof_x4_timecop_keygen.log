@@ -1,0 +1,76 @@
+==34097== Memcheck, a memory error detector
+==34097== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==34097== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==34097== Command: ./timecop_keygen
+==34097== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x6D 0xCF 0xD3 0xC5 0x35 0xEF 0xCA 0x44
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x2 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==34097== valgrind: Unrecognised instruction at address 0x40266e1.
+==34097==    at 0x40266E1: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==34097==    by 0x40266E1: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==34097==    by 0x40266E1: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==34097==    by 0x40266E1: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==34097==    by 0x40266E1: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==34097==    by 0x40266E1: field_ext_base_mat_mult (fields.h:202)
+==34097==    by 0x40266E1: KeyGen (keygen.c:61)
+==34097==    by 0x40272DF: crypto_sign_keypair (keygen.c:158)
+==34097==    by 0x40011F1: main (taint_keygen.c:22)
+==34097== Your program just tried to execute an instruction that Valgrind
+==34097== did not recognise.  There are two possible reasons for this.
+==34097== 1. Your program has a bug and erroneously jumped to a non-code
+==34097==    location.  If you are running Memcheck and you just saw a
+==34097==    warning about a bad jump, it's probably your program's fault.
+==34097== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==34097==    i.e. it's Valgrind's fault.  If you think this is the case or
+==34097==    you are not sure, please let us know and we'll try to fix it.
+==34097== Either way, Valgrind will now raise a SIGILL signal which will
+==34097== probably kill your program.
+==34097== 
+==34097== Process terminating with default action of signal 4 (SIGILL)
+==34097==  Illegal opcode at address 0x40266E1
+==34097==    at 0x40266E1: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==34097==    by 0x40266E1: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==34097==    by 0x40266E1: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==34097==    by 0x40266E1: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==34097==    by 0x40266E1: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==34097==    by 0x40266E1: field_ext_base_mat_mult (fields.h:202)
+==34097==    by 0x40266E1: KeyGen (keygen.c:61)
+==34097==    by 0x40272DF: crypto_sign_keypair (keygen.c:158)
+==34097==    by 0x40011F1: main (taint_keygen.c:22)
+==34097== 
+==34097== HEAP SUMMARY:
+==34097==     in use at exit: 894,368 bytes in 4 blocks
+==34097==   total heap usage: 6 allocs, 2 frees, 1,055,936 bytes allocated
+==34097== 
+==34097== 160 bytes in 1 blocks are still reachable in loss record 1 of 4
+==34097==    at 0x48A53D6: calloc (vg_replace_malloc.c:1616)
+==34097==    by 0x400116D: main (taint_keygen.c:17)
+==34097== 
+==34097== 256 bytes in 1 blocks are still reachable in loss record 2 of 4
+==34097==    at 0x48A53D6: calloc (vg_replace_malloc.c:1616)
+==34097==    by 0x4001183: main (taint_keygen.c:18)
+==34097== 
+==34097== 9,216 bytes in 1 blocks are still reachable in loss record 3 of 4
+==34097==    at 0x489D7EF: malloc (vg_replace_malloc.c:447)
+==34097==    by 0x40259A6: mqom_malloc (common.h:43)
+==34097==    by 0x40259A6: KeyGen (keygen.c:29)
+==34097==    by 0x40272DF: crypto_sign_keypair (keygen.c:158)
+==34097==    by 0x40011F1: main (taint_keygen.c:22)
+==34097== 
+==34097== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==34097==    at 0x489D7EF: malloc (vg_replace_malloc.c:447)
+==34097==    by 0x4025455: mqom_malloc (common.h:43)
+==34097==    by 0x4025455: KeyGen (keygen.c:24)
+==34097==    by 0x40272DF: crypto_sign_keypair (keygen.c:158)
+==34097==    by 0x40011F1: main (taint_keygen.c:22)
+==34097== 
+==34097== LEAK SUMMARY:
+==34097==    definitely lost: 0 bytes in 0 blocks
+==34097==    indirectly lost: 0 bytes in 0 blocks
+==34097==      possibly lost: 0 bytes in 0 blocks
+==34097==    still reachable: 894,368 bytes in 4 blocks
+==34097==         suppressed: 0 bytes in 0 blocks
+==34097== 
+==34097== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

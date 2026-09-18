@@ -1,0 +1,40 @@
+==8789== Memcheck, a memory error detector
+==8789== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==8789== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==8789== Command: ./build/bin/timecop_keygen_perk-3-short-aes_keccak
+==8789== 
+==8789== Conditional jump or move depends on uninitialised value(s)
+==8789==    at 0x4013065: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==8789==    by 0x4013175: sig_perk_perm_set_random (src/permutation.c:41)
+==8789==    by 0x4003AB0: sig_perk_generate_keypair (src/keygen.c:126)
+==8789==    by 0x400D59B: crypto_sign_keypair (src/sign.c:32)
+==8789==    by 0x40012E1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==8789==  Uninitialised value was created by a client request
+==8789==    at 0x4016802: randombytes (lib/randombytes/rng.c:187)
+==8789==    by 0x4003A55: sig_perk_generate_keypair (src/keygen.c:114)
+==8789==    by 0x400D59B: crypto_sign_keypair (src/sign.c:32)
+==8789==    by 0x40012E1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==8789== 
+==8789== 
+==8789== HEAP SUMMARY:
+==8789==     in use at exit: 0 bytes in 0 blocks
+==8789==   total heap usage: 6,805 allocs, 6,805 frees, 563,238 bytes allocated
+==8789== 
+==8789== All heap blocks were freed -- no leaks are possible
+==8789== 
+==8789== ERROR SUMMARY: 91 errors from 1 contexts (suppressed: 0 from 0)
+==8789== 
+==8789== 91 errors in context 1 of 1:
+==8789== Conditional jump or move depends on uninitialised value(s)
+==8789==    at 0x4013065: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==8789==    by 0x4013175: sig_perk_perm_set_random (src/permutation.c:41)
+==8789==    by 0x4003AB0: sig_perk_generate_keypair (src/keygen.c:126)
+==8789==    by 0x400D59B: crypto_sign_keypair (src/sign.c:32)
+==8789==    by 0x40012E1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==8789==  Uninitialised value was created by a client request
+==8789==    at 0x4016802: randombytes (lib/randombytes/rng.c:187)
+==8789==    by 0x4003A55: sig_perk_generate_keypair (src/keygen.c:114)
+==8789==    by 0x400D59B: crypto_sign_keypair (src/sign.c:32)
+==8789==    by 0x40012E1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==8789== 
+==8789== ERROR SUMMARY: 91 errors from 1 contexts (suppressed: 0 from 0)

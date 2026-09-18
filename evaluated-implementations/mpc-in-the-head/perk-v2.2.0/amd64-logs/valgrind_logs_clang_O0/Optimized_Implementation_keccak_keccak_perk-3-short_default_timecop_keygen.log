@@ -1,0 +1,40 @@
+==9677== Memcheck, a memory error detector
+==9677== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==9677== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==9677== Command: ./build/bin/timecop_keygen_perk-3-short-keccak_keccak
+==9677== 
+==9677== Conditional jump or move depends on uninitialised value(s)
+==9677==    at 0x400F0A5: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==9677==    by 0x400F1B5: sig_perk_perm_set_random (src/permutation.c:41)
+==9677==    by 0x4003AB0: sig_perk_generate_keypair (src/keygen.c:126)
+==9677==    by 0x400B9BB: crypto_sign_keypair (src/sign.c:32)
+==9677==    by 0x40012E1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==9677==  Uninitialised value was created by a client request
+==9677==    at 0x4012842: randombytes (lib/randombytes/rng.c:187)
+==9677==    by 0x4003A55: sig_perk_generate_keypair (src/keygen.c:114)
+==9677==    by 0x400B9BB: crypto_sign_keypair (src/sign.c:32)
+==9677==    by 0x40012E1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==9677== 
+==9677== 
+==9677== HEAP SUMMARY:
+==9677==     in use at exit: 0 bytes in 0 blocks
+==9677==   total heap usage: 6,805 allocs, 6,805 frees, 563,238 bytes allocated
+==9677== 
+==9677== All heap blocks were freed -- no leaks are possible
+==9677== 
+==9677== ERROR SUMMARY: 91 errors from 1 contexts (suppressed: 0 from 0)
+==9677== 
+==9677== 91 errors in context 1 of 1:
+==9677== Conditional jump or move depends on uninitialised value(s)
+==9677==    at 0x400F0A5: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==9677==    by 0x400F1B5: sig_perk_perm_set_random (src/permutation.c:41)
+==9677==    by 0x4003AB0: sig_perk_generate_keypair (src/keygen.c:126)
+==9677==    by 0x400B9BB: crypto_sign_keypair (src/sign.c:32)
+==9677==    by 0x40012E1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==9677==  Uninitialised value was created by a client request
+==9677==    at 0x4012842: randombytes (lib/randombytes/rng.c:187)
+==9677==    by 0x4003A55: sig_perk_generate_keypair (src/keygen.c:114)
+==9677==    by 0x400B9BB: crypto_sign_keypair (src/sign.c:32)
+==9677==    by 0x40012E1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==9677== 
+==9677== ERROR SUMMARY: 91 errors from 1 contexts (suppressed: 0 from 0)

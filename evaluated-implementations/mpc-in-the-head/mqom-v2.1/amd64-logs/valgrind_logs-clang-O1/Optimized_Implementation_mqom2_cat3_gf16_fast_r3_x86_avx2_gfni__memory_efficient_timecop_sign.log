@@ -1,0 +1,56 @@
+==34662== Memcheck, a memory error detector
+==34662== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==34662== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==34662== Command: ./timecop_sign
+==34662== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x84 0x24 0x80 0x0 0x0 0x0
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==34662== valgrind: Unrecognised instruction at address 0x401939e.
+==34662==    at 0x401939E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==34662==    by 0x401939E: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==34662==    by 0x401939E: field_base_ext_vect_mult (fields.h:192)
+==34662==    by 0x40191A4: KeyGen (keygen.c:128)
+==34662==    by 0x4019A7C: crypto_sign_keypair (keygen.c:158)
+==34662==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==34662== Your program just tried to execute an instruction that Valgrind
+==34662== did not recognise.  There are two possible reasons for this.
+==34662== 1. Your program has a bug and erroneously jumped to a non-code
+==34662==    location.  If you are running Memcheck and you just saw a
+==34662==    warning about a bad jump, it's probably your program's fault.
+==34662== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==34662==    i.e. it's Valgrind's fault.  If you think this is the case or
+==34662==    you are not sure, please let us know and we'll try to fix it.
+==34662== Either way, Valgrind will now raise a SIGILL signal which will
+==34662== probably kill your program.
+==34662== 
+==34662== Process terminating with default action of signal 4 (SIGILL)
+==34662==  Illegal opcode at address 0x401939E
+==34662==    at 0x401939E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==34662==    by 0x401939E: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==34662==    by 0x401939E: field_base_ext_vect_mult (fields.h:192)
+==34662==    by 0x40191A4: KeyGen (keygen.c:128)
+==34662==    by 0x4019A7C: crypto_sign_keypair (keygen.c:158)
+==34662==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==34662== 
+==34662== HEAP SUMMARY:
+==34662==     in use at exit: 8,290 bytes in 2 blocks
+==34662==   total heap usage: 3 allocs, 1 frees, 86,626 bytes allocated
+==34662== 
+==34662== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==34662==    at 0x48953D6: calloc (vg_replace_malloc.c:1616)
+==34662==    by 0x4001384: main (ct_tests/taint_sign.c:30)
+==34662== 
+==34662== 8,257 bytes in 1 blocks are still reachable in loss record 2 of 2
+==34662==    at 0x48953D6: calloc (vg_replace_malloc.c:1616)
+==34662==    by 0x4001396: main (ct_tests/taint_sign.c:31)
+==34662== 
+==34662== LEAK SUMMARY:
+==34662==    definitely lost: 0 bytes in 0 blocks
+==34662==    indirectly lost: 0 bytes in 0 blocks
+==34662==      possibly lost: 0 bytes in 0 blocks
+==34662==    still reachable: 8,290 bytes in 2 blocks
+==34662==         suppressed: 0 bytes in 0 blocks
+==34662== 
+==34662== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

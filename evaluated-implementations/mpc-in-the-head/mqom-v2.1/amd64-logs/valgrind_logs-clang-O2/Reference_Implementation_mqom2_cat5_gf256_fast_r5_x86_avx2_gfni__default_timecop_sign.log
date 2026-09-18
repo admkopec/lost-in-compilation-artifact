@@ -1,0 +1,72 @@
+==64753== Memcheck, a memory error detector
+==64753== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==64753== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==64753== Command: ./timecop_sign
+==64753== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x25 0xCF 0xDC 0xC4 0x41 0x2D 0xEF 0xD3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0xB ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==64753== valgrind: Unrecognised instruction at address 0x40154cb.
+==64753==    at 0x40154CB: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==64753==    by 0x40154CB: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==64753==    by 0x40154CB: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==64753==    by 0x40154CB: field_ext_base_mat_mult (fields.h:202)
+==64753==    by 0x40154CB: KeyGen (???:61)
+==64753==    by 0x401582C: crypto_sign_keypair (keygen.c:158)
+==64753==    by 0x40013F8: main (ct_tests/taint_sign.c:35)
+==64753== Your program just tried to execute an instruction that Valgrind
+==64753== did not recognise.  There are two possible reasons for this.
+==64753== 1. Your program has a bug and erroneously jumped to a non-code
+==64753==    location.  If you are running Memcheck and you just saw a
+==64753==    warning about a bad jump, it's probably your program's fault.
+==64753== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==64753==    i.e. it's Valgrind's fault.  If you think this is the case or
+==64753==    you are not sure, please let us know and we'll try to fix it.
+==64753== Either way, Valgrind will now raise a SIGILL signal which will
+==64753== probably kill your program.
+==64753== 
+==64753== Process terminating with default action of signal 4 (SIGILL)
+==64753==  Illegal opcode at address 0x40154CB
+==64753==    at 0x40154CB: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==64753==    by 0x40154CB: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==64753==    by 0x40154CB: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==64753==    by 0x40154CB: field_ext_base_mat_mult (fields.h:202)
+==64753==    by 0x40154CB: KeyGen (???:61)
+==64753==    by 0x401582C: crypto_sign_keypair (keygen.c:158)
+==64753==    by 0x40013F8: main (ct_tests/taint_sign.c:35)
+==64753== 
+==64753== HEAP SUMMARY:
+==64753==     in use at exit: 909,158 bytes in 4 blocks
+==64753==   total heap usage: 6 allocs, 2 frees, 990,198 bytes allocated
+==64753== 
+==64753== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==64753==    at 0x48943D6: calloc (vg_replace_malloc.c:1616)
+==64753==    by 0x4001393: main (ct_tests/taint_sign.c:30)
+==64753== 
+==64753== 9,216 bytes in 1 blocks are still reachable in loss record 2 of 4
+==64753==    at 0x488C7EF: malloc (vg_replace_malloc.c:447)
+==64753==    by 0x4014E66: mqom_malloc (common.h:43)
+==64753==    by 0x4014E66: KeyGen (???:29)
+==64753==    by 0x401582C: crypto_sign_keypair (keygen.c:158)
+==64753==    by 0x40013F8: main (ct_tests/taint_sign.c:35)
+==64753== 
+==64753== 15,173 bytes in 1 blocks are still reachable in loss record 3 of 4
+==64753==    at 0x48943D6: calloc (vg_replace_malloc.c:1616)
+==64753==    by 0x40013A5: main (ct_tests/taint_sign.c:31)
+==64753== 
+==64753== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==64753==    at 0x488C7EF: malloc (vg_replace_malloc.c:447)
+==64753==    by 0x4014D83: mqom_malloc (common.h:43)
+==64753==    by 0x4014D83: KeyGen (???:24)
+==64753==    by 0x401582C: crypto_sign_keypair (keygen.c:158)
+==64753==    by 0x40013F8: main (ct_tests/taint_sign.c:35)
+==64753== 
+==64753== LEAK SUMMARY:
+==64753==    definitely lost: 0 bytes in 0 blocks
+==64753==    indirectly lost: 0 bytes in 0 blocks
+==64753==      possibly lost: 0 bytes in 0 blocks
+==64753==    still reachable: 909,158 bytes in 4 blocks
+==64753==         suppressed: 0 bytes in 0 blocks
+==64753== 
+==64753== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

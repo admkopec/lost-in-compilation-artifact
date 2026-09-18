@@ -1,0 +1,60 @@
+==77925== Memcheck, a memory error detector
+==77925== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==77925== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==77925== Command: ./timecop_sign
+==77925== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xD 0x9 0x37 0x3 0x0 0xC4
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==77925== valgrind: Unrecognised instruction at address 0x4006a8e.
+==77925==    at 0x4006A8E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==77925==    by 0x4006A8E: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==77925==    by 0x4006A8E: field_ext_constant_vect_mult (fields.h:163)
+==77925==    by 0x4006A8E: BLC_Commit_default (???:194)
+==77925==    by 0x401539D: Sign (sign.c:139)
+==77925==    by 0x401575F: crypto_sign_signature (sign.c:206)
+==77925==    by 0x401575F: crypto_sign (???:225)
+==77925==    by 0x4001421: main (ct_tests/taint_sign.c:38)
+==77925== Your program just tried to execute an instruction that Valgrind
+==77925== did not recognise.  There are two possible reasons for this.
+==77925== 1. Your program has a bug and erroneously jumped to a non-code
+==77925==    location.  If you are running Memcheck and you just saw a
+==77925==    warning about a bad jump, it's probably your program's fault.
+==77925== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==77925==    i.e. it's Valgrind's fault.  If you think this is the case or
+==77925==    you are not sure, please let us know and we'll try to fix it.
+==77925== Either way, Valgrind will now raise a SIGILL signal which will
+==77925== probably kill your program.
+==77925== 
+==77925== Process terminating with default action of signal 4 (SIGILL)
+==77925==  Illegal opcode at address 0x4006A8E
+==77925==    at 0x4006A8E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==77925==    by 0x4006A8E: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==77925==    by 0x4006A8E: field_ext_constant_vect_mult (fields.h:163)
+==77925==    by 0x4006A8E: BLC_Commit_default (???:194)
+==77925==    by 0x401539D: Sign (sign.c:139)
+==77925==    by 0x401575F: crypto_sign_signature (sign.c:206)
+==77925==    by 0x401575F: crypto_sign (???:225)
+==77925==    by 0x4001421: main (ct_tests/taint_sign.c:38)
+==77925== 
+==77925== HEAP SUMMARY:
+==77925==     in use at exit: 3,278 bytes in 2 blocks
+==77925==   total heap usage: 7 allocs, 5 frees, 949,822 bytes allocated
+==77925== 
+==77925== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==77925==    at 0x48933D6: calloc (vg_replace_malloc.c:1616)
+==77925==    by 0x4001369: main (ct_tests/taint_sign.c:30)
+==77925== 
+==77925== 3,245 bytes in 1 blocks are still reachable in loss record 2 of 2
+==77925==    at 0x48933D6: calloc (vg_replace_malloc.c:1616)
+==77925==    by 0x400137B: main (ct_tests/taint_sign.c:31)
+==77925== 
+==77925== LEAK SUMMARY:
+==77925==    definitely lost: 0 bytes in 0 blocks
+==77925==    indirectly lost: 0 bytes in 0 blocks
+==77925==      possibly lost: 0 bytes in 0 blocks
+==77925==    still reachable: 3,278 bytes in 2 blocks
+==77925==         suppressed: 0 bytes in 0 blocks
+==77925== 
+==77925== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

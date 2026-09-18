@@ -1,0 +1,60 @@
+==46011== Memcheck, a memory error detector
+==46011== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==46011== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==46011== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde1ff/build_valgrind_sha3_gcc-Os/ct_tests/timecop-sign-ryde-1ff
+==46011== 
+==46011== Conditional jump or move depends on uninitialised value(s)
+==46011==    at 0x400CE1B: field_vector_random_full_rank_with_one.constprop.0 (field_vector.c:267)
+==46011==    by 0x400D3D1: ryde_keygen (keygen.c:63)
+==46011==    by 0x400135B: crypto_sign_keypair (sign.c:23)
+==46011==    by 0x400135B: main (taint_crypto_sign.c:30)
+==46011==  Uninitialised value was created by a client request
+==46011==    at 0x400D1B6: randombytes (rng.c:125)
+==46011==    by 0x400D2F6: ryde_keygen (keygen.c:47)
+==46011==    by 0x400135B: crypto_sign_keypair (sign.c:23)
+==46011==    by 0x400135B: main (taint_crypto_sign.c:30)
+==46011== 
+==46011== Conditional jump or move depends on uninitialised value(s)
+==46011==    at 0x400CE1B: field_vector_random_full_rank_with_one.constprop.0 (field_vector.c:267)
+==46011==    by 0x400D899: ryde_secret_key_from_string (parsing.c:104)
+==46011==    by 0x400D899: ryde_sign.constprop.0 (tcith_sign.c:113)
+==46011==    by 0x40013D8: crypto_sign (sign.c:45)
+==46011==    by 0x40013D8: main (taint_crypto_sign.c:33)
+==46011==  Uninitialised value was created by a client request
+==46011==    at 0x40013AF: crypto_sign (sign.c:43)
+==46011==    by 0x40013AF: main (taint_crypto_sign.c:33)
+==46011== 
+==46011== 
+==46011== HEAP SUMMARY:
+==46011==     in use at exit: 0 bytes in 0 blocks
+==46011==   total heap usage: 6,802 allocs, 6,802 frees, 567,310 bytes allocated
+==46011== 
+==46011== All heap blocks were freed -- no leaks are possible
+==46011== 
+==46011== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)
+==46011== 
+==46011== 1 errors in context 1 of 2:
+==46011== Conditional jump or move depends on uninitialised value(s)
+==46011==    at 0x400CE1B: field_vector_random_full_rank_with_one.constprop.0 (field_vector.c:267)
+==46011==    by 0x400D899: ryde_secret_key_from_string (parsing.c:104)
+==46011==    by 0x400D899: ryde_sign.constprop.0 (tcith_sign.c:113)
+==46011==    by 0x40013D8: crypto_sign (sign.c:45)
+==46011==    by 0x40013D8: main (taint_crypto_sign.c:33)
+==46011==  Uninitialised value was created by a client request
+==46011==    at 0x40013AF: crypto_sign (sign.c:43)
+==46011==    by 0x40013AF: main (taint_crypto_sign.c:33)
+==46011== 
+==46011== 
+==46011== 1 errors in context 2 of 2:
+==46011== Conditional jump or move depends on uninitialised value(s)
+==46011==    at 0x400CE1B: field_vector_random_full_rank_with_one.constprop.0 (field_vector.c:267)
+==46011==    by 0x400D3D1: ryde_keygen (keygen.c:63)
+==46011==    by 0x400135B: crypto_sign_keypair (sign.c:23)
+==46011==    by 0x400135B: main (taint_crypto_sign.c:30)
+==46011==  Uninitialised value was created by a client request
+==46011==    at 0x400D1B6: randombytes (rng.c:125)
+==46011==    by 0x400D2F6: ryde_keygen (keygen.c:47)
+==46011==    by 0x400135B: crypto_sign_keypair (sign.c:23)
+==46011==    by 0x400135B: main (taint_crypto_sign.c:30)
+==46011== 
+==46011== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

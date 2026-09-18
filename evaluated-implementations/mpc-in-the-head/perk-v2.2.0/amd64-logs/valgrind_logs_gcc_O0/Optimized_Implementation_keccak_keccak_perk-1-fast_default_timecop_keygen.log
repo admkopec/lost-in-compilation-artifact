@@ -1,0 +1,40 @@
+==49285== Memcheck, a memory error detector
+==49285== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==49285== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==49285== Command: ./build/bin/timecop_keygen_perk-1-fast-keccak_keccak
+==49285== 
+==49285== Conditional jump or move depends on uninitialised value(s)
+==49285==    at 0x400EED9: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==49285==    by 0x400F045: sig_perk_perm_set_random (permutation.c:41)
+==49285==    by 0x4003BFC: sig_perk_generate_keypair (keygen.c:126)
+==49285==    by 0x400B282: crypto_sign_keypair (sign.c:32)
+==49285==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==49285==  Uninitialised value was created by a client request
+==49285==    at 0x4011EDE: randombytes (rng.c:187)
+==49285==    by 0x4003B74: sig_perk_generate_keypair (keygen.c:114)
+==49285==    by 0x400B282: crypto_sign_keypair (sign.c:32)
+==49285==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==49285== 
+==49285== 
+==49285== HEAP SUMMARY:
+==49285==     in use at exit: 0 bytes in 0 blocks
+==49285==   total heap usage: 6,796 allocs, 6,796 frees, 561,204 bytes allocated
+==49285== 
+==49285== All heap blocks were freed -- no leaks are possible
+==49285== 
+==49285== ERROR SUMMARY: 63 errors from 1 contexts (suppressed: 0 from 0)
+==49285== 
+==49285== 63 errors in context 1 of 1:
+==49285== Conditional jump or move depends on uninitialised value(s)
+==49285==    at 0x400EED9: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==49285==    by 0x400F045: sig_perk_perm_set_random (permutation.c:41)
+==49285==    by 0x4003BFC: sig_perk_generate_keypair (keygen.c:126)
+==49285==    by 0x400B282: crypto_sign_keypair (sign.c:32)
+==49285==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==49285==  Uninitialised value was created by a client request
+==49285==    at 0x4011EDE: randombytes (rng.c:187)
+==49285==    by 0x4003B74: sig_perk_generate_keypair (keygen.c:114)
+==49285==    by 0x400B282: crypto_sign_keypair (sign.c:32)
+==49285==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==49285== 
+==49285== ERROR SUMMARY: 63 errors from 1 contexts (suppressed: 0 from 0)

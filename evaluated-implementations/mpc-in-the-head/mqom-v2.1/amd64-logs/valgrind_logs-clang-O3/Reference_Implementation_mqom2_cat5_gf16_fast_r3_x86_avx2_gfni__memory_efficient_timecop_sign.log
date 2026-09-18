@@ -1,0 +1,56 @@
+==7302== Memcheck, a memory error detector
+==7302== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==7302== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==7302== Command: ./timecop_sign
+==7302== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x44 0x24 0x20 0xC5 0xFD 0x6F
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==7302== valgrind: Unrecognised instruction at address 0x401b6ad.
+==7302==    at 0x401B6AD: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==7302==    by 0x401B6AD: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==7302==    by 0x401B6AD: field_base_ext_vect_mult (fields.h:192)
+==7302==    by 0x401B50A: KeyGen (keygen.c:128)
+==7302==    by 0x401BCFC: crypto_sign_keypair (keygen.c:158)
+==7302==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==7302== Your program just tried to execute an instruction that Valgrind
+==7302== did not recognise.  There are two possible reasons for this.
+==7302== 1. Your program has a bug and erroneously jumped to a non-code
+==7302==    location.  If you are running Memcheck and you just saw a
+==7302==    warning about a bad jump, it's probably your program's fault.
+==7302== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==7302==    i.e. it's Valgrind's fault.  If you think this is the case or
+==7302==    you are not sure, please let us know and we'll try to fix it.
+==7302== Either way, Valgrind will now raise a SIGILL signal which will
+==7302== probably kill your program.
+==7302== 
+==7302== Process terminating with default action of signal 4 (SIGILL)
+==7302==  Illegal opcode at address 0x401B6AD
+==7302==    at 0x401B6AD: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==7302==    by 0x401B6AD: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==7302==    by 0x401B6AD: field_base_ext_vect_mult (fields.h:192)
+==7302==    by 0x401B50A: KeyGen (keygen.c:128)
+==7302==    by 0x401BCFC: crypto_sign_keypair (keygen.c:158)
+==7302==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==7302== 
+==7302== HEAP SUMMARY:
+==7302==     in use at exit: 14,774 bytes in 2 blocks
+==7302==   total heap usage: 3 allocs, 1 frees, 125,366 bytes allocated
+==7302== 
+==7302== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==7302==    at 0x489A3D6: calloc (vg_replace_malloc.c:1616)
+==7302==    by 0x4001381: main (ct_tests/taint_sign.c:30)
+==7302== 
+==7302== 14,741 bytes in 1 blocks are still reachable in loss record 2 of 2
+==7302==    at 0x489A3D6: calloc (vg_replace_malloc.c:1616)
+==7302==    by 0x4001393: main (ct_tests/taint_sign.c:31)
+==7302== 
+==7302== LEAK SUMMARY:
+==7302==    definitely lost: 0 bytes in 0 blocks
+==7302==    indirectly lost: 0 bytes in 0 blocks
+==7302==      possibly lost: 0 bytes in 0 blocks
+==7302==    still reachable: 14,774 bytes in 2 blocks
+==7302==         suppressed: 0 bytes in 0 blocks
+==7302== 
+==7302== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

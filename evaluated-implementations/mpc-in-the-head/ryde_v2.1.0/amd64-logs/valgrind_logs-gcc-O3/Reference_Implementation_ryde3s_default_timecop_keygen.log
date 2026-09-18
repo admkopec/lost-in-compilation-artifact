@@ -1,0 +1,38 @@
+==18140== Memcheck, a memory error detector
+==18140== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==18140== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==18140== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde3s/build_valgrind_default_gcc-O3/ct_tests/timecop-keygen-ryde-3s
+==18140== 
+==18140== Conditional jump or move depends on uninitialised value(s)
+==18140==    at 0x4012228: field_vector_random_full_rank_with_one (field_vector.c:267)
+==18140==    by 0x4012228: ryde_keygen (keygen.c:63)
+==18140==    by 0x4001255: crypto_sign_keypair (sign.c:23)
+==18140==    by 0x4001255: main (taint_crypto_sign_keypair.c:21)
+==18140==  Uninitialised value was created by a client request
+==18140==    at 0x4011477: randombytes.constprop.0 (rng.c:125)
+==18140==    by 0x4011E55: ryde_keygen (keygen.c:47)
+==18140==    by 0x4001255: crypto_sign_keypair (sign.c:23)
+==18140==    by 0x4001255: main (taint_crypto_sign_keypair.c:21)
+==18140== 
+==18140== 
+==18140== HEAP SUMMARY:
+==18140==     in use at exit: 0 bytes in 0 blocks
+==18140==   total heap usage: 6,790 allocs, 6,790 frees, 559,841 bytes allocated
+==18140== 
+==18140== All heap blocks were freed -- no leaks are possible
+==18140== 
+==18140== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==18140== 
+==18140== 1 errors in context 1 of 1:
+==18140== Conditional jump or move depends on uninitialised value(s)
+==18140==    at 0x4012228: field_vector_random_full_rank_with_one (field_vector.c:267)
+==18140==    by 0x4012228: ryde_keygen (keygen.c:63)
+==18140==    by 0x4001255: crypto_sign_keypair (sign.c:23)
+==18140==    by 0x4001255: main (taint_crypto_sign_keypair.c:21)
+==18140==  Uninitialised value was created by a client request
+==18140==    at 0x4011477: randombytes.constprop.0 (rng.c:125)
+==18140==    by 0x4011E55: ryde_keygen (keygen.c:47)
+==18140==    by 0x4001255: crypto_sign_keypair (sign.c:23)
+==18140==    by 0x4001255: main (taint_crypto_sign_keypair.c:21)
+==18140== 
+==18140== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

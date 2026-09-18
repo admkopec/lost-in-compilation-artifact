@@ -1,0 +1,72 @@
+==72505== Memcheck, a memory error detector
+==72505== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==72505== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==72505== Command: ./timecop_sign
+==72505== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x5 0xCF 0xC1 0xC5 0xD 0xEF 0xF0 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0xF ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==72505== valgrind: Unrecognised instruction at address 0x400f336.
+==72505==    at 0x400F336: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==72505==    by 0x400F336: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==72505==    by 0x400F336: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==72505==    by 0x400F336: field_ext_base_mat_mult (fields.h:202)
+==72505==    by 0x400F336: KeyGen (???:61)
+==72505==    by 0x400F6DA: crypto_sign_keypair (keygen.c:158)
+==72505==    by 0x4001386: main (ct_tests/taint_sign.c:35)
+==72505== Your program just tried to execute an instruction that Valgrind
+==72505== did not recognise.  There are two possible reasons for this.
+==72505== 1. Your program has a bug and erroneously jumped to a non-code
+==72505==    location.  If you are running Memcheck and you just saw a
+==72505==    warning about a bad jump, it's probably your program's fault.
+==72505== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==72505==    i.e. it's Valgrind's fault.  If you think this is the case or
+==72505==    you are not sure, please let us know and we'll try to fix it.
+==72505== Either way, Valgrind will now raise a SIGILL signal which will
+==72505== probably kill your program.
+==72505== 
+==72505== Process terminating with default action of signal 4 (SIGILL)
+==72505==  Illegal opcode at address 0x400F336
+==72505==    at 0x400F336: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==72505==    by 0x400F336: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==72505==    by 0x400F336: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==72505==    by 0x400F336: field_ext_base_mat_mult (fields.h:202)
+==72505==    by 0x400F336: KeyGen (???:61)
+==72505==    by 0x400F6DA: crypto_sign_keypair (keygen.c:158)
+==72505==    by 0x4001386: main (ct_tests/taint_sign.c:35)
+==72505== 
+==72505== HEAP SUMMARY:
+==72505==     in use at exit: 117,126 bytes in 4 blocks
+==72505==   total heap usage: 6 allocs, 2 frees, 157,774 bytes allocated
+==72505== 
+==72505== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==72505==    at 0x488B3D6: calloc (vg_replace_malloc.c:1616)
+==72505==    by 0x4001342: main (ct_tests/taint_sign.c:30)
+==72505== 
+==72505== 2,304 bytes in 1 blocks are still reachable in loss record 2 of 4
+==72505==    at 0x48837EF: malloc (vg_replace_malloc.c:447)
+==72505==    by 0x400EE74: mqom_malloc (common.h:43)
+==72505==    by 0x400EE74: KeyGen (???:29)
+==72505==    by 0x400F6DA: crypto_sign_keypair (keygen.c:158)
+==72505==    by 0x4001386: main (ct_tests/taint_sign.c:35)
+==72505== 
+==72505== 4,197 bytes in 1 blocks are still reachable in loss record 3 of 4
+==72505==    at 0x488B3D6: calloc (vg_replace_malloc.c:1616)
+==72505==    by 0x4001354: main (ct_tests/taint_sign.c:31)
+==72505== 
+==72505== 110,592 bytes in 1 blocks are still reachable in loss record 4 of 4
+==72505==    at 0x48837EF: malloc (vg_replace_malloc.c:447)
+==72505==    by 0x400EDE3: mqom_malloc (common.h:43)
+==72505==    by 0x400EDE3: KeyGen (???:24)
+==72505==    by 0x400F6DA: crypto_sign_keypair (keygen.c:158)
+==72505==    by 0x4001386: main (ct_tests/taint_sign.c:35)
+==72505== 
+==72505== LEAK SUMMARY:
+==72505==    definitely lost: 0 bytes in 0 blocks
+==72505==    indirectly lost: 0 bytes in 0 blocks
+==72505==      possibly lost: 0 bytes in 0 blocks
+==72505==    still reachable: 117,126 bytes in 4 blocks
+==72505==         suppressed: 0 bytes in 0 blocks
+==72505== 
+==72505== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

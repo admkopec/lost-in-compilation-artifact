@@ -1,0 +1,74 @@
+==75540== Memcheck, a memory error detector
+==75540== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==75540== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==75540== Command: ./timecop_keygen
+==75540== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x35 0xCF 0xCA 0xC4 0x41 0x3D 0xEF 0xC1
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x9 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==75540== valgrind: Unrecognised instruction at address 0x401021d.
+==75540==    at 0x401021D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==75540==    by 0x401021D: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==75540==    by 0x401021D: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==75540==    by 0x401021D: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==75540==    by 0x401021D: field_ext_base_mat_mult (fields.h:202)
+==75540==    by 0x401021D: KeyGen (???:61)
+==75540==    by 0x401073C: crypto_sign_keypair (keygen.c:158)
+==75540==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==75540== Your program just tried to execute an instruction that Valgrind
+==75540== did not recognise.  There are two possible reasons for this.
+==75540== 1. Your program has a bug and erroneously jumped to a non-code
+==75540==    location.  If you are running Memcheck and you just saw a
+==75540==    warning about a bad jump, it's probably your program's fault.
+==75540== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==75540==    i.e. it's Valgrind's fault.  If you think this is the case or
+==75540==    you are not sure, please let us know and we'll try to fix it.
+==75540== Either way, Valgrind will now raise a SIGILL signal which will
+==75540== probably kill your program.
+==75540== 
+==75540== Process terminating with default action of signal 4 (SIGILL)
+==75540==  Illegal opcode at address 0x401021D
+==75540==    at 0x401021D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==75540==    by 0x401021D: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==75540==    by 0x401021D: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==75540==    by 0x401021D: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==75540==    by 0x401021D: field_ext_base_mat_mult (fields.h:202)
+==75540==    by 0x401021D: KeyGen (???:61)
+==75540==    by 0x401073C: crypto_sign_keypair (keygen.c:158)
+==75540==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==75540== 
+==75540== HEAP SUMMARY:
+==75540==     in use at exit: 113,104 bytes in 4 blocks
+==75540==   total heap usage: 6 allocs, 2 frees, 193,888 bytes allocated
+==75540== 
+==75540== 80 bytes in 1 blocks are still reachable in loss record 1 of 4
+==75540==    at 0x488C3D6: calloc (vg_replace_malloc.c:1616)
+==75540==    by 0x4001309: main (ct_tests/taint_keygen.c:17)
+==75540== 
+==75540== 128 bytes in 1 blocks are still reachable in loss record 2 of 4
+==75540==    at 0x488C3D6: calloc (vg_replace_malloc.c:1616)
+==75540==    by 0x4001325: main (ct_tests/taint_keygen.c:18)
+==75540== 
+==75540== 2,304 bytes in 1 blocks are still reachable in loss record 3 of 4
+==75540==    at 0x48847EF: malloc (vg_replace_malloc.c:447)
+==75540==    by 0x400FF73: mqom_malloc (common.h:43)
+==75540==    by 0x400FF73: KeyGen (???:29)
+==75540==    by 0x401073C: crypto_sign_keypair (keygen.c:158)
+==75540==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==75540== 
+==75540== 110,592 bytes in 1 blocks are still reachable in loss record 4 of 4
+==75540==    at 0x48847EF: malloc (vg_replace_malloc.c:447)
+==75540==    by 0x400FEE7: mqom_malloc (common.h:43)
+==75540==    by 0x400FEE7: KeyGen (???:24)
+==75540==    by 0x401073C: crypto_sign_keypair (keygen.c:158)
+==75540==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==75540== 
+==75540== LEAK SUMMARY:
+==75540==    definitely lost: 0 bytes in 0 blocks
+==75540==    indirectly lost: 0 bytes in 0 blocks
+==75540==      possibly lost: 0 bytes in 0 blocks
+==75540==    still reachable: 113,104 bytes in 4 blocks
+==75540==         suppressed: 0 bytes in 0 blocks
+==75540== 
+==75540== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

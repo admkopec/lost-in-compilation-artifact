@@ -1,0 +1,116 @@
+==21566== Memcheck, a memory error detector
+==21566== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==21566== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==21566== Command: ./build/bin/timecop_keygen_perk-1-short-aes_aes
+==21566== 
+==21566== Conditional jump or move depends on uninitialised value(s)
+==21566==    at 0x400FD5D: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==21566==    by 0x400FD5D: sig_perk_perm_set_random (???:41)
+==21566==    by 0x4002E31: sig_perk_generate_keypair (src/keygen.c:126)
+==21566==    by 0x400C899: crypto_sign_keypair (src/sign.c:32)
+==21566==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==21566==  Uninitialised value was created by a client request
+==21566==    at 0x401478A: randombytes (lib/randombytes/rng.c:186)
+==21566==    by 0x4002DD1: sig_perk_generate_keypair (src/keygen.c:114)
+==21566==    by 0x400C899: crypto_sign_keypair (src/sign.c:32)
+==21566==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==21566== 
+==21566== Conditional jump or move depends on uninitialised value(s)
+==21566==    at 0x400FD70: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==21566==    by 0x400FD70: sig_perk_perm_set_random (???:41)
+==21566==    by 0x4002E31: sig_perk_generate_keypair (src/keygen.c:126)
+==21566==    by 0x400C899: crypto_sign_keypair (src/sign.c:32)
+==21566==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==21566==  Uninitialised value was created by a client request
+==21566==    at 0x401478A: randombytes (lib/randombytes/rng.c:186)
+==21566==    by 0x4002DD1: sig_perk_generate_keypair (src/keygen.c:114)
+==21566==    by 0x400C899: crypto_sign_keypair (src/sign.c:32)
+==21566==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==21566== 
+==21566== Conditional jump or move depends on uninitialised value(s)
+==21566==    at 0x400FD82: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==21566==    by 0x400FD82: sig_perk_perm_set_random (???:41)
+==21566==    by 0x4002E31: sig_perk_generate_keypair (src/keygen.c:126)
+==21566==    by 0x400C899: crypto_sign_keypair (src/sign.c:32)
+==21566==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==21566==  Uninitialised value was created by a client request
+==21566==    at 0x401478A: randombytes (lib/randombytes/rng.c:186)
+==21566==    by 0x4002DD1: sig_perk_generate_keypair (src/keygen.c:114)
+==21566==    by 0x400C899: crypto_sign_keypair (src/sign.c:32)
+==21566==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==21566== 
+==21566== Conditional jump or move depends on uninitialised value(s)
+==21566==    at 0x400FDFD: sig_perk_perm_set_random (src/permutation.c:41)
+==21566==    by 0x4002E31: sig_perk_generate_keypair (src/keygen.c:126)
+==21566==    by 0x400C899: crypto_sign_keypair (src/sign.c:32)
+==21566==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==21566==  Uninitialised value was created by a client request
+==21566==    at 0x401478A: randombytes (lib/randombytes/rng.c:186)
+==21566==    by 0x4002DD1: sig_perk_generate_keypair (src/keygen.c:114)
+==21566==    by 0x400C899: crypto_sign_keypair (src/sign.c:32)
+==21566==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==21566== 
+==21566== 
+==21566== HEAP SUMMARY:
+==21566==     in use at exit: 0 bytes in 0 blocks
+==21566==   total heap usage: 6,796 allocs, 6,796 frees, 561,204 bytes allocated
+==21566== 
+==21566== All heap blocks were freed -- no leaks are possible
+==21566== 
+==21566== ERROR SUMMARY: 64 errors from 4 contexts (suppressed: 0 from 0)
+==21566== 
+==21566== 1 errors in context 1 of 4:
+==21566== Conditional jump or move depends on uninitialised value(s)
+==21566==    at 0x400FDFD: sig_perk_perm_set_random (src/permutation.c:41)
+==21566==    by 0x4002E31: sig_perk_generate_keypair (src/keygen.c:126)
+==21566==    by 0x400C899: crypto_sign_keypair (src/sign.c:32)
+==21566==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==21566==  Uninitialised value was created by a client request
+==21566==    at 0x401478A: randombytes (lib/randombytes/rng.c:186)
+==21566==    by 0x4002DD1: sig_perk_generate_keypair (src/keygen.c:114)
+==21566==    by 0x400C899: crypto_sign_keypair (src/sign.c:32)
+==21566==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==21566== 
+==21566== 
+==21566== 21 errors in context 2 of 4:
+==21566== Conditional jump or move depends on uninitialised value(s)
+==21566==    at 0x400FD82: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==21566==    by 0x400FD82: sig_perk_perm_set_random (???:41)
+==21566==    by 0x4002E31: sig_perk_generate_keypair (src/keygen.c:126)
+==21566==    by 0x400C899: crypto_sign_keypair (src/sign.c:32)
+==21566==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==21566==  Uninitialised value was created by a client request
+==21566==    at 0x401478A: randombytes (lib/randombytes/rng.c:186)
+==21566==    by 0x4002DD1: sig_perk_generate_keypair (src/keygen.c:114)
+==21566==    by 0x400C899: crypto_sign_keypair (src/sign.c:32)
+==21566==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==21566== 
+==21566== 
+==21566== 21 errors in context 3 of 4:
+==21566== Conditional jump or move depends on uninitialised value(s)
+==21566==    at 0x400FD70: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==21566==    by 0x400FD70: sig_perk_perm_set_random (???:41)
+==21566==    by 0x4002E31: sig_perk_generate_keypair (src/keygen.c:126)
+==21566==    by 0x400C899: crypto_sign_keypair (src/sign.c:32)
+==21566==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==21566==  Uninitialised value was created by a client request
+==21566==    at 0x401478A: randombytes (lib/randombytes/rng.c:186)
+==21566==    by 0x4002DD1: sig_perk_generate_keypair (src/keygen.c:114)
+==21566==    by 0x400C899: crypto_sign_keypair (src/sign.c:32)
+==21566==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==21566== 
+==21566== 
+==21566== 21 errors in context 4 of 4:
+==21566== Conditional jump or move depends on uninitialised value(s)
+==21566==    at 0x400FD5D: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==21566==    by 0x400FD5D: sig_perk_perm_set_random (???:41)
+==21566==    by 0x4002E31: sig_perk_generate_keypair (src/keygen.c:126)
+==21566==    by 0x400C899: crypto_sign_keypair (src/sign.c:32)
+==21566==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==21566==  Uninitialised value was created by a client request
+==21566==    at 0x401478A: randombytes (lib/randombytes/rng.c:186)
+==21566==    by 0x4002DD1: sig_perk_generate_keypair (src/keygen.c:114)
+==21566==    by 0x400C899: crypto_sign_keypair (src/sign.c:32)
+==21566==    by 0x40012C9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==21566== 
+==21566== ERROR SUMMARY: 64 errors from 4 contexts (suppressed: 0 from 0)

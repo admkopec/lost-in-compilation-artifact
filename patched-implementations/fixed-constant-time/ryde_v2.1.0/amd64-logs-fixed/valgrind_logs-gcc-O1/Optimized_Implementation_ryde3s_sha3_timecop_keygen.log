@@ -1,0 +1,38 @@
+==94482== Memcheck, a memory error detector
+==94482== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==94482== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==94482== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde3s/build_valgrind_sha3_gcc-O1/ct_tests/timecop-keygen-ryde-3s
+==94482== 
+==94482== Conditional jump or move depends on uninitialised value(s)
+==94482==    at 0x4002C40: field_vector_random_full_rank_with_one (field_vector.c:267)
+==94482==    by 0x4002C40: ryde_keygen (keygen.c:63)
+==94482==    by 0x4002D44: crypto_sign_keypair (sign.c:23)
+==94482==    by 0x4002D44: main (taint_crypto_sign_keypair.c:21)
+==94482==  Uninitialised value was created by a client request
+==94482==    at 0x400185B: randombytes (rng.c:125)
+==94482==    by 0x4002143: ryde_keygen (keygen.c:47)
+==94482==    by 0x4002D44: crypto_sign_keypair (sign.c:23)
+==94482==    by 0x4002D44: main (taint_crypto_sign_keypair.c:21)
+==94482== 
+==94482== 
+==94482== HEAP SUMMARY:
+==94482==     in use at exit: 0 bytes in 0 blocks
+==94482==   total heap usage: 6,790 allocs, 6,790 frees, 559,841 bytes allocated
+==94482== 
+==94482== All heap blocks were freed -- no leaks are possible
+==94482== 
+==94482== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==94482== 
+==94482== 1 errors in context 1 of 1:
+==94482== Conditional jump or move depends on uninitialised value(s)
+==94482==    at 0x4002C40: field_vector_random_full_rank_with_one (field_vector.c:267)
+==94482==    by 0x4002C40: ryde_keygen (keygen.c:63)
+==94482==    by 0x4002D44: crypto_sign_keypair (sign.c:23)
+==94482==    by 0x4002D44: main (taint_crypto_sign_keypair.c:21)
+==94482==  Uninitialised value was created by a client request
+==94482==    at 0x400185B: randombytes (rng.c:125)
+==94482==    by 0x4002143: ryde_keygen (keygen.c:47)
+==94482==    by 0x4002D44: crypto_sign_keypair (sign.c:23)
+==94482==    by 0x4002D44: main (taint_crypto_sign_keypair.c:21)
+==94482== 
+==94482== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

@@ -1,0 +1,74 @@
+==13265== Memcheck, a memory error detector
+==13265== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==13265== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==13265== Command: ./timecop_keygen
+==13265== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x6D 0xCF 0xC9 0xC5 0xD 0xEF 0xF1 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x2 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==13265== valgrind: Unrecognised instruction at address 0x4014f55.
+==13265==    at 0x4014F55: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==13265==    by 0x4014F55: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==13265==    by 0x4014F55: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==13265==    by 0x4014F55: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==13265==    by 0x4014F55: field_ext_base_mat_mult (fields.h:202)
+==13265==    by 0x4014F55: KeyGen (???:61)
+==13265==    by 0x401529C: crypto_sign_keypair (keygen.c:158)
+==13265==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==13265== Your program just tried to execute an instruction that Valgrind
+==13265== did not recognise.  There are two possible reasons for this.
+==13265== 1. Your program has a bug and erroneously jumped to a non-code
+==13265==    location.  If you are running Memcheck and you just saw a
+==13265==    warning about a bad jump, it's probably your program's fault.
+==13265== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==13265==    i.e. it's Valgrind's fault.  If you think this is the case or
+==13265==    you are not sure, please let us know and we'll try to fix it.
+==13265== Either way, Valgrind will now raise a SIGILL signal which will
+==13265== probably kill your program.
+==13265== 
+==13265== Process terminating with default action of signal 4 (SIGILL)
+==13265==  Illegal opcode at address 0x4014F55
+==13265==    at 0x4014F55: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==13265==    by 0x4014F55: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==13265==    by 0x4014F55: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==13265==    by 0x4014F55: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==13265==    by 0x4014F55: field_ext_base_mat_mult (fields.h:202)
+==13265==    by 0x4014F55: KeyGen (???:61)
+==13265==    by 0x401529C: crypto_sign_keypair (keygen.c:158)
+==13265==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==13265== 
+==13265== HEAP SUMMARY:
+==13265==     in use at exit: 894,368 bytes in 4 blocks
+==13265==   total heap usage: 6 allocs, 2 frees, 1,055,936 bytes allocated
+==13265== 
+==13265== 160 bytes in 1 blocks are still reachable in loss record 1 of 4
+==13265==    at 0x48933D6: calloc (vg_replace_malloc.c:1616)
+==13265==    by 0x4001333: main (ct_tests/taint_keygen.c:17)
+==13265== 
+==13265== 256 bytes in 1 blocks are still reachable in loss record 2 of 4
+==13265==    at 0x48933D6: calloc (vg_replace_malloc.c:1616)
+==13265==    by 0x4001349: main (ct_tests/taint_keygen.c:18)
+==13265== 
+==13265== 9,216 bytes in 1 blocks are still reachable in loss record 3 of 4
+==13265==    at 0x488B7EF: malloc (vg_replace_malloc.c:447)
+==13265==    by 0x4014866: mqom_malloc (common.h:43)
+==13265==    by 0x4014866: KeyGen (???:29)
+==13265==    by 0x401529C: crypto_sign_keypair (keygen.c:158)
+==13265==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==13265== 
+==13265== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==13265==    at 0x488B7EF: malloc (vg_replace_malloc.c:447)
+==13265==    by 0x4014783: mqom_malloc (common.h:43)
+==13265==    by 0x4014783: KeyGen (???:24)
+==13265==    by 0x401529C: crypto_sign_keypair (keygen.c:158)
+==13265==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==13265== 
+==13265== LEAK SUMMARY:
+==13265==    definitely lost: 0 bytes in 0 blocks
+==13265==    indirectly lost: 0 bytes in 0 blocks
+==13265==      possibly lost: 0 bytes in 0 blocks
+==13265==    still reachable: 894,368 bytes in 4 blocks
+==13265==         suppressed: 0 bytes in 0 blocks
+==13265== 
+==13265== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

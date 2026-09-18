@@ -1,0 +1,58 @@
+==79441== Memcheck, a memory error detector
+==79441== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==79441== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==79441== Command: ./timecop_keygen
+==79441== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x4D 0xCF 0xF0 0xC5 0xF5 0xEF 0xCE 0x41
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x6 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==79441== valgrind: Unrecognised instruction at address 0x40293f8.
+==79441==    at 0x40293F8: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==79441==    by 0x40293F8: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==79441==    by 0x40293F8: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==79441==    by 0x4029BB4: field_base_ext_vect_mult (fields.h:192)
+==79441==    by 0x4029BB4: KeyGen (keygen.c:128)
+==79441==    by 0x4029CEF: crypto_sign_keypair (keygen.c:158)
+==79441==    by 0x4001201: main (taint_keygen.c:22)
+==79441== Your program just tried to execute an instruction that Valgrind
+==79441== did not recognise.  There are two possible reasons for this.
+==79441== 1. Your program has a bug and erroneously jumped to a non-code
+==79441==    location.  If you are running Memcheck and you just saw a
+==79441==    warning about a bad jump, it's probably your program's fault.
+==79441== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==79441==    i.e. it's Valgrind's fault.  If you think this is the case or
+==79441==    you are not sure, please let us know and we'll try to fix it.
+==79441== Either way, Valgrind will now raise a SIGILL signal which will
+==79441== probably kill your program.
+==79441== 
+==79441== Process terminating with default action of signal 4 (SIGILL)
+==79441==  Illegal opcode at address 0x40293F8
+==79441==    at 0x40293F8: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==79441==    by 0x40293F8: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==79441==    by 0x40293F8: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==79441==    by 0x4029BB4: field_base_ext_vect_mult (fields.h:192)
+==79441==    by 0x4029BB4: KeyGen (keygen.c:128)
+==79441==    by 0x4029CEF: crypto_sign_keypair (keygen.c:158)
+==79441==    by 0x4001201: main (taint_keygen.c:22)
+==79441== 
+==79441== HEAP SUMMARY:
+==79441==     in use at exit: 148 bytes in 2 blocks
+==79441==   total heap usage: 3 allocs, 1 frees, 106,132 bytes allocated
+==79441== 
+==79441== 60 bytes in 1 blocks are still reachable in loss record 1 of 2
+==79441==    at 0x48A73D6: calloc (vg_replace_malloc.c:1616)
+==79441==    by 0x400117D: main (taint_keygen.c:17)
+==79441== 
+==79441== 88 bytes in 1 blocks are still reachable in loss record 2 of 2
+==79441==    at 0x48A73D6: calloc (vg_replace_malloc.c:1616)
+==79441==    by 0x4001193: main (taint_keygen.c:18)
+==79441== 
+==79441== LEAK SUMMARY:
+==79441==    definitely lost: 0 bytes in 0 blocks
+==79441==    indirectly lost: 0 bytes in 0 blocks
+==79441==      possibly lost: 0 bytes in 0 blocks
+==79441==    still reachable: 148 bytes in 2 blocks
+==79441==         suppressed: 0 bytes in 0 blocks
+==79441== 
+==79441== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

@@ -1,0 +1,58 @@
+==40115== Memcheck, a memory error detector
+==40115== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==40115== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==40115== Command: ./timecop_keygen
+==40115== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x6D 0xCF 0xD0 0xC5 0xE5 0xEF 0xDA 0x45
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x2 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==40115== valgrind: Unrecognised instruction at address 0x400e789.
+==40115==    at 0x400E789: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==40115==    by 0x400E789: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==40115==    by 0x400E789: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==40115==    by 0x400E943: field_base_ext_vect_mult (fields.h:192)
+==40115==    by 0x400E943: KeyGen (keygen.c:128)
+==40115==    by 0x400EA80: crypto_sign_keypair (keygen.c:158)
+==40115==    by 0x40011A9: main (taint_keygen.c:22)
+==40115== Your program just tried to execute an instruction that Valgrind
+==40115== did not recognise.  There are two possible reasons for this.
+==40115== 1. Your program has a bug and erroneously jumped to a non-code
+==40115==    location.  If you are running Memcheck and you just saw a
+==40115==    warning about a bad jump, it's probably your program's fault.
+==40115== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==40115==    i.e. it's Valgrind's fault.  If you think this is the case or
+==40115==    you are not sure, please let us know and we'll try to fix it.
+==40115== Either way, Valgrind will now raise a SIGILL signal which will
+==40115== probably kill your program.
+==40115== 
+==40115== Process terminating with default action of signal 4 (SIGILL)
+==40115==  Illegal opcode at address 0x400E789
+==40115==    at 0x400E789: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==40115==    by 0x400E789: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==40115==    by 0x400E789: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==40115==    by 0x400E943: field_base_ext_vect_mult (fields.h:192)
+==40115==    by 0x400E943: KeyGen (keygen.c:128)
+==40115==    by 0x400EA80: crypto_sign_keypair (keygen.c:158)
+==40115==    by 0x40011A9: main (taint_keygen.c:22)
+==40115== 
+==40115== HEAP SUMMARY:
+==40115==     in use at exit: 208 bytes in 2 blocks
+==40115==   total heap usage: 3 allocs, 1 frees, 78,544 bytes allocated
+==40115== 
+==40115== 80 bytes in 1 blocks are still reachable in loss record 1 of 2
+==40115==    at 0x488B3D6: calloc (vg_replace_malloc.c:1616)
+==40115==    by 0x400112D: main (taint_keygen.c:17)
+==40115== 
+==40115== 128 bytes in 1 blocks are still reachable in loss record 2 of 2
+==40115==    at 0x488B3D6: calloc (vg_replace_malloc.c:1616)
+==40115==    by 0x4001143: main (taint_keygen.c:18)
+==40115== 
+==40115== LEAK SUMMARY:
+==40115==    definitely lost: 0 bytes in 0 blocks
+==40115==    indirectly lost: 0 bytes in 0 blocks
+==40115==      possibly lost: 0 bytes in 0 blocks
+==40115==    still reachable: 208 bytes in 2 blocks
+==40115==         suppressed: 0 bytes in 0 blocks
+==40115== 
+==40115== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

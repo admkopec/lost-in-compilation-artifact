@@ -1,0 +1,65 @@
+==41909== Memcheck, a memory error detector
+==41909== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==41909== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==41909== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/mirath_intel/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/build_valgrind_default/timecop_sign_mirath_tcith_5a_short
+==41909== 
+==41909== Use of uninitialised value of size 8
+==41909==    at 0x40078A8: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:84)
+==41909==    by 0x400A3DF: commit_witness_polynomials (mirath_tcith.c:148)
+==41909==    by 0x400CD8F: mirath_sign (mirath_sign.c:57)
+==41909==    by 0xDA39439AE75E7BFF: ???
+==41909==  Uninitialised value was created by a client request
+==41909==    at 0x4001E44: randombytes (rng.c:191)
+==41909==    by 0x400CCDF: mirath_sign (mirath_sign.c:45)
+==41909==    by 0xDA39439AE75E7BFF: ???
+==41909== 
+==41909== Use of uninitialised value of size 8
+==41909==    at 0x40078A8: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:84)
+==41909==    by 0x400A417: commit_witness_polynomials (mirath_tcith.c:149)
+==41909==    by 0x400CD8F: mirath_sign (mirath_sign.c:57)
+==41909==    by 0xDA39439AE75E7BFF: ???
+==41909==  Uninitialised value was created by a client request
+==41909==    at 0x4001E44: randombytes (rng.c:191)
+==41909==    by 0x400CCDF: mirath_sign (mirath_sign.c:45)
+==41909==    by 0xDA39439AE75E7BFF: ???
+==41909== 
+==41909== 
+==41909== More than 10000000 total errors detected.  I'm not reporting any more.
+==41909== Final error counts will be inaccurate.  Go fix your program!
+==41909== Rerun with --error-limit=no to disable this cutoff.  Note
+==41909== that errors may occur in your program without prior warning from
+==41909== Valgrind, because errors are no longer being displayed.
+==41909== 
+==41909== 
+==41909== HEAP SUMMARY:
+==41909==     in use at exit: 0 bytes in 0 blocks
+==41909==   total heap usage: 6,742 allocs, 6,742 frees, 564,197 bytes allocated
+==41909== 
+==41909== All heap blocks were freed -- no leaks are possible
+==41909== 
+==41909== ERROR SUMMARY: 10000000 errors from 2 contexts (suppressed: 0 from 0)
+==41909== 
+==41909== 4210480 errors in context 1 of 2:
+==41909== Use of uninitialised value of size 8
+==41909==    at 0x40078A8: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:84)
+==41909==    by 0x400A417: commit_witness_polynomials (mirath_tcith.c:149)
+==41909==    by 0x400CD8F: mirath_sign (mirath_sign.c:57)
+==41909==    by 0xDA39439AE75E7BFF: ???
+==41909==  Uninitialised value was created by a client request
+==41909==    at 0x4001E44: randombytes (rng.c:191)
+==41909==    by 0x400CCDF: mirath_sign (mirath_sign.c:45)
+==41909==    by 0xDA39439AE75E7BFF: ???
+==41909== 
+==41909== 
+==41909== 5789520 errors in context 2 of 2:
+==41909== Use of uninitialised value of size 8
+==41909==    at 0x40078A8: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:84)
+==41909==    by 0x400A3DF: commit_witness_polynomials (mirath_tcith.c:148)
+==41909==    by 0x400CD8F: mirath_sign (mirath_sign.c:57)
+==41909==    by 0xDA39439AE75E7BFF: ???
+==41909==  Uninitialised value was created by a client request
+==41909==    at 0x4001E44: randombytes (rng.c:191)
+==41909==    by 0x400CCDF: mirath_sign (mirath_sign.c:45)
+==41909==    by 0xDA39439AE75E7BFF: ???
+==41909== 
+==41909== ERROR SUMMARY: 10000000 errors from 2 contexts (suppressed: 0 from 0)

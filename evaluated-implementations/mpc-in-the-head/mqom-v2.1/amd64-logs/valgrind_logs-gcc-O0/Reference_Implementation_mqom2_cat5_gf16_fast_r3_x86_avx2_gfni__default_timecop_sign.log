@@ -1,0 +1,76 @@
+==93401== Memcheck, a memory error detector
+==93401== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==93401== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==93401== Command: ./timecop_sign
+==93401== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==93401== valgrind: Unrecognised instruction at address 0x403f7ba.
+==93401==    at 0x403F7BA: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==93401==    by 0x403F7BA: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==93401==    by 0x40409FB: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==93401==    by 0x4040A6F: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==93401==    by 0x4040B1E: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==93401==    by 0x4040B96: field_ext_base_mat_mult (fields.h:202)
+==93401==    by 0x4040D96: KeyGen (keygen.c:61)
+==93401==    by 0x4040F4F: crypto_sign_keypair (keygen.c:158)
+==93401==    by 0x40017B3: main (taint_sign.c:35)
+==93401== Your program just tried to execute an instruction that Valgrind
+==93401== did not recognise.  There are two possible reasons for this.
+==93401== 1. Your program has a bug and erroneously jumped to a non-code
+==93401==    location.  If you are running Memcheck and you just saw a
+==93401==    warning about a bad jump, it's probably your program's fault.
+==93401== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==93401==    i.e. it's Valgrind's fault.  If you think this is the case or
+==93401==    you are not sure, please let us know and we'll try to fix it.
+==93401== Either way, Valgrind will now raise a SIGILL signal which will
+==93401== probably kill your program.
+==93401== 
+==93401== Process terminating with default action of signal 4 (SIGILL)
+==93401==  Illegal opcode at address 0x403F7BA
+==93401==    at 0x403F7BA: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==93401==    by 0x403F7BA: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==93401==    by 0x40409FB: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==93401==    by 0x4040A6F: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==93401==    by 0x4040B1E: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==93401==    by 0x4040B96: field_ext_base_mat_mult (fields.h:202)
+==93401==    by 0x4040D96: KeyGen (keygen.c:61)
+==93401==    by 0x4040F4F: crypto_sign_keypair (keygen.c:158)
+==93401==    by 0x40017B3: main (taint_sign.c:35)
+==93401== 
+==93401== HEAP SUMMARY:
+==93401==     in use at exit: 801,950 bytes in 4 blocks
+==93401==   total heap usage: 6 allocs, 2 frees, 919,444 bytes allocated
+==93401== 
+==93401== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==93401==    at 0x49A53D6: calloc (vg_replace_malloc.c:1616)
+==93401==    by 0x400172D: main (taint_sign.c:30)
+==93401== 
+==93401== 6,728 bytes in 1 blocks are still reachable in loss record 2 of 4
+==93401==    at 0x499D7EF: malloc (vg_replace_malloc.c:447)
+==93401==    by 0x403DC00: mqom_malloc (common.h:43)
+==93401==    by 0x4040C13: KeyGen (keygen.c:29)
+==93401==    by 0x4040F4F: crypto_sign_keypair (keygen.c:158)
+==93401==    by 0x40017B3: main (taint_sign.c:35)
+==93401== 
+==93401== 14,741 bytes in 1 blocks are still reachable in loss record 3 of 4
+==93401==    at 0x49A53D6: calloc (vg_replace_malloc.c:1616)
+==93401==    by 0x400174A: main (taint_sign.c:31)
+==93401== 
+==93401== 780,448 bytes in 1 blocks are still reachable in loss record 4 of 4
+==93401==    at 0x499D7EF: malloc (vg_replace_malloc.c:447)
+==93401==    by 0x403DC00: mqom_malloc (common.h:43)
+==93401==    by 0x4040BEF: KeyGen (keygen.c:24)
+==93401==    by 0x4040F4F: crypto_sign_keypair (keygen.c:158)
+==93401==    by 0x40017B3: main (taint_sign.c:35)
+==93401== 
+==93401== LEAK SUMMARY:
+==93401==    definitely lost: 0 bytes in 0 blocks
+==93401==    indirectly lost: 0 bytes in 0 blocks
+==93401==      possibly lost: 0 bytes in 0 blocks
+==93401==    still reachable: 801,950 bytes in 4 blocks
+==93401==         suppressed: 0 bytes in 0 blocks
+==93401== 
+==93401== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

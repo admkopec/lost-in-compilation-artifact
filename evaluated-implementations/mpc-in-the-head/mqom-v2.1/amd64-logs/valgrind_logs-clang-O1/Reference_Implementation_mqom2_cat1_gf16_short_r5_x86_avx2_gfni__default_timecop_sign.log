@@ -1,0 +1,74 @@
+==75397== Memcheck, a memory error detector
+==75397== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==75397== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==75397== Command: ./timecop_sign
+==75397== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xC0 0xC5 0xFD 0x6F 0x8C 0x24
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==75397== valgrind: Unrecognised instruction at address 0x401699b.
+==75397==    at 0x401699B: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==75397==    by 0x401699B: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==75397==    by 0x40167B1: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==75397==    by 0x40167B1: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==75397==    by 0x40167B1: field_ext_base_mat_mult (fields.h:202)
+==75397==    by 0x40167B1: KeyGen (???:61)
+==75397==    by 0x40168BC: crypto_sign_keypair (keygen.c:158)
+==75397==    by 0x40013C0: main (ct_tests/taint_sign.c:35)
+==75397== Your program just tried to execute an instruction that Valgrind
+==75397== did not recognise.  There are two possible reasons for this.
+==75397== 1. Your program has a bug and erroneously jumped to a non-code
+==75397==    location.  If you are running Memcheck and you just saw a
+==75397==    warning about a bad jump, it's probably your program's fault.
+==75397== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==75397==    i.e. it's Valgrind's fault.  If you think this is the case or
+==75397==    you are not sure, please let us know and we'll try to fix it.
+==75397== Either way, Valgrind will now raise a SIGILL signal which will
+==75397== probably kill your program.
+==75397== 
+==75397== Process terminating with default action of signal 4 (SIGILL)
+==75397==  Illegal opcode at address 0x401699B
+==75397==    at 0x401699B: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==75397==    by 0x401699B: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==75397==    by 0x40167B1: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==75397==    by 0x40167B1: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==75397==    by 0x40167B1: field_ext_base_mat_mult (fields.h:202)
+==75397==    by 0x40167B1: KeyGen (???:61)
+==75397==    by 0x40168BC: crypto_sign_keypair (keygen.c:158)
+==75397==    by 0x40013C0: main (ct_tests/taint_sign.c:35)
+==75397== 
+==75397== HEAP SUMMARY:
+==75397==     in use at exit: 92,358 bytes in 4 blocks
+==75397==   total heap usage: 6 allocs, 2 frees, 201,646 bytes allocated
+==75397== 
+==75397== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==75397==    at 0x48933D6: calloc (vg_replace_malloc.c:1616)
+==75397==    by 0x4001376: main (ct_tests/taint_sign.c:30)
+==75397== 
+==75397== 1,568 bytes in 1 blocks are still reachable in loss record 2 of 4
+==75397==    at 0x488B7EF: malloc (vg_replace_malloc.c:447)
+==75397==    by 0x4016471: mqom_malloc (common.h:43)
+==75397==    by 0x4016471: KeyGen (???:29)
+==75397==    by 0x40168BC: crypto_sign_keypair (keygen.c:158)
+==75397==    by 0x40013C0: main (ct_tests/taint_sign.c:35)
+==75397== 
+==75397== 2,949 bytes in 1 blocks are still reachable in loss record 3 of 4
+==75397==    at 0x48933D6: calloc (vg_replace_malloc.c:1616)
+==75397==    by 0x4001388: main (ct_tests/taint_sign.c:31)
+==75397== 
+==75397== 87,808 bytes in 1 blocks are still reachable in loss record 4 of 4
+==75397==    at 0x488B7EF: malloc (vg_replace_malloc.c:447)
+==75397==    by 0x40163A3: mqom_malloc (common.h:43)
+==75397==    by 0x40163A3: KeyGen (???:24)
+==75397==    by 0x40168BC: crypto_sign_keypair (keygen.c:158)
+==75397==    by 0x40013C0: main (ct_tests/taint_sign.c:35)
+==75397== 
+==75397== LEAK SUMMARY:
+==75397==    definitely lost: 0 bytes in 0 blocks
+==75397==    indirectly lost: 0 bytes in 0 blocks
+==75397==      possibly lost: 0 bytes in 0 blocks
+==75397==    still reachable: 92,358 bytes in 4 blocks
+==75397==         suppressed: 0 bytes in 0 blocks
+==75397== 
+==75397== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

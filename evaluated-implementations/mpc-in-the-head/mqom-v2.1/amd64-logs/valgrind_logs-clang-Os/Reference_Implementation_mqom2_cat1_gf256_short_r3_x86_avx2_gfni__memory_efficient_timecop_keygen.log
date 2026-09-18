@@ -1,0 +1,56 @@
+==30615== Memcheck, a memory error detector
+==30615== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==30615== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==30615== Command: ./timecop_keygen
+==30615== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x35 0xCF 0xCA 0xC5 0xB5 0xEF 0xC0 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x9 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==30615== valgrind: Unrecognised instruction at address 0x4011a02.
+==30615==    at 0x4011A02: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==30615==    by 0x4011A02: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==30615==    by 0x4011A02: field_base_ext_vect_mult (fields.h:192)
+==30615==    by 0x40117C5: KeyGen (keygen.c:128)
+==30615==    by 0x4011C53: crypto_sign_keypair (keygen.c:158)
+==30615==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==30615== Your program just tried to execute an instruction that Valgrind
+==30615== did not recognise.  There are two possible reasons for this.
+==30615== 1. Your program has a bug and erroneously jumped to a non-code
+==30615==    location.  If you are running Memcheck and you just saw a
+==30615==    warning about a bad jump, it's probably your program's fault.
+==30615== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==30615==    i.e. it's Valgrind's fault.  If you think this is the case or
+==30615==    you are not sure, please let us know and we'll try to fix it.
+==30615== Either way, Valgrind will now raise a SIGILL signal which will
+==30615== probably kill your program.
+==30615== 
+==30615== Process terminating with default action of signal 4 (SIGILL)
+==30615==  Illegal opcode at address 0x4011A02
+==30615==    at 0x4011A02: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==30615==    by 0x4011A02: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==30615==    by 0x4011A02: field_base_ext_vect_mult (fields.h:192)
+==30615==    by 0x40117C5: KeyGen (keygen.c:128)
+==30615==    by 0x4011C53: crypto_sign_keypair (keygen.c:158)
+==30615==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==30615== 
+==30615== HEAP SUMMARY:
+==30615==     in use at exit: 208 bytes in 2 blocks
+==30615==   total heap usage: 3 allocs, 1 frees, 78,544 bytes allocated
+==30615== 
+==30615== 80 bytes in 1 blocks are still reachable in loss record 1 of 2
+==30615==    at 0x488D3D6: calloc (vg_replace_malloc.c:1616)
+==30615==    by 0x4001309: main (ct_tests/taint_keygen.c:17)
+==30615== 
+==30615== 128 bytes in 1 blocks are still reachable in loss record 2 of 2
+==30615==    at 0x488D3D6: calloc (vg_replace_malloc.c:1616)
+==30615==    by 0x4001325: main (ct_tests/taint_keygen.c:18)
+==30615== 
+==30615== LEAK SUMMARY:
+==30615==    definitely lost: 0 bytes in 0 blocks
+==30615==    indirectly lost: 0 bytes in 0 blocks
+==30615==      possibly lost: 0 bytes in 0 blocks
+==30615==    still reachable: 208 bytes in 2 blocks
+==30615==         suppressed: 0 bytes in 0 blocks
+==30615== 
+==30615== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

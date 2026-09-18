@@ -1,0 +1,46 @@
+==76812== Memcheck, a memory error detector
+==76812== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==76812== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==76812== Command: /home/pqdss_ct_tests/masked_dilithium-master/build_ctgrind_arm64/gcc_O3_masked_sign_mode5_order8_randomized_y/test_ct_masked_sign_mode5_order8_randomized_y
+==76812== 
+disInstr(arm64): unhandled instruction 0xCE020400
+disInstr(arm64): 1100'1110 0000'0010 0000'0100 0000'0000
+==76812== valgrind: Unrecognised instruction at address 0x401843c.
+==76812==    at 0x401843C: SecAdd (utils.c:202)
+==76812==    by 0x401F567: SecAddModp (convba_2014.c:111)
+==76812==    by 0x40202D3: ConvertABModp (convba_2014.c:235)
+==76812==    by 0x4020153: ConvertABModp (convba_2014.c:226)
+==76812==    by 0x401B7F3: decompose2 (dilithium_gadgets.c:321)
+==76812==    by 0x400B083: masked_decompose (masking_interface.c:162)
+==76812==    by 0x4009F07: masked_crypto_sign_signature (masked_sign.c:120)
+==76812==    by 0x1FFEFEB53F: ???
+==76812== Your program just tried to execute an instruction that Valgrind
+==76812== did not recognise.  There are two possible reasons for this.
+==76812== 1. Your program has a bug and erroneously jumped to a non-code
+==76812==    location.  If you are running Memcheck and you just saw a
+==76812==    warning about a bad jump, it's probably your program's fault.
+==76812== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==76812==    i.e. it's Valgrind's fault.  If you think this is the case or
+==76812==    you are not sure, please let us know and we'll try to fix it.
+==76812== Either way, Valgrind will now raise a SIGILL signal which will
+==76812== probably kill your program.
+==76812== 
+==76812== Process terminating with default action of signal 4 (SIGILL)
+==76812==  Illegal opcode at address 0x401843C
+==76812==    at 0x401843C: SecAdd (utils.c:202)
+==76812==    by 0x401F567: SecAddModp (convba_2014.c:111)
+==76812==    by 0x40202D3: ConvertABModp (convba_2014.c:235)
+==76812==    by 0x4020153: ConvertABModp (convba_2014.c:226)
+==76812==    by 0x401B7F3: decompose2 (dilithium_gadgets.c:321)
+==76812==    by 0x400B083: masked_decompose (masking_interface.c:162)
+==76812==    by 0x4009F07: masked_crypto_sign_signature (masked_sign.c:120)
+==76812==    by 0x1FFEFEB53F: ???
+==76812== 
+==76812== HEAP SUMMARY:
+==76812==     in use at exit: 0 bytes in 0 blocks
+==76812==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==76812== 
+==76812== For a detailed leak analysis, rerun with: --leak-check=full
+==76812== 
+==76812== For lists of detected and suppressed errors, rerun with: -s
+==76812== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

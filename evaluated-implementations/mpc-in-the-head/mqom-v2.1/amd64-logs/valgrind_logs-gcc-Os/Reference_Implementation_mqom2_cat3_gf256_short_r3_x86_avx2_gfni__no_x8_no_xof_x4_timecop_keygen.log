@@ -1,0 +1,76 @@
+==31766== Memcheck, a memory error detector
+==31766== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==31766== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==31766== Command: ./timecop_keygen
+==31766== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x6D 0xCF 0xD0 0xC5 0xE5 0xEF 0xDA 0xEB
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x2 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==31766== valgrind: Unrecognised instruction at address 0x400dae4.
+==31766==    at 0x400DAE4: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==31766==    by 0x400DAE4: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==31766==    by 0x400DAE4: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==31766==    by 0x400DCC2: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==31766==    by 0x400DCC2: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==31766==    by 0x400DCC2: field_ext_base_mat_mult (fields.h:202)
+==31766==    by 0x400DCC2: KeyGen (keygen.c:61)
+==31766==    by 0x400DE24: crypto_sign_keypair (keygen.c:158)
+==31766==    by 0x40011A9: main (taint_keygen.c:22)
+==31766== Your program just tried to execute an instruction that Valgrind
+==31766== did not recognise.  There are two possible reasons for this.
+==31766== 1. Your program has a bug and erroneously jumped to a non-code
+==31766==    location.  If you are running Memcheck and you just saw a
+==31766==    warning about a bad jump, it's probably your program's fault.
+==31766== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==31766==    i.e. it's Valgrind's fault.  If you think this is the case or
+==31766==    you are not sure, please let us know and we'll try to fix it.
+==31766== Either way, Valgrind will now raise a SIGILL signal which will
+==31766== probably kill your program.
+==31766== 
+==31766== Process terminating with default action of signal 4 (SIGILL)
+==31766==  Illegal opcode at address 0x400DAE4
+==31766==    at 0x400DAE4: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==31766==    by 0x400DAE4: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==31766==    by 0x400DAE4: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==31766==    by 0x400DCC2: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==31766==    by 0x400DCC2: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==31766==    by 0x400DCC2: field_ext_base_mat_mult (fields.h:202)
+==31766==    by 0x400DCC2: KeyGen (keygen.c:61)
+==31766==    by 0x400DE24: crypto_sign_keypair (keygen.c:158)
+==31766==    by 0x40011A9: main (taint_keygen.c:22)
+==31766== 
+==31766== HEAP SUMMARY:
+==31766==     in use at exit: 378,744 bytes in 4 blocks
+==31766==   total heap usage: 6 allocs, 2 frees, 499,344 bytes allocated
+==31766== 
+==31766== 120 bytes in 1 blocks are still reachable in loss record 1 of 4
+==31766==    at 0x488A3D6: calloc (vg_replace_malloc.c:1616)
+==31766==    by 0x400112D: main (taint_keygen.c:17)
+==31766== 
+==31766== 192 bytes in 1 blocks are still reachable in loss record 2 of 4
+==31766==    at 0x488A3D6: calloc (vg_replace_malloc.c:1616)
+==31766==    by 0x4001143: main (taint_keygen.c:18)
+==31766== 
+==31766== 5,184 bytes in 1 blocks are still reachable in loss record 3 of 4
+==31766==    at 0x48827EF: malloc (vg_replace_malloc.c:447)
+==31766==    by 0x400D857: mqom_malloc (common.h:43)
+==31766==    by 0x400DB96: KeyGen (keygen.c:29)
+==31766==    by 0x400DE24: crypto_sign_keypair (keygen.c:158)
+==31766==    by 0x40011A9: main (taint_keygen.c:22)
+==31766== 
+==31766== 373,248 bytes in 1 blocks are still reachable in loss record 4 of 4
+==31766==    at 0x48827EF: malloc (vg_replace_malloc.c:447)
+==31766==    by 0x400D857: mqom_malloc (common.h:43)
+==31766==    by 0x400DB7E: KeyGen (keygen.c:24)
+==31766==    by 0x400DE24: crypto_sign_keypair (keygen.c:158)
+==31766==    by 0x40011A9: main (taint_keygen.c:22)
+==31766== 
+==31766== LEAK SUMMARY:
+==31766==    definitely lost: 0 bytes in 0 blocks
+==31766==    indirectly lost: 0 bytes in 0 blocks
+==31766==      possibly lost: 0 bytes in 0 blocks
+==31766==    still reachable: 378,744 bytes in 4 blocks
+==31766==         suppressed: 0 bytes in 0 blocks
+==31766== 
+==31766== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

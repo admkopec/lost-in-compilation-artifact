@@ -1,0 +1,38 @@
+==65376== Memcheck, a memory error detector
+==65376== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==65376== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==65376== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde5f/build_valgrind_sha3_gcc-O0/ct_tests/timecop-keygen-ryde-5f
+==65376== 
+==65376== Conditional jump or move depends on uninitialised value(s)
+==65376==    at 0x402F33B: field_vector_random_full_rank_with_one (field_vector.c:267)
+==65376==    by 0x4028A85: ryde_keygen (keygen.c:63)
+==65376==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==65376==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==65376==  Uninitialised value was created by a client request
+==65376==    at 0x402C9B4: randombytes (rng.c:125)
+==65376==    by 0x402893E: ryde_keygen (keygen.c:47)
+==65376==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==65376==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==65376== 
+==65376== 
+==65376== HEAP SUMMARY:
+==65376==     in use at exit: 0 bytes in 0 blocks
+==65376==   total heap usage: 6,790 allocs, 6,790 frees, 559,888 bytes allocated
+==65376== 
+==65376== All heap blocks were freed -- no leaks are possible
+==65376== 
+==65376== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==65376== 
+==65376== 1 errors in context 1 of 1:
+==65376== Conditional jump or move depends on uninitialised value(s)
+==65376==    at 0x402F33B: field_vector_random_full_rank_with_one (field_vector.c:267)
+==65376==    by 0x4028A85: ryde_keygen (keygen.c:63)
+==65376==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==65376==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==65376==  Uninitialised value was created by a client request
+==65376==    at 0x402C9B4: randombytes (rng.c:125)
+==65376==    by 0x402893E: ryde_keygen (keygen.c:47)
+==65376==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==65376==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==65376== 
+==65376== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

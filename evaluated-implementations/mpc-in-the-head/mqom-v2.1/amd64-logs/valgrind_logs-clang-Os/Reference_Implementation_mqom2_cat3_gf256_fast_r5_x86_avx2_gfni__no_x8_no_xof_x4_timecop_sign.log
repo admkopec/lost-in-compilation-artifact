@@ -1,0 +1,72 @@
+==47188== Memcheck, a memory error detector
+==47188== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==47188== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==47188== Command: ./timecop_sign
+==47188== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x5 0xCF 0xC9 0xC5 0xD 0xEF 0xF1 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0xF ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==47188== valgrind: Unrecognised instruction at address 0x401394a.
+==47188==    at 0x401394A: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==47188==    by 0x401394A: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==47188==    by 0x401394A: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==47188==    by 0x401394A: field_ext_base_mat_mult (fields.h:202)
+==47188==    by 0x401394A: KeyGen (???:61)
+==47188==    by 0x4013DE1: crypto_sign_keypair (keygen.c:158)
+==47188==    by 0x400139D: main (ct_tests/taint_sign.c:35)
+==47188== Your program just tried to execute an instruction that Valgrind
+==47188== did not recognise.  There are two possible reasons for this.
+==47188== 1. Your program has a bug and erroneously jumped to a non-code
+==47188==    location.  If you are running Memcheck and you just saw a
+==47188==    warning about a bad jump, it's probably your program's fault.
+==47188== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==47188==    i.e. it's Valgrind's fault.  If you think this is the case or
+==47188==    you are not sure, please let us know and we'll try to fix it.
+==47188== Either way, Valgrind will now raise a SIGILL signal which will
+==47188== probably kill your program.
+==47188== 
+==47188== Process terminating with default action of signal 4 (SIGILL)
+==47188==  Illegal opcode at address 0x401394A
+==47188==    at 0x401394A: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==47188==    by 0x401394A: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==47188==    by 0x401394A: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==47188==    by 0x401394A: field_ext_base_mat_mult (fields.h:202)
+==47188==    by 0x401394A: KeyGen (???:61)
+==47188==    by 0x4013DE1: crypto_sign_keypair (keygen.c:158)
+==47188==    by 0x400139D: main (ct_tests/taint_sign.c:35)
+==47188== 
+==47188== HEAP SUMMARY:
+==47188==     in use at exit: 387,046 bytes in 4 blocks
+==47188==   total heap usage: 6 allocs, 2 frees, 447,602 bytes allocated
+==47188== 
+==47188== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==47188==    at 0x488F3D6: calloc (vg_replace_malloc.c:1616)
+==47188==    by 0x4001354: main (ct_tests/taint_sign.c:30)
+==47188== 
+==47188== 5,184 bytes in 1 blocks are still reachable in loss record 2 of 4
+==47188==    at 0x48877EF: malloc (vg_replace_malloc.c:447)
+==47188==    by 0x401350F: mqom_malloc (common.h:43)
+==47188==    by 0x401350F: KeyGen (???:29)
+==47188==    by 0x4013DE1: crypto_sign_keypair (keygen.c:158)
+==47188==    by 0x400139D: main (ct_tests/taint_sign.c:35)
+==47188== 
+==47188== 8,581 bytes in 1 blocks are still reachable in loss record 3 of 4
+==47188==    at 0x488F3D6: calloc (vg_replace_malloc.c:1616)
+==47188==    by 0x4001366: main (ct_tests/taint_sign.c:31)
+==47188== 
+==47188== 373,248 bytes in 1 blocks are still reachable in loss record 4 of 4
+==47188==    at 0x48877EF: malloc (vg_replace_malloc.c:447)
+==47188==    by 0x4013483: mqom_malloc (common.h:43)
+==47188==    by 0x4013483: KeyGen (???:24)
+==47188==    by 0x4013DE1: crypto_sign_keypair (keygen.c:158)
+==47188==    by 0x400139D: main (ct_tests/taint_sign.c:35)
+==47188== 
+==47188== LEAK SUMMARY:
+==47188==    definitely lost: 0 bytes in 0 blocks
+==47188==    indirectly lost: 0 bytes in 0 blocks
+==47188==      possibly lost: 0 bytes in 0 blocks
+==47188==    still reachable: 387,046 bytes in 4 blocks
+==47188==         suppressed: 0 bytes in 0 blocks
+==47188== 
+==47188== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

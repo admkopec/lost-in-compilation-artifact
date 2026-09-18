@@ -1,0 +1,56 @@
+==87285== Memcheck, a memory error detector
+==87285== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==87285== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==87285== Command: ./timecop_sign
+==87285== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xC0 0xC5 0xFD 0x6F 0x8C 0x24
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==87285== valgrind: Unrecognised instruction at address 0x401c72a.
+==87285==    at 0x401C72A: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==87285==    by 0x401C72A: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==87285==    by 0x401C72A: field_base_ext_vect_mult (fields.h:192)
+==87285==    by 0x401C591: KeyGen (keygen.c:128)
+==87285==    by 0x401CD1C: crypto_sign_keypair (keygen.c:158)
+==87285==    by 0x40013CD: main (ct_tests/taint_sign.c:35)
+==87285== Your program just tried to execute an instruction that Valgrind
+==87285== did not recognise.  There are two possible reasons for this.
+==87285== 1. Your program has a bug and erroneously jumped to a non-code
+==87285==    location.  If you are running Memcheck and you just saw a
+==87285==    warning about a bad jump, it's probably your program's fault.
+==87285== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==87285==    i.e. it's Valgrind's fault.  If you think this is the case or
+==87285==    you are not sure, please let us know and we'll try to fix it.
+==87285== Either way, Valgrind will now raise a SIGILL signal which will
+==87285== probably kill your program.
+==87285== 
+==87285== Process terminating with default action of signal 4 (SIGILL)
+==87285==  Illegal opcode at address 0x401C72A
+==87285==    at 0x401C72A: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==87285==    by 0x401C72A: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==87285==    by 0x401C72A: field_base_ext_vect_mult (fields.h:192)
+==87285==    by 0x401C591: KeyGen (keygen.c:128)
+==87285==    by 0x401CD1C: crypto_sign_keypair (keygen.c:158)
+==87285==    by 0x40013CD: main (ct_tests/taint_sign.c:35)
+==87285== 
+==87285== HEAP SUMMARY:
+==87285==     in use at exit: 6,886 bytes in 2 blocks
+==87285==   total heap usage: 3 allocs, 1 frees, 163,046 bytes allocated
+==87285== 
+==87285== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==87285==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==87285==    by 0x4001374: main (ct_tests/taint_sign.c:30)
+==87285== 
+==87285== 6,853 bytes in 1 blocks are still reachable in loss record 2 of 2
+==87285==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==87285==    by 0x4001386: main (ct_tests/taint_sign.c:31)
+==87285== 
+==87285== LEAK SUMMARY:
+==87285==    definitely lost: 0 bytes in 0 blocks
+==87285==    indirectly lost: 0 bytes in 0 blocks
+==87285==      possibly lost: 0 bytes in 0 blocks
+==87285==    still reachable: 6,886 bytes in 2 blocks
+==87285==         suppressed: 0 bytes in 0 blocks
+==87285== 
+==87285== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

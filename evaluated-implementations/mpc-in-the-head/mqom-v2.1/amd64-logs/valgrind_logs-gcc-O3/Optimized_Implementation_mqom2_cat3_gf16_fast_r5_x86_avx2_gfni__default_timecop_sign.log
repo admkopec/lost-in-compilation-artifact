@@ -1,0 +1,76 @@
+==838== Memcheck, a memory error detector
+==838== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==838== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==838== Command: ./timecop_sign
+==838== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x4 0x24 0x8D 0x51 0xE0 0x44
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==838== valgrind: Unrecognised instruction at address 0x402c81e.
+==838==    at 0x402C81E: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==838==    by 0x402C81E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==838==    by 0x402C81E: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==838==    by 0x402E171: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==838==    by 0x402E171: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==838==    by 0x402E171: field_ext_base_mat_mult (fields.h:202)
+==838==    by 0x402E171: KeyGen (keygen.c:61)
+==838==    by 0x402E90F: crypto_sign_keypair (keygen.c:158)
+==838==    by 0x4001224: main (taint_sign.c:35)
+==838== Your program just tried to execute an instruction that Valgrind
+==838== did not recognise.  There are two possible reasons for this.
+==838== 1. Your program has a bug and erroneously jumped to a non-code
+==838==    location.  If you are running Memcheck and you just saw a
+==838==    warning about a bad jump, it's probably your program's fault.
+==838== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==838==    i.e. it's Valgrind's fault.  If you think this is the case or
+==838==    you are not sure, please let us know and we'll try to fix it.
+==838== Either way, Valgrind will now raise a SIGILL signal which will
+==838== probably kill your program.
+==838== 
+==838== Process terminating with default action of signal 4 (SIGILL)
+==838==  Illegal opcode at address 0x402C81E
+==838==    at 0x402C81E: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==838==    by 0x402C81E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==838==    by 0x402C81E: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==838==    by 0x402E171: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==838==    by 0x402E171: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==838==    by 0x402E171: field_ext_base_mat_mult (fields.h:202)
+==838==    by 0x402E171: KeyGen (keygen.c:61)
+==838==    by 0x402E90F: crypto_sign_keypair (keygen.c:158)
+==838==    by 0x4001224: main (taint_sign.c:35)
+==838== 
+==838== HEAP SUMMARY:
+==838==     in use at exit: 307,684 bytes in 4 blocks
+==838==   total heap usage: 6 allocs, 2 frees, 389,674 bytes allocated
+==838== 
+==838== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==838==    at 0x48AD3D6: calloc (vg_replace_malloc.c:1616)
+==838==    by 0x40011D0: main (taint_sign.c:30)
+==838== 
+==838== 3,528 bytes in 1 blocks are still reachable in loss record 2 of 4
+==838==    at 0x48A57EF: malloc (vg_replace_malloc.c:447)
+==838==    by 0x402D509: mqom_malloc (common.h:43)
+==838==    by 0x402D509: KeyGen (keygen.c:29)
+==838==    by 0x402E90F: crypto_sign_keypair (keygen.c:158)
+==838==    by 0x4001224: main (taint_sign.c:35)
+==838== 
+==838== 7,771 bytes in 1 blocks are still reachable in loss record 3 of 4
+==838==    at 0x48AD3D6: calloc (vg_replace_malloc.c:1616)
+==838==    by 0x40011E2: main (taint_sign.c:31)
+==838== 
+==838== 296,352 bytes in 1 blocks are still reachable in loss record 4 of 4
+==838==    at 0x48A57EF: malloc (vg_replace_malloc.c:447)
+==838==    by 0x402CFD6: mqom_malloc (common.h:43)
+==838==    by 0x402CFD6: KeyGen (keygen.c:24)
+==838==    by 0x402E90F: crypto_sign_keypair (keygen.c:158)
+==838==    by 0x4001224: main (taint_sign.c:35)
+==838== 
+==838== LEAK SUMMARY:
+==838==    definitely lost: 0 bytes in 0 blocks
+==838==    indirectly lost: 0 bytes in 0 blocks
+==838==      possibly lost: 0 bytes in 0 blocks
+==838==    still reachable: 307,684 bytes in 4 blocks
+==838==         suppressed: 0 bytes in 0 blocks
+==838== 
+==838== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

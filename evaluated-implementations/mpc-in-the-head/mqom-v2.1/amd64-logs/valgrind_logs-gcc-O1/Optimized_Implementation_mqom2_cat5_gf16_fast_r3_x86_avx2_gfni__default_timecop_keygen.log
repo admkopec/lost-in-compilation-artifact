@@ -1,0 +1,76 @@
+==22780== Memcheck, a memory error detector
+==22780== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==22780== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==22780== Command: ./timecop_keygen
+==22780== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x44 0x24 0x20 0xC5 0xFD 0xEF
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==22780== valgrind: Unrecognised instruction at address 0x401fbc7.
+==22780==    at 0x401FBC7: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==22780==    by 0x401FBC7: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==22780==    by 0x401FBC7: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==22780==    by 0x401FE8B: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==22780==    by 0x401FE8B: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==22780==    by 0x401FE8B: field_ext_base_mat_mult (fields.h:202)
+==22780==    by 0x401FE8B: KeyGen (keygen.c:61)
+==22780==    by 0x4020167: crypto_sign_keypair (keygen.c:158)
+==22780==    by 0x40013FF: main (taint_keygen.c:22)
+==22780== Your program just tried to execute an instruction that Valgrind
+==22780== did not recognise.  There are two possible reasons for this.
+==22780== 1. Your program has a bug and erroneously jumped to a non-code
+==22780==    location.  If you are running Memcheck and you just saw a
+==22780==    warning about a bad jump, it's probably your program's fault.
+==22780== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==22780==    i.e. it's Valgrind's fault.  If you think this is the case or
+==22780==    you are not sure, please let us know and we'll try to fix it.
+==22780== Either way, Valgrind will now raise a SIGILL signal which will
+==22780== probably kill your program.
+==22780== 
+==22780== Process terminating with default action of signal 4 (SIGILL)
+==22780==  Illegal opcode at address 0x401FBC7
+==22780==    at 0x401FBC7: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==22780==    by 0x401FBC7: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==22780==    by 0x401FBC7: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==22780==    by 0x401FE8B: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==22780==    by 0x401FE8B: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==22780==    by 0x401FE8B: field_ext_base_mat_mult (fields.h:202)
+==22780==    by 0x401FE8B: KeyGen (keygen.c:61)
+==22780==    by 0x4020167: crypto_sign_keypair (keygen.c:158)
+==22780==    by 0x40013FF: main (taint_keygen.c:22)
+==22780== 
+==22780== HEAP SUMMARY:
+==22780==     in use at exit: 787,478 bytes in 4 blocks
+==22780==   total heap usage: 6 allocs, 2 frees, 904,972 bytes allocated
+==22780== 
+==22780== 122 bytes in 1 blocks are still reachable in loss record 1 of 4
+==22780==    at 0x489D3D6: calloc (vg_replace_malloc.c:1616)
+==22780==    by 0x4001376: main (taint_keygen.c:17)
+==22780== 
+==22780== 180 bytes in 1 blocks are still reachable in loss record 2 of 4
+==22780==    at 0x489D3D6: calloc (vg_replace_malloc.c:1616)
+==22780==    by 0x400138C: main (taint_keygen.c:18)
+==22780== 
+==22780== 6,728 bytes in 1 blocks are still reachable in loss record 3 of 4
+==22780==    at 0x48957EF: malloc (vg_replace_malloc.c:447)
+==22780==    by 0x40200E9: mqom_malloc (common.h:43)
+==22780==    by 0x40200E9: KeyGen (keygen.c:29)
+==22780==    by 0x4020167: crypto_sign_keypair (keygen.c:158)
+==22780==    by 0x40013FF: main (taint_keygen.c:22)
+==22780== 
+==22780== 780,448 bytes in 1 blocks are still reachable in loss record 4 of 4
+==22780==    at 0x48957EF: malloc (vg_replace_malloc.c:447)
+==22780==    by 0x401FCE3: mqom_malloc (common.h:43)
+==22780==    by 0x401FCE3: KeyGen (keygen.c:24)
+==22780==    by 0x4020167: crypto_sign_keypair (keygen.c:158)
+==22780==    by 0x40013FF: main (taint_keygen.c:22)
+==22780== 
+==22780== LEAK SUMMARY:
+==22780==    definitely lost: 0 bytes in 0 blocks
+==22780==    indirectly lost: 0 bytes in 0 blocks
+==22780==      possibly lost: 0 bytes in 0 blocks
+==22780==    still reachable: 787,478 bytes in 4 blocks
+==22780==         suppressed: 0 bytes in 0 blocks
+==22780== 
+==22780== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

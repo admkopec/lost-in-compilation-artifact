@@ -1,0 +1,64 @@
+==14593== Memcheck, a memory error detector
+==14593== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==14593== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==14593== Command: ./timecop_sign
+==14593== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xCB 0xC4 0xE2 0x75 0x0 0x15
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==14593== valgrind: Unrecognised instruction at address 0x4005d67.
+==14593==    at 0x4005D67: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==14593==    by 0x4005D67: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==14593==    by 0x4005D67: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==14593==    by 0x4005D67: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:790)
+==14593==    by 0x4006A29: field_ext_constant_vect_mult (fields.h:163)
+==14593==    by 0x4006A29: BLC_Commit_default (blc_default.c:194)
+==14593==    by 0x401EBA2: Sign (sign.c:139)
+==14593==    by 0x401EEF8: crypto_sign_signature (sign.c:206)
+==14593==    by 0x401EF4A: crypto_sign (sign.c:225)
+==14593==    by 0x40014BB: main (taint_sign.c:38)
+==14593== Your program just tried to execute an instruction that Valgrind
+==14593== did not recognise.  There are two possible reasons for this.
+==14593== 1. Your program has a bug and erroneously jumped to a non-code
+==14593==    location.  If you are running Memcheck and you just saw a
+==14593==    warning about a bad jump, it's probably your program's fault.
+==14593== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==14593==    i.e. it's Valgrind's fault.  If you think this is the case or
+==14593==    you are not sure, please let us know and we'll try to fix it.
+==14593== Either way, Valgrind will now raise a SIGILL signal which will
+==14593== probably kill your program.
+==14593== 
+==14593== Process terminating with default action of signal 4 (SIGILL)
+==14593==  Illegal opcode at address 0x4005D67
+==14593==    at 0x4005D67: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==14593==    by 0x4005D67: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==14593==    by 0x4005D67: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==14593==    by 0x4005D67: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:790)
+==14593==    by 0x4006A29: field_ext_constant_vect_mult (fields.h:163)
+==14593==    by 0x4006A29: BLC_Commit_default (blc_default.c:194)
+==14593==    by 0x401EBA2: Sign (sign.c:139)
+==14593==    by 0x401EEF8: crypto_sign_signature (sign.c:206)
+==14593==    by 0x401EF4A: crypto_sign (sign.c:225)
+==14593==    by 0x40014BB: main (taint_sign.c:38)
+==14593== 
+==14593== HEAP SUMMARY:
+==14593==     in use at exit: 11,630 bytes in 2 blocks
+==14593==   total heap usage: 7 allocs, 5 frees, 5,878,574 bytes allocated
+==14593== 
+==14593== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==14593==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==14593==    by 0x40013D9: main (taint_sign.c:30)
+==14593== 
+==14593== 11,597 bytes in 1 blocks are still reachable in loss record 2 of 2
+==14593==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==14593==    by 0x40013EB: main (taint_sign.c:31)
+==14593== 
+==14593== LEAK SUMMARY:
+==14593==    definitely lost: 0 bytes in 0 blocks
+==14593==    indirectly lost: 0 bytes in 0 blocks
+==14593==      possibly lost: 0 bytes in 0 blocks
+==14593==    still reachable: 11,630 bytes in 2 blocks
+==14593==         suppressed: 0 bytes in 0 blocks
+==14593== 
+==14593== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

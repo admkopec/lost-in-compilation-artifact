@@ -1,0 +1,72 @@
+==59223== Memcheck, a memory error detector
+==59223== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==59223== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==59223== Command: ./timecop_keygen
+==59223== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==59223== valgrind: Unrecognised instruction at address 0x403914d.
+==59223==    at 0x403914D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==59223==    by 0x403907C: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==59223==    by 0x4038F49: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==59223==    by 0x4038BC2: field_ext_base_mat_mult (fields.h:202)
+==59223==    by 0x4038922: KeyGen (keygen.c:61)
+==59223==    by 0x4038D7E: crypto_sign_keypair (keygen.c:158)
+==59223==    by 0x4001411: main (ct_tests/taint_keygen.c:22)
+==59223== Your program just tried to execute an instruction that Valgrind
+==59223== did not recognise.  There are two possible reasons for this.
+==59223== 1. Your program has a bug and erroneously jumped to a non-code
+==59223==    location.  If you are running Memcheck and you just saw a
+==59223==    warning about a bad jump, it's probably your program's fault.
+==59223== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==59223==    i.e. it's Valgrind's fault.  If you think this is the case or
+==59223==    you are not sure, please let us know and we'll try to fix it.
+==59223== Either way, Valgrind will now raise a SIGILL signal which will
+==59223== probably kill your program.
+==59223== 
+==59223== Process terminating with default action of signal 4 (SIGILL)
+==59223==  Illegal opcode at address 0x403914D
+==59223==    at 0x403914D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==59223==    by 0x403907C: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==59223==    by 0x4038F49: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==59223==    by 0x4038BC2: field_ext_base_mat_mult (fields.h:202)
+==59223==    by 0x4038922: KeyGen (keygen.c:61)
+==59223==    by 0x4038D7E: crypto_sign_keypair (keygen.c:158)
+==59223==    by 0x4001411: main (ct_tests/taint_keygen.c:22)
+==59223== 
+==59223== HEAP SUMMARY:
+==59223==     in use at exit: 894,368 bytes in 4 blocks
+==59223==   total heap usage: 6 allocs, 2 frees, 975,408 bytes allocated
+==59223== 
+==59223== 160 bytes in 1 blocks are still reachable in loss record 1 of 4
+==59223==    at 0x49A03D6: calloc (vg_replace_malloc.c:1616)
+==59223==    by 0x4001380: main (ct_tests/taint_keygen.c:17)
+==59223== 
+==59223== 256 bytes in 1 blocks are still reachable in loss record 2 of 4
+==59223==    at 0x49A03D6: calloc (vg_replace_malloc.c:1616)
+==59223==    by 0x4001396: main (ct_tests/taint_keygen.c:18)
+==59223== 
+==59223== 9,216 bytes in 1 blocks are still reachable in loss record 3 of 4
+==59223==    at 0x49987EF: malloc (vg_replace_malloc.c:447)
+==59223==    by 0x4038A84: mqom_malloc (common.h:43)
+==59223==    by 0x4038798: KeyGen (keygen.c:29)
+==59223==    by 0x4038D7E: crypto_sign_keypair (keygen.c:158)
+==59223==    by 0x4001411: main (ct_tests/taint_keygen.c:22)
+==59223== 
+==59223== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==59223==    at 0x49987EF: malloc (vg_replace_malloc.c:447)
+==59223==    by 0x4038A84: mqom_malloc (common.h:43)
+==59223==    by 0x403876D: KeyGen (keygen.c:24)
+==59223==    by 0x4038D7E: crypto_sign_keypair (keygen.c:158)
+==59223==    by 0x4001411: main (ct_tests/taint_keygen.c:22)
+==59223== 
+==59223== LEAK SUMMARY:
+==59223==    definitely lost: 0 bytes in 0 blocks
+==59223==    indirectly lost: 0 bytes in 0 blocks
+==59223==      possibly lost: 0 bytes in 0 blocks
+==59223==    still reachable: 894,368 bytes in 4 blocks
+==59223==         suppressed: 0 bytes in 0 blocks
+==59223== 
+==59223== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

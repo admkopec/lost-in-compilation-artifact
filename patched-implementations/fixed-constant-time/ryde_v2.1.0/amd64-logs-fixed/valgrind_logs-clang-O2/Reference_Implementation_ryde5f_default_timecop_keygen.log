@@ -1,0 +1,102 @@
+==51049== Memcheck, a memory error detector
+==51049== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==51049== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==51049== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde5f/build_valgrind_default_clang-O2/ct_tests/timecop-keygen-ryde-5f
+==51049== 
+==51049== Conditional jump or move depends on uninitialised value(s)
+==51049==    at 0x4001699: cmove_u64 (src/field/field_61.h:48)
+==51049==    by 0x4001699: field_cmov (src/field/field_61.c:123)
+==51049==    by 0x4001699: field_vector_gauss (src/field_vector.c:196)
+==51049==    by 0x4001699: field_vector_get_rank (src/field_vector.c:249)
+==51049==    by 0x4001699: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==51049==    by 0x4001699: ryde_keygen (src/keygen.c:63)
+==51049==    by 0x4001699: crypto_sign_keypair (nist/sign.c:23)
+==51049==    by 0x4001699: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==51049==  Uninitialised value was created by a client request
+==51049==    at 0x4007CC0: randombytes (src/library/rng/rng.c:125)
+==51049==    by 0x400138D: ryde_keygen (src/keygen.c:47)
+==51049==    by 0x400138D: crypto_sign_keypair (nist/sign.c:23)
+==51049==    by 0x400138D: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==51049== 
+==51049== Conditional jump or move depends on uninitialised value(s)
+==51049==    at 0x40016FB: cmove_u64 (src/field/field_61.h:48)
+==51049==    by 0x40016FB: field_cmov (src/field/field_61.c:123)
+==51049==    by 0x40016FB: field_vector_gauss (src/field_vector.c:221)
+==51049==    by 0x40016FB: field_vector_get_rank (src/field_vector.c:249)
+==51049==    by 0x40016FB: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==51049==    by 0x40016FB: ryde_keygen (src/keygen.c:63)
+==51049==    by 0x40016FB: crypto_sign_keypair (nist/sign.c:23)
+==51049==    by 0x40016FB: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==51049==  Uninitialised value was created by a client request
+==51049==    at 0x4007CC0: randombytes (src/library/rng/rng.c:125)
+==51049==    by 0x400138D: ryde_keygen (src/keygen.c:47)
+==51049==    by 0x400138D: crypto_sign_keypair (nist/sign.c:23)
+==51049==    by 0x400138D: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==51049== 
+==51049== Conditional jump or move depends on uninitialised value(s)
+==51049==    at 0x400145C: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==51049==    by 0x400145C: ryde_keygen (src/keygen.c:63)
+==51049==    by 0x400145C: crypto_sign_keypair (nist/sign.c:23)
+==51049==    by 0x400145C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==51049==  Uninitialised value was created by a client request
+==51049==    at 0x4007CC0: randombytes (src/library/rng/rng.c:125)
+==51049==    by 0x400138D: ryde_keygen (src/keygen.c:47)
+==51049==    by 0x400138D: crypto_sign_keypair (nist/sign.c:23)
+==51049==    by 0x400138D: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==51049== 
+==51049== 
+==51049== HEAP SUMMARY:
+==51049==     in use at exit: 0 bytes in 0 blocks
+==51049==   total heap usage: 6,790 allocs, 6,790 frees, 559,888 bytes allocated
+==51049== 
+==51049== All heap blocks were freed -- no leaks are possible
+==51049== 
+==51049== ERROR SUMMARY: 37 errors from 3 contexts (suppressed: 0 from 0)
+==51049== 
+==51049== 1 errors in context 1 of 3:
+==51049== Conditional jump or move depends on uninitialised value(s)
+==51049==    at 0x400145C: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==51049==    by 0x400145C: ryde_keygen (src/keygen.c:63)
+==51049==    by 0x400145C: crypto_sign_keypair (nist/sign.c:23)
+==51049==    by 0x400145C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==51049==  Uninitialised value was created by a client request
+==51049==    at 0x4007CC0: randombytes (src/library/rng/rng.c:125)
+==51049==    by 0x400138D: ryde_keygen (src/keygen.c:47)
+==51049==    by 0x400138D: crypto_sign_keypair (nist/sign.c:23)
+==51049==    by 0x400138D: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==51049== 
+==51049== 
+==51049== 15 errors in context 2 of 3:
+==51049== Conditional jump or move depends on uninitialised value(s)
+==51049==    at 0x40016FB: cmove_u64 (src/field/field_61.h:48)
+==51049==    by 0x40016FB: field_cmov (src/field/field_61.c:123)
+==51049==    by 0x40016FB: field_vector_gauss (src/field_vector.c:221)
+==51049==    by 0x40016FB: field_vector_get_rank (src/field_vector.c:249)
+==51049==    by 0x40016FB: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==51049==    by 0x40016FB: ryde_keygen (src/keygen.c:63)
+==51049==    by 0x40016FB: crypto_sign_keypair (nist/sign.c:23)
+==51049==    by 0x40016FB: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==51049==  Uninitialised value was created by a client request
+==51049==    at 0x4007CC0: randombytes (src/library/rng/rng.c:125)
+==51049==    by 0x400138D: ryde_keygen (src/keygen.c:47)
+==51049==    by 0x400138D: crypto_sign_keypair (nist/sign.c:23)
+==51049==    by 0x400138D: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==51049== 
+==51049== 
+==51049== 21 errors in context 3 of 3:
+==51049== Conditional jump or move depends on uninitialised value(s)
+==51049==    at 0x4001699: cmove_u64 (src/field/field_61.h:48)
+==51049==    by 0x4001699: field_cmov (src/field/field_61.c:123)
+==51049==    by 0x4001699: field_vector_gauss (src/field_vector.c:196)
+==51049==    by 0x4001699: field_vector_get_rank (src/field_vector.c:249)
+==51049==    by 0x4001699: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==51049==    by 0x4001699: ryde_keygen (src/keygen.c:63)
+==51049==    by 0x4001699: crypto_sign_keypair (nist/sign.c:23)
+==51049==    by 0x4001699: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==51049==  Uninitialised value was created by a client request
+==51049==    at 0x4007CC0: randombytes (src/library/rng/rng.c:125)
+==51049==    by 0x400138D: ryde_keygen (src/keygen.c:47)
+==51049==    by 0x400138D: crypto_sign_keypair (nist/sign.c:23)
+==51049==    by 0x400138D: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==51049== 
+==51049== ERROR SUMMARY: 37 errors from 3 contexts (suppressed: 0 from 0)

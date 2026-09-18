@@ -1,0 +1,40 @@
+==914== Memcheck, a memory error detector
+==914== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==914== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==914== Command: ./build/bin/timecop_keygen_perk-5-short-aes_aes
+==914== 
+==914== Conditional jump or move depends on uninitialised value(s)
+==914==    at 0x400C871: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==914==    by 0x400CB2B: sig_perk_perm_set_random (src/permutation.c:41)
+==914==    by 0x4002B10: sig_perk_generate_keypair (src/keygen.c:126)
+==914==    by 0x400986B: crypto_sign_keypair (src/sign.c:32)
+==914==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==914==  Uninitialised value was created by a client request
+==914==    at 0x400F522: randombytes (lib/randombytes/rng.c:186)
+==914==    by 0x4002A8C: sig_perk_generate_keypair (src/keygen.c:114)
+==914==    by 0x400986B: crypto_sign_keypair (src/sign.c:32)
+==914==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==914== 
+==914== 
+==914== HEAP SUMMARY:
+==914==     in use at exit: 0 bytes in 0 blocks
+==914==   total heap usage: 6,805 allocs, 6,805 frees, 563,334 bytes allocated
+==914== 
+==914== All heap blocks were freed -- no leaks are possible
+==914== 
+==914== ERROR SUMMARY: 117 errors from 1 contexts (suppressed: 0 from 0)
+==914== 
+==914== 117 errors in context 1 of 1:
+==914== Conditional jump or move depends on uninitialised value(s)
+==914==    at 0x400C871: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==914==    by 0x400CB2B: sig_perk_perm_set_random (src/permutation.c:41)
+==914==    by 0x4002B10: sig_perk_generate_keypair (src/keygen.c:126)
+==914==    by 0x400986B: crypto_sign_keypair (src/sign.c:32)
+==914==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==914==  Uninitialised value was created by a client request
+==914==    at 0x400F522: randombytes (lib/randombytes/rng.c:186)
+==914==    by 0x4002A8C: sig_perk_generate_keypair (src/keygen.c:114)
+==914==    by 0x400986B: crypto_sign_keypair (src/sign.c:32)
+==914==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==914== 
+==914== ERROR SUMMARY: 117 errors from 1 contexts (suppressed: 0 from 0)

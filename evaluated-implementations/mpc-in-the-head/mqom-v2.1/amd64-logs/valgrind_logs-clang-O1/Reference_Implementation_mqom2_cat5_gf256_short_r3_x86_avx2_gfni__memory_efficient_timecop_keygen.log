@@ -1,0 +1,56 @@
+==16936== Memcheck, a memory error detector
+==16936== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==16936== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==16936== Command: ./timecop_keygen
+==16936== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x3D 0xCF 0xC1 0xC5 0xBD 0xEF 0xC0 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x8 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==16936== valgrind: Unrecognised instruction at address 0x4015877.
+==16936==    at 0x4015877: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==16936==    by 0x4015877: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==16936==    by 0x4015877: field_base_ext_vect_mult (fields.h:192)
+==16936==    by 0x40155F5: KeyGen (keygen.c:128)
+==16936==    by 0x4015B5C: crypto_sign_keypair (keygen.c:158)
+==16936==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==16936== Your program just tried to execute an instruction that Valgrind
+==16936== did not recognise.  There are two possible reasons for this.
+==16936== 1. Your program has a bug and erroneously jumped to a non-code
+==16936==    location.  If you are running Memcheck and you just saw a
+==16936==    warning about a bad jump, it's probably your program's fault.
+==16936== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==16936==    i.e. it's Valgrind's fault.  If you think this is the case or
+==16936==    you are not sure, please let us know and we'll try to fix it.
+==16936== Either way, Valgrind will now raise a SIGILL signal which will
+==16936== probably kill your program.
+==16936== 
+==16936== Process terminating with default action of signal 4 (SIGILL)
+==16936==  Illegal opcode at address 0x4015877
+==16936==    at 0x4015877: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==16936==    by 0x4015877: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==16936==    by 0x4015877: field_base_ext_vect_mult (fields.h:192)
+==16936==    by 0x40155F5: KeyGen (keygen.c:128)
+==16936==    by 0x4015B5C: crypto_sign_keypair (keygen.c:158)
+==16936==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==16936== 
+==16936== HEAP SUMMARY:
+==16936==     in use at exit: 416 bytes in 2 blocks
+==16936==   total heap usage: 3 allocs, 1 frees, 152,480 bytes allocated
+==16936== 
+==16936== 160 bytes in 1 blocks are still reachable in loss record 1 of 2
+==16936==    at 0x48913D6: calloc (vg_replace_malloc.c:1616)
+==16936==    by 0x4001343: main (ct_tests/taint_keygen.c:17)
+==16936== 
+==16936== 256 bytes in 1 blocks are still reachable in loss record 2 of 2
+==16936==    at 0x48913D6: calloc (vg_replace_malloc.c:1616)
+==16936==    by 0x4001359: main (ct_tests/taint_keygen.c:18)
+==16936== 
+==16936== LEAK SUMMARY:
+==16936==    definitely lost: 0 bytes in 0 blocks
+==16936==    indirectly lost: 0 bytes in 0 blocks
+==16936==      possibly lost: 0 bytes in 0 blocks
+==16936==    still reachable: 416 bytes in 2 blocks
+==16936==         suppressed: 0 bytes in 0 blocks
+==16936== 
+==16936== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

@@ -1,0 +1,60 @@
+==23193== Memcheck, a memory error detector
+==23193== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==23193== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==23193== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde1s/build_valgrind_default_gcc-Os/ct_tests/timecop-sign-ryde-1s
+==23193== 
+==23193== Conditional jump or move depends on uninitialised value(s)
+==23193==    at 0x400CE42: field_vector_random_full_rank_with_one.constprop.0 (field_vector.c:267)
+==23193==    by 0x400D3F8: ryde_keygen (keygen.c:63)
+==23193==    by 0x400135B: crypto_sign_keypair (sign.c:23)
+==23193==    by 0x400135B: main (taint_crypto_sign.c:30)
+==23193==  Uninitialised value was created by a client request
+==23193==    at 0x400D1DD: randombytes (rng.c:125)
+==23193==    by 0x400D31D: ryde_keygen (keygen.c:47)
+==23193==    by 0x400135B: crypto_sign_keypair (sign.c:23)
+==23193==    by 0x400135B: main (taint_crypto_sign.c:30)
+==23193== 
+==23193== Conditional jump or move depends on uninitialised value(s)
+==23193==    at 0x400CE42: field_vector_random_full_rank_with_one.constprop.0 (field_vector.c:267)
+==23193==    by 0x400D8BF: ryde_secret_key_from_string (parsing.c:104)
+==23193==    by 0x400D8BF: ryde_sign.constprop.0 (tcith_sign.c:113)
+==23193==    by 0x40013DC: crypto_sign (sign.c:45)
+==23193==    by 0x40013DC: main (taint_crypto_sign.c:33)
+==23193==  Uninitialised value was created by a client request
+==23193==    at 0x40013B3: crypto_sign (sign.c:43)
+==23193==    by 0x40013B3: main (taint_crypto_sign.c:33)
+==23193== 
+==23193== 
+==23193== HEAP SUMMARY:
+==23193==     in use at exit: 0 bytes in 0 blocks
+==23193==   total heap usage: 6,802 allocs, 6,802 frees, 565,449 bytes allocated
+==23193== 
+==23193== All heap blocks were freed -- no leaks are possible
+==23193== 
+==23193== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)
+==23193== 
+==23193== 1 errors in context 1 of 2:
+==23193== Conditional jump or move depends on uninitialised value(s)
+==23193==    at 0x400CE42: field_vector_random_full_rank_with_one.constprop.0 (field_vector.c:267)
+==23193==    by 0x400D8BF: ryde_secret_key_from_string (parsing.c:104)
+==23193==    by 0x400D8BF: ryde_sign.constprop.0 (tcith_sign.c:113)
+==23193==    by 0x40013DC: crypto_sign (sign.c:45)
+==23193==    by 0x40013DC: main (taint_crypto_sign.c:33)
+==23193==  Uninitialised value was created by a client request
+==23193==    at 0x40013B3: crypto_sign (sign.c:43)
+==23193==    by 0x40013B3: main (taint_crypto_sign.c:33)
+==23193== 
+==23193== 
+==23193== 1 errors in context 2 of 2:
+==23193== Conditional jump or move depends on uninitialised value(s)
+==23193==    at 0x400CE42: field_vector_random_full_rank_with_one.constprop.0 (field_vector.c:267)
+==23193==    by 0x400D3F8: ryde_keygen (keygen.c:63)
+==23193==    by 0x400135B: crypto_sign_keypair (sign.c:23)
+==23193==    by 0x400135B: main (taint_crypto_sign.c:30)
+==23193==  Uninitialised value was created by a client request
+==23193==    at 0x400D1DD: randombytes (rng.c:125)
+==23193==    by 0x400D31D: ryde_keygen (keygen.c:47)
+==23193==    by 0x400135B: crypto_sign_keypair (sign.c:23)
+==23193==    by 0x400135B: main (taint_crypto_sign.c:30)
+==23193== 
+==23193== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

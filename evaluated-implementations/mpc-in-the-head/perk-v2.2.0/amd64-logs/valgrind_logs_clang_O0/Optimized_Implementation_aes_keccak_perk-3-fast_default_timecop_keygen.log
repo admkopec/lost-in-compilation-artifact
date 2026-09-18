@@ -1,0 +1,40 @@
+==8641== Memcheck, a memory error detector
+==8641== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==8641== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==8641== Command: ./build/bin/timecop_keygen_perk-3-fast-aes_keccak
+==8641== 
+==8641== Conditional jump or move depends on uninitialised value(s)
+==8641==    at 0x4013095: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==8641==    by 0x40131A5: sig_perk_perm_set_random (src/permutation.c:41)
+==8641==    by 0x4003AB0: sig_perk_generate_keypair (src/keygen.c:126)
+==8641==    by 0x400D5BB: crypto_sign_keypair (src/sign.c:32)
+==8641==    by 0x40012E1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==8641==  Uninitialised value was created by a client request
+==8641==    at 0x4016832: randombytes (lib/randombytes/rng.c:187)
+==8641==    by 0x4003A55: sig_perk_generate_keypair (src/keygen.c:114)
+==8641==    by 0x400D5BB: crypto_sign_keypair (src/sign.c:32)
+==8641==    by 0x40012E1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==8641== 
+==8641== 
+==8641== HEAP SUMMARY:
+==8641==     in use at exit: 0 bytes in 0 blocks
+==8641==   total heap usage: 6,805 allocs, 6,805 frees, 563,238 bytes allocated
+==8641== 
+==8641== All heap blocks were freed -- no leaks are possible
+==8641== 
+==8641== ERROR SUMMARY: 91 errors from 1 contexts (suppressed: 0 from 0)
+==8641== 
+==8641== 91 errors in context 1 of 1:
+==8641== Conditional jump or move depends on uninitialised value(s)
+==8641==    at 0x4013095: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==8641==    by 0x40131A5: sig_perk_perm_set_random (src/permutation.c:41)
+==8641==    by 0x4003AB0: sig_perk_generate_keypair (src/keygen.c:126)
+==8641==    by 0x400D5BB: crypto_sign_keypair (src/sign.c:32)
+==8641==    by 0x40012E1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==8641==  Uninitialised value was created by a client request
+==8641==    at 0x4016832: randombytes (lib/randombytes/rng.c:187)
+==8641==    by 0x4003A55: sig_perk_generate_keypair (src/keygen.c:114)
+==8641==    by 0x400D5BB: crypto_sign_keypair (src/sign.c:32)
+==8641==    by 0x40012E1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==8641== 
+==8641== ERROR SUMMARY: 91 errors from 1 contexts (suppressed: 0 from 0)

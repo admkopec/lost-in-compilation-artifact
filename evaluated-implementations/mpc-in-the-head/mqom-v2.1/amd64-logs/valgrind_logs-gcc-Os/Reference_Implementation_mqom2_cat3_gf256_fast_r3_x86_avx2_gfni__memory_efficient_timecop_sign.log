@@ -1,0 +1,58 @@
+==28034== Memcheck, a memory error detector
+==28034== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==28034== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==28034== Command: ./timecop_sign
+==28034== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x65 0xCF 0xD8 0x49 0x83 0xC3 0x20 0xC5
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x3 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==28034== valgrind: Unrecognised instruction at address 0x400ecf0.
+==28034==    at 0x400ECF0: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==28034==    by 0x400ECF0: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==28034==    by 0x400ECF0: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==28034==    by 0x400EEA5: field_base_ext_vect_mult (fields.h:192)
+==28034==    by 0x400EEA5: KeyGen (keygen.c:128)
+==28034==    by 0x400EFF5: crypto_sign_keypair (keygen.c:158)
+==28034==    by 0x4001199: main (taint_sign.c:35)
+==28034== Your program just tried to execute an instruction that Valgrind
+==28034== did not recognise.  There are two possible reasons for this.
+==28034== 1. Your program has a bug and erroneously jumped to a non-code
+==28034==    location.  If you are running Memcheck and you just saw a
+==28034==    warning about a bad jump, it's probably your program's fault.
+==28034== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==28034==    i.e. it's Valgrind's fault.  If you think this is the case or
+==28034==    you are not sure, please let us know and we'll try to fix it.
+==28034== Either way, Valgrind will now raise a SIGILL signal which will
+==28034== probably kill your program.
+==28034== 
+==28034== Process terminating with default action of signal 4 (SIGILL)
+==28034==  Illegal opcode at address 0x400ECF0
+==28034==    at 0x400ECF0: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==28034==    by 0x400ECF0: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==28034==    by 0x400ECF0: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==28034==    by 0x400EEA5: field_base_ext_vect_mult (fields.h:192)
+==28034==    by 0x400EEA5: KeyGen (keygen.c:128)
+==28034==    by 0x400EFF5: crypto_sign_keypair (keygen.c:158)
+==28034==    by 0x4001199: main (taint_sign.c:35)
+==28034== 
+==28034== HEAP SUMMARY:
+==28034==     in use at exit: 9,910 bytes in 2 blocks
+==28034==   total heap usage: 3 allocs, 1 frees, 67,766 bytes allocated
+==28034== 
+==28034== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==28034==    at 0x488B3D6: calloc (vg_replace_malloc.c:1616)
+==28034==    by 0x4001156: main (taint_sign.c:30)
+==28034== 
+==28034== 9,877 bytes in 1 blocks are still reachable in loss record 2 of 2
+==28034==    at 0x488B3D6: calloc (vg_replace_malloc.c:1616)
+==28034==    by 0x4001168: main (taint_sign.c:31)
+==28034== 
+==28034== LEAK SUMMARY:
+==28034==    definitely lost: 0 bytes in 0 blocks
+==28034==    indirectly lost: 0 bytes in 0 blocks
+==28034==      possibly lost: 0 bytes in 0 blocks
+==28034==    still reachable: 9,910 bytes in 2 blocks
+==28034==         suppressed: 0 bytes in 0 blocks
+==28034== 
+==28034== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

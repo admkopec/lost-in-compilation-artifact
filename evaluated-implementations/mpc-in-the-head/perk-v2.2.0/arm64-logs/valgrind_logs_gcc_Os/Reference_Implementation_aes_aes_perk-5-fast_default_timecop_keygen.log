@@ -1,0 +1,66 @@
+==83176== Memcheck, a memory error detector
+==83176== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==83176== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==83176== Command: ./build/bin/timecop_keygen_perk-5-fast-aes_aes
+==83176== 
+==83176== Use of uninitialised value of size 8
+==83176==    at 0x400B74C: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==83176==    by 0x4001FCB: sig_perk_sample_kernel_element (keygen.c:101)
+==83176==    by 0x4002127: sig_perk_generate_keypair (keygen.c:122)
+==83176==    by 0x4007553: crypto_sign_keypair (sign.c:32)
+==83176==    by 0x4000D77: main (taint_crypto_sign_keypair.c:21)
+==83176==  Uninitialised value was created by a client request
+==83176==    at 0x400C344: randombytes (rng.c:187)
+==83176==    by 0x40020F3: sig_perk_generate_keypair (keygen.c:115)
+==83176==    by 0x4007553: crypto_sign_keypair (sign.c:32)
+==83176==    by 0x4000D77: main (taint_crypto_sign_keypair.c:21)
+==83176== 
+==83176== Conditional jump or move depends on uninitialised value(s)
+==83176==    at 0x400A070: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==83176==    by 0x400A167: sig_perk_perm_set_random (permutation.c:41)
+==83176==    by 0x4002137: sig_perk_generate_keypair (keygen.c:126)
+==83176==    by 0x4007553: crypto_sign_keypair (sign.c:32)
+==83176==    by 0x4000D77: main (taint_crypto_sign_keypair.c:21)
+==83176==  Uninitialised value was created by a client request
+==83176==    at 0x400C344: randombytes (rng.c:187)
+==83176==    by 0x40020E7: sig_perk_generate_keypair (keygen.c:114)
+==83176==    by 0x4007553: crypto_sign_keypair (sign.c:32)
+==83176==    by 0x4000D77: main (taint_crypto_sign_keypair.c:21)
+==83176== 
+==83176== 
+==83176== HEAP SUMMARY:
+==83176==     in use at exit: 0 bytes in 0 blocks
+==83176==   total heap usage: 6,721 allocs, 6,721 frees, 546,954 bytes allocated
+==83176== 
+==83176== All heap blocks were freed -- no leaks are possible
+==83176== 
+==83176== ERROR SUMMARY: 7079 errors from 2 contexts (suppressed: 0 from 0)
+==83176== 
+==83176== 117 errors in context 1 of 2:
+==83176== Conditional jump or move depends on uninitialised value(s)
+==83176==    at 0x400A070: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==83176==    by 0x400A167: sig_perk_perm_set_random (permutation.c:41)
+==83176==    by 0x4002137: sig_perk_generate_keypair (keygen.c:126)
+==83176==    by 0x4007553: crypto_sign_keypair (sign.c:32)
+==83176==    by 0x4000D77: main (taint_crypto_sign_keypair.c:21)
+==83176==  Uninitialised value was created by a client request
+==83176==    at 0x400C344: randombytes (rng.c:187)
+==83176==    by 0x40020E7: sig_perk_generate_keypair (keygen.c:114)
+==83176==    by 0x4007553: crypto_sign_keypair (sign.c:32)
+==83176==    by 0x4000D77: main (taint_crypto_sign_keypair.c:21)
+==83176== 
+==83176== 
+==83176== 6962 errors in context 2 of 2:
+==83176== Use of uninitialised value of size 8
+==83176==    at 0x400B74C: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==83176==    by 0x4001FCB: sig_perk_sample_kernel_element (keygen.c:101)
+==83176==    by 0x4002127: sig_perk_generate_keypair (keygen.c:122)
+==83176==    by 0x4007553: crypto_sign_keypair (sign.c:32)
+==83176==    by 0x4000D77: main (taint_crypto_sign_keypair.c:21)
+==83176==  Uninitialised value was created by a client request
+==83176==    at 0x400C344: randombytes (rng.c:187)
+==83176==    by 0x40020F3: sig_perk_generate_keypair (keygen.c:115)
+==83176==    by 0x4007553: crypto_sign_keypair (sign.c:32)
+==83176==    by 0x4000D77: main (taint_crypto_sign_keypair.c:21)
+==83176== 
+==83176== ERROR SUMMARY: 7079 errors from 2 contexts (suppressed: 0 from 0)

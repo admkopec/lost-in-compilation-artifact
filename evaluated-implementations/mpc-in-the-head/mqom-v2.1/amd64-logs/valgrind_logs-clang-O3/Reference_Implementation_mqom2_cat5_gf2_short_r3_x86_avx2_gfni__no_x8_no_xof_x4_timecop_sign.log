@@ -1,0 +1,62 @@
+==22357== Memcheck, a memory error detector
+==22357== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==22357== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==22357== Command: ./timecop_sign
+==22357== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x55 0xCF 0xF3 0xC4 0xC2 0x4D 0x0 0xFA
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x5 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==22357== valgrind: Unrecognised instruction at address 0x4006def.
+==22357==    at 0x4006DEF: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==22357==    by 0x4006DEF: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==22357==    by 0x4006DEF: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:790)
+==22357==    by 0x4006DEF: field_ext_constant_vect_mult (fields.h:163)
+==22357==    by 0x4006DEF: BLC_Commit_default (???:194)
+==22357==    by 0x40187C9: Sign (sign.c:139)
+==22357==    by 0x4018B9F: crypto_sign_signature (sign.c:206)
+==22357==    by 0x4018B9F: crypto_sign (???:225)
+==22357==    by 0x4001445: main (ct_tests/taint_sign.c:38)
+==22357== Your program just tried to execute an instruction that Valgrind
+==22357== did not recognise.  There are two possible reasons for this.
+==22357== 1. Your program has a bug and erroneously jumped to a non-code
+==22357==    location.  If you are running Memcheck and you just saw a
+==22357==    warning about a bad jump, it's probably your program's fault.
+==22357== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==22357==    i.e. it's Valgrind's fault.  If you think this is the case or
+==22357==    you are not sure, please let us know and we'll try to fix it.
+==22357== Either way, Valgrind will now raise a SIGILL signal which will
+==22357== probably kill your program.
+==22357== 
+==22357== Process terminating with default action of signal 4 (SIGILL)
+==22357==  Illegal opcode at address 0x4006DEF
+==22357==    at 0x4006DEF: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==22357==    by 0x4006DEF: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==22357==    by 0x4006DEF: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:790)
+==22357==    by 0x4006DEF: field_ext_constant_vect_mult (fields.h:163)
+==22357==    by 0x4006DEF: BLC_Commit_default (???:194)
+==22357==    by 0x40187C9: Sign (sign.c:139)
+==22357==    by 0x4018B9F: crypto_sign_signature (sign.c:206)
+==22357==    by 0x4018B9F: crypto_sign (???:225)
+==22357==    by 0x4001445: main (ct_tests/taint_sign.c:38)
+==22357== 
+==22357== HEAP SUMMARY:
+==22357==     in use at exit: 11,830 bytes in 2 blocks
+==22357==   total heap usage: 7 allocs, 5 frees, 5,878,774 bytes allocated
+==22357== 
+==22357== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==22357==    at 0x48963D6: calloc (vg_replace_malloc.c:1616)
+==22357==    by 0x4001378: main (ct_tests/taint_sign.c:30)
+==22357== 
+==22357== 11,797 bytes in 1 blocks are still reachable in loss record 2 of 2
+==22357==    at 0x48963D6: calloc (vg_replace_malloc.c:1616)
+==22357==    by 0x400138A: main (ct_tests/taint_sign.c:31)
+==22357== 
+==22357== LEAK SUMMARY:
+==22357==    definitely lost: 0 bytes in 0 blocks
+==22357==    indirectly lost: 0 bytes in 0 blocks
+==22357==      possibly lost: 0 bytes in 0 blocks
+==22357==    still reachable: 11,830 bytes in 2 blocks
+==22357==         suppressed: 0 bytes in 0 blocks
+==22357== 
+==22357== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

@@ -1,0 +1,76 @@
+==47565== Memcheck, a memory error detector
+==47565== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==47565== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==47565== Command: ./timecop_keygen
+==47565== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x4 0x24 0x8D 0x51 0xE0 0x44
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==47565== valgrind: Unrecognised instruction at address 0x4025c6e.
+==47565==    at 0x4025C6E: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==47565==    by 0x4025C6E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==47565==    by 0x4025C6E: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==47565==    by 0x40275C1: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==47565==    by 0x40275C1: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==47565==    by 0x40275C1: field_ext_base_mat_mult (fields.h:202)
+==47565==    by 0x40275C1: KeyGen (keygen.c:61)
+==47565==    by 0x4027D4F: crypto_sign_keypair (keygen.c:158)
+==47565==    by 0x4001201: main (taint_keygen.c:22)
+==47565== Your program just tried to execute an instruction that Valgrind
+==47565== did not recognise.  There are two possible reasons for this.
+==47565== 1. Your program has a bug and erroneously jumped to a non-code
+==47565==    location.  If you are running Memcheck and you just saw a
+==47565==    warning about a bad jump, it's probably your program's fault.
+==47565== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==47565==    i.e. it's Valgrind's fault.  If you think this is the case or
+==47565==    you are not sure, please let us know and we'll try to fix it.
+==47565== Either way, Valgrind will now raise a SIGILL signal which will
+==47565== probably kill your program.
+==47565== 
+==47565== Process terminating with default action of signal 4 (SIGILL)
+==47565==  Illegal opcode at address 0x4025C6E
+==47565==    at 0x4025C6E: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==47565==    by 0x4025C6E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==47565==    by 0x4025C6E: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==47565==    by 0x40275C1: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==47565==    by 0x40275C1: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==47565==    by 0x40275C1: field_ext_base_mat_mult (fields.h:202)
+==47565==    by 0x40275C1: KeyGen (keygen.c:61)
+==47565==    by 0x4027D4F: crypto_sign_keypair (keygen.c:158)
+==47565==    by 0x4001201: main (taint_keygen.c:22)
+==47565== 
+==47565== HEAP SUMMARY:
+==47565==     in use at exit: 89,524 bytes in 4 blocks
+==47565==   total heap usage: 6 allocs, 2 frees, 144,424 bytes allocated
+==47565== 
+==47565== 60 bytes in 1 blocks are still reachable in loss record 1 of 4
+==47565==    at 0x48A63D6: calloc (vg_replace_malloc.c:1616)
+==47565==    by 0x400117D: main (taint_keygen.c:17)
+==47565== 
+==47565== 88 bytes in 1 blocks are still reachable in loss record 2 of 4
+==47565==    at 0x48A63D6: calloc (vg_replace_malloc.c:1616)
+==47565==    by 0x4001193: main (taint_keygen.c:18)
+==47565== 
+==47565== 1,568 bytes in 1 blocks are still reachable in loss record 3 of 4
+==47565==    at 0x489E7EF: malloc (vg_replace_malloc.c:447)
+==47565==    by 0x4026959: mqom_malloc (common.h:43)
+==47565==    by 0x4026959: KeyGen (keygen.c:29)
+==47565==    by 0x4027D4F: crypto_sign_keypair (keygen.c:158)
+==47565==    by 0x4001201: main (taint_keygen.c:22)
+==47565== 
+==47565== 87,808 bytes in 1 blocks are still reachable in loss record 4 of 4
+==47565==    at 0x489E7EF: malloc (vg_replace_malloc.c:447)
+==47565==    by 0x4026426: mqom_malloc (common.h:43)
+==47565==    by 0x4026426: KeyGen (keygen.c:24)
+==47565==    by 0x4027D4F: crypto_sign_keypair (keygen.c:158)
+==47565==    by 0x4001201: main (taint_keygen.c:22)
+==47565== 
+==47565== LEAK SUMMARY:
+==47565==    definitely lost: 0 bytes in 0 blocks
+==47565==    indirectly lost: 0 bytes in 0 blocks
+==47565==      possibly lost: 0 bytes in 0 blocks
+==47565==    still reachable: 89,524 bytes in 4 blocks
+==47565==         suppressed: 0 bytes in 0 blocks
+==47565== 
+==47565== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

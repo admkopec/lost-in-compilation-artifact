@@ -1,0 +1,40 @@
+==8345== Memcheck, a memory error detector
+==8345== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==8345== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==8345== Command: ./build/bin/timecop_keygen_perk-1-fast-aes_keccak
+==8345== 
+==8345== Conditional jump or move depends on uninitialised value(s)
+==8345==    at 0x400E8B5: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==8345==    by 0x400E9C5: sig_perk_perm_set_random (src/permutation.c:41)
+==8345==    by 0x4003400: sig_perk_generate_keypair (src/keygen.c:126)
+==8345==    by 0x400AA3B: crypto_sign_keypair (src/sign.c:32)
+==8345==    by 0x40012E1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==8345==  Uninitialised value was created by a client request
+==8345==    at 0x4011512: randombytes (lib/randombytes/rng.c:187)
+==8345==    by 0x40033A5: sig_perk_generate_keypair (src/keygen.c:114)
+==8345==    by 0x400AA3B: crypto_sign_keypair (src/sign.c:32)
+==8345==    by 0x40012E1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==8345== 
+==8345== 
+==8345== HEAP SUMMARY:
+==8345==     in use at exit: 0 bytes in 0 blocks
+==8345==   total heap usage: 6,796 allocs, 6,796 frees, 561,204 bytes allocated
+==8345== 
+==8345== All heap blocks were freed -- no leaks are possible
+==8345== 
+==8345== ERROR SUMMARY: 63 errors from 1 contexts (suppressed: 0 from 0)
+==8345== 
+==8345== 63 errors in context 1 of 1:
+==8345== Conditional jump or move depends on uninitialised value(s)
+==8345==    at 0x400E8B5: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==8345==    by 0x400E9C5: sig_perk_perm_set_random (src/permutation.c:41)
+==8345==    by 0x4003400: sig_perk_generate_keypair (src/keygen.c:126)
+==8345==    by 0x400AA3B: crypto_sign_keypair (src/sign.c:32)
+==8345==    by 0x40012E1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==8345==  Uninitialised value was created by a client request
+==8345==    at 0x4011512: randombytes (lib/randombytes/rng.c:187)
+==8345==    by 0x40033A5: sig_perk_generate_keypair (src/keygen.c:114)
+==8345==    by 0x400AA3B: crypto_sign_keypair (src/sign.c:32)
+==8345==    by 0x40012E1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==8345== 
+==8345== ERROR SUMMARY: 63 errors from 1 contexts (suppressed: 0 from 0)

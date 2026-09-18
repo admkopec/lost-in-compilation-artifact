@@ -1,0 +1,40 @@
+==2602== Memcheck, a memory error detector
+==2602== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==2602== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==2602== Command: ./build/bin/timecop_keygen_perk-3-fast-keccak_keccak
+==2602== 
+==2602== Conditional jump or move depends on uninitialised value(s)
+==2602==    at 0x400A4FD: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==2602==    by 0x400A7A5: sig_perk_perm_set_random (src/permutation.c:41)
+==2602==    by 0x4002AF5: sig_perk_generate_keypair (src/keygen.c:126)
+==2602==    by 0x4007AC6: crypto_sign_keypair (src/sign.c:32)
+==2602==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==2602==  Uninitialised value was created by a client request
+==2602==    at 0x400D182: randombytes (lib/randombytes/rng.c:187)
+==2602==    by 0x4002A83: sig_perk_generate_keypair (src/keygen.c:114)
+==2602==    by 0x4007AC6: crypto_sign_keypair (src/sign.c:32)
+==2602==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==2602== 
+==2602== 
+==2602== HEAP SUMMARY:
+==2602==     in use at exit: 0 bytes in 0 blocks
+==2602==   total heap usage: 6,805 allocs, 6,805 frees, 563,238 bytes allocated
+==2602== 
+==2602== All heap blocks were freed -- no leaks are possible
+==2602== 
+==2602== ERROR SUMMARY: 91 errors from 1 contexts (suppressed: 0 from 0)
+==2602== 
+==2602== 91 errors in context 1 of 1:
+==2602== Conditional jump or move depends on uninitialised value(s)
+==2602==    at 0x400A4FD: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==2602==    by 0x400A7A5: sig_perk_perm_set_random (src/permutation.c:41)
+==2602==    by 0x4002AF5: sig_perk_generate_keypair (src/keygen.c:126)
+==2602==    by 0x4007AC6: crypto_sign_keypair (src/sign.c:32)
+==2602==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==2602==  Uninitialised value was created by a client request
+==2602==    at 0x400D182: randombytes (lib/randombytes/rng.c:187)
+==2602==    by 0x4002A83: sig_perk_generate_keypair (src/keygen.c:114)
+==2602==    by 0x4007AC6: crypto_sign_keypair (src/sign.c:32)
+==2602==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==2602== 
+==2602== ERROR SUMMARY: 91 errors from 1 contexts (suppressed: 0 from 0)

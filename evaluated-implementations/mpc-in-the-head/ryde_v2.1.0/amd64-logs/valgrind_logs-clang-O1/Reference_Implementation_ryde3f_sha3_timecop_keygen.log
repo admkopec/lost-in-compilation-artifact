@@ -1,0 +1,102 @@
+==2732== Memcheck, a memory error detector
+==2732== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==2732== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==2732== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde3f/build_valgrind_sha3_clang-O1/ct_tests/timecop-keygen-ryde-3f
+==2732== 
+==2732== Use of uninitialised value of size 8
+==2732==    at 0x400E7F6: cmove_u64 (src/field/field_61.h:48)
+==2732==    by 0x400E7F6: field_cmov (src/field/field_61.c:123)
+==2732==    by 0x400D6C4: field_vector_gauss (src/field_vector.c:196)
+==2732==    by 0x400D978: field_vector_get_rank (src/field_vector.c:249)
+==2732==    by 0x400D9DF: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==2732==    by 0x400C8C1: ryde_keygen (src/keygen.c:63)
+==2732==    by 0x4001308: crypto_sign_keypair (nist/sign.c:23)
+==2732==    by 0x4001279: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==2732==  Uninitialised value was created by a client request
+==2732==    at 0x400CE17: randombytes (src/library/rng/rng.c:125)
+==2732==    by 0x400C7A5: ryde_keygen (src/keygen.c:47)
+==2732==    by 0x4001308: crypto_sign_keypair (nist/sign.c:23)
+==2732==    by 0x4001279: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==2732== 
+==2732== Use of uninitialised value of size 8
+==2732==    at 0x400E7F6: cmove_u64 (src/field/field_61.h:48)
+==2732==    by 0x400E7F6: field_cmov (src/field/field_61.c:123)
+==2732==    by 0x400D873: field_vector_gauss (src/field_vector.c:221)
+==2732==    by 0x400D978: field_vector_get_rank (src/field_vector.c:249)
+==2732==    by 0x400D9DF: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==2732==    by 0x400C8C1: ryde_keygen (src/keygen.c:63)
+==2732==    by 0x4001308: crypto_sign_keypair (nist/sign.c:23)
+==2732==    by 0x4001279: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==2732==  Uninitialised value was created by a client request
+==2732==    at 0x400CE17: randombytes (src/library/rng/rng.c:125)
+==2732==    by 0x400C7A5: ryde_keygen (src/keygen.c:47)
+==2732==    by 0x4001308: crypto_sign_keypair (nist/sign.c:23)
+==2732==    by 0x4001279: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==2732== 
+==2732== Conditional jump or move depends on uninitialised value(s)
+==2732==    at 0x400DC12: binary_matrix_mul_by_vector_left (src/binary_matrix.c:185)
+==2732==    by 0x400C952: ryde_keygen (src/keygen.c:70)
+==2732==    by 0x4001308: crypto_sign_keypair (nist/sign.c:23)
+==2732==    by 0x4001279: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==2732==  Uninitialised value was created by a client request
+==2732==    at 0x400CE17: randombytes (src/library/rng/rng.c:125)
+==2732==    by 0x400C7A5: ryde_keygen (src/keygen.c:47)
+==2732==    by 0x4001308: crypto_sign_keypair (nist/sign.c:23)
+==2732==    by 0x4001279: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==2732== 
+==2732== 
+==2732== HEAP SUMMARY:
+==2732==     in use at exit: 0 bytes in 0 blocks
+==2732==   total heap usage: 6,790 allocs, 6,790 frees, 559,841 bytes allocated
+==2732== 
+==2732== All heap blocks were freed -- no leaks are possible
+==2732== 
+==2732== ERROR SUMMARY: 296 errors from 3 contexts (suppressed: 0 from 0)
+==2732== 
+==2732== 6 errors in context 1 of 3:
+==2732== Use of uninitialised value of size 8
+==2732==    at 0x400E7F6: cmove_u64 (src/field/field_61.h:48)
+==2732==    by 0x400E7F6: field_cmov (src/field/field_61.c:123)
+==2732==    by 0x400D873: field_vector_gauss (src/field_vector.c:221)
+==2732==    by 0x400D978: field_vector_get_rank (src/field_vector.c:249)
+==2732==    by 0x400D9DF: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==2732==    by 0x400C8C1: ryde_keygen (src/keygen.c:63)
+==2732==    by 0x4001308: crypto_sign_keypair (nist/sign.c:23)
+==2732==    by 0x4001279: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==2732==  Uninitialised value was created by a client request
+==2732==    at 0x400CE17: randombytes (src/library/rng/rng.c:125)
+==2732==    by 0x400C7A5: ryde_keygen (src/keygen.c:47)
+==2732==    by 0x4001308: crypto_sign_keypair (nist/sign.c:23)
+==2732==    by 0x4001279: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==2732== 
+==2732== 
+==2732== 10 errors in context 2 of 3:
+==2732== Use of uninitialised value of size 8
+==2732==    at 0x400E7F6: cmove_u64 (src/field/field_61.h:48)
+==2732==    by 0x400E7F6: field_cmov (src/field/field_61.c:123)
+==2732==    by 0x400D6C4: field_vector_gauss (src/field_vector.c:196)
+==2732==    by 0x400D978: field_vector_get_rank (src/field_vector.c:249)
+==2732==    by 0x400D9DF: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==2732==    by 0x400C8C1: ryde_keygen (src/keygen.c:63)
+==2732==    by 0x4001308: crypto_sign_keypair (nist/sign.c:23)
+==2732==    by 0x4001279: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==2732==  Uninitialised value was created by a client request
+==2732==    at 0x400CE17: randombytes (src/library/rng/rng.c:125)
+==2732==    by 0x400C7A5: ryde_keygen (src/keygen.c:47)
+==2732==    by 0x4001308: crypto_sign_keypair (nist/sign.c:23)
+==2732==    by 0x4001279: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==2732== 
+==2732== 
+==2732== 280 errors in context 3 of 3:
+==2732== Conditional jump or move depends on uninitialised value(s)
+==2732==    at 0x400DC12: binary_matrix_mul_by_vector_left (src/binary_matrix.c:185)
+==2732==    by 0x400C952: ryde_keygen (src/keygen.c:70)
+==2732==    by 0x4001308: crypto_sign_keypair (nist/sign.c:23)
+==2732==    by 0x4001279: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==2732==  Uninitialised value was created by a client request
+==2732==    at 0x400CE17: randombytes (src/library/rng/rng.c:125)
+==2732==    by 0x400C7A5: ryde_keygen (src/keygen.c:47)
+==2732==    by 0x4001308: crypto_sign_keypair (nist/sign.c:23)
+==2732==    by 0x4001279: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==2732== 
+==2732== ERROR SUMMARY: 296 errors from 3 contexts (suppressed: 0 from 0)

@@ -1,0 +1,66 @@
+==85009== Memcheck, a memory error detector
+==85009== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==85009== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==85009== Command: ./build/bin/timecop_keygen_perk-3-short-aes_keccak
+==85009== 
+==85009== Use of uninitialised value of size 8
+==85009==    at 0x400A674: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==85009==    by 0x4001F6F: sig_perk_sample_kernel_element (keygen.c:101)
+==85009==    by 0x40020CB: sig_perk_generate_keypair (keygen.c:122)
+==85009==    by 0x400647F: crypto_sign_keypair (sign.c:32)
+==85009==    by 0x4000D77: main (taint_crypto_sign_keypair.c:21)
+==85009==  Uninitialised value was created by a client request
+==85009==    at 0x400B26C: randombytes (rng.c:187)
+==85009==    by 0x4002097: sig_perk_generate_keypair (keygen.c:115)
+==85009==    by 0x400647F: crypto_sign_keypair (sign.c:32)
+==85009==    by 0x4000D77: main (taint_crypto_sign_keypair.c:21)
+==85009== 
+==85009== Conditional jump or move depends on uninitialised value(s)
+==85009==    at 0x4008FC0: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==85009==    by 0x40090B7: sig_perk_perm_set_random (permutation.c:41)
+==85009==    by 0x40020DB: sig_perk_generate_keypair (keygen.c:126)
+==85009==    by 0x400647F: crypto_sign_keypair (sign.c:32)
+==85009==    by 0x4000D77: main (taint_crypto_sign_keypair.c:21)
+==85009==  Uninitialised value was created by a client request
+==85009==    at 0x400B26C: randombytes (rng.c:187)
+==85009==    by 0x400208B: sig_perk_generate_keypair (keygen.c:114)
+==85009==    by 0x400647F: crypto_sign_keypair (sign.c:32)
+==85009==    by 0x4000D77: main (taint_crypto_sign_keypair.c:21)
+==85009== 
+==85009== 
+==85009== HEAP SUMMARY:
+==85009==     in use at exit: 0 bytes in 0 blocks
+==85009==   total heap usage: 6,721 allocs, 6,721 frees, 546,858 bytes allocated
+==85009== 
+==85009== All heap blocks were freed -- no leaks are possible
+==85009== 
+==85009== ERROR SUMMARY: 4599 errors from 2 contexts (suppressed: 0 from 0)
+==85009== 
+==85009== 91 errors in context 1 of 2:
+==85009== Conditional jump or move depends on uninitialised value(s)
+==85009==    at 0x4008FC0: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==85009==    by 0x40090B7: sig_perk_perm_set_random (permutation.c:41)
+==85009==    by 0x40020DB: sig_perk_generate_keypair (keygen.c:126)
+==85009==    by 0x400647F: crypto_sign_keypair (sign.c:32)
+==85009==    by 0x4000D77: main (taint_crypto_sign_keypair.c:21)
+==85009==  Uninitialised value was created by a client request
+==85009==    at 0x400B26C: randombytes (rng.c:187)
+==85009==    by 0x400208B: sig_perk_generate_keypair (keygen.c:114)
+==85009==    by 0x400647F: crypto_sign_keypair (sign.c:32)
+==85009==    by 0x4000D77: main (taint_crypto_sign_keypair.c:21)
+==85009== 
+==85009== 
+==85009== 4508 errors in context 2 of 2:
+==85009== Use of uninitialised value of size 8
+==85009==    at 0x400A674: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==85009==    by 0x4001F6F: sig_perk_sample_kernel_element (keygen.c:101)
+==85009==    by 0x40020CB: sig_perk_generate_keypair (keygen.c:122)
+==85009==    by 0x400647F: crypto_sign_keypair (sign.c:32)
+==85009==    by 0x4000D77: main (taint_crypto_sign_keypair.c:21)
+==85009==  Uninitialised value was created by a client request
+==85009==    at 0x400B26C: randombytes (rng.c:187)
+==85009==    by 0x4002097: sig_perk_generate_keypair (keygen.c:115)
+==85009==    by 0x400647F: crypto_sign_keypair (sign.c:32)
+==85009==    by 0x4000D77: main (taint_crypto_sign_keypair.c:21)
+==85009== 
+==85009== ERROR SUMMARY: 4599 errors from 2 contexts (suppressed: 0 from 0)

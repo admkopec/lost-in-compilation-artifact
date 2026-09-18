@@ -1,0 +1,56 @@
+==9346== Memcheck, a memory error detector
+==9346== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==9346== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==9346== Command: ./timecop_sign
+==9346== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x84 0x24 0x80 0x0 0x0 0x0
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==9346== valgrind: Unrecognised instruction at address 0x40165ce.
+==9346==    at 0x40165CE: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==9346==    by 0x40165CE: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==9346==    by 0x40165CE: field_base_ext_vect_mult (fields.h:192)
+==9346==    by 0x40163D4: KeyGen (keygen.c:128)
+==9346==    by 0x4016CAC: crypto_sign_keypair (keygen.c:158)
+==9346==    by 0x40013ED: main (ct_tests/taint_sign.c:35)
+==9346== Your program just tried to execute an instruction that Valgrind
+==9346== did not recognise.  There are two possible reasons for this.
+==9346== 1. Your program has a bug and erroneously jumped to a non-code
+==9346==    location.  If you are running Memcheck and you just saw a
+==9346==    warning about a bad jump, it's probably your program's fault.
+==9346== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==9346==    i.e. it's Valgrind's fault.  If you think this is the case or
+==9346==    you are not sure, please let us know and we'll try to fix it.
+==9346== Either way, Valgrind will now raise a SIGILL signal which will
+==9346== probably kill your program.
+==9346== 
+==9346== Process terminating with default action of signal 4 (SIGILL)
+==9346==  Illegal opcode at address 0x40165CE
+==9346==    at 0x40165CE: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==9346==    by 0x40165CE: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==9346==    by 0x40165CE: field_base_ext_vect_mult (fields.h:192)
+==9346==    by 0x40163D4: KeyGen (keygen.c:128)
+==9346==    by 0x4016CAC: crypto_sign_keypair (keygen.c:158)
+==9346==    by 0x40013ED: main (ct_tests/taint_sign.c:35)
+==9346== 
+==9346== HEAP SUMMARY:
+==9346==     in use at exit: 13,838 bytes in 2 blocks
+==9346==   total heap usage: 3 allocs, 1 frees, 124,430 bytes allocated
+==9346== 
+==9346== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==9346==    at 0x48923D6: calloc (vg_replace_malloc.c:1616)
+==9346==    by 0x4001391: main (ct_tests/taint_sign.c:30)
+==9346== 
+==9346== 13,805 bytes in 1 blocks are still reachable in loss record 2 of 2
+==9346==    at 0x48923D6: calloc (vg_replace_malloc.c:1616)
+==9346==    by 0x40013A3: main (ct_tests/taint_sign.c:31)
+==9346== 
+==9346== LEAK SUMMARY:
+==9346==    definitely lost: 0 bytes in 0 blocks
+==9346==    indirectly lost: 0 bytes in 0 blocks
+==9346==      possibly lost: 0 bytes in 0 blocks
+==9346==    still reachable: 13,838 bytes in 2 blocks
+==9346==         suppressed: 0 bytes in 0 blocks
+==9346== 
+==9346== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

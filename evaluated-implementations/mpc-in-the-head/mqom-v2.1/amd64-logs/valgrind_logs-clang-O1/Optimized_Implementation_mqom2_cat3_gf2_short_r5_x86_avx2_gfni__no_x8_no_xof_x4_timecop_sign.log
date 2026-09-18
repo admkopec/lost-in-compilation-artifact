@@ -1,0 +1,62 @@
+==51234== Memcheck, a memory error detector
+==51234== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==51234== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==51234== Command: ./timecop_sign
+==51234== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xD0 0xC4 0xE2 0x6D 0x0 0x1D
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==51234== valgrind: Unrecognised instruction at address 0x40068f8.
+==51234==    at 0x40068F8: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==51234==    by 0x40068F8: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==51234==    by 0x40068F8: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:784)
+==51234==    by 0x40068F8: field_ext_constant_vect_mult (fields.h:163)
+==51234==    by 0x40068F8: BLC_Commit_default (???:194)
+==51234==    by 0x4016FFE: Sign (sign.c:139)
+==51234==    by 0x40173BF: crypto_sign_signature (sign.c:206)
+==51234==    by 0x40173BF: crypto_sign (???:225)
+==51234==    by 0x400143D: main (ct_tests/taint_sign.c:38)
+==51234== Your program just tried to execute an instruction that Valgrind
+==51234== did not recognise.  There are two possible reasons for this.
+==51234== 1. Your program has a bug and erroneously jumped to a non-code
+==51234==    location.  If you are running Memcheck and you just saw a
+==51234==    warning about a bad jump, it's probably your program's fault.
+==51234== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==51234==    i.e. it's Valgrind's fault.  If you think this is the case or
+==51234==    you are not sure, please let us know and we'll try to fix it.
+==51234== Either way, Valgrind will now raise a SIGILL signal which will
+==51234== probably kill your program.
+==51234== 
+==51234== Process terminating with default action of signal 4 (SIGILL)
+==51234==  Illegal opcode at address 0x40068F8
+==51234==    at 0x40068F8: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==51234==    by 0x40068F8: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==51234==    by 0x40068F8: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:784)
+==51234==    by 0x40068F8: field_ext_constant_vect_mult (fields.h:163)
+==51234==    by 0x40068F8: BLC_Commit_default (???:194)
+==51234==    by 0x4016FFE: Sign (sign.c:139)
+==51234==    by 0x40173BF: crypto_sign_signature (sign.c:206)
+==51234==    by 0x40173BF: crypto_sign (???:225)
+==51234==    by 0x400143D: main (ct_tests/taint_sign.c:38)
+==51234== 
+==51234== HEAP SUMMARY:
+==51234==     in use at exit: 6,346 bytes in 2 blocks
+==51234==   total heap usage: 7 allocs, 5 frees, 3,045,050 bytes allocated
+==51234== 
+==51234== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==51234==    at 0x48923D6: calloc (vg_replace_malloc.c:1616)
+==51234==    by 0x400137F: main (ct_tests/taint_sign.c:30)
+==51234== 
+==51234== 6,313 bytes in 1 blocks are still reachable in loss record 2 of 2
+==51234==    at 0x48923D6: calloc (vg_replace_malloc.c:1616)
+==51234==    by 0x4001391: main (ct_tests/taint_sign.c:31)
+==51234== 
+==51234== LEAK SUMMARY:
+==51234==    definitely lost: 0 bytes in 0 blocks
+==51234==    indirectly lost: 0 bytes in 0 blocks
+==51234==      possibly lost: 0 bytes in 0 blocks
+==51234==    still reachable: 6,346 bytes in 2 blocks
+==51234==         suppressed: 0 bytes in 0 blocks
+==51234== 
+==51234== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

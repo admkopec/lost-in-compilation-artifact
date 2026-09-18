@@ -1,0 +1,76 @@
+==25765== Memcheck, a memory error detector
+==25765== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==25765== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==25765== Command: ./timecop_sign
+==25765== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x6D 0xCF 0xD0 0xC5 0xF5 0xEF 0xCA 0xE9
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x2 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==25765== valgrind: Unrecognised instruction at address 0x401045c.
+==25765==    at 0x401045C: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==25765==    by 0x401045C: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==25765==    by 0x401045C: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==25765==    by 0x4010655: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==25765==    by 0x4010655: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==25765==    by 0x4010655: field_ext_base_mat_mult (fields.h:202)
+==25765==    by 0x4010655: KeyGen (keygen.c:61)
+==25765==    by 0x40107C7: crypto_sign_keypair (keygen.c:158)
+==25765==    by 0x4001192: main (taint_sign.c:35)
+==25765== Your program just tried to execute an instruction that Valgrind
+==25765== did not recognise.  There are two possible reasons for this.
+==25765== 1. Your program has a bug and erroneously jumped to a non-code
+==25765==    location.  If you are running Memcheck and you just saw a
+==25765==    warning about a bad jump, it's probably your program's fault.
+==25765== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==25765==    i.e. it's Valgrind's fault.  If you think this is the case or
+==25765==    you are not sure, please let us know and we'll try to fix it.
+==25765== Either way, Valgrind will now raise a SIGILL signal which will
+==25765== probably kill your program.
+==25765== 
+==25765== Process terminating with default action of signal 4 (SIGILL)
+==25765==  Illegal opcode at address 0x401045C
+==25765==    at 0x401045C: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==25765==    by 0x401045C: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==25765==    by 0x401045C: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==25765==    by 0x4010655: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==25765==    by 0x4010655: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==25765==    by 0x4010655: field_ext_base_mat_mult (fields.h:202)
+==25765==    by 0x4010655: KeyGen (keygen.c:61)
+==25765==    by 0x40107C7: crypto_sign_keypair (keygen.c:158)
+==25765==    by 0x4001192: main (taint_sign.c:35)
+==25765== 
+==25765== HEAP SUMMARY:
+==25765==     in use at exit: 306,442 bytes in 4 blocks
+==25765==   total heap usage: 6 allocs, 2 frees, 469,910 bytes allocated
+==25765== 
+==25765== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==25765==    at 0x488E3D6: calloc (vg_replace_malloc.c:1616)
+==25765==    by 0x4001155: main (taint_sign.c:30)
+==25765== 
+==25765== 3,528 bytes in 1 blocks are still reachable in loss record 2 of 4
+==25765==    at 0x48867EF: malloc (vg_replace_malloc.c:447)
+==25765==    by 0x401004E: mqom_malloc (common.h:43)
+==25765==    by 0x4010527: KeyGen (keygen.c:29)
+==25765==    by 0x40107C7: crypto_sign_keypair (keygen.c:158)
+==25765==    by 0x4001192: main (taint_sign.c:35)
+==25765== 
+==25765== 6,529 bytes in 1 blocks are still reachable in loss record 3 of 4
+==25765==    at 0x488E3D6: calloc (vg_replace_malloc.c:1616)
+==25765==    by 0x4001167: main (taint_sign.c:31)
+==25765== 
+==25765== 296,352 bytes in 1 blocks are still reachable in loss record 4 of 4
+==25765==    at 0x48867EF: malloc (vg_replace_malloc.c:447)
+==25765==    by 0x401004E: mqom_malloc (common.h:43)
+==25765==    by 0x401050F: KeyGen (keygen.c:24)
+==25765==    by 0x40107C7: crypto_sign_keypair (keygen.c:158)
+==25765==    by 0x4001192: main (taint_sign.c:35)
+==25765== 
+==25765== LEAK SUMMARY:
+==25765==    definitely lost: 0 bytes in 0 blocks
+==25765==    indirectly lost: 0 bytes in 0 blocks
+==25765==      possibly lost: 0 bytes in 0 blocks
+==25765==    still reachable: 306,442 bytes in 4 blocks
+==25765==         suppressed: 0 bytes in 0 blocks
+==25765== 
+==25765== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

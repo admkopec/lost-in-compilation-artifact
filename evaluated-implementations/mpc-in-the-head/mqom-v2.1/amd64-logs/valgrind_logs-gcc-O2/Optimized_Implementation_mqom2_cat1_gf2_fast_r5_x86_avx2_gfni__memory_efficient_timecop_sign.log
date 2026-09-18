@@ -1,0 +1,62 @@
+==43484== Memcheck, a memory error detector
+==43484== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==43484== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==43484== Command: ./timecop_sign
+==43484== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC4 0xE2 0x6D 0x8E 0x2
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==43484== valgrind: Unrecognised instruction at address 0x4007696.
+==43484==    at 0x4007696: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==43484==    by 0x4007696: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==43484==    by 0x4007696: gf256_constant_vect_mult_avx2.constprop.0 (fields_avx2.h:389)
+==43484==    by 0x4007DC0: field_ext_constant_vect_mult (fields.h:163)
+==43484==    by 0x4007DC0: BLC_Commit_memopt (blc_memopt.c:338)
+==43484==    by 0x401BB36: Sign (sign.c:139)
+==43484==    by 0x401BE73: crypto_sign_signature (sign.c:206)
+==43484==    by 0x401BEC5: crypto_sign (sign.c:225)
+==43484==    by 0x400127C: main (taint_sign.c:38)
+==43484== Your program just tried to execute an instruction that Valgrind
+==43484== did not recognise.  There are two possible reasons for this.
+==43484== 1. Your program has a bug and erroneously jumped to a non-code
+==43484==    location.  If you are running Memcheck and you just saw a
+==43484==    warning about a bad jump, it's probably your program's fault.
+==43484== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==43484==    i.e. it's Valgrind's fault.  If you think this is the case or
+==43484==    you are not sure, please let us know and we'll try to fix it.
+==43484== Either way, Valgrind will now raise a SIGILL signal which will
+==43484== probably kill your program.
+==43484== 
+==43484== Process terminating with default action of signal 4 (SIGILL)
+==43484==  Illegal opcode at address 0x4007696
+==43484==    at 0x4007696: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==43484==    by 0x4007696: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==43484==    by 0x4007696: gf256_constant_vect_mult_avx2.constprop.0 (fields_avx2.h:389)
+==43484==    by 0x4007DC0: field_ext_constant_vect_mult (fields.h:163)
+==43484==    by 0x4007DC0: BLC_Commit_memopt (blc_memopt.c:338)
+==43484==    by 0x401BB36: Sign (sign.c:139)
+==43484==    by 0x401BE73: crypto_sign_signature (sign.c:206)
+==43484==    by 0x401BEC5: crypto_sign (sign.c:225)
+==43484==    by 0x400127C: main (taint_sign.c:38)
+==43484== 
+==43484== HEAP SUMMARY:
+==43484==     in use at exit: 3,210 bytes in 2 blocks
+==43484==   total heap usage: 3,223 allocs, 3,221 frees, 1,343,645,834 bytes allocated
+==43484== 
+==43484== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==43484==    at 0x48983D6: calloc (vg_replace_malloc.c:1616)
+==43484==    by 0x40011BF: main (taint_sign.c:30)
+==43484== 
+==43484== 3,177 bytes in 1 blocks are still reachable in loss record 2 of 2
+==43484==    at 0x48983D6: calloc (vg_replace_malloc.c:1616)
+==43484==    by 0x40011D1: main (taint_sign.c:31)
+==43484== 
+==43484== LEAK SUMMARY:
+==43484==    definitely lost: 0 bytes in 0 blocks
+==43484==    indirectly lost: 0 bytes in 0 blocks
+==43484==      possibly lost: 0 bytes in 0 blocks
+==43484==    still reachable: 3,210 bytes in 2 blocks
+==43484==         suppressed: 0 bytes in 0 blocks
+==43484== 
+==43484== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

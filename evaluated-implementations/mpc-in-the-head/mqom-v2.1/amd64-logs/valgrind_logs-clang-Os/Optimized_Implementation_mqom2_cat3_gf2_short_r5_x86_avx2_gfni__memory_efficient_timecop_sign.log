@@ -1,0 +1,62 @@
+==1774== Memcheck, a memory error detector
+==1774== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==1774== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==1774== Command: ./timecop_sign
+==1774== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xD0 0xC4 0xE2 0x6D 0x0 0xDF
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==1774== valgrind: Unrecognised instruction at address 0x4008887.
+==1774==    at 0x4008887: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==1774==    by 0x4008887: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==1774==    by 0x4008887: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:784)
+==1774==    by 0x4008887: field_ext_constant_vect_mult (fields.h:163)
+==1774==    by 0x4008887: BLC_Commit_memopt (???:338)
+==1774==    by 0x401780E: Sign (sign.c:139)
+==1774==    by 0x4017B28: crypto_sign_signature (sign.c:206)
+==1774==    by 0x4017B7C: crypto_sign (sign.c:225)
+==1774==    by 0x40013E2: main (ct_tests/taint_sign.c:38)
+==1774== Your program just tried to execute an instruction that Valgrind
+==1774== did not recognise.  There are two possible reasons for this.
+==1774== 1. Your program has a bug and erroneously jumped to a non-code
+==1774==    location.  If you are running Memcheck and you just saw a
+==1774==    warning about a bad jump, it's probably your program's fault.
+==1774== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==1774==    i.e. it's Valgrind's fault.  If you think this is the case or
+==1774==    you are not sure, please let us know and we'll try to fix it.
+==1774== Either way, Valgrind will now raise a SIGILL signal which will
+==1774== probably kill your program.
+==1774== 
+==1774== Process terminating with default action of signal 4 (SIGILL)
+==1774==  Illegal opcode at address 0x4008887
+==1774==    at 0x4008887: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==1774==    by 0x4008887: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==1774==    by 0x4008887: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:784)
+==1774==    by 0x4008887: field_ext_constant_vect_mult (fields.h:163)
+==1774==    by 0x4008887: BLC_Commit_memopt (???:338)
+==1774==    by 0x401780E: Sign (sign.c:139)
+==1774==    by 0x4017B28: crypto_sign_signature (sign.c:206)
+==1774==    by 0x4017B7C: crypto_sign (sign.c:225)
+==1774==    by 0x40013E2: main (ct_tests/taint_sign.c:38)
+==1774== 
+==1774== HEAP SUMMARY:
+==1774==     in use at exit: 6,346 bytes in 2 blocks
+==1774==   total heap usage: 3,618 allocs, 3,616 frees, 4,497,645,770 bytes allocated
+==1774== 
+==1774== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==1774==    at 0x48933D6: calloc (vg_replace_malloc.c:1616)
+==1774==    by 0x4001342: main (ct_tests/taint_sign.c:30)
+==1774== 
+==1774== 6,313 bytes in 1 blocks are still reachable in loss record 2 of 2
+==1774==    at 0x48933D6: calloc (vg_replace_malloc.c:1616)
+==1774==    by 0x4001354: main (ct_tests/taint_sign.c:31)
+==1774== 
+==1774== LEAK SUMMARY:
+==1774==    definitely lost: 0 bytes in 0 blocks
+==1774==    indirectly lost: 0 bytes in 0 blocks
+==1774==      possibly lost: 0 bytes in 0 blocks
+==1774==    still reachable: 6,346 bytes in 2 blocks
+==1774==         suppressed: 0 bytes in 0 blocks
+==1774== 
+==1774== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

@@ -1,0 +1,56 @@
+==44278== Memcheck, a memory error detector
+==44278== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==44278== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==44278== Command: ./timecop_sign
+==44278== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xC0 0xC5 0xFD 0x6F 0x8C 0x24
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==44278== valgrind: Unrecognised instruction at address 0x40188e3.
+==44278==    at 0x40188E3: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==44278==    by 0x40188E3: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==44278==    by 0x40188E3: field_base_ext_vect_mult (fields.h:192)
+==44278==    by 0x40182C9: KeyGen (keygen.c:128)
+==44278==    by 0x4018A10: crypto_sign_keypair (keygen.c:158)
+==44278==    by 0x4001391: main (ct_tests/taint_sign.c:35)
+==44278== Your program just tried to execute an instruction that Valgrind
+==44278== did not recognise.  There are two possible reasons for this.
+==44278== 1. Your program has a bug and erroneously jumped to a non-code
+==44278==    location.  If you are running Memcheck and you just saw a
+==44278==    warning about a bad jump, it's probably your program's fault.
+==44278== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==44278==    i.e. it's Valgrind's fault.  If you think this is the case or
+==44278==    you are not sure, please let us know and we'll try to fix it.
+==44278== Either way, Valgrind will now raise a SIGILL signal which will
+==44278== probably kill your program.
+==44278== 
+==44278== Process terminating with default action of signal 4 (SIGILL)
+==44278==  Illegal opcode at address 0x40188E3
+==44278==    at 0x40188E3: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==44278==    by 0x40188E3: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==44278==    by 0x40188E3: field_base_ext_vect_mult (fields.h:192)
+==44278==    by 0x40182C9: KeyGen (keygen.c:128)
+==44278==    by 0x4018A10: crypto_sign_keypair (keygen.c:158)
+==44278==    by 0x4001391: main (ct_tests/taint_sign.c:35)
+==44278== 
+==44278== HEAP SUMMARY:
+==44278==     in use at exit: 6,562 bytes in 2 blocks
+==44278==   total heap usage: 3 allocs, 1 frees, 162,722 bytes allocated
+==44278== 
+==44278== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==44278==    at 0x48943D6: calloc (vg_replace_malloc.c:1616)
+==44278==    by 0x400134D: main (ct_tests/taint_sign.c:30)
+==44278== 
+==44278== 6,529 bytes in 1 blocks are still reachable in loss record 2 of 2
+==44278==    at 0x48943D6: calloc (vg_replace_malloc.c:1616)
+==44278==    by 0x400135F: main (ct_tests/taint_sign.c:31)
+==44278== 
+==44278== LEAK SUMMARY:
+==44278==    definitely lost: 0 bytes in 0 blocks
+==44278==    indirectly lost: 0 bytes in 0 blocks
+==44278==      possibly lost: 0 bytes in 0 blocks
+==44278==    still reachable: 6,562 bytes in 2 blocks
+==44278==         suppressed: 0 bytes in 0 blocks
+==44278== 
+==44278== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

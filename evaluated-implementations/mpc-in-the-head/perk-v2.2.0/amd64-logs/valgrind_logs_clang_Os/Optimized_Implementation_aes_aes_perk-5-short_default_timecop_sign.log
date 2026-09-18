@@ -1,0 +1,88 @@
+==941== Memcheck, a memory error detector
+==941== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==941== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==941== Command: ./build/bin/timecop_sign_perk-5-short-aes_aes
+==941== 
+==941== Conditional jump or move depends on uninitialised value(s)
+==941==    at 0x400CA19: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==941==    by 0x400CCD3: sig_perk_perm_set_random (src/permutation.c:41)
+==941==    by 0x4002CB8: sig_perk_generate_keypair (src/keygen.c:126)
+==941==    by 0x4009A13: crypto_sign_keypair (src/sign.c:32)
+==941==    by 0x400140F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==941==  Uninitialised value was created by a client request
+==941==    at 0x400F6CA: randombytes (lib/randombytes/rng.c:186)
+==941==    by 0x4002C34: sig_perk_generate_keypair (src/keygen.c:114)
+==941==    by 0x4009A13: crypto_sign_keypair (src/sign.c:32)
+==941==    by 0x400140F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==941== 
+==941== Conditional jump or move depends on uninitialised value(s)
+==941==    at 0x400CA19: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==941==    by 0x400CCD3: sig_perk_perm_set_random (src/permutation.c:41)
+==941==    by 0x4009B05: crypto_sign (src/sign.c:57)
+==941==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==941==  Uninitialised value was created by a client request
+==941==    at 0x400144E: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==941== 
+==941== Conditional jump or move depends on uninitialised value(s)
+==941==    at 0x40015A6: sig_perk_public_key_from_bytes (src/parsing.c:105)
+==941==    by 0x4009B14: crypto_sign (src/sign.c:58)
+==941==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==941== 
+==941== Conditional jump or move depends on uninitialised value(s)
+==941==    at 0x4004ADA: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==941==    by 0x4004ADA: sig_perk_compute_x_prime (???:174)
+==941==    by 0x40059C5: sig_perk_check_pkp (src/prove_pkp.c:330)
+==941==    by 0x400A9A7: sig_perk_sign (src/signature.c:148)
+==941==    by 0x4009BFD: crypto_sign (src/sign.c:72)
+==941==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==941== 
+==941== 
+==941== HEAP SUMMARY:
+==941==     in use at exit: 0 bytes in 0 blocks
+==941==   total heap usage: 6,826 allocs, 6,826 frees, 582,316 bytes allocated
+==941== 
+==941== All heap blocks were freed -- no leaks are possible
+==941== 
+==941== ERROR SUMMARY: 14159 errors from 4 contexts (suppressed: 0 from 0)
+==941== 
+==941== 1 errors in context 1 of 4:
+==941== Conditional jump or move depends on uninitialised value(s)
+==941==    at 0x40015A6: sig_perk_public_key_from_bytes (src/parsing.c:105)
+==941==    by 0x4009B14: crypto_sign (src/sign.c:58)
+==941==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==941== 
+==941== 
+==941== 117 errors in context 2 of 4:
+==941== Conditional jump or move depends on uninitialised value(s)
+==941==    at 0x400CA19: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==941==    by 0x400CCD3: sig_perk_perm_set_random (src/permutation.c:41)
+==941==    by 0x4009B05: crypto_sign (src/sign.c:57)
+==941==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==941==  Uninitialised value was created by a client request
+==941==    at 0x400144E: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==941== 
+==941== 
+==941== 117 errors in context 3 of 4:
+==941== Conditional jump or move depends on uninitialised value(s)
+==941==    at 0x400CA19: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==941==    by 0x400CCD3: sig_perk_perm_set_random (src/permutation.c:41)
+==941==    by 0x4002CB8: sig_perk_generate_keypair (src/keygen.c:126)
+==941==    by 0x4009A13: crypto_sign_keypair (src/sign.c:32)
+==941==    by 0x400140F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==941==  Uninitialised value was created by a client request
+==941==    at 0x400F6CA: randombytes (lib/randombytes/rng.c:186)
+==941==    by 0x4002C34: sig_perk_generate_keypair (src/keygen.c:114)
+==941==    by 0x4009A13: crypto_sign_keypair (src/sign.c:32)
+==941==    by 0x400140F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==941== 
+==941== 
+==941== 13924 errors in context 4 of 4:
+==941== Conditional jump or move depends on uninitialised value(s)
+==941==    at 0x4004ADA: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==941==    by 0x4004ADA: sig_perk_compute_x_prime (???:174)
+==941==    by 0x40059C5: sig_perk_check_pkp (src/prove_pkp.c:330)
+==941==    by 0x400A9A7: sig_perk_sign (src/signature.c:148)
+==941==    by 0x4009BFD: crypto_sign (src/sign.c:72)
+==941==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==941== 
+==941== ERROR SUMMARY: 14159 errors from 4 contexts (suppressed: 0 from 0)

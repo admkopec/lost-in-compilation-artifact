@@ -1,0 +1,74 @@
+==7205== Memcheck, a memory error detector
+==7205== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==7205== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==7205== Command: ./timecop_sign
+==7205== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC5 0xED 0xEF 0xD0 0x41
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==7205== valgrind: Unrecognised instruction at address 0x401ee86.
+==7205==    at 0x401EE86: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==7205==    by 0x401EE86: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==7205==    by 0x401EE86: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==7205==    by 0x401F11B: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==7205==    by 0x401F11B: field_ext_base_mat_mult (fields.h:202)
+==7205==    by 0x401F11B: KeyGen (keygen.c:61)
+==7205==    by 0x401F427: crypto_sign_keypair (keygen.c:158)
+==7205==    by 0x4001449: main (taint_sign.c:35)
+==7205== Your program just tried to execute an instruction that Valgrind
+==7205== did not recognise.  There are two possible reasons for this.
+==7205== 1. Your program has a bug and erroneously jumped to a non-code
+==7205==    location.  If you are running Memcheck and you just saw a
+==7205==    warning about a bad jump, it's probably your program's fault.
+==7205== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==7205==    i.e. it's Valgrind's fault.  If you think this is the case or
+==7205==    you are not sure, please let us know and we'll try to fix it.
+==7205== Either way, Valgrind will now raise a SIGILL signal which will
+==7205== probably kill your program.
+==7205== 
+==7205== Process terminating with default action of signal 4 (SIGILL)
+==7205==  Illegal opcode at address 0x401EE86
+==7205==    at 0x401EE86: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==7205==    by 0x401EE86: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==7205==    by 0x401EE86: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==7205==    by 0x401F11B: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==7205==    by 0x401F11B: field_ext_base_mat_mult (fields.h:202)
+==7205==    by 0x401F11B: KeyGen (keygen.c:61)
+==7205==    by 0x401F427: crypto_sign_keypair (keygen.c:158)
+==7205==    by 0x4001449: main (taint_sign.c:35)
+==7205== 
+==7205== HEAP SUMMARY:
+==7205==     in use at exit: 388,342 bytes in 4 blocks
+==7205==   total heap usage: 6 allocs, 2 frees, 448,898 bytes allocated
+==7205== 
+==7205== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==7205==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==7205==    by 0x40013DB: main (taint_sign.c:30)
+==7205== 
+==7205== 5,184 bytes in 1 blocks are still reachable in loss record 2 of 4
+==7205==    at 0x48937EF: malloc (vg_replace_malloc.c:447)
+==7205==    by 0x401F3A9: mqom_malloc (common.h:43)
+==7205==    by 0x401F3A9: KeyGen (keygen.c:29)
+==7205==    by 0x401F427: crypto_sign_keypair (keygen.c:158)
+==7205==    by 0x4001449: main (taint_sign.c:35)
+==7205== 
+==7205== 9,877 bytes in 1 blocks are still reachable in loss record 3 of 4
+==7205==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==7205==    by 0x40013ED: main (taint_sign.c:31)
+==7205== 
+==7205== 373,248 bytes in 1 blocks are still reachable in loss record 4 of 4
+==7205==    at 0x48937EF: malloc (vg_replace_malloc.c:447)
+==7205==    by 0x401EF64: mqom_malloc (common.h:43)
+==7205==    by 0x401EF64: KeyGen (keygen.c:24)
+==7205==    by 0x401F427: crypto_sign_keypair (keygen.c:158)
+==7205==    by 0x4001449: main (taint_sign.c:35)
+==7205== 
+==7205== LEAK SUMMARY:
+==7205==    definitely lost: 0 bytes in 0 blocks
+==7205==    indirectly lost: 0 bytes in 0 blocks
+==7205==      possibly lost: 0 bytes in 0 blocks
+==7205==    still reachable: 388,342 bytes in 4 blocks
+==7205==         suppressed: 0 bytes in 0 blocks
+==7205== 
+==7205== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

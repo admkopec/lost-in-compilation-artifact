@@ -1,0 +1,38 @@
+==55954== Memcheck, a memory error detector
+==55954== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==55954== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==55954== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde1f/build_valgrind_default_clang-O0/ct_tests/timecop-keygen-ryde-1f
+==55954== 
+==55954== Conditional jump or move depends on uninitialised value(s)
+==55954==    at 0x40023E8: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==55954==    by 0x4001592: ryde_keygen (src/keygen.c:63)
+==55954==    by 0x400134C: crypto_sign_keypair (nist/sign.c:23)
+==55954==    by 0x40012A1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==55954==  Uninitialised value was created by a client request
+==55954==    at 0x40019C3: randombytes (src/library/rng/rng.c:124)
+==55954==    by 0x400146B: ryde_keygen (src/keygen.c:48)
+==55954==    by 0x400134C: crypto_sign_keypair (nist/sign.c:23)
+==55954==    by 0x40012A1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==55954== 
+==55954== 
+==55954== HEAP SUMMARY:
+==55954==     in use at exit: 0 bytes in 0 blocks
+==55954==   total heap usage: 6,784 allocs, 6,784 frees, 558,505 bytes allocated
+==55954== 
+==55954== All heap blocks were freed -- no leaks are possible
+==55954== 
+==55954== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==55954== 
+==55954== 1 errors in context 1 of 1:
+==55954== Conditional jump or move depends on uninitialised value(s)
+==55954==    at 0x40023E8: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==55954==    by 0x4001592: ryde_keygen (src/keygen.c:63)
+==55954==    by 0x400134C: crypto_sign_keypair (nist/sign.c:23)
+==55954==    by 0x40012A1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==55954==  Uninitialised value was created by a client request
+==55954==    at 0x40019C3: randombytes (src/library/rng/rng.c:124)
+==55954==    by 0x400146B: ryde_keygen (src/keygen.c:48)
+==55954==    by 0x400134C: crypto_sign_keypair (nist/sign.c:23)
+==55954==    by 0x40012A1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==55954== 
+==55954== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

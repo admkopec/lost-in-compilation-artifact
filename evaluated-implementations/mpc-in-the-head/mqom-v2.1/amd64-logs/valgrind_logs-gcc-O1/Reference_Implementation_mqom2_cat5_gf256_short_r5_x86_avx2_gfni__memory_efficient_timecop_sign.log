@@ -1,0 +1,58 @@
+==7127== Memcheck, a memory error detector
+==7127== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==7127== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==7127== Command: ./timecop_sign
+==7127== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC5 0xED 0xEF 0xD0 0x41
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==7127== valgrind: Unrecognised instruction at address 0x401e878.
+==7127==    at 0x401E878: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==7127==    by 0x401E878: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==7127==    by 0x401E878: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==7127==    by 0x401EAB4: field_base_ext_vect_mult (fields.h:192)
+==7127==    by 0x401EAB4: KeyGen (keygen.c:128)
+==7127==    by 0x401EBEB: crypto_sign_keypair (keygen.c:158)
+==7127==    by 0x4001470: main (taint_sign.c:35)
+==7127== Your program just tried to execute an instruction that Valgrind
+==7127== did not recognise.  There are two possible reasons for this.
+==7127== 1. Your program has a bug and erroneously jumped to a non-code
+==7127==    location.  If you are running Memcheck and you just saw a
+==7127==    warning about a bad jump, it's probably your program's fault.
+==7127== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==7127==    i.e. it's Valgrind's fault.  If you think this is the case or
+==7127==    you are not sure, please let us know and we'll try to fix it.
+==7127== Either way, Valgrind will now raise a SIGILL signal which will
+==7127== probably kill your program.
+==7127== 
+==7127== Process terminating with default action of signal 4 (SIGILL)
+==7127==  Illegal opcode at address 0x401E878
+==7127==    at 0x401E878: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==7127==    by 0x401E878: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==7127==    by 0x401E878: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==7127==    by 0x401EAB4: field_base_ext_vect_mult (fields.h:192)
+==7127==    by 0x401EAB4: KeyGen (keygen.c:128)
+==7127==    by 0x401EBEB: crypto_sign_keypair (keygen.c:158)
+==7127==    by 0x4001470: main (taint_sign.c:35)
+==7127== 
+==7127== HEAP SUMMARY:
+==7127==     in use at exit: 13,030 bytes in 2 blocks
+==7127==   total heap usage: 3 allocs, 1 frees, 165,094 bytes allocated
+==7127== 
+==7127== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==7127==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==7127==    by 0x40013F5: main (taint_sign.c:30)
+==7127== 
+==7127== 12,997 bytes in 1 blocks are still reachable in loss record 2 of 2
+==7127==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==7127==    by 0x4001407: main (taint_sign.c:31)
+==7127== 
+==7127== LEAK SUMMARY:
+==7127==    definitely lost: 0 bytes in 0 blocks
+==7127==    indirectly lost: 0 bytes in 0 blocks
+==7127==      possibly lost: 0 bytes in 0 blocks
+==7127==    still reachable: 13,030 bytes in 2 blocks
+==7127==         suppressed: 0 bytes in 0 blocks
+==7127== 
+==7127== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

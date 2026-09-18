@@ -1,0 +1,38 @@
+==17826== Memcheck, a memory error detector
+==17826== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==17826== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==17826== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde5f/build_valgrind_sha3_gcc-Os/ct_tests/timecop-keygen-ryde-5f
+==17826== 
+==17826== Conditional jump or move depends on uninitialised value(s)
+==17826==    at 0x4001A06: field_vector_random_full_rank_with_one (field_vector.c:267)
+==17826==    by 0x4001A06: ryde_keygen (keygen.c:63)
+==17826==    by 0x40011AD: crypto_sign_keypair (sign.c:23)
+==17826==    by 0x40011AD: main (taint_crypto_sign_keypair.c:21)
+==17826==  Uninitialised value was created by a client request
+==17826==    at 0x40015F9: randombytes.constprop.0 (rng.c:125)
+==17826==    by 0x400194F: ryde_keygen (keygen.c:47)
+==17826==    by 0x40011AD: crypto_sign_keypair (sign.c:23)
+==17826==    by 0x40011AD: main (taint_crypto_sign_keypair.c:21)
+==17826== 
+==17826== 
+==17826== HEAP SUMMARY:
+==17826==     in use at exit: 0 bytes in 0 blocks
+==17826==   total heap usage: 6,790 allocs, 6,790 frees, 559,888 bytes allocated
+==17826== 
+==17826== All heap blocks were freed -- no leaks are possible
+==17826== 
+==17826== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==17826== 
+==17826== 1 errors in context 1 of 1:
+==17826== Conditional jump or move depends on uninitialised value(s)
+==17826==    at 0x4001A06: field_vector_random_full_rank_with_one (field_vector.c:267)
+==17826==    by 0x4001A06: ryde_keygen (keygen.c:63)
+==17826==    by 0x40011AD: crypto_sign_keypair (sign.c:23)
+==17826==    by 0x40011AD: main (taint_crypto_sign_keypair.c:21)
+==17826==  Uninitialised value was created by a client request
+==17826==    at 0x40015F9: randombytes.constprop.0 (rng.c:125)
+==17826==    by 0x400194F: ryde_keygen (keygen.c:47)
+==17826==    by 0x40011AD: crypto_sign_keypair (sign.c:23)
+==17826==    by 0x40011AD: main (taint_crypto_sign_keypair.c:21)
+==17826== 
+==17826== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

@@ -1,0 +1,76 @@
+==60685== Memcheck, a memory error detector
+==60685== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==60685== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==60685== Command: ./timecop_sign
+==60685== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC5 0xED 0xEF 0xD0 0x45
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==60685== valgrind: Unrecognised instruction at address 0x40228a5.
+==60685==    at 0x40228A5: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==60685==    by 0x40228A5: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==60685==    by 0x40228A5: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==60685==    by 0x4022FB4: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==60685==    by 0x4022FB4: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==60685==    by 0x4022FB4: field_ext_base_mat_mult (fields.h:202)
+==60685==    by 0x4022FB4: KeyGen (keygen.c:61)
+==60685==    by 0x402326F: crypto_sign_keypair (keygen.c:158)
+==60685==    by 0x4001234: main (taint_sign.c:35)
+==60685== Your program just tried to execute an instruction that Valgrind
+==60685== did not recognise.  There are two possible reasons for this.
+==60685== 1. Your program has a bug and erroneously jumped to a non-code
+==60685==    location.  If you are running Memcheck and you just saw a
+==60685==    warning about a bad jump, it's probably your program's fault.
+==60685== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==60685==    i.e. it's Valgrind's fault.  If you think this is the case or
+==60685==    you are not sure, please let us know and we'll try to fix it.
+==60685== Either way, Valgrind will now raise a SIGILL signal which will
+==60685== probably kill your program.
+==60685== 
+==60685== Process terminating with default action of signal 4 (SIGILL)
+==60685==  Illegal opcode at address 0x40228A5
+==60685==    at 0x40228A5: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==60685==    by 0x40228A5: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==60685==    by 0x40228A5: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==60685==    by 0x4022FB4: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==60685==    by 0x4022FB4: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==60685==    by 0x4022FB4: field_ext_base_mat_mult (fields.h:202)
+==60685==    by 0x4022FB4: KeyGen (keygen.c:61)
+==60685==    by 0x402326F: crypto_sign_keypair (keygen.c:158)
+==60685==    by 0x4001234: main (taint_sign.c:35)
+==60685== 
+==60685== HEAP SUMMARY:
+==60685==     in use at exit: 386,398 bytes in 4 blocks
+==60685==   total heap usage: 6 allocs, 2 frees, 506,998 bytes allocated
+==60685== 
+==60685== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==60685==    at 0x48A03D6: calloc (vg_replace_malloc.c:1616)
+==60685==    by 0x40011D7: main (taint_sign.c:30)
+==60685== 
+==60685== 5,184 bytes in 1 blocks are still reachable in loss record 2 of 4
+==60685==    at 0x48987EF: malloc (vg_replace_malloc.c:447)
+==60685==    by 0x4022CB9: mqom_malloc (common.h:43)
+==60685==    by 0x4022CB9: KeyGen (keygen.c:29)
+==60685==    by 0x402326F: crypto_sign_keypair (keygen.c:158)
+==60685==    by 0x4001234: main (taint_sign.c:35)
+==60685== 
+==60685== 7,933 bytes in 1 blocks are still reachable in loss record 3 of 4
+==60685==    at 0x48A03D6: calloc (vg_replace_malloc.c:1616)
+==60685==    by 0x40011E9: main (taint_sign.c:31)
+==60685== 
+==60685== 373,248 bytes in 1 blocks are still reachable in loss record 4 of 4
+==60685==    at 0x48987EF: malloc (vg_replace_malloc.c:447)
+==60685==    by 0x4022C15: mqom_malloc (common.h:43)
+==60685==    by 0x4022C15: KeyGen (keygen.c:24)
+==60685==    by 0x402326F: crypto_sign_keypair (keygen.c:158)
+==60685==    by 0x4001234: main (taint_sign.c:35)
+==60685== 
+==60685== LEAK SUMMARY:
+==60685==    definitely lost: 0 bytes in 0 blocks
+==60685==    indirectly lost: 0 bytes in 0 blocks
+==60685==      possibly lost: 0 bytes in 0 blocks
+==60685==    still reachable: 386,398 bytes in 4 blocks
+==60685==         suppressed: 0 bytes in 0 blocks
+==60685== 
+==60685== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

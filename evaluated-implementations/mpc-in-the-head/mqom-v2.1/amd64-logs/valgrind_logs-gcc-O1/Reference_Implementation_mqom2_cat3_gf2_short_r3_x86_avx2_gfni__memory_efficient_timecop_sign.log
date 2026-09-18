@@ -1,0 +1,64 @@
+==89303== Memcheck, a memory error detector
+==89303== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==89303== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==89303== Command: ./timecop_sign
+==89303== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xCB 0xC4 0xE2 0x75 0x0 0x15
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==89303== valgrind: Unrecognised instruction at address 0x4008696.
+==89303==    at 0x4008696: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==89303==    by 0x4008696: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==89303==    by 0x4008696: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==89303==    by 0x4008696: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:784)
+==89303==    by 0x40091F4: field_ext_constant_vect_mult (fields.h:163)
+==89303==    by 0x40091F4: BLC_Commit_memopt (blc_memopt.c:338)
+==89303==    by 0x4021076: Sign (sign.c:139)
+==89303==    by 0x40213E0: crypto_sign_signature (sign.c:206)
+==89303==    by 0x4021432: crypto_sign (sign.c:225)
+==89303==    by 0x40014AD: main (taint_sign.c:38)
+==89303== Your program just tried to execute an instruction that Valgrind
+==89303== did not recognise.  There are two possible reasons for this.
+==89303== 1. Your program has a bug and erroneously jumped to a non-code
+==89303==    location.  If you are running Memcheck and you just saw a
+==89303==    warning about a bad jump, it's probably your program's fault.
+==89303== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==89303==    i.e. it's Valgrind's fault.  If you think this is the case or
+==89303==    you are not sure, please let us know and we'll try to fix it.
+==89303== Either way, Valgrind will now raise a SIGILL signal which will
+==89303== probably kill your program.
+==89303== 
+==89303== Process terminating with default action of signal 4 (SIGILL)
+==89303==  Illegal opcode at address 0x4008696
+==89303==    at 0x4008696: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==89303==    by 0x4008696: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==89303==    by 0x4008696: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==89303==    by 0x4008696: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:784)
+==89303==    by 0x40091F4: field_ext_constant_vect_mult (fields.h:163)
+==89303==    by 0x40091F4: BLC_Commit_memopt (blc_memopt.c:338)
+==89303==    by 0x4021076: Sign (sign.c:139)
+==89303==    by 0x40213E0: crypto_sign_signature (sign.c:206)
+==89303==    by 0x4021432: crypto_sign (sign.c:225)
+==89303==    by 0x40014AD: main (taint_sign.c:38)
+==89303== 
+==89303== HEAP SUMMARY:
+==89303==     in use at exit: 6,454 bytes in 2 blocks
+==89303==   total heap usage: 3,618 allocs, 3,616 frees, 4,497,645,878 bytes allocated
+==89303== 
+==89303== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==89303==    at 0x489D3D6: calloc (vg_replace_malloc.c:1616)
+==89303==    by 0x40013CC: main (taint_sign.c:30)
+==89303== 
+==89303== 6,421 bytes in 1 blocks are still reachable in loss record 2 of 2
+==89303==    at 0x489D3D6: calloc (vg_replace_malloc.c:1616)
+==89303==    by 0x40013DE: main (taint_sign.c:31)
+==89303== 
+==89303== LEAK SUMMARY:
+==89303==    definitely lost: 0 bytes in 0 blocks
+==89303==    indirectly lost: 0 bytes in 0 blocks
+==89303==      possibly lost: 0 bytes in 0 blocks
+==89303==    still reachable: 6,454 bytes in 2 blocks
+==89303==         suppressed: 0 bytes in 0 blocks
+==89303== 
+==89303== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

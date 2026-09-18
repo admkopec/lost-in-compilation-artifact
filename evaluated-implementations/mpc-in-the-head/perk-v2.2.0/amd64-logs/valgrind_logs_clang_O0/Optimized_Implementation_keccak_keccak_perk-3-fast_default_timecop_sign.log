@@ -1,0 +1,88 @@
+==9530== Memcheck, a memory error detector
+==9530== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==9530== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==9530== Command: ./build/bin/timecop_sign_perk-3-fast-keccak_keccak
+==9530== 
+==9530== Conditional jump or move depends on uninitialised value(s)
+==9530==    at 0x400F305: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==9530==    by 0x400F415: sig_perk_perm_set_random (src/permutation.c:41)
+==9530==    by 0x4003CE0: sig_perk_generate_keypair (src/keygen.c:126)
+==9530==    by 0x400BC0B: crypto_sign_keypair (src/sign.c:32)
+==9530==    by 0x4001455: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==9530==  Uninitialised value was created by a client request
+==9530==    at 0x4012AA2: randombytes (lib/randombytes/rng.c:187)
+==9530==    by 0x4003C85: sig_perk_generate_keypair (src/keygen.c:114)
+==9530==    by 0x400BC0B: crypto_sign_keypair (src/sign.c:32)
+==9530==    by 0x4001455: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==9530== 
+==9530== Conditional jump or move depends on uninitialised value(s)
+==9530==    at 0x400F305: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==9530==    by 0x400F415: sig_perk_perm_set_random (src/permutation.c:41)
+==9530==    by 0x40019BE: sig_perk_private_key_from_bytes (src/parsing.c:126)
+==9530==    by 0x400BD2A: crypto_sign (src/sign.c:57)
+==9530==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==9530==  Uninitialised value was created by a client request
+==9530==    at 0x40014B9: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==9530== 
+==9530== Conditional jump or move depends on uninitialised value(s)
+==9530==    at 0x400728E: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==9530==    by 0x400715C: sig_perk_compute_x_prime (src/prove_pkp.c:174)
+==9530==    by 0x40083C8: sig_perk_check_pkp (src/prove_pkp.c:330)
+==9530==    by 0x400D0F6: sig_perk_sign (src/signature.c:148)
+==9530==    by 0x400BE56: crypto_sign (src/sign.c:72)
+==9530==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==9530==  Uninitialised value was created by a client request
+==9530==    at 0x4012AA2: randombytes (lib/randombytes/rng.c:187)
+==9530==    by 0x400C9C8: sig_perk_sign (src/signature.c:89)
+==9530==    by 0x400BE56: crypto_sign (src/sign.c:72)
+==9530==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==9530== 
+==9530== 
+==9530== HEAP SUMMARY:
+==9530==     in use at exit: 0 bytes in 0 blocks
+==9530==   total heap usage: 6,823 allocs, 6,823 frees, 577,265 bytes allocated
+==9530== 
+==9530== All heap blocks were freed -- no leaks are possible
+==9530== 
+==9530== ERROR SUMMARY: 8646 errors from 3 contexts (suppressed: 0 from 0)
+==9530== 
+==9530== 91 errors in context 1 of 3:
+==9530== Conditional jump or move depends on uninitialised value(s)
+==9530==    at 0x400F305: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==9530==    by 0x400F415: sig_perk_perm_set_random (src/permutation.c:41)
+==9530==    by 0x40019BE: sig_perk_private_key_from_bytes (src/parsing.c:126)
+==9530==    by 0x400BD2A: crypto_sign (src/sign.c:57)
+==9530==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==9530==  Uninitialised value was created by a client request
+==9530==    at 0x40014B9: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==9530== 
+==9530== 
+==9530== 91 errors in context 2 of 3:
+==9530== Conditional jump or move depends on uninitialised value(s)
+==9530==    at 0x400F305: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==9530==    by 0x400F415: sig_perk_perm_set_random (src/permutation.c:41)
+==9530==    by 0x4003CE0: sig_perk_generate_keypair (src/keygen.c:126)
+==9530==    by 0x400BC0B: crypto_sign_keypair (src/sign.c:32)
+==9530==    by 0x4001455: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==9530==  Uninitialised value was created by a client request
+==9530==    at 0x4012AA2: randombytes (lib/randombytes/rng.c:187)
+==9530==    by 0x4003C85: sig_perk_generate_keypair (src/keygen.c:114)
+==9530==    by 0x400BC0B: crypto_sign_keypair (src/sign.c:32)
+==9530==    by 0x4001455: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==9530== 
+==9530== 
+==9530== 8464 errors in context 3 of 3:
+==9530== Conditional jump or move depends on uninitialised value(s)
+==9530==    at 0x400728E: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==9530==    by 0x400715C: sig_perk_compute_x_prime (src/prove_pkp.c:174)
+==9530==    by 0x40083C8: sig_perk_check_pkp (src/prove_pkp.c:330)
+==9530==    by 0x400D0F6: sig_perk_sign (src/signature.c:148)
+==9530==    by 0x400BE56: crypto_sign (src/sign.c:72)
+==9530==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==9530==  Uninitialised value was created by a client request
+==9530==    at 0x4012AA2: randombytes (lib/randombytes/rng.c:187)
+==9530==    by 0x400C9C8: sig_perk_sign (src/signature.c:89)
+==9530==    by 0x400BE56: crypto_sign (src/sign.c:72)
+==9530==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==9530== 
+==9530== ERROR SUMMARY: 8646 errors from 3 contexts (suppressed: 0 from 0)

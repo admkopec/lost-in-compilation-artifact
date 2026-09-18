@@ -1,0 +1,74 @@
+==63778== Memcheck, a memory error detector
+==63778== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==63778== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==63778== Command: ./timecop_sign
+==63778== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==63778== valgrind: Unrecognised instruction at address 0x403e22d.
+==63778==    at 0x403E22D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==63778==    by 0x403E157: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==63778==    by 0x403DCD2: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==63778==    by 0x403DC76: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==63778==    by 0x403D822: field_ext_base_mat_mult (fields.h:202)
+==63778==    by 0x403D582: KeyGen (keygen.c:61)
+==63778==    by 0x403DA9E: crypto_sign_keypair (keygen.c:158)
+==63778==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==63778== Your program just tried to execute an instruction that Valgrind
+==63778== did not recognise.  There are two possible reasons for this.
+==63778== 1. Your program has a bug and erroneously jumped to a non-code
+==63778==    location.  If you are running Memcheck and you just saw a
+==63778==    warning about a bad jump, it's probably your program's fault.
+==63778== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==63778==    i.e. it's Valgrind's fault.  If you think this is the case or
+==63778==    you are not sure, please let us know and we'll try to fix it.
+==63778== Either way, Valgrind will now raise a SIGILL signal which will
+==63778== probably kill your program.
+==63778== 
+==63778== Process terminating with default action of signal 4 (SIGILL)
+==63778==  Illegal opcode at address 0x403E22D
+==63778==    at 0x403E22D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==63778==    by 0x403E157: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==63778==    by 0x403DCD2: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==63778==    by 0x403DC76: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==63778==    by 0x403D822: field_ext_base_mat_mult (fields.h:202)
+==63778==    by 0x403D582: KeyGen (keygen.c:61)
+==63778==    by 0x403DA9E: crypto_sign_keypair (keygen.c:158)
+==63778==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==63778== 
+==63778== HEAP SUMMARY:
+==63778==     in use at exit: 906,982 bytes in 4 blocks
+==63778==   total heap usage: 6 allocs, 2 frees, 1,068,550 bytes allocated
+==63778== 
+==63778== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==63778==    at 0x49A63D6: calloc (vg_replace_malloc.c:1616)
+==63778==    by 0x40013D5: main (ct_tests/taint_sign.c:30)
+==63778== 
+==63778== 9,216 bytes in 1 blocks are still reachable in loss record 2 of 4
+==63778==    at 0x499E7EF: malloc (vg_replace_malloc.c:447)
+==63778==    by 0x403D6E4: mqom_malloc (common.h:43)
+==63778==    by 0x403D3F8: KeyGen (keygen.c:29)
+==63778==    by 0x403DA9E: crypto_sign_keypair (keygen.c:158)
+==63778==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==63778== 
+==63778== 12,997 bytes in 1 blocks are still reachable in loss record 3 of 4
+==63778==    at 0x49A63D6: calloc (vg_replace_malloc.c:1616)
+==63778==    by 0x40013EE: main (ct_tests/taint_sign.c:31)
+==63778== 
+==63778== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==63778==    at 0x499E7EF: malloc (vg_replace_malloc.c:447)
+==63778==    by 0x403D6E4: mqom_malloc (common.h:43)
+==63778==    by 0x403D3CD: KeyGen (keygen.c:24)
+==63778==    by 0x403DA9E: crypto_sign_keypair (keygen.c:158)
+==63778==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==63778== 
+==63778== LEAK SUMMARY:
+==63778==    definitely lost: 0 bytes in 0 blocks
+==63778==    indirectly lost: 0 bytes in 0 blocks
+==63778==      possibly lost: 0 bytes in 0 blocks
+==63778==    still reachable: 906,982 bytes in 4 blocks
+==63778==         suppressed: 0 bytes in 0 blocks
+==63778== 
+==63778== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

@@ -1,0 +1,27 @@
+==85125== Memcheck, a memory error detector
+==85125== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==85125== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==85125== Command: /home/pqdss_ct_tests/masked-dilithium-master/build_ctgrind_amd64/gcc_O1_masked_sign_mode5_order4_randomized_y/test_ct_masked_sign_mode5_order4_randomized_y
+==85125== 
+==85125== Conditional jump or move depends on uninitialised value(s)
+==85125==    at 0x4003D9B: pqcrystals_dilithium3_ref_make_hint (rounding.c:69)
+==85125==    by 0x4002F69: pqcrystals_dilithium3_ref_poly_make_hint (poly.c:250)
+==85125==    by 0x4002A38: pqcrystals_dilithium3_ref_polyveck_make_hint (polyvec.c:393)
+==85125==    by 0x4005B1A: masked_crypto_sign_signature (masked_sign.c:191)
+==85125==    by 0x400142A: main (test_ct_masked_sign.c:44)
+==85125==  Uninitialised value was created by a client request
+==85125==    at 0x400A832: rand32 (random.c:35)
+==85125==    by 0x400D1E0: gen_y_fast (fastdilithium_gadgets.c:263)
+==85125==    by 0x4005E39: masked_sample_y (masking_interface.c:42)
+==85125==    by 0x40058AB: masked_crypto_sign_signature (masked_sign.c:95)
+==85125==    by 0x400142A: main (test_ct_masked_sign.c:44)
+==85125== 
+==85125== 
+==85125== HEAP SUMMARY:
+==85125==     in use at exit: 0 bytes in 0 blocks
+==85125==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==85125== 
+==85125== For a detailed leak analysis, rerun with: --leak-check=full
+==85125== 
+==85125== For lists of detected and suppressed errors, rerun with: -s
+==85125== ERROR SUMMARY: 2048 errors from 1 contexts (suppressed: 0 from 0)

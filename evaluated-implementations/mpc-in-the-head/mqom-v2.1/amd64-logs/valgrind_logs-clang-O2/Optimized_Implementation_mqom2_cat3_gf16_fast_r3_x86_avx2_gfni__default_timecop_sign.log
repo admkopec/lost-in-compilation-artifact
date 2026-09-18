@@ -1,0 +1,74 @@
+==83997== Memcheck, a memory error detector
+==83997== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==83997== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==83997== Command: ./timecop_sign
+==83997== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x44 0x24 0x20 0xC5 0xFD 0x6F
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==83997== valgrind: Unrecognised instruction at address 0x401aefd.
+==83997==    at 0x401AEFD: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==83997==    by 0x401AEFD: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==83997==    by 0x401AB43: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==83997==    by 0x401AB43: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==83997==    by 0x401AB43: field_ext_base_mat_mult (fields.h:202)
+==83997==    by 0x401AB43: KeyGen (???:61)
+==83997==    by 0x401AE3C: crypto_sign_keypair (keygen.c:158)
+==83997==    by 0x40013CD: main (ct_tests/taint_sign.c:35)
+==83997== Your program just tried to execute an instruction that Valgrind
+==83997== did not recognise.  There are two possible reasons for this.
+==83997== 1. Your program has a bug and erroneously jumped to a non-code
+==83997==    location.  If you are running Memcheck and you just saw a
+==83997==    warning about a bad jump, it's probably your program's fault.
+==83997== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==83997==    i.e. it's Valgrind's fault.  If you think this is the case or
+==83997==    you are not sure, please let us know and we'll try to fix it.
+==83997== Either way, Valgrind will now raise a SIGILL signal which will
+==83997== probably kill your program.
+==83997== 
+==83997== Process terminating with default action of signal 4 (SIGILL)
+==83997==  Illegal opcode at address 0x401AEFD
+==83997==    at 0x401AEFD: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==83997==    by 0x401AEFD: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==83997==    by 0x401AB43: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==83997==    by 0x401AB43: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==83997==    by 0x401AB43: field_ext_base_mat_mult (fields.h:202)
+==83997==    by 0x401AB43: KeyGen (???:61)
+==83997==    by 0x401AE3C: crypto_sign_keypair (keygen.c:158)
+==83997==    by 0x40013CD: main (ct_tests/taint_sign.c:35)
+==83997== 
+==83997== HEAP SUMMARY:
+==83997==     in use at exit: 308,170 bytes in 4 blocks
+==83997==   total heap usage: 6 allocs, 2 frees, 390,160 bytes allocated
+==83997== 
+==83997== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==83997==    at 0x489A3D6: calloc (vg_replace_malloc.c:1616)
+==83997==    by 0x4001374: main (ct_tests/taint_sign.c:30)
+==83997== 
+==83997== 3,528 bytes in 1 blocks are still reachable in loss record 2 of 4
+==83997==    at 0x48927EF: malloc (vg_replace_malloc.c:447)
+==83997==    by 0x401A956: mqom_malloc (common.h:43)
+==83997==    by 0x401A956: KeyGen (???:29)
+==83997==    by 0x401AE3C: crypto_sign_keypair (keygen.c:158)
+==83997==    by 0x40013CD: main (ct_tests/taint_sign.c:35)
+==83997== 
+==83997== 8,257 bytes in 1 blocks are still reachable in loss record 3 of 4
+==83997==    at 0x489A3D6: calloc (vg_replace_malloc.c:1616)
+==83997==    by 0x4001386: main (ct_tests/taint_sign.c:31)
+==83997== 
+==83997== 296,352 bytes in 1 blocks are still reachable in loss record 4 of 4
+==83997==    at 0x48927EF: malloc (vg_replace_malloc.c:447)
+==83997==    by 0x401A873: mqom_malloc (common.h:43)
+==83997==    by 0x401A873: KeyGen (???:24)
+==83997==    by 0x401AE3C: crypto_sign_keypair (keygen.c:158)
+==83997==    by 0x40013CD: main (ct_tests/taint_sign.c:35)
+==83997== 
+==83997== LEAK SUMMARY:
+==83997==    definitely lost: 0 bytes in 0 blocks
+==83997==    indirectly lost: 0 bytes in 0 blocks
+==83997==      possibly lost: 0 bytes in 0 blocks
+==83997==    still reachable: 308,170 bytes in 4 blocks
+==83997==         suppressed: 0 bytes in 0 blocks
+==83997== 
+==83997== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

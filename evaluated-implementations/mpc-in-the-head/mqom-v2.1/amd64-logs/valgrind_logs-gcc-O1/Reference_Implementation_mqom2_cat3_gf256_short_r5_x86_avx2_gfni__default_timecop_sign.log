@@ -1,0 +1,76 @@
+==83140== Memcheck, a memory error detector
+==83140== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==83140== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==83140== Command: ./timecop_sign
+==83140== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC5 0xED 0xEF 0xD0 0x41
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==83140== valgrind: Unrecognised instruction at address 0x4020967.
+==83140==    at 0x4020967: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==83140==    by 0x4020967: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==83140==    by 0x4020967: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==83140==    by 0x4020C1D: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==83140==    by 0x4020C1D: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==83140==    by 0x4020C1D: field_ext_base_mat_mult (fields.h:202)
+==83140==    by 0x4020C1D: KeyGen (keygen.c:61)
+==83140==    by 0x4020F2D: crypto_sign_keypair (keygen.c:158)
+==83140==    by 0x4001449: main (taint_sign.c:35)
+==83140== Your program just tried to execute an instruction that Valgrind
+==83140== did not recognise.  There are two possible reasons for this.
+==83140== 1. Your program has a bug and erroneously jumped to a non-code
+==83140==    location.  If you are running Memcheck and you just saw a
+==83140==    warning about a bad jump, it's probably your program's fault.
+==83140== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==83140==    i.e. it's Valgrind's fault.  If you think this is the case or
+==83140==    you are not sure, please let us know and we'll try to fix it.
+==83140== Either way, Valgrind will now raise a SIGILL signal which will
+==83140== probably kill your program.
+==83140== 
+==83140== Process terminating with default action of signal 4 (SIGILL)
+==83140==  Illegal opcode at address 0x4020967
+==83140==    at 0x4020967: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==83140==    by 0x4020967: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==83140==    by 0x4020967: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==83140==    by 0x4020C1D: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==83140==    by 0x4020C1D: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==83140==    by 0x4020C1D: field_ext_base_mat_mult (fields.h:202)
+==83140==    by 0x4020C1D: KeyGen (keygen.c:61)
+==83140==    by 0x4020F2D: crypto_sign_keypair (keygen.c:158)
+==83140==    by 0x4001449: main (taint_sign.c:35)
+==83140== 
+==83140== HEAP SUMMARY:
+==83140==     in use at exit: 385,534 bytes in 4 blocks
+==83140==   total heap usage: 6 allocs, 2 frees, 506,134 bytes allocated
+==83140== 
+==83140== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==83140==    at 0x489D3D6: calloc (vg_replace_malloc.c:1616)
+==83140==    by 0x40013DB: main (taint_sign.c:30)
+==83140== 
+==83140== 5,184 bytes in 1 blocks are still reachable in loss record 2 of 4
+==83140==    at 0x48957EF: malloc (vg_replace_malloc.c:447)
+==83140==    by 0x4020EAF: mqom_malloc (common.h:43)
+==83140==    by 0x4020EAF: KeyGen (keygen.c:29)
+==83140==    by 0x4020F2D: crypto_sign_keypair (keygen.c:158)
+==83140==    by 0x4001449: main (taint_sign.c:35)
+==83140== 
+==83140== 7,069 bytes in 1 blocks are still reachable in loss record 3 of 4
+==83140==    at 0x489D3D6: calloc (vg_replace_malloc.c:1616)
+==83140==    by 0x40013ED: main (taint_sign.c:31)
+==83140== 
+==83140== 373,248 bytes in 1 blocks are still reachable in loss record 4 of 4
+==83140==    at 0x48957EF: malloc (vg_replace_malloc.c:447)
+==83140==    by 0x4020A58: mqom_malloc (common.h:43)
+==83140==    by 0x4020A58: KeyGen (keygen.c:24)
+==83140==    by 0x4020F2D: crypto_sign_keypair (keygen.c:158)
+==83140==    by 0x4001449: main (taint_sign.c:35)
+==83140== 
+==83140== LEAK SUMMARY:
+==83140==    definitely lost: 0 bytes in 0 blocks
+==83140==    indirectly lost: 0 bytes in 0 blocks
+==83140==      possibly lost: 0 bytes in 0 blocks
+==83140==    still reachable: 385,534 bytes in 4 blocks
+==83140==         suppressed: 0 bytes in 0 blocks
+==83140== 
+==83140== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

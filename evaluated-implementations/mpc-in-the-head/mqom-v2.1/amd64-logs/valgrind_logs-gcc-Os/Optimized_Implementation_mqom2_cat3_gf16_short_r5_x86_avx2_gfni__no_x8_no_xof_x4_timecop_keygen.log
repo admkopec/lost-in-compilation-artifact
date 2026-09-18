@@ -1,0 +1,76 @@
+==55530== Memcheck, a memory error detector
+==55530== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==55530== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==55530== Command: ./timecop_keygen
+==55530== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x6D 0xCF 0xD0 0xC5 0xF5 0xEF 0xCA 0xE9
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x2 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==55530== valgrind: Unrecognised instruction at address 0x400e4e6.
+==55530==    at 0x400E4E6: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==55530==    by 0x400E4E6: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==55530==    by 0x400E4E6: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==55530==    by 0x400E6DF: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==55530==    by 0x400E6DF: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==55530==    by 0x400E6DF: field_ext_base_mat_mult (fields.h:202)
+==55530==    by 0x400E6DF: KeyGen (keygen.c:61)
+==55530==    by 0x400E851: crypto_sign_keypair (keygen.c:158)
+==55530==    by 0x40011A9: main (taint_keygen.c:22)
+==55530== Your program just tried to execute an instruction that Valgrind
+==55530== did not recognise.  There are two possible reasons for this.
+==55530== 1. Your program has a bug and erroneously jumped to a non-code
+==55530==    location.  If you are running Memcheck and you just saw a
+==55530==    warning about a bad jump, it's probably your program's fault.
+==55530== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==55530==    i.e. it's Valgrind's fault.  If you think this is the case or
+==55530==    you are not sure, please let us know and we'll try to fix it.
+==55530== Either way, Valgrind will now raise a SIGILL signal which will
+==55530== probably kill your program.
+==55530== 
+==55530== Process terminating with default action of signal 4 (SIGILL)
+==55530==  Illegal opcode at address 0x400E4E6
+==55530==    at 0x400E4E6: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==55530==    by 0x400E4E6: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==55530==    by 0x400E4E6: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==55530==    by 0x400E6DF: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==55530==    by 0x400E6DF: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==55530==    by 0x400E6DF: field_ext_base_mat_mult (fields.h:202)
+==55530==    by 0x400E6DF: KeyGen (keygen.c:61)
+==55530==    by 0x400E851: crypto_sign_keypair (keygen.c:158)
+==55530==    by 0x40011A9: main (taint_keygen.c:22)
+==55530== 
+==55530== HEAP SUMMARY:
+==55530==     in use at exit: 300,102 bytes in 4 blocks
+==55530==   total heap usage: 6 allocs, 2 frees, 463,570 bytes allocated
+==55530== 
+==55530== 90 bytes in 1 blocks are still reachable in loss record 1 of 4
+==55530==    at 0x488B3D6: calloc (vg_replace_malloc.c:1616)
+==55530==    by 0x400112D: main (taint_keygen.c:17)
+==55530== 
+==55530== 132 bytes in 1 blocks are still reachable in loss record 2 of 4
+==55530==    at 0x488B3D6: calloc (vg_replace_malloc.c:1616)
+==55530==    by 0x4001143: main (taint_keygen.c:18)
+==55530== 
+==55530== 3,528 bytes in 1 blocks are still reachable in loss record 3 of 4
+==55530==    at 0x48837EF: malloc (vg_replace_malloc.c:447)
+==55530==    by 0x400E0D8: mqom_malloc (common.h:43)
+==55530==    by 0x400E5B1: KeyGen (keygen.c:29)
+==55530==    by 0x400E851: crypto_sign_keypair (keygen.c:158)
+==55530==    by 0x40011A9: main (taint_keygen.c:22)
+==55530== 
+==55530== 296,352 bytes in 1 blocks are still reachable in loss record 4 of 4
+==55530==    at 0x48837EF: malloc (vg_replace_malloc.c:447)
+==55530==    by 0x400E0D8: mqom_malloc (common.h:43)
+==55530==    by 0x400E599: KeyGen (keygen.c:24)
+==55530==    by 0x400E851: crypto_sign_keypair (keygen.c:158)
+==55530==    by 0x40011A9: main (taint_keygen.c:22)
+==55530== 
+==55530== LEAK SUMMARY:
+==55530==    definitely lost: 0 bytes in 0 blocks
+==55530==    indirectly lost: 0 bytes in 0 blocks
+==55530==      possibly lost: 0 bytes in 0 blocks
+==55530==    still reachable: 300,102 bytes in 4 blocks
+==55530==         suppressed: 0 bytes in 0 blocks
+==55530== 
+==55530== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

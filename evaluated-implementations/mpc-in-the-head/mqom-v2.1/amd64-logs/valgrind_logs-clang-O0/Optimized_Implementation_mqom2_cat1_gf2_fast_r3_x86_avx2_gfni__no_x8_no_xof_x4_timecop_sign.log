@@ -1,0 +1,60 @@
+==28990== Memcheck, a memory error detector
+==28990== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==28990== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==28990== Command: ./timecop_sign
+==28990== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==28990== valgrind: Unrecognised instruction at address 0x40260ed.
+==28990==    at 0x40260ED: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==28990==    by 0x4025FF8: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==28990==    by 0x40220DE: field_ext_constant_vect_mult (fields.h:163)
+==28990==    by 0x4021894: BLC_Commit_default (blc/blc_default.c:194)
+==28990==    by 0x403A3D9: Sign (sign.c:139)
+==28990==    by 0x403A89F: crypto_sign_signature (sign.c:206)
+==28990==    by 0x403A938: crypto_sign (sign.c:225)
+==28990==    by 0x40014A1: main (ct_tests/taint_sign.c:38)
+==28990== Your program just tried to execute an instruction that Valgrind
+==28990== did not recognise.  There are two possible reasons for this.
+==28990== 1. Your program has a bug and erroneously jumped to a non-code
+==28990==    location.  If you are running Memcheck and you just saw a
+==28990==    warning about a bad jump, it's probably your program's fault.
+==28990== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==28990==    i.e. it's Valgrind's fault.  If you think this is the case or
+==28990==    you are not sure, please let us know and we'll try to fix it.
+==28990== Either way, Valgrind will now raise a SIGILL signal which will
+==28990== probably kill your program.
+==28990== 
+==28990== Process terminating with default action of signal 4 (SIGILL)
+==28990==  Illegal opcode at address 0x40260ED
+==28990==    at 0x40260ED: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==28990==    by 0x4025FF8: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==28990==    by 0x40220DE: field_ext_constant_vect_mult (fields.h:163)
+==28990==    by 0x4021894: BLC_Commit_default (blc/blc_default.c:194)
+==28990==    by 0x403A3D9: Sign (sign.c:139)
+==28990==    by 0x403A89F: crypto_sign_signature (sign.c:206)
+==28990==    by 0x403A938: crypto_sign (sign.c:225)
+==28990==    by 0x40014A1: main (ct_tests/taint_sign.c:38)
+==28990== 
+==28990== HEAP SUMMARY:
+==28990==     in use at exit: 3,278 bytes in 2 blocks
+==28990==   total heap usage: 7 allocs, 5 frees, 949,822 bytes allocated
+==28990== 
+==28990== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==28990==    at 0x49A03D6: calloc (vg_replace_malloc.c:1616)
+==28990==    by 0x40013C6: main (ct_tests/taint_sign.c:30)
+==28990== 
+==28990== 3,245 bytes in 1 blocks are still reachable in loss record 2 of 2
+==28990==    at 0x49A03D6: calloc (vg_replace_malloc.c:1616)
+==28990==    by 0x40013DF: main (ct_tests/taint_sign.c:31)
+==28990== 
+==28990== LEAK SUMMARY:
+==28990==    definitely lost: 0 bytes in 0 blocks
+==28990==    indirectly lost: 0 bytes in 0 blocks
+==28990==      possibly lost: 0 bytes in 0 blocks
+==28990==    still reachable: 3,278 bytes in 2 blocks
+==28990==         suppressed: 0 bytes in 0 blocks
+==28990== 
+==28990== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

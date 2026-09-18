@@ -1,0 +1,73 @@
+==75947== Memcheck, a memory error detector
+==75947== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==75947== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==75947== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/mirath/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/build_valgrind_default/timecop_sign_mirath_tcith_5a_short
+==75947== 
+==75947== Use of uninitialised value of size 8
+==75947==    at 0x40066F3: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:84)
+==75947==    by 0x4009175: commit_witness_polynomials (mirath_tcith.c:148)
+==75947==    by 0x400BD2D: mirath_sign (mirath_sign.c:58)
+==75947==    by 0x4001AC1: crypto_sign (sign.c:43)
+==75947==    by 0x400196F: main (taint_crypto_sign.c:33)
+==75947==  Uninitialised value was created by a client request
+==75947==    at 0x40024AE: randombytes (rng.c:191)
+==75947==    by 0x400BC58: mirath_sign (mirath_sign.c:46)
+==75947==    by 0x4001AC1: crypto_sign (sign.c:43)
+==75947==    by 0x400196F: main (taint_crypto_sign.c:33)
+==75947== 
+==75947== Use of uninitialised value of size 8
+==75947==    at 0x40066F3: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:84)
+==75947==    by 0x40091B7: commit_witness_polynomials (mirath_tcith.c:149)
+==75947==    by 0x400BD2D: mirath_sign (mirath_sign.c:58)
+==75947==    by 0x4001AC1: crypto_sign (sign.c:43)
+==75947==    by 0x400196F: main (taint_crypto_sign.c:33)
+==75947==  Uninitialised value was created by a client request
+==75947==    at 0x40024AE: randombytes (rng.c:191)
+==75947==    by 0x400BC58: mirath_sign (mirath_sign.c:46)
+==75947==    by 0x4001AC1: crypto_sign (sign.c:43)
+==75947==    by 0x400196F: main (taint_crypto_sign.c:33)
+==75947== 
+==75947== 
+==75947== More than 10000000 total errors detected.  I'm not reporting any more.
+==75947== Final error counts will be inaccurate.  Go fix your program!
+==75947== Rerun with --error-limit=no to disable this cutoff.  Note
+==75947== that errors may occur in your program without prior warning from
+==75947== Valgrind, because errors are no longer being displayed.
+==75947== 
+==75947== 
+==75947== HEAP SUMMARY:
+==75947==     in use at exit: 0 bytes in 0 blocks
+==75947==   total heap usage: 6,826 allocs, 6,826 frees, 580,577 bytes allocated
+==75947== 
+==75947== All heap blocks were freed -- no leaks are possible
+==75947== 
+==75947== ERROR SUMMARY: 10000000 errors from 2 contexts (suppressed: 0 from 0)
+==75947== 
+==75947== 4210480 errors in context 1 of 2:
+==75947== Use of uninitialised value of size 8
+==75947==    at 0x40066F3: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:84)
+==75947==    by 0x40091B7: commit_witness_polynomials (mirath_tcith.c:149)
+==75947==    by 0x400BD2D: mirath_sign (mirath_sign.c:58)
+==75947==    by 0x4001AC1: crypto_sign (sign.c:43)
+==75947==    by 0x400196F: main (taint_crypto_sign.c:33)
+==75947==  Uninitialised value was created by a client request
+==75947==    at 0x40024AE: randombytes (rng.c:191)
+==75947==    by 0x400BC58: mirath_sign (mirath_sign.c:46)
+==75947==    by 0x4001AC1: crypto_sign (sign.c:43)
+==75947==    by 0x400196F: main (taint_crypto_sign.c:33)
+==75947== 
+==75947== 
+==75947== 5789520 errors in context 2 of 2:
+==75947== Use of uninitialised value of size 8
+==75947==    at 0x40066F3: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:84)
+==75947==    by 0x4009175: commit_witness_polynomials (mirath_tcith.c:148)
+==75947==    by 0x400BD2D: mirath_sign (mirath_sign.c:58)
+==75947==    by 0x4001AC1: crypto_sign (sign.c:43)
+==75947==    by 0x400196F: main (taint_crypto_sign.c:33)
+==75947==  Uninitialised value was created by a client request
+==75947==    at 0x40024AE: randombytes (rng.c:191)
+==75947==    by 0x400BC58: mirath_sign (mirath_sign.c:46)
+==75947==    by 0x4001AC1: crypto_sign (sign.c:43)
+==75947==    by 0x400196F: main (taint_crypto_sign.c:33)
+==75947== 
+==75947== ERROR SUMMARY: 10000000 errors from 2 contexts (suppressed: 0 from 0)

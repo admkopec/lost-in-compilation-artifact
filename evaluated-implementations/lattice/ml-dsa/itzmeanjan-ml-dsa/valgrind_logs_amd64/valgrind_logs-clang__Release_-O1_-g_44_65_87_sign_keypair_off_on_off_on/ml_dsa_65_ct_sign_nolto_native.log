@@ -1,0 +1,102 @@
+==26059== Memcheck, a memory error detector
+==26059== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==26059== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==26059== Command: /home/pqdss_ct_tests/ml-dsa-master/build_valgrind_clang__Release_-O1_-g_nolto_native_44_65_87_sign_keypair/ml_dsa_65_ct_sign
+==26059== 
+==26059== Conditional jump or move depends on uninitialised value(s)
+==26059==    at 0x403BDC7: decompose<523776U> (include/ml_dsa/internals/math/reduction.hpp:58)
+==26059==    by 0x403BDC7: highbits<523776U> (include/ml_dsa/internals/math/reduction.hpp:70)
+==26059==    by 0x403BDC7: highbits<523776U> (include/ml_dsa/internals/poly/poly.hpp:67)
+==26059==    by 0x403BDC7: highbits<6UL, 523776U> (include/ml_dsa/internals/poly/polyvec.hpp:169)
+==26059==    by 0x403BDC7: sign_core<6UL, 5UL, 13UL, 4U, 524288U, 261888U, 49U, 196U, 55UL, 192UL> (include/ml_dsa/internals/ml_dsa.hpp:229)
+==26059==    by 0x403BDC7: sign_internal<6UL, 5UL, 13UL, 4U, 524288U, 261888U, 49U, 196U, 55UL, 192UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==26059==    by 0x403BDC7: sign<6UL, 5UL, 13UL, 4U, 524288U, 261888U, 49U, 196U, 55UL, 192UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==26059==    by 0x403BDC7: ml_dsa_65::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4032ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 3309ul>) (include/ml_dsa/ml_dsa_65.hpp:55)
+==26059==    by 0x400C61A: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==26059==  Uninitialised value was created by a client request
+==26059==    at 0x400C5D9: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==26059== 
+==26059== Conditional jump or move depends on uninitialised value(s)
+==26059==    at 0x40498DD: decompose<523776U> (include/ml_dsa/internals/math/reduction.hpp:58)
+==26059==    by 0x40498DD: highbits<523776U> (include/ml_dsa/internals/math/reduction.hpp:70)
+==26059==    by 0x40498DD: make_hint<523776U> (include/ml_dsa/internals/math/reduction.hpp:93)
+==26059==    by 0x40498DD: make_hint<523776U> (include/ml_dsa/internals/poly/poly.hpp:116)
+==26059==    by 0x40498DD: make_hint<6UL, 523776U> (include/ml_dsa/internals/poly/polyvec.hpp:223)
+==26059==    by 0x40498DD: sign_core<6UL, 5UL, 13UL, 4U, 524288U, 261888U, 49U, 196U, 55UL, 192UL> (include/ml_dsa/internals/ml_dsa.hpp:275)
+==26059==    by 0x40498DD: sign_internal<6UL, 5UL, 13UL, 4U, 524288U, 261888U, 49U, 196U, 55UL, 192UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==26059==    by 0x40498DD: sign<6UL, 5UL, 13UL, 4U, 524288U, 261888U, 49U, 196U, 55UL, 192UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==26059==    by 0x40498DD: ml_dsa_65::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4032ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 3309ul>) (include/ml_dsa/ml_dsa_65.hpp:55)
+==26059==    by 0x400C61A: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==26059==  Uninitialised value was created by a client request
+==26059==    at 0x400C5D9: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==26059== 
+==26059== Conditional jump or move depends on uninitialised value(s)
+==26059==    at 0x4049965: decompose<523776U> (include/ml_dsa/internals/math/reduction.hpp:58)
+==26059==    by 0x4049965: highbits<523776U> (include/ml_dsa/internals/math/reduction.hpp:70)
+==26059==    by 0x4049965: make_hint<523776U> (include/ml_dsa/internals/math/reduction.hpp:94)
+==26059==    by 0x4049965: make_hint<523776U> (include/ml_dsa/internals/poly/poly.hpp:116)
+==26059==    by 0x4049965: make_hint<6UL, 523776U> (include/ml_dsa/internals/poly/polyvec.hpp:223)
+==26059==    by 0x4049965: sign_core<6UL, 5UL, 13UL, 4U, 524288U, 261888U, 49U, 196U, 55UL, 192UL> (include/ml_dsa/internals/ml_dsa.hpp:275)
+==26059==    by 0x4049965: sign_internal<6UL, 5UL, 13UL, 4U, 524288U, 261888U, 49U, 196U, 55UL, 192UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==26059==    by 0x4049965: sign<6UL, 5UL, 13UL, 4U, 524288U, 261888U, 49U, 196U, 55UL, 192UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==26059==    by 0x4049965: ml_dsa_65::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4032ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 3309ul>) (include/ml_dsa/ml_dsa_65.hpp:55)
+==26059==    by 0x400C61A: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==26059==  Uninitialised value was created by a client request
+==26059==    at 0x400C5D9: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==26059== 
+==26059== 
+==26059== HEAP SUMMARY:
+==26059==     in use at exit: 0 bytes in 0 blocks
+==26059==   total heap usage: 3 allocs, 3 frees, 73,796 bytes allocated
+==26059== 
+==26059== All heap blocks were freed -- no leaks are possible
+==26059== 
+==26059== ERROR SUMMARY: 10752 errors from 3 contexts (suppressed: 0 from 0)
+==26059== 
+==26059== 1536 errors in context 1 of 3:
+==26059== Conditional jump or move depends on uninitialised value(s)
+==26059==    at 0x4049965: decompose<523776U> (include/ml_dsa/internals/math/reduction.hpp:58)
+==26059==    by 0x4049965: highbits<523776U> (include/ml_dsa/internals/math/reduction.hpp:70)
+==26059==    by 0x4049965: make_hint<523776U> (include/ml_dsa/internals/math/reduction.hpp:94)
+==26059==    by 0x4049965: make_hint<523776U> (include/ml_dsa/internals/poly/poly.hpp:116)
+==26059==    by 0x4049965: make_hint<6UL, 523776U> (include/ml_dsa/internals/poly/polyvec.hpp:223)
+==26059==    by 0x4049965: sign_core<6UL, 5UL, 13UL, 4U, 524288U, 261888U, 49U, 196U, 55UL, 192UL> (include/ml_dsa/internals/ml_dsa.hpp:275)
+==26059==    by 0x4049965: sign_internal<6UL, 5UL, 13UL, 4U, 524288U, 261888U, 49U, 196U, 55UL, 192UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==26059==    by 0x4049965: sign<6UL, 5UL, 13UL, 4U, 524288U, 261888U, 49U, 196U, 55UL, 192UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==26059==    by 0x4049965: ml_dsa_65::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4032ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 3309ul>) (include/ml_dsa/ml_dsa_65.hpp:55)
+==26059==    by 0x400C61A: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==26059==  Uninitialised value was created by a client request
+==26059==    at 0x400C5D9: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==26059== 
+==26059== 
+==26059== 1536 errors in context 2 of 3:
+==26059== Conditional jump or move depends on uninitialised value(s)
+==26059==    at 0x40498DD: decompose<523776U> (include/ml_dsa/internals/math/reduction.hpp:58)
+==26059==    by 0x40498DD: highbits<523776U> (include/ml_dsa/internals/math/reduction.hpp:70)
+==26059==    by 0x40498DD: make_hint<523776U> (include/ml_dsa/internals/math/reduction.hpp:93)
+==26059==    by 0x40498DD: make_hint<523776U> (include/ml_dsa/internals/poly/poly.hpp:116)
+==26059==    by 0x40498DD: make_hint<6UL, 523776U> (include/ml_dsa/internals/poly/polyvec.hpp:223)
+==26059==    by 0x40498DD: sign_core<6UL, 5UL, 13UL, 4U, 524288U, 261888U, 49U, 196U, 55UL, 192UL> (include/ml_dsa/internals/ml_dsa.hpp:275)
+==26059==    by 0x40498DD: sign_internal<6UL, 5UL, 13UL, 4U, 524288U, 261888U, 49U, 196U, 55UL, 192UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==26059==    by 0x40498DD: sign<6UL, 5UL, 13UL, 4U, 524288U, 261888U, 49U, 196U, 55UL, 192UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==26059==    by 0x40498DD: ml_dsa_65::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4032ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 3309ul>) (include/ml_dsa/ml_dsa_65.hpp:55)
+==26059==    by 0x400C61A: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==26059==  Uninitialised value was created by a client request
+==26059==    at 0x400C5D9: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==26059== 
+==26059== 
+==26059== 7680 errors in context 3 of 3:
+==26059== Conditional jump or move depends on uninitialised value(s)
+==26059==    at 0x403BDC7: decompose<523776U> (include/ml_dsa/internals/math/reduction.hpp:58)
+==26059==    by 0x403BDC7: highbits<523776U> (include/ml_dsa/internals/math/reduction.hpp:70)
+==26059==    by 0x403BDC7: highbits<523776U> (include/ml_dsa/internals/poly/poly.hpp:67)
+==26059==    by 0x403BDC7: highbits<6UL, 523776U> (include/ml_dsa/internals/poly/polyvec.hpp:169)
+==26059==    by 0x403BDC7: sign_core<6UL, 5UL, 13UL, 4U, 524288U, 261888U, 49U, 196U, 55UL, 192UL> (include/ml_dsa/internals/ml_dsa.hpp:229)
+==26059==    by 0x403BDC7: sign_internal<6UL, 5UL, 13UL, 4U, 524288U, 261888U, 49U, 196U, 55UL, 192UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==26059==    by 0x403BDC7: sign<6UL, 5UL, 13UL, 4U, 524288U, 261888U, 49U, 196U, 55UL, 192UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==26059==    by 0x403BDC7: ml_dsa_65::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 4032ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 3309ul>) (include/ml_dsa/ml_dsa_65.hpp:55)
+==26059==    by 0x400C61A: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==26059==  Uninitialised value was created by a client request
+==26059==    at 0x400C5D9: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==26059== 
+==26059== ERROR SUMMARY: 10752 errors from 3 contexts (suppressed: 0 from 0)

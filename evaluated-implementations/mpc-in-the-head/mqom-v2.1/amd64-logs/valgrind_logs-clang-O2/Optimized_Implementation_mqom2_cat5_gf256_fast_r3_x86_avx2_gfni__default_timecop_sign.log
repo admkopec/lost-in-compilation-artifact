@@ -1,0 +1,72 @@
+==8586== Memcheck, a memory error detector
+==8586== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==8586== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==8586== Command: ./timecop_sign
+==8586== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x25 0xCF 0xDC 0xC4 0x41 0x2D 0xEF 0xD3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0xB ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==8586== valgrind: Unrecognised instruction at address 0x4014fcb.
+==8586==    at 0x4014FCB: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==8586==    by 0x4014FCB: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==8586==    by 0x4014FCB: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==8586==    by 0x4014FCB: field_ext_base_mat_mult (fields.h:202)
+==8586==    by 0x4014FCB: KeyGen (???:61)
+==8586==    by 0x401532C: crypto_sign_keypair (keygen.c:158)
+==8586==    by 0x40013F8: main (ct_tests/taint_sign.c:35)
+==8586== Your program just tried to execute an instruction that Valgrind
+==8586== did not recognise.  There are two possible reasons for this.
+==8586== 1. Your program has a bug and erroneously jumped to a non-code
+==8586==    location.  If you are running Memcheck and you just saw a
+==8586==    warning about a bad jump, it's probably your program's fault.
+==8586== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==8586==    i.e. it's Valgrind's fault.  If you think this is the case or
+==8586==    you are not sure, please let us know and we'll try to fix it.
+==8586== Either way, Valgrind will now raise a SIGILL signal which will
+==8586== probably kill your program.
+==8586== 
+==8586== Process terminating with default action of signal 4 (SIGILL)
+==8586==  Illegal opcode at address 0x4014FCB
+==8586==    at 0x4014FCB: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==8586==    by 0x4014FCB: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==8586==    by 0x4014FCB: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==8586==    by 0x4014FCB: field_ext_base_mat_mult (fields.h:202)
+==8586==    by 0x4014FCB: KeyGen (???:61)
+==8586==    by 0x401532C: crypto_sign_keypair (keygen.c:158)
+==8586==    by 0x40013F8: main (ct_tests/taint_sign.c:35)
+==8586== 
+==8586== HEAP SUMMARY:
+==8586==     in use at exit: 911,462 bytes in 4 blocks
+==8586==   total heap usage: 6 allocs, 2 frees, 992,502 bytes allocated
+==8586== 
+==8586== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==8586==    at 0x48933D6: calloc (vg_replace_malloc.c:1616)
+==8586==    by 0x4001393: main (ct_tests/taint_sign.c:30)
+==8586== 
+==8586== 9,216 bytes in 1 blocks are still reachable in loss record 2 of 4
+==8586==    at 0x488B7EF: malloc (vg_replace_malloc.c:447)
+==8586==    by 0x4014966: mqom_malloc (common.h:43)
+==8586==    by 0x4014966: KeyGen (???:29)
+==8586==    by 0x401532C: crypto_sign_keypair (keygen.c:158)
+==8586==    by 0x40013F8: main (ct_tests/taint_sign.c:35)
+==8586== 
+==8586== 17,477 bytes in 1 blocks are still reachable in loss record 3 of 4
+==8586==    at 0x48933D6: calloc (vg_replace_malloc.c:1616)
+==8586==    by 0x40013A5: main (ct_tests/taint_sign.c:31)
+==8586== 
+==8586== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==8586==    at 0x488B7EF: malloc (vg_replace_malloc.c:447)
+==8586==    by 0x4014883: mqom_malloc (common.h:43)
+==8586==    by 0x4014883: KeyGen (???:24)
+==8586==    by 0x401532C: crypto_sign_keypair (keygen.c:158)
+==8586==    by 0x40013F8: main (ct_tests/taint_sign.c:35)
+==8586== 
+==8586== LEAK SUMMARY:
+==8586==    definitely lost: 0 bytes in 0 blocks
+==8586==    indirectly lost: 0 bytes in 0 blocks
+==8586==      possibly lost: 0 bytes in 0 blocks
+==8586==    still reachable: 911,462 bytes in 4 blocks
+==8586==         suppressed: 0 bytes in 0 blocks
+==8586== 
+==8586== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

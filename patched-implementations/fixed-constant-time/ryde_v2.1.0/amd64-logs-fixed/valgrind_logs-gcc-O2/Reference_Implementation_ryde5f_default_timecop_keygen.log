@@ -1,0 +1,38 @@
+==69754== Memcheck, a memory error detector
+==69754== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==69754== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==69754== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde5f/build_valgrind_default_gcc-O2/ct_tests/timecop-keygen-ryde-5f
+==69754== 
+==69754== Conditional jump or move depends on uninitialised value(s)
+==69754==    at 0x400D49A: field_vector_random_full_rank_with_one (field_vector.c:267)
+==69754==    by 0x400D49A: ryde_keygen (keygen.c:63)
+==69754==    by 0x4001255: crypto_sign_keypair (sign.c:23)
+==69754==    by 0x4001255: main (taint_crypto_sign_keypair.c:21)
+==69754==  Uninitialised value was created by a client request
+==69754==    at 0x400C647: randombytes.constprop.0 (rng.c:125)
+==69754==    by 0x400D048: ryde_keygen (keygen.c:47)
+==69754==    by 0x4001255: crypto_sign_keypair (sign.c:23)
+==69754==    by 0x4001255: main (taint_crypto_sign_keypair.c:21)
+==69754== 
+==69754== 
+==69754== HEAP SUMMARY:
+==69754==     in use at exit: 0 bytes in 0 blocks
+==69754==   total heap usage: 6,790 allocs, 6,790 frees, 559,888 bytes allocated
+==69754== 
+==69754== All heap blocks were freed -- no leaks are possible
+==69754== 
+==69754== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==69754== 
+==69754== 1 errors in context 1 of 1:
+==69754== Conditional jump or move depends on uninitialised value(s)
+==69754==    at 0x400D49A: field_vector_random_full_rank_with_one (field_vector.c:267)
+==69754==    by 0x400D49A: ryde_keygen (keygen.c:63)
+==69754==    by 0x4001255: crypto_sign_keypair (sign.c:23)
+==69754==    by 0x4001255: main (taint_crypto_sign_keypair.c:21)
+==69754==  Uninitialised value was created by a client request
+==69754==    at 0x400C647: randombytes.constprop.0 (rng.c:125)
+==69754==    by 0x400D048: ryde_keygen (keygen.c:47)
+==69754==    by 0x4001255: crypto_sign_keypair (sign.c:23)
+==69754==    by 0x4001255: main (taint_crypto_sign_keypair.c:21)
+==69754== 
+==69754== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

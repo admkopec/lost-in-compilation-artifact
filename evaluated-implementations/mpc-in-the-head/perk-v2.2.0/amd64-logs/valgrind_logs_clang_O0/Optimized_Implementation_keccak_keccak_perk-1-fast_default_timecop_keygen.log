@@ -1,0 +1,40 @@
+==9233== Memcheck, a memory error detector
+==9233== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==9233== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==9233== Command: ./build/bin/timecop_keygen_perk-1-fast-keccak_keccak
+==9233== 
+==9233== Conditional jump or move depends on uninitialised value(s)
+==9233==    at 0x400D645: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==9233==    by 0x400D755: sig_perk_perm_set_random (src/permutation.c:41)
+==9233==    by 0x4003400: sig_perk_generate_keypair (src/keygen.c:126)
+==9233==    by 0x400A2CB: crypto_sign_keypair (src/sign.c:32)
+==9233==    by 0x40012E1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==9233==  Uninitialised value was created by a client request
+==9233==    at 0x40102A2: randombytes (lib/randombytes/rng.c:187)
+==9233==    by 0x40033A5: sig_perk_generate_keypair (src/keygen.c:114)
+==9233==    by 0x400A2CB: crypto_sign_keypair (src/sign.c:32)
+==9233==    by 0x40012E1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==9233== 
+==9233== 
+==9233== HEAP SUMMARY:
+==9233==     in use at exit: 0 bytes in 0 blocks
+==9233==   total heap usage: 6,796 allocs, 6,796 frees, 561,204 bytes allocated
+==9233== 
+==9233== All heap blocks were freed -- no leaks are possible
+==9233== 
+==9233== ERROR SUMMARY: 63 errors from 1 contexts (suppressed: 0 from 0)
+==9233== 
+==9233== 63 errors in context 1 of 1:
+==9233== Conditional jump or move depends on uninitialised value(s)
+==9233==    at 0x400D645: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==9233==    by 0x400D755: sig_perk_perm_set_random (src/permutation.c:41)
+==9233==    by 0x4003400: sig_perk_generate_keypair (src/keygen.c:126)
+==9233==    by 0x400A2CB: crypto_sign_keypair (src/sign.c:32)
+==9233==    by 0x40012E1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==9233==  Uninitialised value was created by a client request
+==9233==    at 0x40102A2: randombytes (lib/randombytes/rng.c:187)
+==9233==    by 0x40033A5: sig_perk_generate_keypair (src/keygen.c:114)
+==9233==    by 0x400A2CB: crypto_sign_keypair (src/sign.c:32)
+==9233==    by 0x40012E1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==9233== 
+==9233== ERROR SUMMARY: 63 errors from 1 contexts (suppressed: 0 from 0)

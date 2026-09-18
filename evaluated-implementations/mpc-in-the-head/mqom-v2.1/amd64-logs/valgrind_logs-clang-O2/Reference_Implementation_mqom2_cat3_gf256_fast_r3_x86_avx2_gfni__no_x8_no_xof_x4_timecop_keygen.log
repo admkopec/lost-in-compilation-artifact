@@ -1,0 +1,72 @@
+==45143== Memcheck, a memory error detector
+==45143== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==45143== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==45143== Command: ./timecop_keygen
+==45143== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x1D 0xCF 0xE5 0xC4 0x41 0x25 0xEF 0xDC
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0xC ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==45143== valgrind: Unrecognised instruction at address 0x4017a5b.
+==45143==    at 0x4017A5B: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==45143==    by 0x4017A5B: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==45143==    by 0x4017A5B: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==45143==    by 0x4017A5B: field_ext_base_mat_mult (fields.h:202)
+==45143==    by 0x4017A5B: KeyGen (???:61)
+==45143==    by 0x4017DAC: crypto_sign_keypair (keygen.c:158)
+==45143==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==45143== Your program just tried to execute an instruction that Valgrind
+==45143== did not recognise.  There are two possible reasons for this.
+==45143== 1. Your program has a bug and erroneously jumped to a non-code
+==45143==    location.  If you are running Memcheck and you just saw a
+==45143==    warning about a bad jump, it's probably your program's fault.
+==45143== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==45143==    i.e. it's Valgrind's fault.  If you think this is the case or
+==45143==    you are not sure, please let us know and we'll try to fix it.
+==45143== Either way, Valgrind will now raise a SIGILL signal which will
+==45143== probably kill your program.
+==45143== 
+==45143== Process terminating with default action of signal 4 (SIGILL)
+==45143==  Illegal opcode at address 0x4017A5B
+==45143==    at 0x4017A5B: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==45143==    by 0x4017A5B: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==45143==    by 0x4017A5B: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==45143==    by 0x4017A5B: field_ext_base_mat_mult (fields.h:202)
+==45143==    by 0x4017A5B: KeyGen (???:61)
+==45143==    by 0x4017DAC: crypto_sign_keypair (keygen.c:158)
+==45143==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==45143== 
+==45143== HEAP SUMMARY:
+==45143==     in use at exit: 378,744 bytes in 4 blocks
+==45143==   total heap usage: 6 allocs, 2 frees, 439,300 bytes allocated
+==45143== 
+==45143== 120 bytes in 1 blocks are still reachable in loss record 1 of 4
+==45143==    at 0x48963D6: calloc (vg_replace_malloc.c:1616)
+==45143==    by 0x4001333: main (ct_tests/taint_keygen.c:17)
+==45143== 
+==45143== 192 bytes in 1 blocks are still reachable in loss record 2 of 4
+==45143==    at 0x48963D6: calloc (vg_replace_malloc.c:1616)
+==45143==    by 0x4001349: main (ct_tests/taint_keygen.c:18)
+==45143== 
+==45143== 5,184 bytes in 1 blocks are still reachable in loss record 3 of 4
+==45143==    at 0x488E7EF: malloc (vg_replace_malloc.c:447)
+==45143==    by 0x4017406: mqom_malloc (common.h:43)
+==45143==    by 0x4017406: KeyGen (???:29)
+==45143==    by 0x4017DAC: crypto_sign_keypair (keygen.c:158)
+==45143==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==45143== 
+==45143== 373,248 bytes in 1 blocks are still reachable in loss record 4 of 4
+==45143==    at 0x488E7EF: malloc (vg_replace_malloc.c:447)
+==45143==    by 0x4017323: mqom_malloc (common.h:43)
+==45143==    by 0x4017323: KeyGen (???:24)
+==45143==    by 0x4017DAC: crypto_sign_keypair (keygen.c:158)
+==45143==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==45143== 
+==45143== LEAK SUMMARY:
+==45143==    definitely lost: 0 bytes in 0 blocks
+==45143==    indirectly lost: 0 bytes in 0 blocks
+==45143==      possibly lost: 0 bytes in 0 blocks
+==45143==    still reachable: 378,744 bytes in 4 blocks
+==45143==         suppressed: 0 bytes in 0 blocks
+==45143== 
+==45143== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

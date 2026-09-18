@@ -1,0 +1,40 @@
+==47041== Memcheck, a memory error detector
+==47041== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==47041== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==47041== Command: ./build/bin/timecop_keygen_perk-1-short-aes_aes
+==47041== 
+==47041== Conditional jump or move depends on uninitialised value(s)
+==47041==    at 0x40102DA: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==47041==    by 0x4010446: sig_perk_perm_set_random (permutation.c:41)
+==47041==    by 0x4003BFA: sig_perk_generate_keypair (keygen.c:126)
+==47041==    by 0x400BAFD: crypto_sign_keypair (sign.c:32)
+==47041==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==47041==  Uninitialised value was created by a client request
+==47041==    at 0x40132DF: randombytes (rng.c:186)
+==47041==    by 0x4003B72: sig_perk_generate_keypair (keygen.c:114)
+==47041==    by 0x400BAFD: crypto_sign_keypair (sign.c:32)
+==47041==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==47041== 
+==47041== 
+==47041== HEAP SUMMARY:
+==47041==     in use at exit: 0 bytes in 0 blocks
+==47041==   total heap usage: 6,796 allocs, 6,796 frees, 561,204 bytes allocated
+==47041== 
+==47041== All heap blocks were freed -- no leaks are possible
+==47041== 
+==47041== ERROR SUMMARY: 63 errors from 1 contexts (suppressed: 0 from 0)
+==47041== 
+==47041== 63 errors in context 1 of 1:
+==47041== Conditional jump or move depends on uninitialised value(s)
+==47041==    at 0x40102DA: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==47041==    by 0x4010446: sig_perk_perm_set_random (permutation.c:41)
+==47041==    by 0x4003BFA: sig_perk_generate_keypair (keygen.c:126)
+==47041==    by 0x400BAFD: crypto_sign_keypair (sign.c:32)
+==47041==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==47041==  Uninitialised value was created by a client request
+==47041==    at 0x40132DF: randombytes (rng.c:186)
+==47041==    by 0x4003B72: sig_perk_generate_keypair (keygen.c:114)
+==47041==    by 0x400BAFD: crypto_sign_keypair (sign.c:32)
+==47041==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==47041== 
+==47041== ERROR SUMMARY: 63 errors from 1 contexts (suppressed: 0 from 0)

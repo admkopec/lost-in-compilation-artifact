@@ -1,0 +1,38 @@
+==2767== Memcheck, a memory error detector
+==2767== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==2767== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==2767== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde5ff/build_valgrind_sha3_gcc-O0/ct_tests/timecop-keygen-ryde-5ff
+==2767== 
+==2767== Conditional jump or move depends on uninitialised value(s)
+==2767==    at 0x402F37F: field_vector_random_full_rank_with_one (field_vector.c:267)
+==2767==    by 0x4028A85: ryde_keygen (keygen.c:63)
+==2767==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==2767==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==2767==  Uninitialised value was created by a client request
+==2767==    at 0x402C9E2: randombytes (rng.c:125)
+==2767==    by 0x402893E: ryde_keygen (keygen.c:47)
+==2767==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==2767==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==2767== 
+==2767== 
+==2767== HEAP SUMMARY:
+==2767==     in use at exit: 0 bytes in 0 blocks
+==2767==   total heap usage: 6,790 allocs, 6,790 frees, 559,888 bytes allocated
+==2767== 
+==2767== All heap blocks were freed -- no leaks are possible
+==2767== 
+==2767== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==2767== 
+==2767== 1 errors in context 1 of 1:
+==2767== Conditional jump or move depends on uninitialised value(s)
+==2767==    at 0x402F37F: field_vector_random_full_rank_with_one (field_vector.c:267)
+==2767==    by 0x4028A85: ryde_keygen (keygen.c:63)
+==2767==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==2767==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==2767==  Uninitialised value was created by a client request
+==2767==    at 0x402C9E2: randombytes (rng.c:125)
+==2767==    by 0x402893E: ryde_keygen (keygen.c:47)
+==2767==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==2767==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==2767== 
+==2767== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

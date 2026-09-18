@@ -1,0 +1,74 @@
+==76049== Memcheck, a memory error detector
+==76049== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==76049== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==76049== Command: ./timecop_sign
+==76049== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==76049== valgrind: Unrecognised instruction at address 0x403f57d.
+==76049==    at 0x403F57D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==76049==    by 0x403E685: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==76049==    by 0x403E1A2: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==76049==    by 0x403E147: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==76049==    by 0x403DD62: field_ext_base_mat_mult (fields.h:202)
+==76049==    by 0x403DA3C: KeyGen (keygen.c:61)
+==76049==    by 0x403DFDE: crypto_sign_keypair (keygen.c:158)
+==76049==    by 0x400141F: main (ct_tests/taint_sign.c:35)
+==76049== Your program just tried to execute an instruction that Valgrind
+==76049== did not recognise.  There are two possible reasons for this.
+==76049== 1. Your program has a bug and erroneously jumped to a non-code
+==76049==    location.  If you are running Memcheck and you just saw a
+==76049==    warning about a bad jump, it's probably your program's fault.
+==76049== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==76049==    i.e. it's Valgrind's fault.  If you think this is the case or
+==76049==    you are not sure, please let us know and we'll try to fix it.
+==76049== Either way, Valgrind will now raise a SIGILL signal which will
+==76049== probably kill your program.
+==76049== 
+==76049== Process terminating with default action of signal 4 (SIGILL)
+==76049==  Illegal opcode at address 0x403F57D
+==76049==    at 0x403F57D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==76049==    by 0x403E685: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==76049==    by 0x403E1A2: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==76049==    by 0x403E147: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==76049==    by 0x403DD62: field_ext_base_mat_mult (fields.h:202)
+==76049==    by 0x403DA3C: KeyGen (keygen.c:61)
+==76049==    by 0x403DFDE: crypto_sign_keypair (keygen.c:158)
+==76049==    by 0x400141F: main (ct_tests/taint_sign.c:35)
+==76049== 
+==76049== HEAP SUMMARY:
+==76049==     in use at exit: 92,358 bytes in 4 blocks
+==76049==   total heap usage: 6 allocs, 2 frees, 201,646 bytes allocated
+==76049== 
+==76049== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==76049==    at 0x49A73D6: calloc (vg_replace_malloc.c:1616)
+==76049==    by 0x40013D2: main (ct_tests/taint_sign.c:30)
+==76049== 
+==76049== 1,568 bytes in 1 blocks are still reachable in loss record 2 of 4
+==76049==    at 0x499F7EF: malloc (vg_replace_malloc.c:447)
+==76049==    by 0x403DBD4: mqom_malloc (common.h:43)
+==76049==    by 0x403D8B8: KeyGen (keygen.c:29)
+==76049==    by 0x403DFDE: crypto_sign_keypair (keygen.c:158)
+==76049==    by 0x400141F: main (ct_tests/taint_sign.c:35)
+==76049== 
+==76049== 2,949 bytes in 1 blocks are still reachable in loss record 3 of 4
+==76049==    at 0x49A73D6: calloc (vg_replace_malloc.c:1616)
+==76049==    by 0x40013EB: main (ct_tests/taint_sign.c:31)
+==76049== 
+==76049== 87,808 bytes in 1 blocks are still reachable in loss record 4 of 4
+==76049==    at 0x499F7EF: malloc (vg_replace_malloc.c:447)
+==76049==    by 0x403DBD4: mqom_malloc (common.h:43)
+==76049==    by 0x403D88D: KeyGen (keygen.c:24)
+==76049==    by 0x403DFDE: crypto_sign_keypair (keygen.c:158)
+==76049==    by 0x400141F: main (ct_tests/taint_sign.c:35)
+==76049== 
+==76049== LEAK SUMMARY:
+==76049==    definitely lost: 0 bytes in 0 blocks
+==76049==    indirectly lost: 0 bytes in 0 blocks
+==76049==      possibly lost: 0 bytes in 0 blocks
+==76049==    still reachable: 92,358 bytes in 4 blocks
+==76049==         suppressed: 0 bytes in 0 blocks
+==76049== 
+==76049== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

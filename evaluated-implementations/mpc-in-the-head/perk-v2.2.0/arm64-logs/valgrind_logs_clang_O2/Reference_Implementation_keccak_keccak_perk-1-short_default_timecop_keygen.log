@@ -1,0 +1,66 @@
+==9826== Memcheck, a memory error detector
+==9826== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==9826== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==9826== Command: ./build/bin/timecop_keygen_perk-1-short-keccak_keccak
+==9826== 
+==9826== Use of uninitialised value of size 8
+==9826==    at 0x400C9D8: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==9826==    by 0x400245F: sig_perk_sample_kernel_element (src/keygen.c:101)
+==9826==    by 0x400256F: sig_perk_generate_keypair (src/keygen.c:122)
+==9826==    by 0x4007C4B: crypto_sign_keypair (src/sign.c:32)
+==9826==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==9826==  Uninitialised value was created by a client request
+==9826==    at 0x400D9FC: randombytes (lib/randombytes/rng.c:187)
+==9826==    by 0x400253F: sig_perk_generate_keypair (src/keygen.c:115)
+==9826==    by 0x4007C4B: crypto_sign_keypair (src/sign.c:32)
+==9826==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==9826== 
+==9826== Conditional jump or move depends on uninitialised value(s)
+==9826==    at 0x400B124: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==9826==    by 0x400B124: sig_perk_perm_set_random (???:41)
+==9826==    by 0x400257B: sig_perk_generate_keypair (src/keygen.c:126)
+==9826==    by 0x4007C4B: crypto_sign_keypair (src/sign.c:32)
+==9826==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==9826==  Uninitialised value was created by a client request
+==9826==    at 0x400D9FC: randombytes (lib/randombytes/rng.c:187)
+==9826==    by 0x4002533: sig_perk_generate_keypair (src/keygen.c:114)
+==9826==    by 0x4007C4B: crypto_sign_keypair (src/sign.c:32)
+==9826==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==9826== 
+==9826== 
+==9826== HEAP SUMMARY:
+==9826==     in use at exit: 0 bytes in 0 blocks
+==9826==   total heap usage: 6,712 allocs, 6,712 frees, 544,824 bytes allocated
+==9826== 
+==9826== All heap blocks were freed -- no leaks are possible
+==9826== 
+==9826== ERROR SUMMARY: 2431 errors from 2 contexts (suppressed: 0 from 0)
+==9826== 
+==9826== 63 errors in context 1 of 2:
+==9826== Conditional jump or move depends on uninitialised value(s)
+==9826==    at 0x400B124: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==9826==    by 0x400B124: sig_perk_perm_set_random (???:41)
+==9826==    by 0x400257B: sig_perk_generate_keypair (src/keygen.c:126)
+==9826==    by 0x4007C4B: crypto_sign_keypair (src/sign.c:32)
+==9826==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==9826==  Uninitialised value was created by a client request
+==9826==    at 0x400D9FC: randombytes (lib/randombytes/rng.c:187)
+==9826==    by 0x4002533: sig_perk_generate_keypair (src/keygen.c:114)
+==9826==    by 0x4007C4B: crypto_sign_keypair (src/sign.c:32)
+==9826==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==9826== 
+==9826== 
+==9826== 2368 errors in context 2 of 2:
+==9826== Use of uninitialised value of size 8
+==9826==    at 0x400C9D8: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==9826==    by 0x400245F: sig_perk_sample_kernel_element (src/keygen.c:101)
+==9826==    by 0x400256F: sig_perk_generate_keypair (src/keygen.c:122)
+==9826==    by 0x4007C4B: crypto_sign_keypair (src/sign.c:32)
+==9826==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==9826==  Uninitialised value was created by a client request
+==9826==    at 0x400D9FC: randombytes (lib/randombytes/rng.c:187)
+==9826==    by 0x400253F: sig_perk_generate_keypair (src/keygen.c:115)
+==9826==    by 0x4007C4B: crypto_sign_keypair (src/sign.c:32)
+==9826==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==9826== 
+==9826== ERROR SUMMARY: 2431 errors from 2 contexts (suppressed: 0 from 0)

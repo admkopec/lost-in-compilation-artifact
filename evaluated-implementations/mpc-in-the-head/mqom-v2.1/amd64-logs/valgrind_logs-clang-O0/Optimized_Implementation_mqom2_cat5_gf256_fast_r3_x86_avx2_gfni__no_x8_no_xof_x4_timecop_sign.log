@@ -1,0 +1,72 @@
+==59350== Memcheck, a memory error detector
+==59350== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==59350== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==59350== Command: ./timecop_sign
+==59350== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==59350== valgrind: Unrecognised instruction at address 0x40361ed.
+==59350==    at 0x40361ED: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==59350==    by 0x403611C: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==59350==    by 0x4035FE9: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==59350==    by 0x4035C62: field_ext_base_mat_mult (fields.h:202)
+==59350==    by 0x40359C2: KeyGen (keygen.c:61)
+==59350==    by 0x4035E1E: crypto_sign_keypair (keygen.c:158)
+==59350==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==59350== Your program just tried to execute an instruction that Valgrind
+==59350== did not recognise.  There are two possible reasons for this.
+==59350== 1. Your program has a bug and erroneously jumped to a non-code
+==59350==    location.  If you are running Memcheck and you just saw a
+==59350==    warning about a bad jump, it's probably your program's fault.
+==59350== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==59350==    i.e. it's Valgrind's fault.  If you think this is the case or
+==59350==    you are not sure, please let us know and we'll try to fix it.
+==59350== Either way, Valgrind will now raise a SIGILL signal which will
+==59350== probably kill your program.
+==59350== 
+==59350== Process terminating with default action of signal 4 (SIGILL)
+==59350==  Illegal opcode at address 0x40361ED
+==59350==    at 0x40361ED: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==59350==    by 0x403611C: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==59350==    by 0x4035FE9: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==59350==    by 0x4035C62: field_ext_base_mat_mult (fields.h:202)
+==59350==    by 0x40359C2: KeyGen (keygen.c:61)
+==59350==    by 0x4035E1E: crypto_sign_keypair (keygen.c:158)
+==59350==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==59350== 
+==59350== HEAP SUMMARY:
+==59350==     in use at exit: 911,462 bytes in 4 blocks
+==59350==   total heap usage: 6 allocs, 2 frees, 992,502 bytes allocated
+==59350== 
+==59350== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==59350==    at 0x499D3D6: calloc (vg_replace_malloc.c:1616)
+==59350==    by 0x40013D5: main (ct_tests/taint_sign.c:30)
+==59350== 
+==59350== 9,216 bytes in 1 blocks are still reachable in loss record 2 of 4
+==59350==    at 0x49957EF: malloc (vg_replace_malloc.c:447)
+==59350==    by 0x4035B24: mqom_malloc (common.h:43)
+==59350==    by 0x4035838: KeyGen (keygen.c:29)
+==59350==    by 0x4035E1E: crypto_sign_keypair (keygen.c:158)
+==59350==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==59350== 
+==59350== 17,477 bytes in 1 blocks are still reachable in loss record 3 of 4
+==59350==    at 0x499D3D6: calloc (vg_replace_malloc.c:1616)
+==59350==    by 0x40013EE: main (ct_tests/taint_sign.c:31)
+==59350== 
+==59350== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==59350==    at 0x49957EF: malloc (vg_replace_malloc.c:447)
+==59350==    by 0x4035B24: mqom_malloc (common.h:43)
+==59350==    by 0x403580D: KeyGen (keygen.c:24)
+==59350==    by 0x4035E1E: crypto_sign_keypair (keygen.c:158)
+==59350==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==59350== 
+==59350== LEAK SUMMARY:
+==59350==    definitely lost: 0 bytes in 0 blocks
+==59350==    indirectly lost: 0 bytes in 0 blocks
+==59350==      possibly lost: 0 bytes in 0 blocks
+==59350==    still reachable: 911,462 bytes in 4 blocks
+==59350==         suppressed: 0 bytes in 0 blocks
+==59350== 
+==59350== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

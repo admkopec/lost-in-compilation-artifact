@@ -1,0 +1,63 @@
+make: Entering directory '/home/pqdss_ct_tests/mldsa-native-main'
+  CT_SIGN    ML-DSA-44:   /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_clang_-O1_-g_nolto_x86-sse2_1_44_65_87_sign_keypair/mldsa44/bin/test_ct_sign44
+valgrind --tool=memcheck --vex-guest-max-insns=55 --track-origins=yes --read-var-info=yes --num-callers=50 --keep-stacktraces=alloc-and-free --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=all --error-exitcode=99 -s --variable-latency-errors=yes --max-stackframe=13743760 --main-stacksize=18388608  /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_clang_-O1_-g_nolto_x86-sse2_1_44_65_87_sign_keypair/mldsa44/bin/test_ct_sign44
+==12794== Memcheck, a memory error detector
+==12794== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==12794== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==12794== Command: /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_clang_-O1_-g_nolto_x86-sse2_1_44_65_87_sign_keypair/mldsa44/bin/test_ct_sign44
+==12794== 
+==12794== Conditional jump or move depends on uninitialised value(s)
+==12794==    at 0x4004818: PQCP_MLDSA_NATIVE_MLDSA44_pack_sig_h (mldsa/src/packing.c:119)
+==12794==    by 0x4002141: mld_attempt_signature_generation (mldsa/src/sign.c:868)
+==12794==    by 0x4002141: PQCP_MLDSA_NATIVE_MLDSA44_signature_internal (???:1007)
+==12794==    by 0x4002511: PQCP_MLDSA_NATIVE_MLDSA44_signature (mldsa/src/sign.c:1091)
+==12794==    by 0x4001378: main (test/src/test_ct_sign.c:37)
+==12794==  Uninitialised value was created by a client request
+==12794==    at 0x40024E6: PQCP_MLDSA_NATIVE_MLDSA44_signature (mldsa/src/sign.c:1089)
+==12794==    by 0x4001378: main (test/src/test_ct_sign.c:37)
+==12794== 
+==12794== Conditional jump or move depends on uninitialised value(s)
+==12794==    at 0x400481D: PQCP_MLDSA_NATIVE_MLDSA44_pack_sig_h (mldsa/src/packing.c:119)
+==12794==    by 0x4002141: mld_attempt_signature_generation (mldsa/src/sign.c:868)
+==12794==    by 0x4002141: PQCP_MLDSA_NATIVE_MLDSA44_signature_internal (???:1007)
+==12794==    by 0x4002511: PQCP_MLDSA_NATIVE_MLDSA44_signature (mldsa/src/sign.c:1091)
+==12794==    by 0x4001378: main (test/src/test_ct_sign.c:37)
+==12794==  Uninitialised value was created by a client request
+==12794==    at 0x40024E6: PQCP_MLDSA_NATIVE_MLDSA44_signature (mldsa/src/sign.c:1089)
+==12794==    by 0x4001378: main (test/src/test_ct_sign.c:37)
+==12794== 
+==12794== 
+==12794== HEAP SUMMARY:
+==12794==     in use at exit: 0 bytes in 0 blocks
+==12794==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==12794== 
+==12794== All heap blocks were freed -- no leaks are possible
+==12794== 
+==12794== ERROR SUMMARY: 1025 errors from 2 contexts (suppressed: 0 from 0)
+==12794== 
+==12794== 56 errors in context 1 of 2:
+==12794== Conditional jump or move depends on uninitialised value(s)
+==12794==    at 0x4004818: PQCP_MLDSA_NATIVE_MLDSA44_pack_sig_h (mldsa/src/packing.c:119)
+==12794==    by 0x4002141: mld_attempt_signature_generation (mldsa/src/sign.c:868)
+==12794==    by 0x4002141: PQCP_MLDSA_NATIVE_MLDSA44_signature_internal (???:1007)
+==12794==    by 0x4002511: PQCP_MLDSA_NATIVE_MLDSA44_signature (mldsa/src/sign.c:1091)
+==12794==    by 0x4001378: main (test/src/test_ct_sign.c:37)
+==12794==  Uninitialised value was created by a client request
+==12794==    at 0x40024E6: PQCP_MLDSA_NATIVE_MLDSA44_signature (mldsa/src/sign.c:1089)
+==12794==    by 0x4001378: main (test/src/test_ct_sign.c:37)
+==12794== 
+==12794== 
+==12794== 969 errors in context 2 of 2:
+==12794== Conditional jump or move depends on uninitialised value(s)
+==12794==    at 0x400481D: PQCP_MLDSA_NATIVE_MLDSA44_pack_sig_h (mldsa/src/packing.c:119)
+==12794==    by 0x4002141: mld_attempt_signature_generation (mldsa/src/sign.c:868)
+==12794==    by 0x4002141: PQCP_MLDSA_NATIVE_MLDSA44_signature_internal (???:1007)
+==12794==    by 0x4002511: PQCP_MLDSA_NATIVE_MLDSA44_signature (mldsa/src/sign.c:1091)
+==12794==    by 0x4001378: main (test/src/test_ct_sign.c:37)
+==12794==  Uninitialised value was created by a client request
+==12794==    at 0x40024E6: PQCP_MLDSA_NATIVE_MLDSA44_signature (mldsa/src/sign.c:1089)
+==12794==    by 0x4001378: main (test/src/test_ct_sign.c:37)
+==12794== 
+==12794== ERROR SUMMARY: 1025 errors from 2 contexts (suppressed: 0 from 0)
+make: *** [Makefile:113: run_ct_sign_44] Error 99
+make: Leaving directory '/home/pqdss_ct_tests/mldsa-native-main'

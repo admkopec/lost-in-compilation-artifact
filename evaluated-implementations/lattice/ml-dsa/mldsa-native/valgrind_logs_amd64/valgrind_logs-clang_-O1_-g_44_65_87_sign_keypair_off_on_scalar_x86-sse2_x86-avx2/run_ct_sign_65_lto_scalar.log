@@ -1,0 +1,63 @@
+make: Entering directory '/home/pqdss_ct_tests/mldsa-native-main'
+  CT_SIGN    ML-DSA-65:   /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_clang_-O1_-g_lto_scalar_0_44_65_87_sign_keypair/mldsa65/bin/test_ct_sign65
+valgrind --tool=memcheck --vex-guest-max-insns=55 --track-origins=yes --read-var-info=yes --num-callers=50 --keep-stacktraces=alloc-and-free --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=all --error-exitcode=99 -s --variable-latency-errors=yes --max-stackframe=13743760 --main-stacksize=18388608  /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_clang_-O1_-g_lto_scalar_0_44_65_87_sign_keypair/mldsa65/bin/test_ct_sign65
+==14364== Memcheck, a memory error detector
+==14364== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==14364== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==14364== Command: /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_clang_-O1_-g_lto_scalar_0_44_65_87_sign_keypair/mldsa65/bin/test_ct_sign65
+==14364== 
+==14364== Conditional jump or move depends on uninitialised value(s)
+==14364==    at 0x4006BD7: PQCP_MLDSA_NATIVE_MLDSA65_pack_sig_h (packing.c:119)
+==14364==    by 0x4006BD7: mld_attempt_signature_generation (sign.c:868)
+==14364==    by 0x4006BD7: PQCP_MLDSA_NATIVE_MLDSA65_signature_internal (sign.c:1007)
+==14364==    by 0x4006BD7: PQCP_MLDSA_NATIVE_MLDSA65_signature (sign.c:1091)
+==14364==    by 0x4006BD7: main (???:37)
+==14364==  Uninitialised value was created by a client request
+==14364==    at 0x400261E: PQCP_MLDSA_NATIVE_MLDSA65_signature (sign.c:1089)
+==14364==    by 0x400261E: main (???:37)
+==14364== 
+==14364== Conditional jump or move depends on uninitialised value(s)
+==14364==    at 0x4006BDC: PQCP_MLDSA_NATIVE_MLDSA65_pack_sig_h (packing.c:0)
+==14364==    by 0x4006BDC: mld_attempt_signature_generation (sign.c:868)
+==14364==    by 0x4006BDC: PQCP_MLDSA_NATIVE_MLDSA65_signature_internal (sign.c:1007)
+==14364==    by 0x4006BDC: PQCP_MLDSA_NATIVE_MLDSA65_signature (sign.c:1091)
+==14364==    by 0x4006BDC: main (???:37)
+==14364==  Uninitialised value was created by a client request
+==14364==    at 0x400261E: PQCP_MLDSA_NATIVE_MLDSA65_signature (sign.c:1089)
+==14364==    by 0x400261E: main (???:37)
+==14364== 
+==14364== 
+==14364== HEAP SUMMARY:
+==14364==     in use at exit: 0 bytes in 0 blocks
+==14364==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==14364== 
+==14364== All heap blocks were freed -- no leaks are possible
+==14364== 
+==14364== ERROR SUMMARY: 3051 errors from 2 contexts (suppressed: 0 from 0)
+==14364== 
+==14364== 1515 errors in context 1 of 2:
+==14364== Conditional jump or move depends on uninitialised value(s)
+==14364==    at 0x4006BDC: PQCP_MLDSA_NATIVE_MLDSA65_pack_sig_h (packing.c:0)
+==14364==    by 0x4006BDC: mld_attempt_signature_generation (sign.c:868)
+==14364==    by 0x4006BDC: PQCP_MLDSA_NATIVE_MLDSA65_signature_internal (sign.c:1007)
+==14364==    by 0x4006BDC: PQCP_MLDSA_NATIVE_MLDSA65_signature (sign.c:1091)
+==14364==    by 0x4006BDC: main (???:37)
+==14364==  Uninitialised value was created by a client request
+==14364==    at 0x400261E: PQCP_MLDSA_NATIVE_MLDSA65_signature (sign.c:1089)
+==14364==    by 0x400261E: main (???:37)
+==14364== 
+==14364== 
+==14364== 1536 errors in context 2 of 2:
+==14364== Conditional jump or move depends on uninitialised value(s)
+==14364==    at 0x4006BD7: PQCP_MLDSA_NATIVE_MLDSA65_pack_sig_h (packing.c:119)
+==14364==    by 0x4006BD7: mld_attempt_signature_generation (sign.c:868)
+==14364==    by 0x4006BD7: PQCP_MLDSA_NATIVE_MLDSA65_signature_internal (sign.c:1007)
+==14364==    by 0x4006BD7: PQCP_MLDSA_NATIVE_MLDSA65_signature (sign.c:1091)
+==14364==    by 0x4006BD7: main (???:37)
+==14364==  Uninitialised value was created by a client request
+==14364==    at 0x400261E: PQCP_MLDSA_NATIVE_MLDSA65_signature (sign.c:1089)
+==14364==    by 0x400261E: main (???:37)
+==14364== 
+==14364== ERROR SUMMARY: 3051 errors from 2 contexts (suppressed: 0 from 0)
+make: *** [Makefile:115: run_ct_sign_65] Error 99
+make: Leaving directory '/home/pqdss_ct_tests/mldsa-native-main'

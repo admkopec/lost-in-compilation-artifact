@@ -1,0 +1,38 @@
+==20502== Memcheck, a memory error detector
+==20502== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==20502== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==20502== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde1ff/build_valgrind_sha3_gcc-O3/ct_tests/timecop-keygen-ryde-1ff
+==20502== 
+==20502== Conditional jump or move depends on uninitialised value(s)
+==20502==    at 0x4002080: field_vector_random_full_rank_with_one (field_vector.c:267)
+==20502==    by 0x4002080: ryde_keygen (keygen.c:63)
+==20502==    by 0x40011B4: crypto_sign_keypair (sign.c:23)
+==20502==    by 0x40011B4: main (taint_crypto_sign_keypair.c:21)
+==20502==  Uninitialised value was created by a client request
+==20502==    at 0x4001811: randombytes.constprop.0 (rng.c:125)
+==20502==    by 0x4001CC3: ryde_keygen (keygen.c:47)
+==20502==    by 0x40011B4: crypto_sign_keypair (sign.c:23)
+==20502==    by 0x40011B4: main (taint_crypto_sign_keypair.c:21)
+==20502== 
+==20502== 
+==20502== HEAP SUMMARY:
+==20502==     in use at exit: 0 bytes in 0 blocks
+==20502==   total heap usage: 6,784 allocs, 6,784 frees, 558,505 bytes allocated
+==20502== 
+==20502== All heap blocks were freed -- no leaks are possible
+==20502== 
+==20502== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==20502== 
+==20502== 1 errors in context 1 of 1:
+==20502== Conditional jump or move depends on uninitialised value(s)
+==20502==    at 0x4002080: field_vector_random_full_rank_with_one (field_vector.c:267)
+==20502==    by 0x4002080: ryde_keygen (keygen.c:63)
+==20502==    by 0x40011B4: crypto_sign_keypair (sign.c:23)
+==20502==    by 0x40011B4: main (taint_crypto_sign_keypair.c:21)
+==20502==  Uninitialised value was created by a client request
+==20502==    at 0x4001811: randombytes.constprop.0 (rng.c:125)
+==20502==    by 0x4001CC3: ryde_keygen (keygen.c:47)
+==20502==    by 0x40011B4: crypto_sign_keypair (sign.c:23)
+==20502==    by 0x40011B4: main (taint_crypto_sign_keypair.c:21)
+==20502== 
+==20502== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

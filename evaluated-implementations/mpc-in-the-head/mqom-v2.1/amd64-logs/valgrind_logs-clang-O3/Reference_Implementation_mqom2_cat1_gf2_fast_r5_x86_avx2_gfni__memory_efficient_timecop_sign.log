@@ -1,0 +1,60 @@
+==84231== Memcheck, a memory error detector
+==84231== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==84231== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==84231== Command: ./timecop_sign
+==84231== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xD 0xC4 0x45 0x3 0x0 0xC4
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==84231== valgrind: Unrecognised instruction at address 0x4008bb3.
+==84231==    at 0x4008BB3: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==84231==    by 0x4008BB3: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==84231==    by 0x4008BB3: field_ext_constant_vect_mult (fields.h:163)
+==84231==    by 0x4008BB3: BLC_Commit_memopt (???:338)
+==84231==    by 0x40179B6: Sign (sign.c:139)
+==84231==    by 0x401833F: crypto_sign_signature (sign.c:206)
+==84231==    by 0x401833F: crypto_sign (???:225)
+==84231==    by 0x4001421: main (ct_tests/taint_sign.c:38)
+==84231== Your program just tried to execute an instruction that Valgrind
+==84231== did not recognise.  There are two possible reasons for this.
+==84231== 1. Your program has a bug and erroneously jumped to a non-code
+==84231==    location.  If you are running Memcheck and you just saw a
+==84231==    warning about a bad jump, it's probably your program's fault.
+==84231== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==84231==    i.e. it's Valgrind's fault.  If you think this is the case or
+==84231==    you are not sure, please let us know and we'll try to fix it.
+==84231== Either way, Valgrind will now raise a SIGILL signal which will
+==84231== probably kill your program.
+==84231== 
+==84231== Process terminating with default action of signal 4 (SIGILL)
+==84231==  Illegal opcode at address 0x4008BB3
+==84231==    at 0x4008BB3: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==84231==    by 0x4008BB3: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==84231==    by 0x4008BB3: field_ext_constant_vect_mult (fields.h:163)
+==84231==    by 0x4008BB3: BLC_Commit_memopt (???:338)
+==84231==    by 0x40179B6: Sign (sign.c:139)
+==84231==    by 0x401833F: crypto_sign_signature (sign.c:206)
+==84231==    by 0x401833F: crypto_sign (???:225)
+==84231==    by 0x4001421: main (ct_tests/taint_sign.c:38)
+==84231== 
+==84231== HEAP SUMMARY:
+==84231==     in use at exit: 3,210 bytes in 2 blocks
+==84231==   total heap usage: 3,223 allocs, 3,221 frees, 1,343,645,834 bytes allocated
+==84231== 
+==84231== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==84231==    at 0x48963D6: calloc (vg_replace_malloc.c:1616)
+==84231==    by 0x4001369: main (ct_tests/taint_sign.c:30)
+==84231== 
+==84231== 3,177 bytes in 1 blocks are still reachable in loss record 2 of 2
+==84231==    at 0x48963D6: calloc (vg_replace_malloc.c:1616)
+==84231==    by 0x400137B: main (ct_tests/taint_sign.c:31)
+==84231== 
+==84231== LEAK SUMMARY:
+==84231==    definitely lost: 0 bytes in 0 blocks
+==84231==    indirectly lost: 0 bytes in 0 blocks
+==84231==      possibly lost: 0 bytes in 0 blocks
+==84231==    still reachable: 3,210 bytes in 2 blocks
+==84231==         suppressed: 0 bytes in 0 blocks
+==84231== 
+==84231== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

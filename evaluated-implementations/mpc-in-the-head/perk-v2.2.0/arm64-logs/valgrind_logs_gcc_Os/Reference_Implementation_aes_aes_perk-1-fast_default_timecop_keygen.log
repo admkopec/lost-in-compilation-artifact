@@ -1,0 +1,66 @@
+==82240== Memcheck, a memory error detector
+==82240== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==82240== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==82240== Command: ./build/bin/timecop_keygen_perk-1-fast-aes_aes
+==82240== 
+==82240== Use of uninitialised value of size 8
+==82240==    at 0x4009CEC: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==82240==    by 0x4001E53: sig_perk_sample_kernel_element (keygen.c:101)
+==82240==    by 0x4001FAB: sig_perk_generate_keypair (keygen.c:122)
+==82240==    by 0x4005F73: crypto_sign_keypair (sign.c:32)
+==82240==    by 0x4000D77: main (taint_crypto_sign_keypair.c:21)
+==82240==  Uninitialised value was created by a client request
+==82240==    at 0x400A8E4: randombytes (rng.c:187)
+==82240==    by 0x4001F77: sig_perk_generate_keypair (keygen.c:115)
+==82240==    by 0x4005F73: crypto_sign_keypair (sign.c:32)
+==82240==    by 0x4000D77: main (taint_crypto_sign_keypair.c:21)
+==82240== 
+==82240== Conditional jump or move depends on uninitialised value(s)
+==82240==    at 0x400892C: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==82240==    by 0x4008A23: sig_perk_perm_set_random (permutation.c:41)
+==82240==    by 0x4001FBB: sig_perk_generate_keypair (keygen.c:126)
+==82240==    by 0x4005F73: crypto_sign_keypair (sign.c:32)
+==82240==    by 0x4000D77: main (taint_crypto_sign_keypair.c:21)
+==82240==  Uninitialised value was created by a client request
+==82240==    at 0x400A8E4: randombytes (rng.c:187)
+==82240==    by 0x4001F6B: sig_perk_generate_keypair (keygen.c:114)
+==82240==    by 0x4005F73: crypto_sign_keypair (sign.c:32)
+==82240==    by 0x4000D77: main (taint_crypto_sign_keypair.c:21)
+==82240== 
+==82240== 
+==82240== HEAP SUMMARY:
+==82240==     in use at exit: 0 bytes in 0 blocks
+==82240==   total heap usage: 6,712 allocs, 6,712 frees, 544,824 bytes allocated
+==82240== 
+==82240== All heap blocks were freed -- no leaks are possible
+==82240== 
+==82240== ERROR SUMMARY: 2431 errors from 2 contexts (suppressed: 0 from 0)
+==82240== 
+==82240== 63 errors in context 1 of 2:
+==82240== Conditional jump or move depends on uninitialised value(s)
+==82240==    at 0x400892C: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==82240==    by 0x4008A23: sig_perk_perm_set_random (permutation.c:41)
+==82240==    by 0x4001FBB: sig_perk_generate_keypair (keygen.c:126)
+==82240==    by 0x4005F73: crypto_sign_keypair (sign.c:32)
+==82240==    by 0x4000D77: main (taint_crypto_sign_keypair.c:21)
+==82240==  Uninitialised value was created by a client request
+==82240==    at 0x400A8E4: randombytes (rng.c:187)
+==82240==    by 0x4001F6B: sig_perk_generate_keypair (keygen.c:114)
+==82240==    by 0x4005F73: crypto_sign_keypair (sign.c:32)
+==82240==    by 0x4000D77: main (taint_crypto_sign_keypair.c:21)
+==82240== 
+==82240== 
+==82240== 2368 errors in context 2 of 2:
+==82240== Use of uninitialised value of size 8
+==82240==    at 0x4009CEC: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==82240==    by 0x4001E53: sig_perk_sample_kernel_element (keygen.c:101)
+==82240==    by 0x4001FAB: sig_perk_generate_keypair (keygen.c:122)
+==82240==    by 0x4005F73: crypto_sign_keypair (sign.c:32)
+==82240==    by 0x4000D77: main (taint_crypto_sign_keypair.c:21)
+==82240==  Uninitialised value was created by a client request
+==82240==    at 0x400A8E4: randombytes (rng.c:187)
+==82240==    by 0x4001F77: sig_perk_generate_keypair (keygen.c:115)
+==82240==    by 0x4005F73: crypto_sign_keypair (sign.c:32)
+==82240==    by 0x4000D77: main (taint_crypto_sign_keypair.c:21)
+==82240== 
+==82240== ERROR SUMMARY: 2431 errors from 2 contexts (suppressed: 0 from 0)

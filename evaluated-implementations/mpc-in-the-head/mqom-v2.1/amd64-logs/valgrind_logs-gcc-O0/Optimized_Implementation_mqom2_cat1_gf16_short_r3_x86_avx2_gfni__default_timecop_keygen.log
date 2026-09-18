@@ -1,0 +1,76 @@
+==80171== Memcheck, a memory error detector
+==80171== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==80171== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==80171== Command: ./timecop_keygen
+==80171== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==80171== valgrind: Unrecognised instruction at address 0x4043bc4.
+==80171==    at 0x4043BC4: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==80171==    by 0x4043BC4: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==80171==    by 0x404518E: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==80171==    by 0x404520D: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==80171==    by 0x40452CD: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==80171==    by 0x4045346: field_ext_base_mat_mult (fields.h:202)
+==80171==    by 0x4045552: KeyGen (keygen.c:61)
+==80171==    by 0x40456F4: crypto_sign_keypair (keygen.c:158)
+==80171==    by 0x4001738: main (taint_keygen.c:22)
+==80171== Your program just tried to execute an instruction that Valgrind
+==80171== did not recognise.  There are two possible reasons for this.
+==80171== 1. Your program has a bug and erroneously jumped to a non-code
+==80171==    location.  If you are running Memcheck and you just saw a
+==80171==    warning about a bad jump, it's probably your program's fault.
+==80171== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==80171==    i.e. it's Valgrind's fault.  If you think this is the case or
+==80171==    you are not sure, please let us know and we'll try to fix it.
+==80171== Either way, Valgrind will now raise a SIGILL signal which will
+==80171== probably kill your program.
+==80171== 
+==80171== Process terminating with default action of signal 4 (SIGILL)
+==80171==  Illegal opcode at address 0x4043BC4
+==80171==    at 0x4043BC4: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==80171==    by 0x4043BC4: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==80171==    by 0x404518E: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==80171==    by 0x404520D: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==80171==    by 0x40452CD: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==80171==    by 0x4045346: field_ext_base_mat_mult (fields.h:202)
+==80171==    by 0x4045552: KeyGen (keygen.c:61)
+==80171==    by 0x40456F4: crypto_sign_keypair (keygen.c:158)
+==80171==    by 0x4001738: main (taint_keygen.c:22)
+==80171== 
+==80171== HEAP SUMMARY:
+==80171==     in use at exit: 89,524 bytes in 4 blocks
+==80171==   total heap usage: 6 allocs, 2 frees, 198,812 bytes allocated
+==80171== 
+==80171== 60 bytes in 1 blocks are still reachable in loss record 1 of 4
+==80171==    at 0x49A93D6: calloc (vg_replace_malloc.c:1616)
+==80171==    by 0x400169C: main (taint_keygen.c:17)
+==80171== 
+==80171== 88 bytes in 1 blocks are still reachable in loss record 2 of 4
+==80171==    at 0x49A93D6: calloc (vg_replace_malloc.c:1616)
+==80171==    by 0x40016B2: main (taint_keygen.c:18)
+==80171== 
+==80171== 1,568 bytes in 1 blocks are still reachable in loss record 3 of 4
+==80171==    at 0x49A17EF: malloc (vg_replace_malloc.c:447)
+==80171==    by 0x4041F42: mqom_malloc (common.h:43)
+==80171==    by 0x40453C3: KeyGen (keygen.c:29)
+==80171==    by 0x40456F4: crypto_sign_keypair (keygen.c:158)
+==80171==    by 0x4001738: main (taint_keygen.c:22)
+==80171== 
+==80171== 87,808 bytes in 1 blocks are still reachable in loss record 4 of 4
+==80171==    at 0x49A17EF: malloc (vg_replace_malloc.c:447)
+==80171==    by 0x4041F42: mqom_malloc (common.h:43)
+==80171==    by 0x404539F: KeyGen (keygen.c:24)
+==80171==    by 0x40456F4: crypto_sign_keypair (keygen.c:158)
+==80171==    by 0x4001738: main (taint_keygen.c:22)
+==80171== 
+==80171== LEAK SUMMARY:
+==80171==    definitely lost: 0 bytes in 0 blocks
+==80171==    indirectly lost: 0 bytes in 0 blocks
+==80171==      possibly lost: 0 bytes in 0 blocks
+==80171==    still reachable: 89,524 bytes in 4 blocks
+==80171==         suppressed: 0 bytes in 0 blocks
+==80171== 
+==80171== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

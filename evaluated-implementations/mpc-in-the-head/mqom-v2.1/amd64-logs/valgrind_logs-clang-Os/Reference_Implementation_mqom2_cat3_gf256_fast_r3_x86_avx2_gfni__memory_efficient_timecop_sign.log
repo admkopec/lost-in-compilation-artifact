@@ -1,0 +1,56 @@
+==45796== Memcheck, a memory error detector
+==45796== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==45796== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==45796== Command: ./timecop_sign
+==45796== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x25 0xCF 0xDC 0xC5 0xA5 0xEF 0xC0 0x48
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0xB ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==45796== valgrind: Unrecognised instruction at address 0x4016290.
+==45796==    at 0x4016290: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==45796==    by 0x4016290: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==45796==    by 0x4016290: field_base_ext_vect_mult (fields.h:192)
+==45796==    by 0x4015DB4: KeyGen (keygen.c:128)
+==45796==    by 0x4016361: crypto_sign_keypair (keygen.c:158)
+==45796==    by 0x400139D: main (ct_tests/taint_sign.c:35)
+==45796== Your program just tried to execute an instruction that Valgrind
+==45796== did not recognise.  There are two possible reasons for this.
+==45796== 1. Your program has a bug and erroneously jumped to a non-code
+==45796==    location.  If you are running Memcheck and you just saw a
+==45796==    warning about a bad jump, it's probably your program's fault.
+==45796== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==45796==    i.e. it's Valgrind's fault.  If you think this is the case or
+==45796==    you are not sure, please let us know and we'll try to fix it.
+==45796== Either way, Valgrind will now raise a SIGILL signal which will
+==45796== probably kill your program.
+==45796== 
+==45796== Process terminating with default action of signal 4 (SIGILL)
+==45796==  Illegal opcode at address 0x4016290
+==45796==    at 0x4016290: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==45796==    by 0x4016290: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==45796==    by 0x4016290: field_base_ext_vect_mult (fields.h:192)
+==45796==    by 0x4015DB4: KeyGen (keygen.c:128)
+==45796==    by 0x4016361: crypto_sign_keypair (keygen.c:158)
+==45796==    by 0x400139D: main (ct_tests/taint_sign.c:35)
+==45796== 
+==45796== HEAP SUMMARY:
+==45796==     in use at exit: 9,910 bytes in 2 blocks
+==45796==   total heap usage: 3 allocs, 1 frees, 67,766 bytes allocated
+==45796== 
+==45796== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==45796==    at 0x48923D6: calloc (vg_replace_malloc.c:1616)
+==45796==    by 0x4001354: main (ct_tests/taint_sign.c:30)
+==45796== 
+==45796== 9,877 bytes in 1 blocks are still reachable in loss record 2 of 2
+==45796==    at 0x48923D6: calloc (vg_replace_malloc.c:1616)
+==45796==    by 0x4001366: main (ct_tests/taint_sign.c:31)
+==45796== 
+==45796== LEAK SUMMARY:
+==45796==    definitely lost: 0 bytes in 0 blocks
+==45796==    indirectly lost: 0 bytes in 0 blocks
+==45796==      possibly lost: 0 bytes in 0 blocks
+==45796==    still reachable: 9,910 bytes in 2 blocks
+==45796==         suppressed: 0 bytes in 0 blocks
+==45796== 
+==45796== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

@@ -1,0 +1,78 @@
+==79079== Memcheck, a memory error detector
+==79079== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==79079== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==79079== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde5ff/build_valgrind_default_clang-O1/ct_tests/timecop-keygen-ryde-5ff
+==79079== 
+==79079== Use of uninitialised value of size 8
+==79079==    at 0x4003606: cmove_u64 (src/field/field_61.h:48)
+==79079==    by 0x4003606: field_cmov (src/field/field_61.c:123)
+==79079==    by 0x4002536: field_vector_gauss (src/field_vector.c:196)
+==79079==    by 0x40027E8: field_vector_get_rank (src/field_vector.c:249)
+==79079==    by 0x400284F: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==79079==    by 0x4001682: ryde_keygen (src/keygen.c:63)
+==79079==    by 0x4001318: crypto_sign_keypair (nist/sign.c:23)
+==79079==    by 0x4001289: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==79079==  Uninitialised value was created by a client request
+==79079==    at 0x4001C67: randombytes (src/library/rng/rng.c:125)
+==79079==    by 0x4001572: ryde_keygen (src/keygen.c:47)
+==79079==    by 0x4001318: crypto_sign_keypair (nist/sign.c:23)
+==79079==    by 0x4001289: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==79079== 
+==79079== Use of uninitialised value of size 8
+==79079==    at 0x4003606: cmove_u64 (src/field/field_61.h:48)
+==79079==    by 0x4003606: field_cmov (src/field/field_61.c:123)
+==79079==    by 0x40026E9: field_vector_gauss (src/field_vector.c:221)
+==79079==    by 0x40027E8: field_vector_get_rank (src/field_vector.c:249)
+==79079==    by 0x400284F: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==79079==    by 0x4001682: ryde_keygen (src/keygen.c:63)
+==79079==    by 0x4001318: crypto_sign_keypair (nist/sign.c:23)
+==79079==    by 0x4001289: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==79079==  Uninitialised value was created by a client request
+==79079==    at 0x4001C67: randombytes (src/library/rng/rng.c:125)
+==79079==    by 0x4001572: ryde_keygen (src/keygen.c:47)
+==79079==    by 0x4001318: crypto_sign_keypair (nist/sign.c:23)
+==79079==    by 0x4001289: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==79079== 
+==79079== 
+==79079== HEAP SUMMARY:
+==79079==     in use at exit: 0 bytes in 0 blocks
+==79079==   total heap usage: 6,790 allocs, 6,790 frees, 559,888 bytes allocated
+==79079== 
+==79079== All heap blocks were freed -- no leaks are possible
+==79079== 
+==79079== ERROR SUMMARY: 36 errors from 2 contexts (suppressed: 0 from 0)
+==79079== 
+==79079== 15 errors in context 1 of 2:
+==79079== Use of uninitialised value of size 8
+==79079==    at 0x4003606: cmove_u64 (src/field/field_61.h:48)
+==79079==    by 0x4003606: field_cmov (src/field/field_61.c:123)
+==79079==    by 0x40026E9: field_vector_gauss (src/field_vector.c:221)
+==79079==    by 0x40027E8: field_vector_get_rank (src/field_vector.c:249)
+==79079==    by 0x400284F: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==79079==    by 0x4001682: ryde_keygen (src/keygen.c:63)
+==79079==    by 0x4001318: crypto_sign_keypair (nist/sign.c:23)
+==79079==    by 0x4001289: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==79079==  Uninitialised value was created by a client request
+==79079==    at 0x4001C67: randombytes (src/library/rng/rng.c:125)
+==79079==    by 0x4001572: ryde_keygen (src/keygen.c:47)
+==79079==    by 0x4001318: crypto_sign_keypair (nist/sign.c:23)
+==79079==    by 0x4001289: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==79079== 
+==79079== 
+==79079== 21 errors in context 2 of 2:
+==79079== Use of uninitialised value of size 8
+==79079==    at 0x4003606: cmove_u64 (src/field/field_61.h:48)
+==79079==    by 0x4003606: field_cmov (src/field/field_61.c:123)
+==79079==    by 0x4002536: field_vector_gauss (src/field_vector.c:196)
+==79079==    by 0x40027E8: field_vector_get_rank (src/field_vector.c:249)
+==79079==    by 0x400284F: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==79079==    by 0x4001682: ryde_keygen (src/keygen.c:63)
+==79079==    by 0x4001318: crypto_sign_keypair (nist/sign.c:23)
+==79079==    by 0x4001289: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==79079==  Uninitialised value was created by a client request
+==79079==    at 0x4001C67: randombytes (src/library/rng/rng.c:125)
+==79079==    by 0x4001572: ryde_keygen (src/keygen.c:47)
+==79079==    by 0x4001318: crypto_sign_keypair (nist/sign.c:23)
+==79079==    by 0x4001289: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==79079== 
+==79079== ERROR SUMMARY: 36 errors from 2 contexts (suppressed: 0 from 0)

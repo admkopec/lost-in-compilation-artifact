@@ -1,0 +1,58 @@
+==26086== Memcheck, a memory error detector
+==26086== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==26086== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==26086== Command: ./timecop_keygen
+==26086== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x6D 0xCF 0xD0 0xC5 0xF5 0xEF 0xCA 0x45
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x2 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==26086== valgrind: Unrecognised instruction at address 0x4010328.
+==26086==    at 0x4010328: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==26086==    by 0x4010328: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==26086==    by 0x4010328: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==26086==    by 0x40104FA: field_base_ext_vect_mult (fields.h:192)
+==26086==    by 0x40104FA: KeyGen (keygen.c:128)
+==26086==    by 0x401064F: crypto_sign_keypair (keygen.c:158)
+==26086==    by 0x40011A9: main (taint_keygen.c:22)
+==26086== Your program just tried to execute an instruction that Valgrind
+==26086== did not recognise.  There are two possible reasons for this.
+==26086== 1. Your program has a bug and erroneously jumped to a non-code
+==26086==    location.  If you are running Memcheck and you just saw a
+==26086==    warning about a bad jump, it's probably your program's fault.
+==26086== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==26086==    i.e. it's Valgrind's fault.  If you think this is the case or
+==26086==    you are not sure, please let us know and we'll try to fix it.
+==26086== Either way, Valgrind will now raise a SIGILL signal which will
+==26086== probably kill your program.
+==26086== 
+==26086== Process terminating with default action of signal 4 (SIGILL)
+==26086==  Illegal opcode at address 0x4010328
+==26086==    at 0x4010328: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==26086==    by 0x4010328: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==26086==    by 0x4010328: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==26086==    by 0x40104FA: field_base_ext_vect_mult (fields.h:192)
+==26086==    by 0x40104FA: KeyGen (keygen.c:128)
+==26086==    by 0x401064F: crypto_sign_keypair (keygen.c:158)
+==26086==    by 0x40011A9: main (taint_keygen.c:22)
+==26086== 
+==26086== HEAP SUMMARY:
+==26086==     in use at exit: 222 bytes in 2 blocks
+==26086==   total heap usage: 3 allocs, 1 frees, 156,382 bytes allocated
+==26086== 
+==26086== 90 bytes in 1 blocks are still reachable in loss record 1 of 2
+==26086==    at 0x488D3D6: calloc (vg_replace_malloc.c:1616)
+==26086==    by 0x400112D: main (taint_keygen.c:17)
+==26086== 
+==26086== 132 bytes in 1 blocks are still reachable in loss record 2 of 2
+==26086==    at 0x488D3D6: calloc (vg_replace_malloc.c:1616)
+==26086==    by 0x4001143: main (taint_keygen.c:18)
+==26086== 
+==26086== LEAK SUMMARY:
+==26086==    definitely lost: 0 bytes in 0 blocks
+==26086==    indirectly lost: 0 bytes in 0 blocks
+==26086==      possibly lost: 0 bytes in 0 blocks
+==26086==    still reachable: 222 bytes in 2 blocks
+==26086==         suppressed: 0 bytes in 0 blocks
+==26086== 
+==26086== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

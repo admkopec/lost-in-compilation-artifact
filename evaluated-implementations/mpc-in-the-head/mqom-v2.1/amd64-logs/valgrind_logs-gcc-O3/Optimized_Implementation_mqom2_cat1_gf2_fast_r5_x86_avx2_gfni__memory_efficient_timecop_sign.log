@@ -1,0 +1,62 @@
+==93071== Memcheck, a memory error detector
+==93071== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==93071== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==93071== Command: ./timecop_sign
+==93071== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC4 0xE2 0x65 0x8E 0x2
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==93071== valgrind: Unrecognised instruction at address 0x400a3b1.
+==93071==    at 0x400A3B1: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==93071==    by 0x400A3B1: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==93071==    by 0x400A3B1: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==93071==    by 0x400A3B1: field_ext_constant_vect_mult (fields.h:163)
+==93071==    by 0x400A3B1: BLC_Commit_memopt (blc_memopt.c:338)
+==93071==    by 0x4026276: Sign (sign.c:139)
+==93071==    by 0x402666E: crypto_sign_signature (sign.c:206)
+==93071==    by 0x402666E: crypto_sign (sign.c:225)
+==93071==    by 0x400127C: main (taint_sign.c:38)
+==93071== Your program just tried to execute an instruction that Valgrind
+==93071== did not recognise.  There are two possible reasons for this.
+==93071== 1. Your program has a bug and erroneously jumped to a non-code
+==93071==    location.  If you are running Memcheck and you just saw a
+==93071==    warning about a bad jump, it's probably your program's fault.
+==93071== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==93071==    i.e. it's Valgrind's fault.  If you think this is the case or
+==93071==    you are not sure, please let us know and we'll try to fix it.
+==93071== Either way, Valgrind will now raise a SIGILL signal which will
+==93071== probably kill your program.
+==93071== 
+==93071== Process terminating with default action of signal 4 (SIGILL)
+==93071==  Illegal opcode at address 0x400A3B1
+==93071==    at 0x400A3B1: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==93071==    by 0x400A3B1: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==93071==    by 0x400A3B1: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==93071==    by 0x400A3B1: field_ext_constant_vect_mult (fields.h:163)
+==93071==    by 0x400A3B1: BLC_Commit_memopt (blc_memopt.c:338)
+==93071==    by 0x4026276: Sign (sign.c:139)
+==93071==    by 0x402666E: crypto_sign_signature (sign.c:206)
+==93071==    by 0x402666E: crypto_sign (sign.c:225)
+==93071==    by 0x400127C: main (taint_sign.c:38)
+==93071== 
+==93071== HEAP SUMMARY:
+==93071==     in use at exit: 3,210 bytes in 2 blocks
+==93071==   total heap usage: 3,223 allocs, 3,221 frees, 1,343,645,834 bytes allocated
+==93071== 
+==93071== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==93071==    at 0x48A33D6: calloc (vg_replace_malloc.c:1616)
+==93071==    by 0x40011BF: main (taint_sign.c:30)
+==93071== 
+==93071== 3,177 bytes in 1 blocks are still reachable in loss record 2 of 2
+==93071==    at 0x48A33D6: calloc (vg_replace_malloc.c:1616)
+==93071==    by 0x40011D1: main (taint_sign.c:31)
+==93071== 
+==93071== LEAK SUMMARY:
+==93071==    definitely lost: 0 bytes in 0 blocks
+==93071==    indirectly lost: 0 bytes in 0 blocks
+==93071==      possibly lost: 0 bytes in 0 blocks
+==93071==    still reachable: 3,210 bytes in 2 blocks
+==93071==         suppressed: 0 bytes in 0 blocks
+==93071== 
+==93071== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

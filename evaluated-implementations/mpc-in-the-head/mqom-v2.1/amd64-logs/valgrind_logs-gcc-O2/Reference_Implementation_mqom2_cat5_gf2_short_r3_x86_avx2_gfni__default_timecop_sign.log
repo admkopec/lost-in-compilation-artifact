@@ -1,0 +1,64 @@
+==62232== Memcheck, a memory error detector
+==62232== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==62232== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==62232== Command: ./timecop_sign
+==62232== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x5D 0xCF 0xC8 0xC4 0xE2 0x5D 0x0 0xEA
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x4 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==62232== valgrind: Unrecognised instruction at address 0x4005935.
+==62232==    at 0x4005935: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==62232==    by 0x4005935: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==62232==    by 0x4005935: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==62232==    by 0x4005935: gf256to2_constant_vect_mult_avx2.constprop.0 (fields_avx2.h:790)
+==62232==    by 0x4006507: field_ext_constant_vect_mult (fields.h:163)
+==62232==    by 0x4006507: BLC_Commit_default (blc_default.c:194)
+==62232==    by 0x401E2E9: Sign (sign.c:139)
+==62232==    by 0x401E643: crypto_sign_signature (sign.c:206)
+==62232==    by 0x401E695: crypto_sign (sign.c:225)
+==62232==    by 0x40012A4: main (taint_sign.c:38)
+==62232== Your program just tried to execute an instruction that Valgrind
+==62232== did not recognise.  There are two possible reasons for this.
+==62232== 1. Your program has a bug and erroneously jumped to a non-code
+==62232==    location.  If you are running Memcheck and you just saw a
+==62232==    warning about a bad jump, it's probably your program's fault.
+==62232== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==62232==    i.e. it's Valgrind's fault.  If you think this is the case or
+==62232==    you are not sure, please let us know and we'll try to fix it.
+==62232== Either way, Valgrind will now raise a SIGILL signal which will
+==62232== probably kill your program.
+==62232== 
+==62232== Process terminating with default action of signal 4 (SIGILL)
+==62232==  Illegal opcode at address 0x4005935
+==62232==    at 0x4005935: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==62232==    by 0x4005935: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==62232==    by 0x4005935: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==62232==    by 0x4005935: gf256to2_constant_vect_mult_avx2.constprop.0 (fields_avx2.h:790)
+==62232==    by 0x4006507: field_ext_constant_vect_mult (fields.h:163)
+==62232==    by 0x4006507: BLC_Commit_default (blc_default.c:194)
+==62232==    by 0x401E2E9: Sign (sign.c:139)
+==62232==    by 0x401E643: crypto_sign_signature (sign.c:206)
+==62232==    by 0x401E695: crypto_sign (sign.c:225)
+==62232==    by 0x40012A4: main (taint_sign.c:38)
+==62232== 
+==62232== HEAP SUMMARY:
+==62232==     in use at exit: 11,830 bytes in 2 blocks
+==62232==   total heap usage: 7 allocs, 5 frees, 5,878,774 bytes allocated
+==62232== 
+==62232== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==62232==    at 0x489A3D6: calloc (vg_replace_malloc.c:1616)
+==62232==    by 0x40011D2: main (taint_sign.c:30)
+==62232== 
+==62232== 11,797 bytes in 1 blocks are still reachable in loss record 2 of 2
+==62232==    at 0x489A3D6: calloc (vg_replace_malloc.c:1616)
+==62232==    by 0x40011E4: main (taint_sign.c:31)
+==62232== 
+==62232== LEAK SUMMARY:
+==62232==    definitely lost: 0 bytes in 0 blocks
+==62232==    indirectly lost: 0 bytes in 0 blocks
+==62232==      possibly lost: 0 bytes in 0 blocks
+==62232==    still reachable: 11,830 bytes in 2 blocks
+==62232==         suppressed: 0 bytes in 0 blocks
+==62232== 
+==62232== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

@@ -1,0 +1,56 @@
+==19482== Memcheck, a memory error detector
+==19482== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==19482== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==19482== Command: ./timecop_sign
+==19482== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xC0 0xC5 0xCD 0xEF 0xF0 0x48
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==19482== valgrind: Unrecognised instruction at address 0x4015bff.
+==19482==    at 0x4015BFF: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==19482==    by 0x4015BFF: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==19482==    by 0x4015BFF: field_base_ext_vect_mult (fields.h:192)
+==19482==    by 0x40159C4: KeyGen (keygen.c:128)
+==19482==    by 0x401616C: crypto_sign_keypair (keygen.c:158)
+==19482==    by 0x40013C0: main (ct_tests/taint_sign.c:35)
+==19482== Your program just tried to execute an instruction that Valgrind
+==19482== did not recognise.  There are two possible reasons for this.
+==19482== 1. Your program has a bug and erroneously jumped to a non-code
+==19482==    location.  If you are running Memcheck and you just saw a
+==19482==    warning about a bad jump, it's probably your program's fault.
+==19482== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==19482==    i.e. it's Valgrind's fault.  If you think this is the case or
+==19482==    you are not sure, please let us know and we'll try to fix it.
+==19482== Either way, Valgrind will now raise a SIGILL signal which will
+==19482== probably kill your program.
+==19482== 
+==19482== Process terminating with default action of signal 4 (SIGILL)
+==19482==  Illegal opcode at address 0x4015BFF
+==19482==    at 0x4015BFF: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==19482==    by 0x4015BFF: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==19482==    by 0x4015BFF: field_base_ext_vect_mult (fields.h:192)
+==19482==    by 0x40159C4: KeyGen (keygen.c:128)
+==19482==    by 0x401616C: crypto_sign_keypair (keygen.c:158)
+==19482==    by 0x40013C0: main (ct_tests/taint_sign.c:35)
+==19482== 
+==19482== HEAP SUMMARY:
+==19482==     in use at exit: 3,126 bytes in 2 blocks
+==19482==   total heap usage: 3 allocs, 1 frees, 109,110 bytes allocated
+==19482== 
+==19482== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==19482==    at 0x48923D6: calloc (vg_replace_malloc.c:1616)
+==19482==    by 0x4001376: main (ct_tests/taint_sign.c:30)
+==19482== 
+==19482== 3,093 bytes in 1 blocks are still reachable in loss record 2 of 2
+==19482==    at 0x48923D6: calloc (vg_replace_malloc.c:1616)
+==19482==    by 0x4001388: main (ct_tests/taint_sign.c:31)
+==19482== 
+==19482== LEAK SUMMARY:
+==19482==    definitely lost: 0 bytes in 0 blocks
+==19482==    indirectly lost: 0 bytes in 0 blocks
+==19482==      possibly lost: 0 bytes in 0 blocks
+==19482==    still reachable: 3,126 bytes in 2 blocks
+==19482==         suppressed: 0 bytes in 0 blocks
+==19482== 
+==19482== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

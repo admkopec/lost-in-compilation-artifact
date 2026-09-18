@@ -1,0 +1,72 @@
+==9238== Memcheck, a memory error detector
+==9238== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==9238== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==9238== Command: ./timecop_sign
+==9238== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0xD 0xCF 0xE7 0xC4 0x41 0x15 0xEF 0xEC
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0xE ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==9238== valgrind: Unrecognised instruction at address 0x400f9d0.
+==9238==    at 0x400F9D0: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==9238==    by 0x400F9D0: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==9238==    by 0x400F9D0: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==9238==    by 0x400F9D0: field_ext_base_mat_mult (fields.h:202)
+==9238==    by 0x400F9D0: KeyGen (???:61)
+==9238==    by 0x400FE10: crypto_sign_keypair (keygen.c:158)
+==9238==    by 0x40013B7: main (ct_tests/taint_sign.c:35)
+==9238== Your program just tried to execute an instruction that Valgrind
+==9238== did not recognise.  There are two possible reasons for this.
+==9238== 1. Your program has a bug and erroneously jumped to a non-code
+==9238==    location.  If you are running Memcheck and you just saw a
+==9238==    warning about a bad jump, it's probably your program's fault.
+==9238== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==9238==    i.e. it's Valgrind's fault.  If you think this is the case or
+==9238==    you are not sure, please let us know and we'll try to fix it.
+==9238== Either way, Valgrind will now raise a SIGILL signal which will
+==9238== probably kill your program.
+==9238== 
+==9238== Process terminating with default action of signal 4 (SIGILL)
+==9238==  Illegal opcode at address 0x400F9D0
+==9238==    at 0x400F9D0: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==9238==    by 0x400F9D0: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==9238==    by 0x400F9D0: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==9238==    by 0x400F9D0: field_ext_base_mat_mult (fields.h:202)
+==9238==    by 0x400F9D0: KeyGen (???:61)
+==9238==    by 0x400FE10: crypto_sign_keypair (keygen.c:158)
+==9238==    by 0x40013B7: main (ct_tests/taint_sign.c:35)
+==9238== 
+==9238== HEAP SUMMARY:
+==9238==     in use at exit: 911,462 bytes in 4 blocks
+==9238==   total heap usage: 6 allocs, 2 frees, 992,502 bytes allocated
+==9238== 
+==9238== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==9238==    at 0x488B3D6: calloc (vg_replace_malloc.c:1616)
+==9238==    by 0x4001366: main (ct_tests/taint_sign.c:30)
+==9238== 
+==9238== 9,216 bytes in 1 blocks are still reachable in loss record 2 of 4
+==9238==    at 0x48837EF: malloc (vg_replace_malloc.c:447)
+==9238==    by 0x400F517: mqom_malloc (common.h:43)
+==9238==    by 0x400F517: KeyGen (???:29)
+==9238==    by 0x400FE10: crypto_sign_keypair (keygen.c:158)
+==9238==    by 0x40013B7: main (ct_tests/taint_sign.c:35)
+==9238== 
+==9238== 17,477 bytes in 1 blocks are still reachable in loss record 3 of 4
+==9238==    at 0x488B3D6: calloc (vg_replace_malloc.c:1616)
+==9238==    by 0x4001378: main (ct_tests/taint_sign.c:31)
+==9238== 
+==9238== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==9238==    at 0x48837EF: malloc (vg_replace_malloc.c:447)
+==9238==    by 0x400F48B: mqom_malloc (common.h:43)
+==9238==    by 0x400F48B: KeyGen (???:24)
+==9238==    by 0x400FE10: crypto_sign_keypair (keygen.c:158)
+==9238==    by 0x40013B7: main (ct_tests/taint_sign.c:35)
+==9238== 
+==9238== LEAK SUMMARY:
+==9238==    definitely lost: 0 bytes in 0 blocks
+==9238==    indirectly lost: 0 bytes in 0 blocks
+==9238==      possibly lost: 0 bytes in 0 blocks
+==9238==    still reachable: 911,462 bytes in 4 blocks
+==9238==         suppressed: 0 bytes in 0 blocks
+==9238== 
+==9238== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

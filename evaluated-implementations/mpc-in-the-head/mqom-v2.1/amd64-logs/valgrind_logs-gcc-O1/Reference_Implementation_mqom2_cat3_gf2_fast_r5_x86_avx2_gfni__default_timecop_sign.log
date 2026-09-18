@@ -1,0 +1,62 @@
+==87034== Memcheck, a memory error detector
+==87034== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==87034== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==87034== Command: ./timecop_sign
+==87034== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC5 0xFD 0x6F 0x15 0x8F
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==87034== valgrind: Unrecognised instruction at address 0x4005b04.
+==87034==    at 0x4005B04: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==87034==    by 0x4005B04: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==87034==    by 0x4005B04: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==87034==    by 0x400732B: field_ext_constant_vect_mult (fields.h:163)
+==87034==    by 0x400732B: BLC_Commit_default (blc_default.c:194)
+==87034==    by 0x40213AF: Sign (sign.c:139)
+==87034==    by 0x4021715: crypto_sign_signature (sign.c:206)
+==87034==    by 0x4021767: crypto_sign (sign.c:225)
+==87034==    by 0x40014AD: main (taint_sign.c:38)
+==87034== Your program just tried to execute an instruction that Valgrind
+==87034== did not recognise.  There are two possible reasons for this.
+==87034== 1. Your program has a bug and erroneously jumped to a non-code
+==87034==    location.  If you are running Memcheck and you just saw a
+==87034==    warning about a bad jump, it's probably your program's fault.
+==87034== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==87034==    i.e. it's Valgrind's fault.  If you think this is the case or
+==87034==    you are not sure, please let us know and we'll try to fix it.
+==87034== Either way, Valgrind will now raise a SIGILL signal which will
+==87034== probably kill your program.
+==87034== 
+==87034== Process terminating with default action of signal 4 (SIGILL)
+==87034==  Illegal opcode at address 0x4005B04
+==87034==    at 0x4005B04: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==87034==    by 0x4005B04: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==87034==    by 0x4005B04: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==87034==    by 0x400732B: field_ext_constant_vect_mult (fields.h:163)
+==87034==    by 0x400732B: BLC_Commit_default (blc_default.c:194)
+==87034==    by 0x40213AF: Sign (sign.c:139)
+==87034==    by 0x4021715: crypto_sign_signature (sign.c:206)
+==87034==    by 0x4021767: crypto_sign (sign.c:225)
+==87034==    by 0x40014AD: main (taint_sign.c:38)
+==87034== 
+==87034== HEAP SUMMARY:
+==87034==     in use at exit: 7,480 bytes in 2 blocks
+==87034==   total heap usage: 7 allocs, 5 frees, 2,394,944 bytes allocated
+==87034== 
+==87034== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==87034==    at 0x489D3D6: calloc (vg_replace_malloc.c:1616)
+==87034==    by 0x40013CC: main (taint_sign.c:30)
+==87034== 
+==87034== 7,447 bytes in 1 blocks are still reachable in loss record 2 of 2
+==87034==    at 0x489D3D6: calloc (vg_replace_malloc.c:1616)
+==87034==    by 0x40013DE: main (taint_sign.c:31)
+==87034== 
+==87034== LEAK SUMMARY:
+==87034==    definitely lost: 0 bytes in 0 blocks
+==87034==    indirectly lost: 0 bytes in 0 blocks
+==87034==      possibly lost: 0 bytes in 0 blocks
+==87034==    still reachable: 7,480 bytes in 2 blocks
+==87034==         suppressed: 0 bytes in 0 blocks
+==87034== 
+==87034== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

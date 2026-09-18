@@ -1,0 +1,40 @@
+==4771== Memcheck, a memory error detector
+==4771== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==4771== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==4771== Command: ./build/bin/timecop_keygen_perk-3-fast-keccak_keccak
+==4771== 
+==4771== Conditional jump or move depends on uninitialised value(s)
+==4771==    at 0x400A501: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==4771==    by 0x400A7A9: sig_perk_perm_set_random (src/permutation.c:41)
+==4771==    by 0x4002AF5: sig_perk_generate_keypair (src/keygen.c:126)
+==4771==    by 0x4007ACA: crypto_sign_keypair (src/sign.c:32)
+==4771==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4771==  Uninitialised value was created by a client request
+==4771==    at 0x400D186: randombytes (lib/randombytes/rng.c:187)
+==4771==    by 0x4002A83: sig_perk_generate_keypair (src/keygen.c:114)
+==4771==    by 0x4007ACA: crypto_sign_keypair (src/sign.c:32)
+==4771==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4771== 
+==4771== 
+==4771== HEAP SUMMARY:
+==4771==     in use at exit: 0 bytes in 0 blocks
+==4771==   total heap usage: 6,805 allocs, 6,805 frees, 563,238 bytes allocated
+==4771== 
+==4771== All heap blocks were freed -- no leaks are possible
+==4771== 
+==4771== ERROR SUMMARY: 91 errors from 1 contexts (suppressed: 0 from 0)
+==4771== 
+==4771== 91 errors in context 1 of 1:
+==4771== Conditional jump or move depends on uninitialised value(s)
+==4771==    at 0x400A501: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==4771==    by 0x400A7A9: sig_perk_perm_set_random (src/permutation.c:41)
+==4771==    by 0x4002AF5: sig_perk_generate_keypair (src/keygen.c:126)
+==4771==    by 0x4007ACA: crypto_sign_keypair (src/sign.c:32)
+==4771==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4771==  Uninitialised value was created by a client request
+==4771==    at 0x400D186: randombytes (lib/randombytes/rng.c:187)
+==4771==    by 0x4002A83: sig_perk_generate_keypair (src/keygen.c:114)
+==4771==    by 0x4007ACA: crypto_sign_keypair (src/sign.c:32)
+==4771==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4771== 
+==4771== ERROR SUMMARY: 91 errors from 1 contexts (suppressed: 0 from 0)

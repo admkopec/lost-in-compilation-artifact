@@ -1,0 +1,76 @@
+==70035== Memcheck, a memory error detector
+==70035== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==70035== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==70035== Command: ./timecop_keygen
+==70035== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==70035== valgrind: Unrecognised instruction at address 0x4042df1.
+==70035==    at 0x4042DF1: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==70035==    by 0x4042DF1: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==70035==    by 0x4044032: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==70035==    by 0x40440A6: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==70035==    by 0x4044155: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==70035==    by 0x40441CD: field_ext_base_mat_mult (fields.h:202)
+==70035==    by 0x40443CD: KeyGen (keygen.c:61)
+==70035==    by 0x40445AE: crypto_sign_keypair (keygen.c:158)
+==70035==    by 0x4001738: main (taint_keygen.c:22)
+==70035== Your program just tried to execute an instruction that Valgrind
+==70035== did not recognise.  There are two possible reasons for this.
+==70035== 1. Your program has a bug and erroneously jumped to a non-code
+==70035==    location.  If you are running Memcheck and you just saw a
+==70035==    warning about a bad jump, it's probably your program's fault.
+==70035== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==70035==    i.e. it's Valgrind's fault.  If you think this is the case or
+==70035==    you are not sure, please let us know and we'll try to fix it.
+==70035== Either way, Valgrind will now raise a SIGILL signal which will
+==70035== probably kill your program.
+==70035== 
+==70035== Process terminating with default action of signal 4 (SIGILL)
+==70035==  Illegal opcode at address 0x4042DF1
+==70035==    at 0x4042DF1: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==70035==    by 0x4042DF1: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==70035==    by 0x4044032: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==70035==    by 0x40440A6: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==70035==    by 0x4044155: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==70035==    by 0x40441CD: field_ext_base_mat_mult (fields.h:202)
+==70035==    by 0x40443CD: KeyGen (keygen.c:61)
+==70035==    by 0x40445AE: crypto_sign_keypair (keygen.c:158)
+==70035==    by 0x4001738: main (taint_keygen.c:22)
+==70035== 
+==70035== HEAP SUMMARY:
+==70035==     in use at exit: 300,102 bytes in 4 blocks
+==70035==   total heap usage: 6 allocs, 2 frees, 382,092 bytes allocated
+==70035== 
+==70035== 90 bytes in 1 blocks are still reachable in loss record 1 of 4
+==70035==    at 0x49A83D6: calloc (vg_replace_malloc.c:1616)
+==70035==    by 0x400169C: main (taint_keygen.c:17)
+==70035== 
+==70035== 132 bytes in 1 blocks are still reachable in loss record 2 of 4
+==70035==    at 0x49A83D6: calloc (vg_replace_malloc.c:1616)
+==70035==    by 0x40016B2: main (taint_keygen.c:18)
+==70035== 
+==70035== 3,528 bytes in 1 blocks are still reachable in loss record 3 of 4
+==70035==    at 0x49A07EF: malloc (vg_replace_malloc.c:447)
+==70035==    by 0x4041237: mqom_malloc (common.h:43)
+==70035==    by 0x404424A: KeyGen (keygen.c:29)
+==70035==    by 0x40445AE: crypto_sign_keypair (keygen.c:158)
+==70035==    by 0x4001738: main (taint_keygen.c:22)
+==70035== 
+==70035== 296,352 bytes in 1 blocks are still reachable in loss record 4 of 4
+==70035==    at 0x49A07EF: malloc (vg_replace_malloc.c:447)
+==70035==    by 0x4041237: mqom_malloc (common.h:43)
+==70035==    by 0x4044226: KeyGen (keygen.c:24)
+==70035==    by 0x40445AE: crypto_sign_keypair (keygen.c:158)
+==70035==    by 0x4001738: main (taint_keygen.c:22)
+==70035== 
+==70035== LEAK SUMMARY:
+==70035==    definitely lost: 0 bytes in 0 blocks
+==70035==    indirectly lost: 0 bytes in 0 blocks
+==70035==      possibly lost: 0 bytes in 0 blocks
+==70035==    still reachable: 300,102 bytes in 4 blocks
+==70035==         suppressed: 0 bytes in 0 blocks
+==70035== 
+==70035== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

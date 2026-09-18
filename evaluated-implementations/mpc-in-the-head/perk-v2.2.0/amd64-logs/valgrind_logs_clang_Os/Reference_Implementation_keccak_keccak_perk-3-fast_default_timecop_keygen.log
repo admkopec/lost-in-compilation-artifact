@@ -1,0 +1,66 @@
+==6810== Memcheck, a memory error detector
+==6810== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==6810== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==6810== Command: ./build/bin/timecop_keygen_perk-3-fast-keccak_keccak
+==6810== 
+==6810== Use of uninitialised value of size 8
+==6810==    at 0x400B668: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==6810==    by 0x4002DF3: sig_perk_sample_kernel_element (src/keygen.c:101)
+==6810==    by 0x4002EF1: sig_perk_generate_keypair (src/keygen.c:122)
+==6810==    by 0x40072E9: crypto_sign_keypair (src/sign.c:32)
+==6810==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==6810==  Uninitialised value was created by a client request
+==6810==    at 0x400BFBD: randombytes (lib/randombytes/rng.c:187)
+==6810==    by 0x4002EBD: sig_perk_generate_keypair (src/keygen.c:115)
+==6810==    by 0x40072E9: crypto_sign_keypair (src/sign.c:32)
+==6810==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==6810== 
+==6810== Conditional jump or move depends on uninitialised value(s)
+==6810==    at 0x4009303: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==6810==    by 0x40093BF: sig_perk_perm_set_random (src/permutation.c:41)
+==6810==    by 0x4002F00: sig_perk_generate_keypair (src/keygen.c:126)
+==6810==    by 0x40072E9: crypto_sign_keypair (src/sign.c:32)
+==6810==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==6810==  Uninitialised value was created by a client request
+==6810==    at 0x400BFBD: randombytes (lib/randombytes/rng.c:187)
+==6810==    by 0x4002EB0: sig_perk_generate_keypair (src/keygen.c:114)
+==6810==    by 0x40072E9: crypto_sign_keypair (src/sign.c:32)
+==6810==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==6810== 
+==6810== 
+==6810== HEAP SUMMARY:
+==6810==     in use at exit: 0 bytes in 0 blocks
+==6810==   total heap usage: 6,805 allocs, 6,805 frees, 563,238 bytes allocated
+==6810== 
+==6810== All heap blocks were freed -- no leaks are possible
+==6810== 
+==6810== ERROR SUMMARY: 4599 errors from 2 contexts (suppressed: 0 from 0)
+==6810== 
+==6810== 91 errors in context 1 of 2:
+==6810== Conditional jump or move depends on uninitialised value(s)
+==6810==    at 0x4009303: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==6810==    by 0x40093BF: sig_perk_perm_set_random (src/permutation.c:41)
+==6810==    by 0x4002F00: sig_perk_generate_keypair (src/keygen.c:126)
+==6810==    by 0x40072E9: crypto_sign_keypair (src/sign.c:32)
+==6810==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==6810==  Uninitialised value was created by a client request
+==6810==    at 0x400BFBD: randombytes (lib/randombytes/rng.c:187)
+==6810==    by 0x4002EB0: sig_perk_generate_keypair (src/keygen.c:114)
+==6810==    by 0x40072E9: crypto_sign_keypair (src/sign.c:32)
+==6810==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==6810== 
+==6810== 
+==6810== 4508 errors in context 2 of 2:
+==6810== Use of uninitialised value of size 8
+==6810==    at 0x400B668: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==6810==    by 0x4002DF3: sig_perk_sample_kernel_element (src/keygen.c:101)
+==6810==    by 0x4002EF1: sig_perk_generate_keypair (src/keygen.c:122)
+==6810==    by 0x40072E9: crypto_sign_keypair (src/sign.c:32)
+==6810==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==6810==  Uninitialised value was created by a client request
+==6810==    at 0x400BFBD: randombytes (lib/randombytes/rng.c:187)
+==6810==    by 0x4002EBD: sig_perk_generate_keypair (src/keygen.c:115)
+==6810==    by 0x40072E9: crypto_sign_keypair (src/sign.c:32)
+==6810==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==6810== 
+==6810== ERROR SUMMARY: 4599 errors from 2 contexts (suppressed: 0 from 0)

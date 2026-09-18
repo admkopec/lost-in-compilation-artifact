@@ -1,0 +1,92 @@
+==2410== Memcheck, a memory error detector
+==2410== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==2410== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==2410== Command: ./build/bin/timecop_keygen_perk-5-short-aes_keccak
+==2410== 
+==2410== Use of uninitialised value of size 8
+==2410==    at 0x40159F4: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==2410==    by 0x4003473: sig_perk_sample_kernel_element (keygen.c:101)
+==2410==    by 0x4003613: sig_perk_generate_keypair (keygen.c:122)
+==2410==    by 0x400CA6F: crypto_sign_keypair (sign.c:32)
+==2410==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==2410==  Uninitialised value was created by a client request
+==2410==    at 0x40172D0: randombytes (rng.c:187)
+==2410==    by 0x40035C7: sig_perk_generate_keypair (keygen.c:115)
+==2410==    by 0x400CA6F: crypto_sign_keypair (sign.c:32)
+==2410==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==2410== 
+==2410== Use of uninitialised value of size 8
+==2410==    at 0x4015A38: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==2410==    by 0x4003473: sig_perk_sample_kernel_element (keygen.c:101)
+==2410==    by 0x4003613: sig_perk_generate_keypair (keygen.c:122)
+==2410==    by 0x400CA6F: crypto_sign_keypair (sign.c:32)
+==2410==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==2410==  Uninitialised value was created by a client request
+==2410==    at 0x40172D0: randombytes (rng.c:187)
+==2410==    by 0x40035C7: sig_perk_generate_keypair (keygen.c:115)
+==2410==    by 0x400CA6F: crypto_sign_keypair (sign.c:32)
+==2410==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==2410== 
+==2410== Conditional jump or move depends on uninitialised value(s)
+==2410==    at 0x4012A20: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==2410==    by 0x4012B83: sig_perk_perm_set_random (permutation.c:41)
+==2410==    by 0x4003623: sig_perk_generate_keypair (keygen.c:126)
+==2410==    by 0x400CA6F: crypto_sign_keypair (sign.c:32)
+==2410==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==2410==  Uninitialised value was created by a client request
+==2410==    at 0x40172D0: randombytes (rng.c:187)
+==2410==    by 0x40035BB: sig_perk_generate_keypair (keygen.c:114)
+==2410==    by 0x400CA6F: crypto_sign_keypair (sign.c:32)
+==2410==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==2410== 
+==2410== 
+==2410== HEAP SUMMARY:
+==2410==     in use at exit: 0 bytes in 0 blocks
+==2410==   total heap usage: 6,721 allocs, 6,721 frees, 546,954 bytes allocated
+==2410== 
+==2410== All heap blocks were freed -- no leaks are possible
+==2410== 
+==2410== ERROR SUMMARY: 14041 errors from 3 contexts (suppressed: 0 from 0)
+==2410== 
+==2410== 117 errors in context 1 of 3:
+==2410== Conditional jump or move depends on uninitialised value(s)
+==2410==    at 0x4012A20: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==2410==    by 0x4012B83: sig_perk_perm_set_random (permutation.c:41)
+==2410==    by 0x4003623: sig_perk_generate_keypair (keygen.c:126)
+==2410==    by 0x400CA6F: crypto_sign_keypair (sign.c:32)
+==2410==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==2410==  Uninitialised value was created by a client request
+==2410==    at 0x40172D0: randombytes (rng.c:187)
+==2410==    by 0x40035BB: sig_perk_generate_keypair (keygen.c:114)
+==2410==    by 0x400CA6F: crypto_sign_keypair (sign.c:32)
+==2410==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==2410== 
+==2410== 
+==2410== 6962 errors in context 2 of 3:
+==2410== Use of uninitialised value of size 8
+==2410==    at 0x4015A38: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==2410==    by 0x4003473: sig_perk_sample_kernel_element (keygen.c:101)
+==2410==    by 0x4003613: sig_perk_generate_keypair (keygen.c:122)
+==2410==    by 0x400CA6F: crypto_sign_keypair (sign.c:32)
+==2410==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==2410==  Uninitialised value was created by a client request
+==2410==    at 0x40172D0: randombytes (rng.c:187)
+==2410==    by 0x40035C7: sig_perk_generate_keypair (keygen.c:115)
+==2410==    by 0x400CA6F: crypto_sign_keypair (sign.c:32)
+==2410==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==2410== 
+==2410== 
+==2410== 6962 errors in context 3 of 3:
+==2410== Use of uninitialised value of size 8
+==2410==    at 0x40159F4: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==2410==    by 0x4003473: sig_perk_sample_kernel_element (keygen.c:101)
+==2410==    by 0x4003613: sig_perk_generate_keypair (keygen.c:122)
+==2410==    by 0x400CA6F: crypto_sign_keypair (sign.c:32)
+==2410==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==2410==  Uninitialised value was created by a client request
+==2410==    at 0x40172D0: randombytes (rng.c:187)
+==2410==    by 0x40035C7: sig_perk_generate_keypair (keygen.c:115)
+==2410==    by 0x400CA6F: crypto_sign_keypair (sign.c:32)
+==2410==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==2410== 
+==2410== ERROR SUMMARY: 14041 errors from 3 contexts (suppressed: 0 from 0)

@@ -1,0 +1,76 @@
+==8240== Memcheck, a memory error detector
+==8240== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==8240== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==8240== Command: ./timecop_keygen
+==8240== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x6D 0xCF 0xD0 0xC5 0xE5 0xEF 0xDA 0xEB
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x2 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==8240== valgrind: Unrecognised instruction at address 0x400e402.
+==8240==    at 0x400E402: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==8240==    by 0x400E402: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==8240==    by 0x400E402: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==8240==    by 0x400E5DE: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==8240==    by 0x400E5DE: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==8240==    by 0x400E5DE: field_ext_base_mat_mult (fields.h:202)
+==8240==    by 0x400E5DE: KeyGen (keygen.c:61)
+==8240==    by 0x400E73D: crypto_sign_keypair (keygen.c:158)
+==8240==    by 0x40011A9: main (taint_keygen.c:22)
+==8240== Your program just tried to execute an instruction that Valgrind
+==8240== did not recognise.  There are two possible reasons for this.
+==8240== 1. Your program has a bug and erroneously jumped to a non-code
+==8240==    location.  If you are running Memcheck and you just saw a
+==8240==    warning about a bad jump, it's probably your program's fault.
+==8240== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==8240==    i.e. it's Valgrind's fault.  If you think this is the case or
+==8240==    you are not sure, please let us know and we'll try to fix it.
+==8240== Either way, Valgrind will now raise a SIGILL signal which will
+==8240== probably kill your program.
+==8240== 
+==8240== Process terminating with default action of signal 4 (SIGILL)
+==8240==  Illegal opcode at address 0x400E402
+==8240==    at 0x400E402: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==8240==    by 0x400E402: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==8240==    by 0x400E402: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==8240==    by 0x400E5DE: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==8240==    by 0x400E5DE: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==8240==    by 0x400E5DE: field_ext_base_mat_mult (fields.h:202)
+==8240==    by 0x400E5DE: KeyGen (keygen.c:61)
+==8240==    by 0x400E73D: crypto_sign_keypair (keygen.c:158)
+==8240==    by 0x40011A9: main (taint_keygen.c:22)
+==8240== 
+==8240== HEAP SUMMARY:
+==8240==     in use at exit: 113,104 bytes in 4 blocks
+==8240==   total heap usage: 6 allocs, 2 frees, 193,888 bytes allocated
+==8240== 
+==8240== 80 bytes in 1 blocks are still reachable in loss record 1 of 4
+==8240==    at 0x488B3D6: calloc (vg_replace_malloc.c:1616)
+==8240==    by 0x400112D: main (taint_keygen.c:17)
+==8240== 
+==8240== 128 bytes in 1 blocks are still reachable in loss record 2 of 4
+==8240==    at 0x488B3D6: calloc (vg_replace_malloc.c:1616)
+==8240==    by 0x4001143: main (taint_keygen.c:18)
+==8240== 
+==8240== 2,304 bytes in 1 blocks are still reachable in loss record 3 of 4
+==8240==    at 0x48837EF: malloc (vg_replace_malloc.c:447)
+==8240==    by 0x400E175: mqom_malloc (common.h:43)
+==8240==    by 0x400E4B5: KeyGen (keygen.c:29)
+==8240==    by 0x400E73D: crypto_sign_keypair (keygen.c:158)
+==8240==    by 0x40011A9: main (taint_keygen.c:22)
+==8240== 
+==8240== 110,592 bytes in 1 blocks are still reachable in loss record 4 of 4
+==8240==    at 0x48837EF: malloc (vg_replace_malloc.c:447)
+==8240==    by 0x400E175: mqom_malloc (common.h:43)
+==8240==    by 0x400E49D: KeyGen (keygen.c:24)
+==8240==    by 0x400E73D: crypto_sign_keypair (keygen.c:158)
+==8240==    by 0x40011A9: main (taint_keygen.c:22)
+==8240== 
+==8240== LEAK SUMMARY:
+==8240==    definitely lost: 0 bytes in 0 blocks
+==8240==    indirectly lost: 0 bytes in 0 blocks
+==8240==      possibly lost: 0 bytes in 0 blocks
+==8240==    still reachable: 113,104 bytes in 4 blocks
+==8240==         suppressed: 0 bytes in 0 blocks
+==8240== 
+==8240== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

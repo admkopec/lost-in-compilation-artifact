@@ -1,0 +1,62 @@
+==87267== Memcheck, a memory error detector
+==87267== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==87267== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==87267== Command: ./timecop_sign
+==87267== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x6D 0xCF 0xD9 0xC4 0xC2 0x61 0x0 0xE0
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x2 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==87267== valgrind: Unrecognised instruction at address 0x40092f7.
+==87267==    at 0x40092F7: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==87267==    by 0x40092F7: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==87267==    by 0x40092F7: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:784)
+==87267==    by 0x40092F7: field_ext_constant_vect_mult (fields.h:163)
+==87267==    by 0x40092F7: BLC_Commit_memopt (???:338)
+==87267==    by 0x401B2C6: Sign (sign.c:139)
+==87267==    by 0x401BA4F: crypto_sign_signature (sign.c:206)
+==87267==    by 0x401BA4F: crypto_sign (???:225)
+==87267==    by 0x4001421: main (ct_tests/taint_sign.c:38)
+==87267== Your program just tried to execute an instruction that Valgrind
+==87267== did not recognise.  There are two possible reasons for this.
+==87267== 1. Your program has a bug and erroneously jumped to a non-code
+==87267==    location.  If you are running Memcheck and you just saw a
+==87267==    warning about a bad jump, it's probably your program's fault.
+==87267== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==87267==    i.e. it's Valgrind's fault.  If you think this is the case or
+==87267==    you are not sure, please let us know and we'll try to fix it.
+==87267== Either way, Valgrind will now raise a SIGILL signal which will
+==87267== probably kill your program.
+==87267== 
+==87267== Process terminating with default action of signal 4 (SIGILL)
+==87267==  Illegal opcode at address 0x40092F7
+==87267==    at 0x40092F7: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==87267==    by 0x40092F7: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==87267==    by 0x40092F7: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:784)
+==87267==    by 0x40092F7: field_ext_constant_vect_mult (fields.h:163)
+==87267==    by 0x40092F7: BLC_Commit_memopt (???:338)
+==87267==    by 0x401B2C6: Sign (sign.c:139)
+==87267==    by 0x401BA4F: crypto_sign_signature (sign.c:206)
+==87267==    by 0x401BA4F: crypto_sign (???:225)
+==87267==    by 0x4001421: main (ct_tests/taint_sign.c:38)
+==87267== 
+==87267== HEAP SUMMARY:
+==87267==     in use at exit: 2,886 bytes in 2 blocks
+==87267==   total heap usage: 1,613 allocs, 1,611 frees, 1,343,645,510 bytes allocated
+==87267== 
+==87267== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==87267==    at 0x48993D6: calloc (vg_replace_malloc.c:1616)
+==87267==    by 0x4001369: main (ct_tests/taint_sign.c:30)
+==87267== 
+==87267== 2,853 bytes in 1 blocks are still reachable in loss record 2 of 2
+==87267==    at 0x48993D6: calloc (vg_replace_malloc.c:1616)
+==87267==    by 0x400137B: main (ct_tests/taint_sign.c:31)
+==87267== 
+==87267== LEAK SUMMARY:
+==87267==    definitely lost: 0 bytes in 0 blocks
+==87267==    indirectly lost: 0 bytes in 0 blocks
+==87267==      possibly lost: 0 bytes in 0 blocks
+==87267==    still reachable: 2,886 bytes in 2 blocks
+==87267==         suppressed: 0 bytes in 0 blocks
+==87267== 
+==87267== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

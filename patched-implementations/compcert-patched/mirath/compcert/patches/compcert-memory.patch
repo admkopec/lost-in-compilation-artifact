@@ -1,0 +1,166 @@
+diff -ruN a/mirath_ggm_tree.c b/mirath_ggm_tree.c
+--- a/mirath_ggm_tree.c
++++ b/mirath_ggm_tree.c
+@@ -225,7 +225,8 @@
+ 
+     size_t k = 0;
+     size_t parent_node = mirath_ggm_tree_parent(path_indexes[k]);
+-    uint8_t valid[MIRATH_PARAM_TREE_LEAVES + 1] = {0};
++    uint8_t valid[MIRATH_PARAM_TREE_LEAVES + 1];
++    memset(valid, 0, sizeof(valid));
+ 
+     for (size_t i = 0; i < (MIRATH_PARAM_TREE_LEAVES - 1); i++) {
+         if (i == parent_node) {
+diff -ruN a/tcith/mirath_sign.c b/tcith/mirath_sign.c
+--- a/tcith/mirath_sign.c
++++ b/tcith/mirath_sign.c
+@@ -8,30 +8,44 @@
+ #include "mirath_tcith.h"
+ 
+ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+-    uint8_t salt[MIRATH_PARAM_SALT_BYTES] = {0};
+-    seed_t rseed = {0};
+-    mirath_ggm_tree_node_t path[MIRATH_PARAM_MAX_OPEN] = {0};
++    uint8_t salt[MIRATH_PARAM_SALT_BYTES];
++    seed_t rseed;
++    mirath_ggm_tree_node_t path[MIRATH_PARAM_MAX_OPEN];
+     hash_t h_mpc;
+ 
+-    ff_t S[MIRATH_VAR_FF_S_BYTES] = {0};
+-    ff_t C[MIRATH_VAR_FF_C_BYTES] = {0};
+-    ff_t H[MIRATH_VAR_FF_H_BYTES] = {0};
++    ff_t S[MIRATH_VAR_FF_S_BYTES];
++    ff_t C[MIRATH_VAR_FF_C_BYTES];
++    ff_t H[MIRATH_VAR_FF_H_BYTES];
+ 
+-    uint8_t pk[MIRATH_PUBLIC_KEY_BYTES] = {0};
++    uint8_t pk[MIRATH_PUBLIC_KEY_BYTES];
+ 
+-    ff_mu_t S_base[MIRATH_PARAM_TAU][MIRATH_VAR_S] = {0};
+-    ff_mu_t C_base[MIRATH_PARAM_TAU][MIRATH_VAR_C] = {0};
+-    ff_mu_t v_base[MIRATH_PARAM_TAU][MIRATH_PARAM_RHO] = {0};
+-    ff_mu_t v[MIRATH_PARAM_TAU][MIRATH_PARAM_RHO] = {0};
+-    ff_t aux[MIRATH_PARAM_TAU][MIRATH_VAR_FF_AUX_BYTES] = {0};
++    ff_mu_t S_base[MIRATH_PARAM_TAU][MIRATH_VAR_S];
++    ff_mu_t C_base[MIRATH_PARAM_TAU][MIRATH_VAR_C];
++    ff_mu_t v_base[MIRATH_PARAM_TAU][MIRATH_PARAM_RHO];
++    ff_mu_t v[MIRATH_PARAM_TAU][MIRATH_PARAM_RHO];
++    ff_t aux[MIRATH_PARAM_TAU][MIRATH_VAR_FF_AUX_BYTES];
+     hash_t h_sh;
+     mirath_tcith_commit_t commits_i_star[MIRATH_PARAM_TAU];
+-    mirath_ggm_tree_t tree = {0};
++    mirath_ggm_tree_t tree;
+ 
+     ff_mu_t Gamma[MIRATH_VAR_GAMMA];
+ 
+     ff_mu_t alpha_mid[MIRATH_PARAM_TAU][MIRATH_PARAM_RHO];
+ 
++    memset(salt, 0, sizeof(salt));
++    memset(rseed, 0, sizeof(rseed));
++    memset(path, 0, sizeof(path));
++    memset(S, 0, sizeof(S));
++    memset(C, 0, sizeof(C));
++    memset(H, 0, sizeof(H));
++    memset(pk, 0, sizeof(pk));
++    memset(S_base, 0, sizeof(S_base));
++    memset(C_base, 0, sizeof(C_base));
++    memset(v_base, 0, sizeof(v_base));
++    memset(v, 0, sizeof(v));
++    memset(aux, 0, sizeof(aux));
++    memset(tree, 0, sizeof(tree));
++
+     /*
+      * Phase 0: Initialization
+      * step 1
+@@ -43,7 +57,8 @@
+     // step 3
+     randombytes(rseed, MIRATH_SECURITY_BYTES);
+ 
+-    mirath_ggm_tree_leaves_t seeds = {0};
++    mirath_ggm_tree_leaves_t seeds;
++    memset(seeds, 0, sizeof(seeds));
+ 
+     memcpy(tree[0], rseed, MIRATH_SECURITY_BYTES);
+     mirath_ggm_tree_expand(tree, salt);
+@@ -100,13 +115,16 @@
+     size_t psi_i_star[MIRATH_PARAM_TAU];
+ 
+     // SHAKE input (fixed prefix)
+-    uint8_t shake_input[SHAKE_STEP * (2 * MIRATH_SECURITY_BYTES + sizeof(uint64_t))] = {0};
++    uint8_t shake_input[SHAKE_STEP * (2 * MIRATH_SECURITY_BYTES + sizeof(uint64_t))];
++    memset(shake_input, 0, sizeof(shake_input));
+     for (uint32_t i = 0; i < SHAKE_STEP; i++) {
+         memcpy(&shake_input[(2 * MIRATH_SECURITY_BYTES + sizeof(uint64_t)) * i], h_mpc, 2 * MIRATH_SECURITY_BYTES);
+     }
+ 
+-    mirath_tcith_view_challenge_t i_star[SHAKE_STEP] = {0};
+-    uint8_t v_grinding[MIRATH_PARAM_HASH_2_MASK_BYTES * SHAKE_STEP] = {0};
++    mirath_tcith_view_challenge_t i_star[SHAKE_STEP];
++    uint8_t v_grinding[MIRATH_PARAM_HASH_2_MASK_BYTES * SHAKE_STEP];
++    memset(i_star, 0, sizeof(i_star));
++    memset(v_grinding, 0, sizeof(v_grinding));
+ 
+     uint64_t ctr = 0;
+     uint32_t valid_step_found = false;
+diff -ruN a/tcith/mirath_verify.c b/tcith/mirath_verify.c
+--- a/tcith/mirath_verify.c
++++ b/tcith/mirath_verify.c
+@@ -15,14 +15,21 @@
+     ff_t H[MIRATH_VAR_FF_H_BYTES];
+     ff_t y[MIRATH_VAR_FF_Y_BYTES];
+     mirath_tcith_commit_t commits_i_star[MIRATH_PARAM_TAU];
+-    mirath_ggm_tree_node_t path[MIRATH_PARAM_MAX_OPEN] = {0};
+-    ff_mu_t S_share[MIRATH_PARAM_TAU][MIRATH_VAR_S] = {0};
+-    ff_mu_t C_share[MIRATH_PARAM_TAU][MIRATH_VAR_C] = {0};
+-    ff_mu_t v_share[MIRATH_PARAM_TAU][MIRATH_PARAM_RHO] = {0};
++    mirath_ggm_tree_node_t path[MIRATH_PARAM_MAX_OPEN];
++    ff_mu_t S_share[MIRATH_PARAM_TAU][MIRATH_VAR_S];
++    ff_mu_t C_share[MIRATH_PARAM_TAU][MIRATH_VAR_C];
++    ff_mu_t v_share[MIRATH_PARAM_TAU][MIRATH_PARAM_RHO];
+     ff_mu_t Gamma[MIRATH_VAR_GAMMA];
+-    ff_t aux[MIRATH_PARAM_TAU][MIRATH_VAR_FF_AUX_BYTES] = {0};
+-    ff_mu_t alpha_mid[MIRATH_PARAM_TAU][MIRATH_PARAM_RHO] = {0};
++    ff_t aux[MIRATH_PARAM_TAU][MIRATH_VAR_FF_AUX_BYTES];
++    ff_mu_t alpha_mid[MIRATH_PARAM_TAU][MIRATH_PARAM_RHO];
+ 
++    memset(path, 0, sizeof(path));
++    memset(S_share, 0, sizeof(S_share));
++    memset(C_share, 0, sizeof(C_share));
++    memset(v_share, 0, sizeof(v_share));
++    memset(aux, 0, sizeof(aux));
++    memset(alpha_mid, 0, sizeof(alpha_mid));
++
+     int ret = 0;
+ 
+     /*
+@@ -41,8 +48,10 @@
+      * Phase 1: Computing Opened Evaluations.
+      * step 3
+      */
+-    uint8_t v_grinding[MIRATH_PARAM_HASH_2_MASK_BYTES] = {0};
+-    uint8_t shake_input[2 * MIRATH_SECURITY_BYTES + sizeof(uint64_t)] = {0};
++    uint8_t v_grinding[MIRATH_PARAM_HASH_2_MASK_BYTES];
++    uint8_t shake_input[2 * MIRATH_SECURITY_BYTES + sizeof(uint64_t)];
++    memset(v_grinding, 0, sizeof(v_grinding));
++    memset(shake_input, 0, sizeof(shake_input));
+     memcpy(&shake_input[0], h_mpc, 2 * MIRATH_SECURITY_BYTES);
+     memcpy(&shake_input[2 * MIRATH_SECURITY_BYTES], (uint8_t *)&ctr, sizeof(uint64_t));
+     mirath_tcith_expand_view_challenge(i_star, v_grinding, shake_input);
+@@ -68,12 +77,14 @@
+     }
+ 
+     // step 5, step 6, and 7
+-    mirath_ggm_tree_t tree = {0};
++    mirath_ggm_tree_t tree;
++    memset(tree, 0, sizeof(tree));
+     if (mirath_ggm_tree_partial_expand(tree, salt, path, path_length, psi_i_star)) {
+         return -1;
+     }
+ 
+-    mirath_ggm_tree_leaves_t seeds = {0};
++    mirath_ggm_tree_leaves_t seeds;
++    memset(seeds, 0, sizeof(seeds));
+     mirath_ggm_tree_get_leaves(seeds, tree);
+ 
+     hash_t h_sh;
+

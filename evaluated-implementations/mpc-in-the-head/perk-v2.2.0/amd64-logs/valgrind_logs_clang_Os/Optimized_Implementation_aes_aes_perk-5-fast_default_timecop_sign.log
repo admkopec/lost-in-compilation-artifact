@@ -1,0 +1,88 @@
+==757== Memcheck, a memory error detector
+==757== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==757== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==757== Command: ./build/bin/timecop_sign_perk-5-fast-aes_aes
+==757== 
+==757== Conditional jump or move depends on uninitialised value(s)
+==757==    at 0x400CA9D: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==757==    by 0x400CD57: sig_perk_perm_set_random (src/permutation.c:41)
+==757==    by 0x4002CB8: sig_perk_generate_keypair (src/keygen.c:126)
+==757==    by 0x4009A63: crypto_sign_keypair (src/sign.c:32)
+==757==    by 0x400140F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==757==  Uninitialised value was created by a client request
+==757==    at 0x400F74E: randombytes (lib/randombytes/rng.c:186)
+==757==    by 0x4002C34: sig_perk_generate_keypair (src/keygen.c:114)
+==757==    by 0x4009A63: crypto_sign_keypair (src/sign.c:32)
+==757==    by 0x400140F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==757== 
+==757== Conditional jump or move depends on uninitialised value(s)
+==757==    at 0x400CA9D: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==757==    by 0x400CD57: sig_perk_perm_set_random (src/permutation.c:41)
+==757==    by 0x4009B55: crypto_sign (src/sign.c:57)
+==757==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==757==  Uninitialised value was created by a client request
+==757==    at 0x400144E: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==757== 
+==757== Conditional jump or move depends on uninitialised value(s)
+==757==    at 0x40015A6: sig_perk_public_key_from_bytes (src/parsing.c:105)
+==757==    by 0x4009B64: crypto_sign (src/sign.c:58)
+==757==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==757== 
+==757== Conditional jump or move depends on uninitialised value(s)
+==757==    at 0x4004ADA: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==757==    by 0x4004ADA: sig_perk_compute_x_prime (???:174)
+==757==    by 0x40059C5: sig_perk_check_pkp (src/prove_pkp.c:330)
+==757==    by 0x400AA00: sig_perk_sign (src/signature.c:148)
+==757==    by 0x4009C4D: crypto_sign (src/sign.c:72)
+==757==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==757== 
+==757== 
+==757== HEAP SUMMARY:
+==757==     in use at exit: 0 bytes in 0 blocks
+==757==   total heap usage: 6,826 allocs, 6,826 frees, 585,702 bytes allocated
+==757== 
+==757== All heap blocks were freed -- no leaks are possible
+==757== 
+==757== ERROR SUMMARY: 14159 errors from 4 contexts (suppressed: 0 from 0)
+==757== 
+==757== 1 errors in context 1 of 4:
+==757== Conditional jump or move depends on uninitialised value(s)
+==757==    at 0x40015A6: sig_perk_public_key_from_bytes (src/parsing.c:105)
+==757==    by 0x4009B64: crypto_sign (src/sign.c:58)
+==757==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==757== 
+==757== 
+==757== 117 errors in context 2 of 4:
+==757== Conditional jump or move depends on uninitialised value(s)
+==757==    at 0x400CA9D: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==757==    by 0x400CD57: sig_perk_perm_set_random (src/permutation.c:41)
+==757==    by 0x4009B55: crypto_sign (src/sign.c:57)
+==757==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==757==  Uninitialised value was created by a client request
+==757==    at 0x400144E: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==757== 
+==757== 
+==757== 117 errors in context 3 of 4:
+==757== Conditional jump or move depends on uninitialised value(s)
+==757==    at 0x400CA9D: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==757==    by 0x400CD57: sig_perk_perm_set_random (src/permutation.c:41)
+==757==    by 0x4002CB8: sig_perk_generate_keypair (src/keygen.c:126)
+==757==    by 0x4009A63: crypto_sign_keypair (src/sign.c:32)
+==757==    by 0x400140F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==757==  Uninitialised value was created by a client request
+==757==    at 0x400F74E: randombytes (lib/randombytes/rng.c:186)
+==757==    by 0x4002C34: sig_perk_generate_keypair (src/keygen.c:114)
+==757==    by 0x4009A63: crypto_sign_keypair (src/sign.c:32)
+==757==    by 0x400140F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==757== 
+==757== 
+==757== 13924 errors in context 4 of 4:
+==757== Conditional jump or move depends on uninitialised value(s)
+==757==    at 0x4004ADA: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==757==    by 0x4004ADA: sig_perk_compute_x_prime (???:174)
+==757==    by 0x40059C5: sig_perk_check_pkp (src/prove_pkp.c:330)
+==757==    by 0x400AA00: sig_perk_sign (src/signature.c:148)
+==757==    by 0x4009C4D: crypto_sign (src/sign.c:72)
+==757==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==757== 
+==757== ERROR SUMMARY: 14159 errors from 4 contexts (suppressed: 0 from 0)

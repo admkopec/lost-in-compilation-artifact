@@ -1,0 +1,44 @@
+==75615== Memcheck, a memory error detector
+==75615== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==75615== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==75615== Command: /home/pqdss_ct_tests/masked_dilithium-master/build_ctgrind_arm64/gcc_O3_masked_sign_mode3_order5_randomized_y/test_ct_masked_sign_mode3_order5_randomized_y
+==75615== 
+disInstr(arm64): unhandled instruction 0xCE020400
+disInstr(arm64): 1100'1110 0000'0010 0000'0100 0000'0000
+==75615== valgrind: Unrecognised instruction at address 0x401500c.
+==75615==    at 0x401500C: SecAdd (utils.c:202)
+==75615==    by 0x401C317: SecAddModp (convba_2014.c:111)
+==75615==    by 0x401D083: ConvertABModp (convba_2014.c:235)
+==75615==    by 0x40183C3: decompose2 (dilithium_gadgets.c:321)
+==75615==    by 0x400A643: masked_decompose (masking_interface.c:162)
+==75615==    by 0x40096D7: masked_crypto_sign_signature (masked_sign.c:120)
+==75615==    by 0x4000AEF: main (test_ct_masked_sign.c:44)
+==75615== Your program just tried to execute an instruction that Valgrind
+==75615== did not recognise.  There are two possible reasons for this.
+==75615== 1. Your program has a bug and erroneously jumped to a non-code
+==75615==    location.  If you are running Memcheck and you just saw a
+==75615==    warning about a bad jump, it's probably your program's fault.
+==75615== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==75615==    i.e. it's Valgrind's fault.  If you think this is the case or
+==75615==    you are not sure, please let us know and we'll try to fix it.
+==75615== Either way, Valgrind will now raise a SIGILL signal which will
+==75615== probably kill your program.
+==75615== 
+==75615== Process terminating with default action of signal 4 (SIGILL)
+==75615==  Illegal opcode at address 0x401500C
+==75615==    at 0x401500C: SecAdd (utils.c:202)
+==75615==    by 0x401C317: SecAddModp (convba_2014.c:111)
+==75615==    by 0x401D083: ConvertABModp (convba_2014.c:235)
+==75615==    by 0x40183C3: decompose2 (dilithium_gadgets.c:321)
+==75615==    by 0x400A643: masked_decompose (masking_interface.c:162)
+==75615==    by 0x40096D7: masked_crypto_sign_signature (masked_sign.c:120)
+==75615==    by 0x4000AEF: main (test_ct_masked_sign.c:44)
+==75615== 
+==75615== HEAP SUMMARY:
+==75615==     in use at exit: 0 bytes in 0 blocks
+==75615==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==75615== 
+==75615== For a detailed leak analysis, rerun with: --leak-check=full
+==75615== 
+==75615== For lists of detected and suppressed errors, rerun with: -s
+==75615== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

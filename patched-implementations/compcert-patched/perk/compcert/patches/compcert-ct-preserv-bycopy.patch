@@ -1,0 +1,117 @@
+--- a/src/prove_pkp.c
++++ b/src/prove_pkp.c
+@@ -141,27 +141,27 @@
+     }
+ }
+ 
+-static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+-    // a->u = b.u * c;
+-    if (b.u) {
++static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, const sig_perk_share_z_t *b, gf2_q_elt c) {
++    // a->u = b->u * c;
++    if (b->u) {
+         a->u = c;
+     }
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+-        gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
++        gf2_q_poly_scal_mul(a->v[i], b->v[i], c);
+     }
+ }
+ 
+-static inline void sig_perk_scal_mul_share2(sig_perk_share_t *a, sig_perk_share_t b, gf2_q_elt c) {
+-    sig_perk_gf2_q_mul(&a->u, b.u, c);
++static inline void sig_perk_scal_mul_share2(sig_perk_share_t *a, const sig_perk_share_t *b, gf2_q_elt c) {
++    sig_perk_gf2_q_mul(&a->u, b->u, c);
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+-        gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
++        gf2_q_poly_scal_mul(a->v[i], b->v[i], c);
+     }
+ }
+ 
+-static inline void sig_perk_add_shares(sig_perk_share_t *a, sig_perk_share_t b, sig_perk_share_t c) {
+-    sig_perk_gf2_q_add(&a->u, b.u, c.u);
++static inline void sig_perk_add_shares(sig_perk_share_t *a, const sig_perk_share_t *b, const sig_perk_share_t *c) {
++    sig_perk_gf2_q_add(&a->u, b->u, c->u);
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+-        gf2_q_poly_add(a->v[i], b.v[i], c.v[i]);
++        gf2_q_poly_add(a->v[i], b->v[i], c->v[i]);
+     }
+ }
+ 
+@@ -170,8 +170,8 @@
+     for (unsigned i = 0; i < PERK_PARAM_N; ++i) {
+         for (unsigned j = 0; j < PERK_PARAM_N; ++j) {
+             sig_perk_share_t tmp = {0};
+-            sig_perk_scal_mul_share1(&tmp, z_array[j][i], pk->x[j]);
+-            sig_perk_add_shares(&x_prime[i], x_prime[i], tmp);
++            sig_perk_scal_mul_share1(&tmp, &z_array[j][i], pk->x[j]);
++            sig_perk_add_shares(&x_prime[i], &x_prime[i], &tmp);
+         }
+     }
+ }
+@@ -181,8 +181,8 @@
+     for (unsigned i = 0; i < PERK_PARAM_M; ++i) {
+         for (unsigned j = 0; j < PERK_PARAM_N; ++j) {
+             sig_perk_share_t tmp = {0};
+-            sig_perk_scal_mul_share2(&tmp, x_prime[j], pk->H[i][j]);
+-            sig_perk_add_shares(&y[i], y[i], tmp);
++            sig_perk_scal_mul_share2(&tmp, &x_prime[j], pk->H[i][j]);
++            sig_perk_add_shares(&y[i], &y[i], &tmp);
+         }
+     }
+ }
+@@ -221,20 +221,20 @@
+     }
+ }
+ 
+-static inline void sig_perk_f_poly_scal_mul1(sig_perk_f_poly_t *a, sig_perk_check_t b, gf2_q_poly alpha_i) {
++static inline void sig_perk_f_poly_scal_mul1(sig_perk_f_poly_t *a, const sig_perk_check_t *b, gf2_q_poly alpha_i) {
+     for (unsigned i = 0; i < PERK_TOWER_FIELD_EXT; ++i) {
+-        a->u[i] = b.u * alpha_i[i];
++        a->u[i] = b->u * alpha_i[i];
+     }
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+-        gf2_q_poly_mulmod(a->v[i], b.v[i], alpha_i);
++        gf2_q_poly_mulmod(a->v[i], b->v[i], alpha_i);
+     }
+ }
+ 
+-static inline void sig_perk_f_poly_scal_mul2(sig_perk_f_poly_t *a, sig_perk_share_t b, gf2_q_poly alpha_i) {
+-    gf2_q_poly_scal_mul(a->u, alpha_i, b.u);
++static inline void sig_perk_f_poly_scal_mul2(sig_perk_f_poly_t *a, const sig_perk_share_t *b, gf2_q_poly alpha_i) {
++    gf2_q_poly_scal_mul(a->u, alpha_i, b->u);
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+-        gf2_q_poly_mulmod(a->v[i], b.v[i], alpha_i);
++        gf2_q_poly_mulmod(a->v[i], b->v[i], alpha_i);
+     }
+ }
+ 
+@@ -268,7 +268,7 @@
+     // Merge ColCheck
+     for (unsigned i = 0; i < PERK_PARAM_N; ++i) {
+         sig_perk_f_poly_t tmp = {0};
+-        sig_perk_f_poly_scal_mul1(&tmp, col_check_array[i], alpha[i]);
++        sig_perk_f_poly_scal_mul1(&tmp, &col_check_array[i], alpha[i]);
+         sig_perk_f_poly_add(f_w, f_w, &tmp);
+     }
+     // Merge ElemVecCheck
+@@ -280,7 +280,7 @@
+     // Merge y
+     for (unsigned i = 0; i < PERK_PARAM_M; ++i) {
+         sig_perk_f_poly_t tmp = {0};
+-        sig_perk_f_poly_scal_mul2(&tmp, y[i], alpha[(PERK_PARAM_N + PERK_PARAM_C * PERK_PARAM_N) + i]);
++        sig_perk_f_poly_scal_mul2(&tmp, &y[i], alpha[(PERK_PARAM_N + PERK_PARAM_C * PERK_PARAM_N) + i]);
+         sig_perk_f_poly_add(f_w, f_w, &tmp);
+     }
+ }
+@@ -373,7 +373,8 @@
+     while (1) {
+         // compute sig_perk_gen_third_challenge(ch3, ch2, a, ctr);
+ 
+-        sig_perk_prg_times4_state_t state_updated4 = state4;  // reuse initialized status
++        sig_perk_prg_times4_state_t state_updated4;
++        memcpy(&state_updated4, &state4, sizeof(state_updated4));  // reuse initialized status
+         sig_perk_prg_times4_update(&state_updated4, ctrx4, sizeof(uint64_t));
+         sig_perk_prg_times4_final(&state_updated4, H2_3);
+         sig_perk_prg_times4(&state_updated4, ch3x4, sizeof(ch3_t));

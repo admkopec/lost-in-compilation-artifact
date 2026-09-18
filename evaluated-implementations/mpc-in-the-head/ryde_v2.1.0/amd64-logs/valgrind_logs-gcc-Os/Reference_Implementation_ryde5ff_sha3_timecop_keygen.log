@@ -1,0 +1,38 @@
+==29864== Memcheck, a memory error detector
+==29864== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==29864== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==29864== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde5ff/build_valgrind_sha3_gcc-Os/ct_tests/timecop-keygen-ryde-5ff
+==29864== 
+==29864== Conditional jump or move depends on uninitialised value(s)
+==29864==    at 0x400C1FE: field_vector_random_full_rank_with_one (field_vector.c:267)
+==29864==    by 0x400C1FE: ryde_keygen (keygen.c:63)
+==29864==    by 0x400124D: crypto_sign_keypair (sign.c:23)
+==29864==    by 0x400124D: main (taint_crypto_sign_keypair.c:21)
+==29864==  Uninitialised value was created by a client request
+==29864==    at 0x400BDA2: randombytes.constprop.0 (rng.c:125)
+==29864==    by 0x400C12F: ryde_keygen (keygen.c:47)
+==29864==    by 0x400124D: crypto_sign_keypair (sign.c:23)
+==29864==    by 0x400124D: main (taint_crypto_sign_keypair.c:21)
+==29864== 
+==29864== 
+==29864== HEAP SUMMARY:
+==29864==     in use at exit: 0 bytes in 0 blocks
+==29864==   total heap usage: 6,790 allocs, 6,790 frees, 559,888 bytes allocated
+==29864== 
+==29864== All heap blocks were freed -- no leaks are possible
+==29864== 
+==29864== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==29864== 
+==29864== 1 errors in context 1 of 1:
+==29864== Conditional jump or move depends on uninitialised value(s)
+==29864==    at 0x400C1FE: field_vector_random_full_rank_with_one (field_vector.c:267)
+==29864==    by 0x400C1FE: ryde_keygen (keygen.c:63)
+==29864==    by 0x400124D: crypto_sign_keypair (sign.c:23)
+==29864==    by 0x400124D: main (taint_crypto_sign_keypair.c:21)
+==29864==  Uninitialised value was created by a client request
+==29864==    at 0x400BDA2: randombytes.constprop.0 (rng.c:125)
+==29864==    by 0x400C12F: ryde_keygen (keygen.c:47)
+==29864==    by 0x400124D: crypto_sign_keypair (sign.c:23)
+==29864==    by 0x400124D: main (taint_crypto_sign_keypair.c:21)
+==29864== 
+==29864== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

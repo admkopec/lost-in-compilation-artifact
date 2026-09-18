@@ -1,0 +1,74 @@
+==45687== Memcheck, a memory error detector
+==45687== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==45687== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==45687== Command: ./timecop_keygen
+==45687== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==45687== valgrind: Unrecognised instruction at address 0x403bafd.
+==45687==    at 0x403BAFD: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==45687==    by 0x403BA27: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==45687==    by 0x403B5A2: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==45687==    by 0x403B546: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==45687==    by 0x403B0F2: field_ext_base_mat_mult (fields.h:202)
+==45687==    by 0x403AE52: KeyGen (keygen.c:61)
+==45687==    by 0x403B36E: crypto_sign_keypair (keygen.c:158)
+==45687==    by 0x4001411: main (ct_tests/taint_keygen.c:22)
+==45687== Your program just tried to execute an instruction that Valgrind
+==45687== did not recognise.  There are two possible reasons for this.
+==45687== 1. Your program has a bug and erroneously jumped to a non-code
+==45687==    location.  If you are running Memcheck and you just saw a
+==45687==    warning about a bad jump, it's probably your program's fault.
+==45687== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==45687==    i.e. it's Valgrind's fault.  If you think this is the case or
+==45687==    you are not sure, please let us know and we'll try to fix it.
+==45687== Either way, Valgrind will now raise a SIGILL signal which will
+==45687== probably kill your program.
+==45687== 
+==45687== Process terminating with default action of signal 4 (SIGILL)
+==45687==  Illegal opcode at address 0x403BAFD
+==45687==    at 0x403BAFD: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==45687==    by 0x403BA27: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==45687==    by 0x403B5A2: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==45687==    by 0x403B546: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==45687==    by 0x403B0F2: field_ext_base_mat_mult (fields.h:202)
+==45687==    by 0x403AE52: KeyGen (keygen.c:61)
+==45687==    by 0x403B36E: crypto_sign_keypair (keygen.c:158)
+==45687==    by 0x4001411: main (ct_tests/taint_keygen.c:22)
+==45687== 
+==45687== HEAP SUMMARY:
+==45687==     in use at exit: 378,744 bytes in 4 blocks
+==45687==   total heap usage: 6 allocs, 2 frees, 499,344 bytes allocated
+==45687== 
+==45687== 120 bytes in 1 blocks are still reachable in loss record 1 of 4
+==45687==    at 0x49A33D6: calloc (vg_replace_malloc.c:1616)
+==45687==    by 0x4001380: main (ct_tests/taint_keygen.c:17)
+==45687== 
+==45687== 192 bytes in 1 blocks are still reachable in loss record 2 of 4
+==45687==    at 0x49A33D6: calloc (vg_replace_malloc.c:1616)
+==45687==    by 0x4001396: main (ct_tests/taint_keygen.c:18)
+==45687== 
+==45687== 5,184 bytes in 1 blocks are still reachable in loss record 3 of 4
+==45687==    at 0x499B7EF: malloc (vg_replace_malloc.c:447)
+==45687==    by 0x403AFB4: mqom_malloc (common.h:43)
+==45687==    by 0x403ACC8: KeyGen (keygen.c:29)
+==45687==    by 0x403B36E: crypto_sign_keypair (keygen.c:158)
+==45687==    by 0x4001411: main (ct_tests/taint_keygen.c:22)
+==45687== 
+==45687== 373,248 bytes in 1 blocks are still reachable in loss record 4 of 4
+==45687==    at 0x499B7EF: malloc (vg_replace_malloc.c:447)
+==45687==    by 0x403AFB4: mqom_malloc (common.h:43)
+==45687==    by 0x403AC9D: KeyGen (keygen.c:24)
+==45687==    by 0x403B36E: crypto_sign_keypair (keygen.c:158)
+==45687==    by 0x4001411: main (ct_tests/taint_keygen.c:22)
+==45687== 
+==45687== LEAK SUMMARY:
+==45687==    definitely lost: 0 bytes in 0 blocks
+==45687==    indirectly lost: 0 bytes in 0 blocks
+==45687==      possibly lost: 0 bytes in 0 blocks
+==45687==    still reachable: 378,744 bytes in 4 blocks
+==45687==         suppressed: 0 bytes in 0 blocks
+==45687== 
+==45687== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

@@ -1,0 +1,56 @@
+==47313== Memcheck, a memory error detector
+==47313== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==47313== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==47313== Command: ./timecop_keygen
+==47313== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x25 0xCF 0xDC 0xC5 0xA5 0xEF 0xC0 0x48
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0xB ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==47313== valgrind: Unrecognised instruction at address 0x4016674.
+==47313==    at 0x4016674: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==47313==    by 0x4016674: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==47313==    by 0x4016674: field_base_ext_vect_mult (fields.h:192)
+==47313==    by 0x4016198: KeyGen (keygen.c:128)
+==47313==    by 0x4016745: crypto_sign_keypair (keygen.c:158)
+==47313==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==47313== Your program just tried to execute an instruction that Valgrind
+==47313== did not recognise.  There are two possible reasons for this.
+==47313== 1. Your program has a bug and erroneously jumped to a non-code
+==47313==    location.  If you are running Memcheck and you just saw a
+==47313==    warning about a bad jump, it's probably your program's fault.
+==47313== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==47313==    i.e. it's Valgrind's fault.  If you think this is the case or
+==47313==    you are not sure, please let us know and we'll try to fix it.
+==47313== Either way, Valgrind will now raise a SIGILL signal which will
+==47313== probably kill your program.
+==47313== 
+==47313== Process terminating with default action of signal 4 (SIGILL)
+==47313==  Illegal opcode at address 0x4016674
+==47313==    at 0x4016674: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==47313==    by 0x4016674: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==47313==    by 0x4016674: field_base_ext_vect_mult (fields.h:192)
+==47313==    by 0x4016198: KeyGen (keygen.c:128)
+==47313==    by 0x4016745: crypto_sign_keypair (keygen.c:158)
+==47313==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==47313== 
+==47313== HEAP SUMMARY:
+==47313==     in use at exit: 312 bytes in 2 blocks
+==47313==   total heap usage: 3 allocs, 1 frees, 58,168 bytes allocated
+==47313== 
+==47313== 120 bytes in 1 blocks are still reachable in loss record 1 of 2
+==47313==    at 0x48923D6: calloc (vg_replace_malloc.c:1616)
+==47313==    by 0x4001309: main (ct_tests/taint_keygen.c:17)
+==47313== 
+==47313== 192 bytes in 1 blocks are still reachable in loss record 2 of 2
+==47313==    at 0x48923D6: calloc (vg_replace_malloc.c:1616)
+==47313==    by 0x4001325: main (ct_tests/taint_keygen.c:18)
+==47313== 
+==47313== LEAK SUMMARY:
+==47313==    definitely lost: 0 bytes in 0 blocks
+==47313==    indirectly lost: 0 bytes in 0 blocks
+==47313==      possibly lost: 0 bytes in 0 blocks
+==47313==    still reachable: 312 bytes in 2 blocks
+==47313==         suppressed: 0 bytes in 0 blocks
+==47313== 
+==47313== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

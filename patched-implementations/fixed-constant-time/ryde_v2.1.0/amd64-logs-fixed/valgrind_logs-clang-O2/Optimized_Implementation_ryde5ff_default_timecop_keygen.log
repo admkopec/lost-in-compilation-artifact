@@ -1,0 +1,102 @@
+==44371== Memcheck, a memory error detector
+==44371== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==44371== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==44371== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde5ff/build_valgrind_default_clang-O2/ct_tests/timecop-keygen-ryde-5ff
+==44371== 
+==44371== Conditional jump or move depends on uninitialised value(s)
+==44371==    at 0x40017BA: cmove_u64 (src/field/field_61.h:48)
+==44371==    by 0x40017BA: field_cmov (src/field/field_61.c:123)
+==44371==    by 0x40017BA: field_vector_gauss (src/field_vector.c:196)
+==44371==    by 0x40017BA: field_vector_get_rank (src/field_vector.c:249)
+==44371==    by 0x40017BA: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==44371==    by 0x40017BA: ryde_keygen (src/keygen.c:63)
+==44371==    by 0x40017BA: crypto_sign_keypair (nist/sign.c:23)
+==44371==    by 0x40017BA: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==44371==  Uninitialised value was created by a client request
+==44371==    at 0x40026A8: randombytes (src/library/rng/rng.c:125)
+==44371==    by 0x4001494: ryde_keygen (src/keygen.c:47)
+==44371==    by 0x4001494: crypto_sign_keypair (nist/sign.c:23)
+==44371==    by 0x4001494: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==44371== 
+==44371== Conditional jump or move depends on uninitialised value(s)
+==44371==    at 0x400181B: cmove_u64 (src/field/field_61.h:48)
+==44371==    by 0x400181B: field_cmov (src/field/field_61.c:123)
+==44371==    by 0x400181B: field_vector_gauss (src/field_vector.c:221)
+==44371==    by 0x400181B: field_vector_get_rank (src/field_vector.c:249)
+==44371==    by 0x400181B: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==44371==    by 0x400181B: ryde_keygen (src/keygen.c:63)
+==44371==    by 0x400181B: crypto_sign_keypair (nist/sign.c:23)
+==44371==    by 0x400181B: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==44371==  Uninitialised value was created by a client request
+==44371==    at 0x40026A8: randombytes (src/library/rng/rng.c:125)
+==44371==    by 0x4001494: ryde_keygen (src/keygen.c:47)
+==44371==    by 0x4001494: crypto_sign_keypair (nist/sign.c:23)
+==44371==    by 0x4001494: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==44371== 
+==44371== Conditional jump or move depends on uninitialised value(s)
+==44371==    at 0x400155C: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==44371==    by 0x400155C: ryde_keygen (src/keygen.c:63)
+==44371==    by 0x400155C: crypto_sign_keypair (nist/sign.c:23)
+==44371==    by 0x400155C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==44371==  Uninitialised value was created by a client request
+==44371==    at 0x40026A8: randombytes (src/library/rng/rng.c:125)
+==44371==    by 0x4001494: ryde_keygen (src/keygen.c:47)
+==44371==    by 0x4001494: crypto_sign_keypair (nist/sign.c:23)
+==44371==    by 0x4001494: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==44371== 
+==44371== 
+==44371== HEAP SUMMARY:
+==44371==     in use at exit: 0 bytes in 0 blocks
+==44371==   total heap usage: 6,790 allocs, 6,790 frees, 559,888 bytes allocated
+==44371== 
+==44371== All heap blocks were freed -- no leaks are possible
+==44371== 
+==44371== ERROR SUMMARY: 37 errors from 3 contexts (suppressed: 0 from 0)
+==44371== 
+==44371== 1 errors in context 1 of 3:
+==44371== Conditional jump or move depends on uninitialised value(s)
+==44371==    at 0x400155C: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==44371==    by 0x400155C: ryde_keygen (src/keygen.c:63)
+==44371==    by 0x400155C: crypto_sign_keypair (nist/sign.c:23)
+==44371==    by 0x400155C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==44371==  Uninitialised value was created by a client request
+==44371==    at 0x40026A8: randombytes (src/library/rng/rng.c:125)
+==44371==    by 0x4001494: ryde_keygen (src/keygen.c:47)
+==44371==    by 0x4001494: crypto_sign_keypair (nist/sign.c:23)
+==44371==    by 0x4001494: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==44371== 
+==44371== 
+==44371== 15 errors in context 2 of 3:
+==44371== Conditional jump or move depends on uninitialised value(s)
+==44371==    at 0x400181B: cmove_u64 (src/field/field_61.h:48)
+==44371==    by 0x400181B: field_cmov (src/field/field_61.c:123)
+==44371==    by 0x400181B: field_vector_gauss (src/field_vector.c:221)
+==44371==    by 0x400181B: field_vector_get_rank (src/field_vector.c:249)
+==44371==    by 0x400181B: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==44371==    by 0x400181B: ryde_keygen (src/keygen.c:63)
+==44371==    by 0x400181B: crypto_sign_keypair (nist/sign.c:23)
+==44371==    by 0x400181B: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==44371==  Uninitialised value was created by a client request
+==44371==    at 0x40026A8: randombytes (src/library/rng/rng.c:125)
+==44371==    by 0x4001494: ryde_keygen (src/keygen.c:47)
+==44371==    by 0x4001494: crypto_sign_keypair (nist/sign.c:23)
+==44371==    by 0x4001494: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==44371== 
+==44371== 
+==44371== 21 errors in context 3 of 3:
+==44371== Conditional jump or move depends on uninitialised value(s)
+==44371==    at 0x40017BA: cmove_u64 (src/field/field_61.h:48)
+==44371==    by 0x40017BA: field_cmov (src/field/field_61.c:123)
+==44371==    by 0x40017BA: field_vector_gauss (src/field_vector.c:196)
+==44371==    by 0x40017BA: field_vector_get_rank (src/field_vector.c:249)
+==44371==    by 0x40017BA: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==44371==    by 0x40017BA: ryde_keygen (src/keygen.c:63)
+==44371==    by 0x40017BA: crypto_sign_keypair (nist/sign.c:23)
+==44371==    by 0x40017BA: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==44371==  Uninitialised value was created by a client request
+==44371==    at 0x40026A8: randombytes (src/library/rng/rng.c:125)
+==44371==    by 0x4001494: ryde_keygen (src/keygen.c:47)
+==44371==    by 0x4001494: crypto_sign_keypair (nist/sign.c:23)
+==44371==    by 0x4001494: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==44371== 
+==44371== ERROR SUMMARY: 37 errors from 3 contexts (suppressed: 0 from 0)

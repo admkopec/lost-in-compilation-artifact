@@ -1,0 +1,64 @@
+==66463== Memcheck, a memory error detector
+==66463== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==66463== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==66463== Command: ./timecop_sign
+==66463== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==66463== valgrind: Unrecognised instruction at address 0x40294f0.
+==66463==    at 0x40294F0: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==66463==    by 0x40294F0: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==66463==    by 0x4029F3C: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==66463==    by 0x402A3E6: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:784)
+==66463==    by 0x402AF39: field_ext_constant_vect_mult (fields.h:163)
+==66463==    by 0x402B7D4: BLC_Commit_memopt (blc_memopt.c:338)
+==66463==    by 0x4041583: Sign (sign.c:139)
+==66463==    by 0x4041A36: crypto_sign_signature (sign.c:206)
+==66463==    by 0x4041ADE: crypto_sign (sign.c:225)
+==66463==    by 0x40017FE: main (taint_sign.c:38)
+==66463== Your program just tried to execute an instruction that Valgrind
+==66463== did not recognise.  There are two possible reasons for this.
+==66463== 1. Your program has a bug and erroneously jumped to a non-code
+==66463==    location.  If you are running Memcheck and you just saw a
+==66463==    warning about a bad jump, it's probably your program's fault.
+==66463== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==66463==    i.e. it's Valgrind's fault.  If you think this is the case or
+==66463==    you are not sure, please let us know and we'll try to fix it.
+==66463== Either way, Valgrind will now raise a SIGILL signal which will
+==66463== probably kill your program.
+==66463== 
+==66463== Process terminating with default action of signal 4 (SIGILL)
+==66463==  Illegal opcode at address 0x40294F0
+==66463==    at 0x40294F0: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==66463==    by 0x40294F0: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==66463==    by 0x4029F3C: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==66463==    by 0x402A3E6: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:784)
+==66463==    by 0x402AF39: field_ext_constant_vect_mult (fields.h:163)
+==66463==    by 0x402B7D4: BLC_Commit_memopt (blc_memopt.c:338)
+==66463==    by 0x4041583: Sign (sign.c:139)
+==66463==    by 0x4041A36: crypto_sign_signature (sign.c:206)
+==66463==    by 0x4041ADE: crypto_sign (sign.c:225)
+==66463==    by 0x40017FE: main (taint_sign.c:38)
+==66463== 
+==66463== HEAP SUMMARY:
+==66463==     in use at exit: 2,934 bytes in 2 blocks
+==66463==   total heap usage: 1,613 allocs, 1,611 frees, 1,343,645,558 bytes allocated
+==66463== 
+==66463== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==66463==    at 0x49A53D6: calloc (vg_replace_malloc.c:1616)
+==66463==    by 0x4001705: main (taint_sign.c:30)
+==66463== 
+==66463== 2,901 bytes in 1 blocks are still reachable in loss record 2 of 2
+==66463==    at 0x49A53D6: calloc (vg_replace_malloc.c:1616)
+==66463==    by 0x4001722: main (taint_sign.c:31)
+==66463== 
+==66463== LEAK SUMMARY:
+==66463==    definitely lost: 0 bytes in 0 blocks
+==66463==    indirectly lost: 0 bytes in 0 blocks
+==66463==      possibly lost: 0 bytes in 0 blocks
+==66463==    still reachable: 2,934 bytes in 2 blocks
+==66463==         suppressed: 0 bytes in 0 blocks
+==66463== 
+==66463== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

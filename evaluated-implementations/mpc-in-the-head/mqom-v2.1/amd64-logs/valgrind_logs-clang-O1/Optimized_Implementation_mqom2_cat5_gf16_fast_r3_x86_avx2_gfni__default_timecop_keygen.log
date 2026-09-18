@@ -1,0 +1,74 @@
+==52625== Memcheck, a memory error detector
+==52625== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==52625== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==52625== Command: ./timecop_keygen
+==52625== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x84 0x24 0x80 0x0 0x0 0x0
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==52625== valgrind: Unrecognised instruction at address 0x40164be.
+==52625==    at 0x40164BE: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==52625==    by 0x40164BE: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==52625==    by 0x40162B1: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==52625==    by 0x40162B1: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==52625==    by 0x40162B1: field_ext_base_mat_mult (fields.h:202)
+==52625==    by 0x40162B1: KeyGen (???:61)
+==52625==    by 0x40163DC: crypto_sign_keypair (keygen.c:158)
+==52625==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==52625== Your program just tried to execute an instruction that Valgrind
+==52625== did not recognise.  There are two possible reasons for this.
+==52625== 1. Your program has a bug and erroneously jumped to a non-code
+==52625==    location.  If you are running Memcheck and you just saw a
+==52625==    warning about a bad jump, it's probably your program's fault.
+==52625== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==52625==    i.e. it's Valgrind's fault.  If you think this is the case or
+==52625==    you are not sure, please let us know and we'll try to fix it.
+==52625== Either way, Valgrind will now raise a SIGILL signal which will
+==52625== probably kill your program.
+==52625== 
+==52625== Process terminating with default action of signal 4 (SIGILL)
+==52625==  Illegal opcode at address 0x40164BE
+==52625==    at 0x40164BE: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==52625==    by 0x40164BE: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==52625==    by 0x40162B1: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==52625==    by 0x40162B1: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==52625==    by 0x40162B1: field_ext_base_mat_mult (fields.h:202)
+==52625==    by 0x40162B1: KeyGen (???:61)
+==52625==    by 0x40163DC: crypto_sign_keypair (keygen.c:158)
+==52625==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==52625== 
+==52625== HEAP SUMMARY:
+==52625==     in use at exit: 787,478 bytes in 4 blocks
+==52625==   total heap usage: 6 allocs, 2 frees, 904,972 bytes allocated
+==52625== 
+==52625== 122 bytes in 1 blocks are still reachable in loss record 1 of 4
+==52625==    at 0x48923D6: calloc (vg_replace_malloc.c:1616)
+==52625==    by 0x4001343: main (ct_tests/taint_keygen.c:17)
+==52625== 
+==52625== 180 bytes in 1 blocks are still reachable in loss record 2 of 4
+==52625==    at 0x48923D6: calloc (vg_replace_malloc.c:1616)
+==52625==    by 0x4001359: main (ct_tests/taint_keygen.c:18)
+==52625== 
+==52625== 6,728 bytes in 1 blocks are still reachable in loss record 3 of 4
+==52625==    at 0x488A7EF: malloc (vg_replace_malloc.c:447)
+==52625==    by 0x4015F61: mqom_malloc (common.h:43)
+==52625==    by 0x4015F61: KeyGen (???:29)
+==52625==    by 0x40163DC: crypto_sign_keypair (keygen.c:158)
+==52625==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==52625== 
+==52625== 780,448 bytes in 1 blocks are still reachable in loss record 4 of 4
+==52625==    at 0x488A7EF: malloc (vg_replace_malloc.c:447)
+==52625==    by 0x4015E93: mqom_malloc (common.h:43)
+==52625==    by 0x4015E93: KeyGen (???:24)
+==52625==    by 0x40163DC: crypto_sign_keypair (keygen.c:158)
+==52625==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==52625== 
+==52625== LEAK SUMMARY:
+==52625==    definitely lost: 0 bytes in 0 blocks
+==52625==    indirectly lost: 0 bytes in 0 blocks
+==52625==      possibly lost: 0 bytes in 0 blocks
+==52625==    still reachable: 787,478 bytes in 4 blocks
+==52625==         suppressed: 0 bytes in 0 blocks
+==52625== 
+==52625== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

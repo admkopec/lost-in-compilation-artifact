@@ -1,0 +1,38 @@
+==23679== Memcheck, a memory error detector
+==23679== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==23679== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==23679== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde3ff/build_valgrind_sha3_gcc-O3/ct_tests/timecop-keygen-ryde-3ff
+==23679== 
+==23679== Conditional jump or move depends on uninitialised value(s)
+==23679==    at 0x40020C9: field_vector_random_full_rank_with_one (field_vector.c:267)
+==23679==    by 0x40020C9: ryde_keygen (keygen.c:63)
+==23679==    by 0x40011B5: crypto_sign_keypair (sign.c:23)
+==23679==    by 0x40011B5: main (taint_crypto_sign_keypair.c:21)
+==23679==  Uninitialised value was created by a client request
+==23679==    at 0x400183C: randombytes.constprop.0 (rng.c:125)
+==23679==    by 0x4001D2F: ryde_keygen (keygen.c:47)
+==23679==    by 0x40011B5: crypto_sign_keypair (sign.c:23)
+==23679==    by 0x40011B5: main (taint_crypto_sign_keypair.c:21)
+==23679== 
+==23679== 
+==23679== HEAP SUMMARY:
+==23679==     in use at exit: 0 bytes in 0 blocks
+==23679==   total heap usage: 6,790 allocs, 6,790 frees, 559,841 bytes allocated
+==23679== 
+==23679== All heap blocks were freed -- no leaks are possible
+==23679== 
+==23679== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==23679== 
+==23679== 1 errors in context 1 of 1:
+==23679== Conditional jump or move depends on uninitialised value(s)
+==23679==    at 0x40020C9: field_vector_random_full_rank_with_one (field_vector.c:267)
+==23679==    by 0x40020C9: ryde_keygen (keygen.c:63)
+==23679==    by 0x40011B5: crypto_sign_keypair (sign.c:23)
+==23679==    by 0x40011B5: main (taint_crypto_sign_keypair.c:21)
+==23679==  Uninitialised value was created by a client request
+==23679==    at 0x400183C: randombytes.constprop.0 (rng.c:125)
+==23679==    by 0x4001D2F: ryde_keygen (keygen.c:47)
+==23679==    by 0x40011B5: crypto_sign_keypair (sign.c:23)
+==23679==    by 0x40011B5: main (taint_crypto_sign_keypair.c:21)
+==23679== 
+==23679== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

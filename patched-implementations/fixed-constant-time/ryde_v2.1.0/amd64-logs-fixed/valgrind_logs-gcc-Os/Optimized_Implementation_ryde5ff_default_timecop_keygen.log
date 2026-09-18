@@ -1,0 +1,38 @@
+==42308== Memcheck, a memory error detector
+==42308== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==42308== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==42308== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde5ff/build_valgrind_default_gcc-Os/ct_tests/timecop-keygen-ryde-5ff
+==42308== 
+==42308== Conditional jump or move depends on uninitialised value(s)
+==42308==    at 0x4001A06: field_vector_random_full_rank_with_one (field_vector.c:267)
+==42308==    by 0x4001A06: ryde_keygen (keygen.c:63)
+==42308==    by 0x40011AD: crypto_sign_keypair (sign.c:23)
+==42308==    by 0x40011AD: main (taint_crypto_sign_keypair.c:21)
+==42308==  Uninitialised value was created by a client request
+==42308==    at 0x40015F9: randombytes.constprop.0 (rng.c:125)
+==42308==    by 0x400194F: ryde_keygen (keygen.c:47)
+==42308==    by 0x40011AD: crypto_sign_keypair (sign.c:23)
+==42308==    by 0x40011AD: main (taint_crypto_sign_keypair.c:21)
+==42308== 
+==42308== 
+==42308== HEAP SUMMARY:
+==42308==     in use at exit: 0 bytes in 0 blocks
+==42308==   total heap usage: 6,790 allocs, 6,790 frees, 559,888 bytes allocated
+==42308== 
+==42308== All heap blocks were freed -- no leaks are possible
+==42308== 
+==42308== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==42308== 
+==42308== 1 errors in context 1 of 1:
+==42308== Conditional jump or move depends on uninitialised value(s)
+==42308==    at 0x4001A06: field_vector_random_full_rank_with_one (field_vector.c:267)
+==42308==    by 0x4001A06: ryde_keygen (keygen.c:63)
+==42308==    by 0x40011AD: crypto_sign_keypair (sign.c:23)
+==42308==    by 0x40011AD: main (taint_crypto_sign_keypair.c:21)
+==42308==  Uninitialised value was created by a client request
+==42308==    at 0x40015F9: randombytes.constprop.0 (rng.c:125)
+==42308==    by 0x400194F: ryde_keygen (keygen.c:47)
+==42308==    by 0x40011AD: crypto_sign_keypair (sign.c:23)
+==42308==    by 0x40011AD: main (taint_crypto_sign_keypair.c:21)
+==42308== 
+==42308== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

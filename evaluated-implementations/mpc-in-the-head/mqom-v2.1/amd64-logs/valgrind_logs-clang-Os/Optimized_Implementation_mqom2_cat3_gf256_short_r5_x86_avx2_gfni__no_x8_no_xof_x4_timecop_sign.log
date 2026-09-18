@@ -1,0 +1,74 @@
+==95275== Memcheck, a memory error detector
+==95275== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==95275== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==95275== Command: ./timecop_sign
+==95275== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x2D 0xCF 0xD3 0xC4 0x41 0x35 0xEF 0xCA
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0xA ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==95275== valgrind: Unrecognised instruction at address 0x4014ce3.
+==95275==    at 0x4014CE3: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==95275==    by 0x4014CE3: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==95275==    by 0x4014CE3: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==95275==    by 0x4014CE3: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==95275==    by 0x4014CE3: field_ext_base_mat_mult (fields.h:202)
+==95275==    by 0x4014CE3: KeyGen (???:61)
+==95275==    by 0x4015276: crypto_sign_keypair (keygen.c:158)
+==95275==    by 0x400139D: main (ct_tests/taint_sign.c:35)
+==95275== Your program just tried to execute an instruction that Valgrind
+==95275== did not recognise.  There are two possible reasons for this.
+==95275== 1. Your program has a bug and erroneously jumped to a non-code
+==95275==    location.  If you are running Memcheck and you just saw a
+==95275==    warning about a bad jump, it's probably your program's fault.
+==95275== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==95275==    i.e. it's Valgrind's fault.  If you think this is the case or
+==95275==    you are not sure, please let us know and we'll try to fix it.
+==95275== Either way, Valgrind will now raise a SIGILL signal which will
+==95275== probably kill your program.
+==95275== 
+==95275== Process terminating with default action of signal 4 (SIGILL)
+==95275==  Illegal opcode at address 0x4014CE3
+==95275==    at 0x4014CE3: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==95275==    by 0x4014CE3: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==95275==    by 0x4014CE3: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==95275==    by 0x4014CE3: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==95275==    by 0x4014CE3: field_ext_base_mat_mult (fields.h:202)
+==95275==    by 0x4014CE3: KeyGen (???:61)
+==95275==    by 0x4015276: crypto_sign_keypair (keygen.c:158)
+==95275==    by 0x400139D: main (ct_tests/taint_sign.c:35)
+==95275== 
+==95275== HEAP SUMMARY:
+==95275==     in use at exit: 385,534 bytes in 4 blocks
+==95275==   total heap usage: 6 allocs, 2 frees, 506,134 bytes allocated
+==95275== 
+==95275== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==95275==    at 0x48903D6: calloc (vg_replace_malloc.c:1616)
+==95275==    by 0x4001354: main (ct_tests/taint_sign.c:30)
+==95275== 
+==95275== 5,184 bytes in 1 blocks are still reachable in loss record 2 of 4
+==95275==    at 0x48887EF: malloc (vg_replace_malloc.c:447)
+==95275==    by 0x4014A13: mqom_malloc (common.h:43)
+==95275==    by 0x4014A13: KeyGen (???:29)
+==95275==    by 0x4015276: crypto_sign_keypair (keygen.c:158)
+==95275==    by 0x400139D: main (ct_tests/taint_sign.c:35)
+==95275== 
+==95275== 7,069 bytes in 1 blocks are still reachable in loss record 3 of 4
+==95275==    at 0x48903D6: calloc (vg_replace_malloc.c:1616)
+==95275==    by 0x4001366: main (ct_tests/taint_sign.c:31)
+==95275== 
+==95275== 373,248 bytes in 1 blocks are still reachable in loss record 4 of 4
+==95275==    at 0x48887EF: malloc (vg_replace_malloc.c:447)
+==95275==    by 0x4014987: mqom_malloc (common.h:43)
+==95275==    by 0x4014987: KeyGen (???:24)
+==95275==    by 0x4015276: crypto_sign_keypair (keygen.c:158)
+==95275==    by 0x400139D: main (ct_tests/taint_sign.c:35)
+==95275== 
+==95275== LEAK SUMMARY:
+==95275==    definitely lost: 0 bytes in 0 blocks
+==95275==    indirectly lost: 0 bytes in 0 blocks
+==95275==      possibly lost: 0 bytes in 0 blocks
+==95275==    still reachable: 385,534 bytes in 4 blocks
+==95275==         suppressed: 0 bytes in 0 blocks
+==95275== 
+==95275== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

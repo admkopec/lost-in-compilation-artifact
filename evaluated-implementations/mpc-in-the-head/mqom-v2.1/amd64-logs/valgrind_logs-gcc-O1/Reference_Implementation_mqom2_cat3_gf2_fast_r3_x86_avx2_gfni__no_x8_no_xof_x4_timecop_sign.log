@@ -1,0 +1,62 @@
+==85248== Memcheck, a memory error detector
+==85248== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==85248== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==85248== Command: ./timecop_sign
+==85248== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC5 0xFE 0x7F 0x44 0x24
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==85248== valgrind: Unrecognised instruction at address 0x4005baf.
+==85248==    at 0x4005BAF: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==85248==    by 0x4005BAF: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==85248==    by 0x4005BAF: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==85248==    by 0x4007172: field_ext_constant_vect_mult (fields.h:163)
+==85248==    by 0x4007172: BLC_Commit_default (blc_default.c:194)
+==85248==    by 0x401BFC2: Sign (sign.c:139)
+==85248==    by 0x401C32F: crypto_sign_signature (sign.c:206)
+==85248==    by 0x401C381: crypto_sign (sign.c:225)
+==85248==    by 0x40014AD: main (taint_sign.c:38)
+==85248== Your program just tried to execute an instruction that Valgrind
+==85248== did not recognise.  There are two possible reasons for this.
+==85248== 1. Your program has a bug and erroneously jumped to a non-code
+==85248==    location.  If you are running Memcheck and you just saw a
+==85248==    warning about a bad jump, it's probably your program's fault.
+==85248== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==85248==    i.e. it's Valgrind's fault.  If you think this is the case or
+==85248==    you are not sure, please let us know and we'll try to fix it.
+==85248== Either way, Valgrind will now raise a SIGILL signal which will
+==85248== probably kill your program.
+==85248== 
+==85248== Process terminating with default action of signal 4 (SIGILL)
+==85248==  Illegal opcode at address 0x4005BAF
+==85248==    at 0x4005BAF: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==85248==    by 0x4005BAF: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==85248==    by 0x4005BAF: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==85248==    by 0x4007172: field_ext_constant_vect_mult (fields.h:163)
+==85248==    by 0x4007172: BLC_Commit_default (blc_default.c:194)
+==85248==    by 0x401BFC2: Sign (sign.c:139)
+==85248==    by 0x401C32F: crypto_sign_signature (sign.c:206)
+==85248==    by 0x401C381: crypto_sign (sign.c:225)
+==85248==    by 0x40014AD: main (taint_sign.c:38)
+==85248== 
+==85248== HEAP SUMMARY:
+==85248==     in use at exit: 7,642 bytes in 2 blocks
+==85248==   total heap usage: 7 allocs, 5 frees, 2,395,106 bytes allocated
+==85248== 
+==85248== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==85248==    at 0x48983D6: calloc (vg_replace_malloc.c:1616)
+==85248==    by 0x40013CC: main (taint_sign.c:30)
+==85248== 
+==85248== 7,609 bytes in 1 blocks are still reachable in loss record 2 of 2
+==85248==    at 0x48983D6: calloc (vg_replace_malloc.c:1616)
+==85248==    by 0x40013DE: main (taint_sign.c:31)
+==85248== 
+==85248== LEAK SUMMARY:
+==85248==    definitely lost: 0 bytes in 0 blocks
+==85248==    indirectly lost: 0 bytes in 0 blocks
+==85248==      possibly lost: 0 bytes in 0 blocks
+==85248==    still reachable: 7,642 bytes in 2 blocks
+==85248==         suppressed: 0 bytes in 0 blocks
+==85248== 
+==85248== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

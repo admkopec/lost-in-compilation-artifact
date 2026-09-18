@@ -1,0 +1,66 @@
+==20935== Memcheck, a memory error detector
+==20935== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==20935== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==20935== Command: ./build/bin/timecop_keygen_perk-3-short-keccak_keccak
+==20935== 
+==20935== Use of uninitialised value of size 8
+==20935==    at 0x400B644: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==20935==    by 0x4002DF3: sig_perk_sample_kernel_element (src/keygen.c:101)
+==20935==    by 0x4002EF1: sig_perk_generate_keypair (src/keygen.c:122)
+==20935==    by 0x4007315: crypto_sign_keypair (src/sign.c:32)
+==20935==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==20935==  Uninitialised value was created by a client request
+==20935==    at 0x400BF99: randombytes (lib/randombytes/rng.c:187)
+==20935==    by 0x4002EBD: sig_perk_generate_keypair (src/keygen.c:115)
+==20935==    by 0x4007315: crypto_sign_keypair (src/sign.c:32)
+==20935==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==20935== 
+==20935== Conditional jump or move depends on uninitialised value(s)
+==20935==    at 0x40092DF: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==20935==    by 0x400939B: sig_perk_perm_set_random (src/permutation.c:41)
+==20935==    by 0x4002F00: sig_perk_generate_keypair (src/keygen.c:126)
+==20935==    by 0x4007315: crypto_sign_keypair (src/sign.c:32)
+==20935==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==20935==  Uninitialised value was created by a client request
+==20935==    at 0x400BF99: randombytes (lib/randombytes/rng.c:187)
+==20935==    by 0x4002EB0: sig_perk_generate_keypair (src/keygen.c:114)
+==20935==    by 0x4007315: crypto_sign_keypair (src/sign.c:32)
+==20935==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==20935== 
+==20935== 
+==20935== HEAP SUMMARY:
+==20935==     in use at exit: 0 bytes in 0 blocks
+==20935==   total heap usage: 6,805 allocs, 6,805 frees, 563,238 bytes allocated
+==20935== 
+==20935== All heap blocks were freed -- no leaks are possible
+==20935== 
+==20935== ERROR SUMMARY: 4599 errors from 2 contexts (suppressed: 0 from 0)
+==20935== 
+==20935== 91 errors in context 1 of 2:
+==20935== Conditional jump or move depends on uninitialised value(s)
+==20935==    at 0x40092DF: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==20935==    by 0x400939B: sig_perk_perm_set_random (src/permutation.c:41)
+==20935==    by 0x4002F00: sig_perk_generate_keypair (src/keygen.c:126)
+==20935==    by 0x4007315: crypto_sign_keypair (src/sign.c:32)
+==20935==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==20935==  Uninitialised value was created by a client request
+==20935==    at 0x400BF99: randombytes (lib/randombytes/rng.c:187)
+==20935==    by 0x4002EB0: sig_perk_generate_keypair (src/keygen.c:114)
+==20935==    by 0x4007315: crypto_sign_keypair (src/sign.c:32)
+==20935==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==20935== 
+==20935== 
+==20935== 4508 errors in context 2 of 2:
+==20935== Use of uninitialised value of size 8
+==20935==    at 0x400B644: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==20935==    by 0x4002DF3: sig_perk_sample_kernel_element (src/keygen.c:101)
+==20935==    by 0x4002EF1: sig_perk_generate_keypair (src/keygen.c:122)
+==20935==    by 0x4007315: crypto_sign_keypair (src/sign.c:32)
+==20935==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==20935==  Uninitialised value was created by a client request
+==20935==    at 0x400BF99: randombytes (lib/randombytes/rng.c:187)
+==20935==    by 0x4002EBD: sig_perk_generate_keypair (src/keygen.c:115)
+==20935==    by 0x4007315: crypto_sign_keypair (src/sign.c:32)
+==20935==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==20935== 
+==20935== ERROR SUMMARY: 4599 errors from 2 contexts (suppressed: 0 from 0)

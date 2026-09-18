@@ -1,0 +1,21 @@
+diff --git a/src/ggm_tree.h b/src/ggm_tree.h
+--- a/src/ggm_tree.h
++++ b/src/ggm_tree.h
+@@ -17,7 +17,16 @@
+ #define PARAM_L  (PARAM_L1 + PARAM_L2)
+ 
+ // very conservative estimation of max number of nodes needed by the opening
+-#define Ceil_Log2_PARAM_L ((int)(sizeof(unsigned int) * 8) - __builtin_clz(PARAM_L - 1))
++/* Keep this an integer constant expression for CompCert.  The submitted
++ * __builtin_clz expression has the same value, but CompCert does not accept
++ * it as an array bound.  PARAM_L is checked below to fit in uint16_t. */
++#define Ceil_Log2_PARAM_L                                                                            \
++    ((PARAM_L) <= 1U       ? 0 : (PARAM_L) <= 2U     ? 1  : (PARAM_L) <= 4U     ? 2  :              \
++     (PARAM_L) <= 8U       ? 3 : (PARAM_L) <= 16U    ? 4  : (PARAM_L) <= 32U    ? 5  :              \
++     (PARAM_L) <= 64U      ? 6 : (PARAM_L) <= 128U   ? 7  : (PARAM_L) <= 256U   ? 8  :              \
++     (PARAM_L) <= 512U     ? 9 : (PARAM_L) <= 1024U  ? 10 : (PARAM_L) <= 2048U  ? 11 :              \
++     (PARAM_L) <= 4096U    ? 12 : (PARAM_L) <= 8192U ? 13 : (PARAM_L) <= 16384U ? 14 :              \
++     (PARAM_L) <= 32768U   ? 15 : 16)
+ #define MAX_OPEN_NODES    (Ceil_Log2_PARAM_L * PERK_PARAM_TAU)
+ 
+ #define MASTER_TREE_SEED_OFFSET 0

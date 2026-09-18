@@ -1,0 +1,41 @@
+make: Entering directory '/home/pqdss_ct_tests/mldsa-native-main'
+  CT_SIGN    ML-DSA-44:   /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_clang_-O1_-g_lto_aarch64-nosha3_1_44_65_87_sign_keypair/mldsa44/bin/test_ct_sign44
+valgrind --tool=memcheck --vex-guest-max-insns=55 --track-origins=yes --read-var-info=yes --num-callers=50 --keep-stacktraces=alloc-and-free --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=all --error-exitcode=99 -s --variable-latency-errors=yes --max-stackframe=13743760 --main-stacksize=18388608  /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_clang_-O1_-g_lto_aarch64-nosha3_1_44_65_87_sign_keypair/mldsa44/bin/test_ct_sign44
+==22633== Memcheck, a memory error detector
+==22633== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==22633== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==22633== Command: /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_clang_-O1_-g_lto_aarch64-nosha3_1_44_65_87_sign_keypair/mldsa44/bin/test_ct_sign44
+==22633== 
+==22633== Conditional jump or move depends on uninitialised value(s)
+==22633==    at 0x40034A8: PQCP_MLDSA_NATIVE_MLDSA44_pack_sig_h (packing.c:119)
+==22633==    by 0x40034A8: mld_attempt_signature_generation (sign.c:868)
+==22633==    by 0x40034A8: PQCP_MLDSA_NATIVE_MLDSA44_signature_internal (sign.c:1007)
+==22633==    by 0x40034A8: PQCP_MLDSA_NATIVE_MLDSA44_signature (sign.c:1091)
+==22633==    by 0x40034A8: main (???:37)
+==22633==  Uninitialised value was created by a client request
+==22633==    at 0x4001E54: PQCP_MLDSA_NATIVE_MLDSA44_signature (sign.c:1089)
+==22633==    by 0x4001E54: main (???:37)
+==22633== 
+==22633== 
+==22633== HEAP SUMMARY:
+==22633==     in use at exit: 0 bytes in 0 blocks
+==22633==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==22633== 
+==22633== All heap blocks were freed -- no leaks are possible
+==22633== 
+==22633== ERROR SUMMARY: 1024 errors from 1 contexts (suppressed: 0 from 0)
+==22633== 
+==22633== 1024 errors in context 1 of 1:
+==22633== Conditional jump or move depends on uninitialised value(s)
+==22633==    at 0x40034A8: PQCP_MLDSA_NATIVE_MLDSA44_pack_sig_h (packing.c:119)
+==22633==    by 0x40034A8: mld_attempt_signature_generation (sign.c:868)
+==22633==    by 0x40034A8: PQCP_MLDSA_NATIVE_MLDSA44_signature_internal (sign.c:1007)
+==22633==    by 0x40034A8: PQCP_MLDSA_NATIVE_MLDSA44_signature (sign.c:1091)
+==22633==    by 0x40034A8: main (???:37)
+==22633==  Uninitialised value was created by a client request
+==22633==    at 0x4001E54: PQCP_MLDSA_NATIVE_MLDSA44_signature (sign.c:1089)
+==22633==    by 0x4001E54: main (???:37)
+==22633== 
+==22633== ERROR SUMMARY: 1024 errors from 1 contexts (suppressed: 0 from 0)
+make: *** [Makefile:113: run_ct_sign_44] Error 99
+make: Leaving directory '/home/pqdss_ct_tests/mldsa-native-main'

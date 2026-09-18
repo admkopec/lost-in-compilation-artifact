@@ -1,0 +1,58 @@
+==32837== Memcheck, a memory error detector
+==32837== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==32837== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==32837== Command: ./timecop_keygen
+==32837== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC5 0xED 0xEF 0xD0 0x41
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==32837== valgrind: Unrecognised instruction at address 0x401cc00.
+==32837==    at 0x401CC00: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==32837==    by 0x401CC00: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==32837==    by 0x401CC00: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==32837==    by 0x401CE2F: field_base_ext_vect_mult (fields.h:192)
+==32837==    by 0x401CE2F: KeyGen (keygen.c:128)
+==32837==    by 0x401CF67: crypto_sign_keypair (keygen.c:158)
+==32837==    by 0x40013FF: main (taint_keygen.c:22)
+==32837== Your program just tried to execute an instruction that Valgrind
+==32837== did not recognise.  There are two possible reasons for this.
+==32837== 1. Your program has a bug and erroneously jumped to a non-code
+==32837==    location.  If you are running Memcheck and you just saw a
+==32837==    warning about a bad jump, it's probably your program's fault.
+==32837== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==32837==    i.e. it's Valgrind's fault.  If you think this is the case or
+==32837==    you are not sure, please let us know and we'll try to fix it.
+==32837== Either way, Valgrind will now raise a SIGILL signal which will
+==32837== probably kill your program.
+==32837== 
+==32837== Process terminating with default action of signal 4 (SIGILL)
+==32837==  Illegal opcode at address 0x401CC00
+==32837==    at 0x401CC00: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==32837==    by 0x401CC00: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==32837==    by 0x401CC00: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==32837==    by 0x401CE2F: field_base_ext_vect_mult (fields.h:192)
+==32837==    by 0x401CE2F: KeyGen (keygen.c:128)
+==32837==    by 0x401CF67: crypto_sign_keypair (keygen.c:158)
+==32837==    by 0x40013FF: main (taint_keygen.c:22)
+==32837== 
+==32837== HEAP SUMMARY:
+==32837==     in use at exit: 416 bytes in 2 blocks
+==32837==   total heap usage: 3 allocs, 1 frees, 76,704 bytes allocated
+==32837== 
+==32837== 160 bytes in 1 blocks are still reachable in loss record 1 of 2
+==32837==    at 0x48993D6: calloc (vg_replace_malloc.c:1616)
+==32837==    by 0x4001376: main (taint_keygen.c:17)
+==32837== 
+==32837== 256 bytes in 1 blocks are still reachable in loss record 2 of 2
+==32837==    at 0x48993D6: calloc (vg_replace_malloc.c:1616)
+==32837==    by 0x400138C: main (taint_keygen.c:18)
+==32837== 
+==32837== LEAK SUMMARY:
+==32837==    definitely lost: 0 bytes in 0 blocks
+==32837==    indirectly lost: 0 bytes in 0 blocks
+==32837==      possibly lost: 0 bytes in 0 blocks
+==32837==    still reachable: 416 bytes in 2 blocks
+==32837==         suppressed: 0 bytes in 0 blocks
+==32837== 
+==32837== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

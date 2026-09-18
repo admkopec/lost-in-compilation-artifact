@@ -1,0 +1,56 @@
+==36179== Memcheck, a memory error detector
+==36179== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==36179== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==36179== Command: ./timecop_keygen
+==36179== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x84 0x24 0x80 0x0 0x0 0x0
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==36179== valgrind: Unrecognised instruction at address 0x401985e.
+==36179==    at 0x401985E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==36179==    by 0x401985E: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==36179==    by 0x401985E: field_base_ext_vect_mult (fields.h:192)
+==36179==    by 0x4019664: KeyGen (keygen.c:128)
+==36179==    by 0x4019F3C: crypto_sign_keypair (keygen.c:158)
+==36179==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==36179== Your program just tried to execute an instruction that Valgrind
+==36179== did not recognise.  There are two possible reasons for this.
+==36179== 1. Your program has a bug and erroneously jumped to a non-code
+==36179==    location.  If you are running Memcheck and you just saw a
+==36179==    warning about a bad jump, it's probably your program's fault.
+==36179== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==36179==    i.e. it's Valgrind's fault.  If you think this is the case or
+==36179==    you are not sure, please let us know and we'll try to fix it.
+==36179== Either way, Valgrind will now raise a SIGILL signal which will
+==36179== probably kill your program.
+==36179== 
+==36179== Process terminating with default action of signal 4 (SIGILL)
+==36179==  Illegal opcode at address 0x401985E
+==36179==    at 0x401985E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==36179==    by 0x401985E: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==36179==    by 0x401985E: field_base_ext_vect_mult (fields.h:192)
+==36179==    by 0x4019664: KeyGen (keygen.c:128)
+==36179==    by 0x4019F3C: crypto_sign_keypair (keygen.c:158)
+==36179==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==36179== 
+==36179== HEAP SUMMARY:
+==36179==     in use at exit: 222 bytes in 2 blocks
+==36179==   total heap usage: 3 allocs, 1 frees, 78,558 bytes allocated
+==36179== 
+==36179== 90 bytes in 1 blocks are still reachable in loss record 1 of 2
+==36179==    at 0x48963D6: calloc (vg_replace_malloc.c:1616)
+==36179==    by 0x4001343: main (ct_tests/taint_keygen.c:17)
+==36179== 
+==36179== 132 bytes in 1 blocks are still reachable in loss record 2 of 2
+==36179==    at 0x48963D6: calloc (vg_replace_malloc.c:1616)
+==36179==    by 0x4001359: main (ct_tests/taint_keygen.c:18)
+==36179== 
+==36179== LEAK SUMMARY:
+==36179==    definitely lost: 0 bytes in 0 blocks
+==36179==    indirectly lost: 0 bytes in 0 blocks
+==36179==      possibly lost: 0 bytes in 0 blocks
+==36179==    still reachable: 222 bytes in 2 blocks
+==36179==         suppressed: 0 bytes in 0 blocks
+==36179== 
+==36179== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

@@ -1,0 +1,56 @@
+==21508== Memcheck, a memory error detector
+==21508== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==21508== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==21508== Command: ./timecop_sign
+==21508== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x44 0x24 0x40 0xC5 0xFD 0x6F
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==21508== valgrind: Unrecognised instruction at address 0x4011b70.
+==21508==    at 0x4011B70: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==21508==    by 0x4011B70: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==21508==    by 0x4011B70: field_base_ext_vect_mult (fields.h:192)
+==21508==    by 0x40114E2: KeyGen (keygen.c:128)
+==21508==    by 0x4011CA3: crypto_sign_keypair (keygen.c:158)
+==21508==    by 0x400137B: main (ct_tests/taint_sign.c:35)
+==21508== Your program just tried to execute an instruction that Valgrind
+==21508== did not recognise.  There are two possible reasons for this.
+==21508== 1. Your program has a bug and erroneously jumped to a non-code
+==21508==    location.  If you are running Memcheck and you just saw a
+==21508==    warning about a bad jump, it's probably your program's fault.
+==21508== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==21508==    i.e. it's Valgrind's fault.  If you think this is the case or
+==21508==    you are not sure, please let us know and we'll try to fix it.
+==21508== Either way, Valgrind will now raise a SIGILL signal which will
+==21508== probably kill your program.
+==21508== 
+==21508== Process terminating with default action of signal 4 (SIGILL)
+==21508==  Illegal opcode at address 0x4011B70
+==21508==    at 0x4011B70: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==21508==    by 0x4011B70: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==21508==    by 0x4011B70: field_base_ext_vect_mult (fields.h:192)
+==21508==    by 0x40114E2: KeyGen (keygen.c:128)
+==21508==    by 0x4011CA3: crypto_sign_keypair (keygen.c:158)
+==21508==    by 0x400137B: main (ct_tests/taint_sign.c:35)
+==21508== 
+==21508== HEAP SUMMARY:
+==21508==     in use at exit: 3,550 bytes in 2 blocks
+==21508==   total heap usage: 3 allocs, 1 frees, 56,798 bytes allocated
+==21508== 
+==21508== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==21508==    at 0x488D3D6: calloc (vg_replace_malloc.c:1616)
+==21508==    by 0x400133C: main (ct_tests/taint_sign.c:30)
+==21508== 
+==21508== 3,517 bytes in 1 blocks are still reachable in loss record 2 of 2
+==21508==    at 0x488D3D6: calloc (vg_replace_malloc.c:1616)
+==21508==    by 0x400134E: main (ct_tests/taint_sign.c:31)
+==21508== 
+==21508== LEAK SUMMARY:
+==21508==    definitely lost: 0 bytes in 0 blocks
+==21508==    indirectly lost: 0 bytes in 0 blocks
+==21508==      possibly lost: 0 bytes in 0 blocks
+==21508==    still reachable: 3,550 bytes in 2 blocks
+==21508==         suppressed: 0 bytes in 0 blocks
+==21508== 
+==21508== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

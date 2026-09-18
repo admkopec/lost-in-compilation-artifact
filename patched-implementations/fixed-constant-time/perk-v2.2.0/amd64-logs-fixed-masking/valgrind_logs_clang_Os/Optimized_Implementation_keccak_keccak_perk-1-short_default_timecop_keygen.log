@@ -1,0 +1,40 @@
+==4382== Memcheck, a memory error detector
+==4382== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==4382== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==4382== Command: ./build/bin/timecop_keygen_perk-1-short-keccak_keccak
+==4382== 
+==4382== Conditional jump or move depends on uninitialised value(s)
+==4382==    at 0x4008949: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==4382==    by 0x4008A39: sig_perk_perm_set_random (src/permutation.c:41)
+==4382==    by 0x4002584: sig_perk_generate_keypair (src/keygen.c:126)
+==4382==    by 0x400663E: crypto_sign_keypair (src/sign.c:32)
+==4382==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4382==  Uninitialised value was created by a client request
+==4382==    at 0x400A7DA: randombytes (lib/randombytes/rng.c:187)
+==4382==    by 0x4002527: sig_perk_generate_keypair (src/keygen.c:114)
+==4382==    by 0x400663E: crypto_sign_keypair (src/sign.c:32)
+==4382==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4382== 
+==4382== 
+==4382== HEAP SUMMARY:
+==4382==     in use at exit: 0 bytes in 0 blocks
+==4382==   total heap usage: 6,796 allocs, 6,796 frees, 561,204 bytes allocated
+==4382== 
+==4382== All heap blocks were freed -- no leaks are possible
+==4382== 
+==4382== ERROR SUMMARY: 63 errors from 1 contexts (suppressed: 0 from 0)
+==4382== 
+==4382== 63 errors in context 1 of 1:
+==4382== Conditional jump or move depends on uninitialised value(s)
+==4382==    at 0x4008949: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==4382==    by 0x4008A39: sig_perk_perm_set_random (src/permutation.c:41)
+==4382==    by 0x4002584: sig_perk_generate_keypair (src/keygen.c:126)
+==4382==    by 0x400663E: crypto_sign_keypair (src/sign.c:32)
+==4382==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4382==  Uninitialised value was created by a client request
+==4382==    at 0x400A7DA: randombytes (lib/randombytes/rng.c:187)
+==4382==    by 0x4002527: sig_perk_generate_keypair (src/keygen.c:114)
+==4382==    by 0x400663E: crypto_sign_keypair (src/sign.c:32)
+==4382==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4382== 
+==4382== ERROR SUMMARY: 63 errors from 1 contexts (suppressed: 0 from 0)

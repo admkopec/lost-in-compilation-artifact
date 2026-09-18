@@ -1,0 +1,38 @@
+==65912== Memcheck, a memory error detector
+==65912== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==65912== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==65912== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde5ff/build_valgrind_default_gcc-O0/ct_tests/timecop-keygen-ryde-5ff
+==65912== 
+==65912== Conditional jump or move depends on uninitialised value(s)
+==65912==    at 0x402F37F: field_vector_random_full_rank_with_one (field_vector.c:267)
+==65912==    by 0x4028A85: ryde_keygen (keygen.c:63)
+==65912==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==65912==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==65912==  Uninitialised value was created by a client request
+==65912==    at 0x402C9E2: randombytes (rng.c:125)
+==65912==    by 0x402893E: ryde_keygen (keygen.c:47)
+==65912==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==65912==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==65912== 
+==65912== 
+==65912== HEAP SUMMARY:
+==65912==     in use at exit: 0 bytes in 0 blocks
+==65912==   total heap usage: 6,790 allocs, 6,790 frees, 559,888 bytes allocated
+==65912== 
+==65912== All heap blocks were freed -- no leaks are possible
+==65912== 
+==65912== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==65912== 
+==65912== 1 errors in context 1 of 1:
+==65912== Conditional jump or move depends on uninitialised value(s)
+==65912==    at 0x402F37F: field_vector_random_full_rank_with_one (field_vector.c:267)
+==65912==    by 0x4028A85: ryde_keygen (keygen.c:63)
+==65912==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==65912==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==65912==  Uninitialised value was created by a client request
+==65912==    at 0x402C9E2: randombytes (rng.c:125)
+==65912==    by 0x402893E: ryde_keygen (keygen.c:47)
+==65912==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==65912==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==65912== 
+==65912== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

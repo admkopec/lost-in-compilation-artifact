@@ -1,0 +1,88 @@
+==1849== Memcheck, a memory error detector
+==1849== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==1849== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==1849== Command: ./build/bin/timecop_sign_perk-5-fast-aes_keccak
+==1849== 
+==1849== Conditional jump or move depends on uninitialised value(s)
+==1849==    at 0x400BC99: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==1849==    by 0x400BF53: sig_perk_perm_set_random (src/permutation.c:41)
+==1849==    by 0x4002CB8: sig_perk_generate_keypair (src/keygen.c:126)
+==1849==    by 0x4008C5F: crypto_sign_keypair (src/sign.c:32)
+==1849==    by 0x400140F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==1849==  Uninitialised value was created by a client request
+==1849==    at 0x400E94A: randombytes (lib/randombytes/rng.c:187)
+==1849==    by 0x4002C34: sig_perk_generate_keypair (src/keygen.c:114)
+==1849==    by 0x4008C5F: crypto_sign_keypair (src/sign.c:32)
+==1849==    by 0x400140F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==1849== 
+==1849== Conditional jump or move depends on uninitialised value(s)
+==1849==    at 0x400BC99: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==1849==    by 0x400BF53: sig_perk_perm_set_random (src/permutation.c:41)
+==1849==    by 0x4008D51: crypto_sign (src/sign.c:57)
+==1849==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==1849==  Uninitialised value was created by a client request
+==1849==    at 0x400144E: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==1849== 
+==1849== Conditional jump or move depends on uninitialised value(s)
+==1849==    at 0x40015A6: sig_perk_public_key_from_bytes (src/parsing.c:105)
+==1849==    by 0x4008D60: crypto_sign (src/sign.c:58)
+==1849==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==1849== 
+==1849== Conditional jump or move depends on uninitialised value(s)
+==1849==    at 0x4004ADA: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==1849==    by 0x4004ADA: sig_perk_compute_x_prime (???:174)
+==1849==    by 0x40059C5: sig_perk_check_pkp (src/prove_pkp.c:330)
+==1849==    by 0x4009BFC: sig_perk_sign (src/signature.c:148)
+==1849==    by 0x4008E49: crypto_sign (src/sign.c:72)
+==1849==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==1849== 
+==1849== 
+==1849== HEAP SUMMARY:
+==1849==     in use at exit: 0 bytes in 0 blocks
+==1849==   total heap usage: 6,826 allocs, 6,826 frees, 585,702 bytes allocated
+==1849== 
+==1849== All heap blocks were freed -- no leaks are possible
+==1849== 
+==1849== ERROR SUMMARY: 14159 errors from 4 contexts (suppressed: 0 from 0)
+==1849== 
+==1849== 1 errors in context 1 of 4:
+==1849== Conditional jump or move depends on uninitialised value(s)
+==1849==    at 0x40015A6: sig_perk_public_key_from_bytes (src/parsing.c:105)
+==1849==    by 0x4008D60: crypto_sign (src/sign.c:58)
+==1849==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==1849== 
+==1849== 
+==1849== 117 errors in context 2 of 4:
+==1849== Conditional jump or move depends on uninitialised value(s)
+==1849==    at 0x400BC99: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==1849==    by 0x400BF53: sig_perk_perm_set_random (src/permutation.c:41)
+==1849==    by 0x4008D51: crypto_sign (src/sign.c:57)
+==1849==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==1849==  Uninitialised value was created by a client request
+==1849==    at 0x400144E: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==1849== 
+==1849== 
+==1849== 117 errors in context 3 of 4:
+==1849== Conditional jump or move depends on uninitialised value(s)
+==1849==    at 0x400BC99: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==1849==    by 0x400BF53: sig_perk_perm_set_random (src/permutation.c:41)
+==1849==    by 0x4002CB8: sig_perk_generate_keypair (src/keygen.c:126)
+==1849==    by 0x4008C5F: crypto_sign_keypair (src/sign.c:32)
+==1849==    by 0x400140F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==1849==  Uninitialised value was created by a client request
+==1849==    at 0x400E94A: randombytes (lib/randombytes/rng.c:187)
+==1849==    by 0x4002C34: sig_perk_generate_keypair (src/keygen.c:114)
+==1849==    by 0x4008C5F: crypto_sign_keypair (src/sign.c:32)
+==1849==    by 0x400140F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==1849== 
+==1849== 
+==1849== 13924 errors in context 4 of 4:
+==1849== Conditional jump or move depends on uninitialised value(s)
+==1849==    at 0x4004ADA: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==1849==    by 0x4004ADA: sig_perk_compute_x_prime (???:174)
+==1849==    by 0x40059C5: sig_perk_check_pkp (src/prove_pkp.c:330)
+==1849==    by 0x4009BFC: sig_perk_sign (src/signature.c:148)
+==1849==    by 0x4008E49: crypto_sign (src/sign.c:72)
+==1849==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==1849== 
+==1849== ERROR SUMMARY: 14159 errors from 4 contexts (suppressed: 0 from 0)

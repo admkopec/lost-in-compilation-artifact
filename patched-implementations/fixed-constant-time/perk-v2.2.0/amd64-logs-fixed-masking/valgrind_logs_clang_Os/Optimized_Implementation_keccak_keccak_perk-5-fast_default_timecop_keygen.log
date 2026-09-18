@@ -1,0 +1,40 @@
+==5757== Memcheck, a memory error detector
+==5757== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==5757== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==5757== Command: ./build/bin/timecop_keygen_perk-5-fast-keccak_keccak
+==5757== 
+==5757== Conditional jump or move depends on uninitialised value(s)
+==5757==    at 0x400A421: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==5757==    by 0x400A6DB: sig_perk_perm_set_random (src/permutation.c:41)
+==5757==    by 0x4002B10: sig_perk_generate_keypair (src/keygen.c:126)
+==5757==    by 0x40078D7: crypto_sign_keypair (src/sign.c:32)
+==5757==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==5757==  Uninitialised value was created by a client request
+==5757==    at 0x400D0D2: randombytes (lib/randombytes/rng.c:187)
+==5757==    by 0x4002A8C: sig_perk_generate_keypair (src/keygen.c:114)
+==5757==    by 0x40078D7: crypto_sign_keypair (src/sign.c:32)
+==5757==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==5757== 
+==5757== 
+==5757== HEAP SUMMARY:
+==5757==     in use at exit: 0 bytes in 0 blocks
+==5757==   total heap usage: 6,805 allocs, 6,805 frees, 563,334 bytes allocated
+==5757== 
+==5757== All heap blocks were freed -- no leaks are possible
+==5757== 
+==5757== ERROR SUMMARY: 117 errors from 1 contexts (suppressed: 0 from 0)
+==5757== 
+==5757== 117 errors in context 1 of 1:
+==5757== Conditional jump or move depends on uninitialised value(s)
+==5757==    at 0x400A421: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==5757==    by 0x400A6DB: sig_perk_perm_set_random (src/permutation.c:41)
+==5757==    by 0x4002B10: sig_perk_generate_keypair (src/keygen.c:126)
+==5757==    by 0x40078D7: crypto_sign_keypair (src/sign.c:32)
+==5757==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==5757==  Uninitialised value was created by a client request
+==5757==    at 0x400D0D2: randombytes (lib/randombytes/rng.c:187)
+==5757==    by 0x4002A8C: sig_perk_generate_keypair (src/keygen.c:114)
+==5757==    by 0x40078D7: crypto_sign_keypair (src/sign.c:32)
+==5757==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==5757== 
+==5757== ERROR SUMMARY: 117 errors from 1 contexts (suppressed: 0 from 0)

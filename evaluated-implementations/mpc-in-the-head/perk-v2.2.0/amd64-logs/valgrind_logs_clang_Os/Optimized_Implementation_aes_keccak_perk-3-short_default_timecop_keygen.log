@@ -1,0 +1,40 @@
+==1698== Memcheck, a memory error detector
+==1698== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==1698== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==1698== Command: ./build/bin/timecop_keygen_perk-3-short-aes_keccak
+==1698== 
+==1698== Conditional jump or move depends on uninitialised value(s)
+==1698==    at 0x400BBA5: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==1698==    by 0x400BE4D: sig_perk_perm_set_random (src/permutation.c:41)
+==1698==    by 0x4002AF5: sig_perk_generate_keypair (src/keygen.c:126)
+==1698==    by 0x4008CF6: crypto_sign_keypair (src/sign.c:32)
+==1698==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==1698==  Uninitialised value was created by a client request
+==1698==    at 0x400E82A: randombytes (lib/randombytes/rng.c:187)
+==1698==    by 0x4002A83: sig_perk_generate_keypair (src/keygen.c:114)
+==1698==    by 0x4008CF6: crypto_sign_keypair (src/sign.c:32)
+==1698==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==1698== 
+==1698== 
+==1698== HEAP SUMMARY:
+==1698==     in use at exit: 0 bytes in 0 blocks
+==1698==   total heap usage: 6,805 allocs, 6,805 frees, 563,238 bytes allocated
+==1698== 
+==1698== All heap blocks were freed -- no leaks are possible
+==1698== 
+==1698== ERROR SUMMARY: 91 errors from 1 contexts (suppressed: 0 from 0)
+==1698== 
+==1698== 91 errors in context 1 of 1:
+==1698== Conditional jump or move depends on uninitialised value(s)
+==1698==    at 0x400BBA5: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==1698==    by 0x400BE4D: sig_perk_perm_set_random (src/permutation.c:41)
+==1698==    by 0x4002AF5: sig_perk_generate_keypair (src/keygen.c:126)
+==1698==    by 0x4008CF6: crypto_sign_keypair (src/sign.c:32)
+==1698==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==1698==  Uninitialised value was created by a client request
+==1698==    at 0x400E82A: randombytes (lib/randombytes/rng.c:187)
+==1698==    by 0x4002A83: sig_perk_generate_keypair (src/keygen.c:114)
+==1698==    by 0x4008CF6: crypto_sign_keypair (src/sign.c:32)
+==1698==    by 0x40012BF: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==1698== 
+==1698== ERROR SUMMARY: 91 errors from 1 contexts (suppressed: 0 from 0)

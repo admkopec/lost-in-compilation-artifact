@@ -1,0 +1,1617 @@
+==52431== Memcheck, a memory error detector
+==52431== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==52431== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==52431== Command: ./build/bin/timecop_sign_perk-3-fast-aes_keccak
+==52431== 
+==52431== Conditional jump or move depends on uninitialised value(s)
+==52431==    at 0x4012F80: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==52431==    by 0x40130E3: sig_perk_perm_set_random (permutation.c:41)
+==52431==    by 0x4002B0B: sig_perk_private_key_from_bytes (parsing.c:126)
+==52431==    by 0x400DD6F: crypto_sign (sign.c:57)
+==52431==    by 0x400134F: main (taint_crypto_sign.c:33)
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F70: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x40134C3: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:55)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F84: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x40134C3: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:55)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FB4: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x40134C3: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:55)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FC8: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x40134C3: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:55)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F70: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x40134EF: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:56)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F84: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x40134EF: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:56)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FB4: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x40134EF: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:56)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FC8: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x40134EF: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:56)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F70: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x4013537: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:59)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F84: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x4013537: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:59)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FB4: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x4013537: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:59)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FC8: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x4013537: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:59)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F70: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x40134C3: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:55)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136C3: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:92)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F84: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x40134C3: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:55)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136C3: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:92)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FB4: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x40134C3: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:55)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136C3: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:92)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FC8: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x40134C3: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:55)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136C3: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:92)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F70: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x40134EF: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:56)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136C3: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:92)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F84: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x40134EF: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:56)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136C3: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:92)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FB4: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x40134EF: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:56)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136C3: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:92)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FC8: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x40134EF: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:56)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136C3: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:92)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F70: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x4013537: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:59)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136C3: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:92)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F84: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x4013537: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:59)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136C3: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:92)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FB4: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x4013537: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:59)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136C3: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:92)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FC8: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x4013537: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:59)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136C3: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:92)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F70: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x401346F: gf2_q_poly_kar_mul_1_by_1 (gf_poly_arithmetic.h:47)
+==52431==    by 0x4013603: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:66)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F84: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x401346F: gf2_q_poly_kar_mul_1_by_1 (gf_poly_arithmetic.h:47)
+==52431==    by 0x4013603: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:66)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FB4: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x401346F: gf2_q_poly_kar_mul_1_by_1 (gf_poly_arithmetic.h:47)
+==52431==    by 0x4013603: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:66)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FC8: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x401346F: gf2_q_poly_kar_mul_1_by_1 (gf_poly_arithmetic.h:47)
+==52431==    by 0x4013603: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:66)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F70: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x40134C3: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:55)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F84: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x40134C3: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:55)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FB4: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x40134C3: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:55)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FC8: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x40134C3: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:55)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F70: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x40134EF: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:56)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F84: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x40134EF: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:56)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FB4: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x40134EF: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:56)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FC8: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x40134EF: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:56)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F70: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x4013537: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:59)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F84: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x4013537: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:59)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FB4: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x4013537: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:59)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FC8: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x4013537: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:59)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== More than 10000000 total errors detected.  I'm not reporting any more.
+==52431== Final error counts will be inaccurate.  Go fix your program!
+==52431== Rerun with --error-limit=no to disable this cutoff.  Note
+==52431== that errors may occur in your program without prior warning from
+==52431== Valgrind, because errors are no longer being displayed.
+==52431== 
+==52431== 
+==52431== HEAP SUMMARY:
+==52431==     in use at exit: 0 bytes in 0 blocks
+==52431==   total heap usage: 6,739 allocs, 6,739 frees, 560,885 bytes allocated
+==52431== 
+==52431== All heap blocks were freed -- no leaks are possible
+==52431== 
+==52431== ERROR SUMMARY: 10000000 errors from 41 contexts (suppressed: 0 from 0)
+==52431== 
+==52431== 91 errors in context 1 of 41:
+==52431== Conditional jump or move depends on uninitialised value(s)
+==52431==    at 0x4012F80: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==52431==    by 0x40130E3: sig_perk_perm_set_random (permutation.c:41)
+==52431==    by 0x4002B0B: sig_perk_private_key_from_bytes (parsing.c:126)
+==52431==    by 0x400DD6F: crypto_sign (sign.c:57)
+==52431==    by 0x400134F: main (taint_crypto_sign.c:33)
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 133845 errors in context 2 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FB4: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x4013537: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:59)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 133845 errors in context 3 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F70: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x4013537: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:59)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 133845 errors in context 4 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FB4: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x40134EF: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:56)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 133845 errors in context 5 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F70: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x40134EF: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:56)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 133845 errors in context 6 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FB4: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x40134C3: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:55)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 133845 errors in context 7 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F70: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x40134C3: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:55)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 178460 errors in context 8 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FB4: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x401346F: gf2_q_poly_kar_mul_1_by_1 (gf_poly_arithmetic.h:47)
+==52431==    by 0x4013603: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:66)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 178460 errors in context 9 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F70: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x401346F: gf2_q_poly_kar_mul_1_by_1 (gf_poly_arithmetic.h:47)
+==52431==    by 0x4013603: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:66)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 214989 errors in context 10 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FC8: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x4013537: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:59)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 214989 errors in context 11 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F84: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x4013537: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:59)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 214989 errors in context 12 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FC8: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x40134EF: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:56)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 214989 errors in context 13 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F84: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x40134EF: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:56)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 214989 errors in context 14 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FC8: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x40134C3: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:55)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 214989 errors in context 15 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F84: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x40134C3: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:55)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 223075 errors in context 16 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FB4: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x4013537: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:59)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136C3: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:92)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 223075 errors in context 17 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F70: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x4013537: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:59)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136C3: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:92)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 223075 errors in context 18 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FB4: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x40134EF: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:56)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136C3: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:92)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 223075 errors in context 19 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F70: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x40134EF: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:56)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136C3: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:92)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 223075 errors in context 20 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FB4: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x40134C3: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:55)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136C3: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:92)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 223075 errors in context 21 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F70: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x40134C3: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:55)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136C3: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:92)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 223075 errors in context 22 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FB4: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x4013537: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:59)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 223075 errors in context 23 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F70: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x4013537: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:59)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 223075 errors in context 24 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FB4: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x40134EF: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:56)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 223075 errors in context 25 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F70: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x40134EF: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:56)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 223075 errors in context 26 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FB4: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x40134C3: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:55)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 223076 errors in context 27 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F70: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x40134C3: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:55)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 286652 errors in context 28 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FC8: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x401346F: gf2_q_poly_kar_mul_1_by_1 (gf_poly_arithmetic.h:47)
+==52431==    by 0x4013603: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:66)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 286652 errors in context 29 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F84: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x401346F: gf2_q_poly_kar_mul_1_by_1 (gf_poly_arithmetic.h:47)
+==52431==    by 0x4013603: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:66)
+==52431==    by 0x401370F: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:95)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 358315 errors in context 30 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FC8: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x4013537: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:59)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136C3: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:92)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 358315 errors in context 31 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F84: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x4013537: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:59)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136C3: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:92)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 358315 errors in context 32 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FC8: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x40134EF: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:56)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136C3: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:92)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 358315 errors in context 33 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F84: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x40134EF: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:56)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136C3: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:92)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 358315 errors in context 34 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FC8: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x40134C3: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:55)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136C3: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:92)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 358315 errors in context 35 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F84: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x40134C3: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:55)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136C3: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:92)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 358315 errors in context 36 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FC8: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x4013537: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:59)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 358315 errors in context 37 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F84: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x4013537: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:59)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 358315 errors in context 38 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FC8: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x40134EF: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:56)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 358315 errors in context 39 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F84: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x40134EF: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:56)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 358315 errors in context 40 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015FC8: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==52431==    by 0x40134C3: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:55)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== 
+==52431== 358315 errors in context 41 of 41:
+==52431== Use of uninitialised value of size 8
+==52431==    at 0x4015F84: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==52431==    by 0x40134C3: gf2_q_poly_kar_mul_2_by_2 (gf_poly_arithmetic.h:55)
+==52431==    by 0x4013623: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:71)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x40136AF: gf2_q_poly_kar_mul (gf_poly_arithmetic.h:89)
+==52431==    by 0x401390F: gf2_q_poly_mulmod (gf_poly_arithmetic.h:115)
+==52431==    by 0x4013CA7: mul_deg1_by_deg1 (ev_expand.c:42)
+==52431==    by 0x4013FAB: perk_ev_expand_deg2 (ev_expand.c:134)
+==52431==    by 0x4014B43: sig_perk_tensor_product_to_ev (ev_expand.c:239)
+==52431==    by 0x400883B: sig_perk_vole_elementary_vect (prove_pkp.c:118)
+==52431==    by 0x4008917: sig_perk_vole_permutation (prove_pkp.c:129)
+==52431==    by 0x400F573: sig_perk_sign (signature.c:140)
+==52431==    by 0xA881C1548F4A8B8D: ???
+==52431==  Uninitialised value was created by a client request
+==52431==    at 0x4001324: main (taint_crypto_sign.c:32)
+==52431== 
+==52431== ERROR SUMMARY: 10000000 errors from 41 contexts (suppressed: 0 from 0)

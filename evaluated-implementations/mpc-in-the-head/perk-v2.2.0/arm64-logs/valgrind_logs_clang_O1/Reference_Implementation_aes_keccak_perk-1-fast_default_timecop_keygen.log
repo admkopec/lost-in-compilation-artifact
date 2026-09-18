@@ -1,0 +1,90 @@
+==11766== Memcheck, a memory error detector
+==11766== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==11766== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==11766== Command: ./build/bin/timecop_keygen_perk-1-fast-aes_keccak
+==11766== 
+==11766== Use of uninitialised value of size 8
+==11766==    at 0x400FF78: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==11766==    by 0x4002497: sig_perk_sample_kernel_element (src/keygen.c:101)
+==11766==    by 0x40025B3: sig_perk_generate_keypair (src/keygen.c:122)
+==11766==    by 0x4009E37: crypto_sign_keypair (src/sign.c:32)
+==11766==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==11766==  Uninitialised value was created by a client request
+==11766==    at 0x4010EB0: randombytes (lib/randombytes/rng.c:187)
+==11766==    by 0x4002583: sig_perk_generate_keypair (src/keygen.c:115)
+==11766==    by 0x4009E37: crypto_sign_keypair (src/sign.c:32)
+==11766==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==11766== 
+==11766== Conditional jump or move depends on uninitialised value(s)
+==11766==    at 0x400D6DC: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==11766==    by 0x400D6DC: sig_perk_perm_set_random (???:41)
+==11766==    by 0x40025BF: sig_perk_generate_keypair (src/keygen.c:126)
+==11766==    by 0x4009E37: crypto_sign_keypair (src/sign.c:32)
+==11766==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==11766==  Uninitialised value was created by a client request
+==11766==    at 0x4010EB0: randombytes (lib/randombytes/rng.c:187)
+==11766==    by 0x4002577: sig_perk_generate_keypair (src/keygen.c:114)
+==11766==    by 0x4009E37: crypto_sign_keypair (src/sign.c:32)
+==11766==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==11766== 
+==11766== Conditional jump or move depends on uninitialised value(s)
+==11766==    at 0x400D704: sig_perk_perm_set_random (src/permutation.c:41)
+==11766==    by 0x40025BF: sig_perk_generate_keypair (src/keygen.c:126)
+==11766==    by 0x4009E37: crypto_sign_keypair (src/sign.c:32)
+==11766==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==11766==  Uninitialised value was created by a client request
+==11766==    at 0x4010EB0: randombytes (lib/randombytes/rng.c:187)
+==11766==    by 0x4002577: sig_perk_generate_keypair (src/keygen.c:114)
+==11766==    by 0x4009E37: crypto_sign_keypair (src/sign.c:32)
+==11766==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==11766== 
+==11766== 
+==11766== HEAP SUMMARY:
+==11766==     in use at exit: 0 bytes in 0 blocks
+==11766==   total heap usage: 6,712 allocs, 6,712 frees, 544,824 bytes allocated
+==11766== 
+==11766== All heap blocks were freed -- no leaks are possible
+==11766== 
+==11766== ERROR SUMMARY: 2432 errors from 3 contexts (suppressed: 0 from 0)
+==11766== 
+==11766== 1 errors in context 1 of 3:
+==11766== Conditional jump or move depends on uninitialised value(s)
+==11766==    at 0x400D704: sig_perk_perm_set_random (src/permutation.c:41)
+==11766==    by 0x40025BF: sig_perk_generate_keypair (src/keygen.c:126)
+==11766==    by 0x4009E37: crypto_sign_keypair (src/sign.c:32)
+==11766==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==11766==  Uninitialised value was created by a client request
+==11766==    at 0x4010EB0: randombytes (lib/randombytes/rng.c:187)
+==11766==    by 0x4002577: sig_perk_generate_keypair (src/keygen.c:114)
+==11766==    by 0x4009E37: crypto_sign_keypair (src/sign.c:32)
+==11766==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==11766== 
+==11766== 
+==11766== 63 errors in context 2 of 3:
+==11766== Conditional jump or move depends on uninitialised value(s)
+==11766==    at 0x400D6DC: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==11766==    by 0x400D6DC: sig_perk_perm_set_random (???:41)
+==11766==    by 0x40025BF: sig_perk_generate_keypair (src/keygen.c:126)
+==11766==    by 0x4009E37: crypto_sign_keypair (src/sign.c:32)
+==11766==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==11766==  Uninitialised value was created by a client request
+==11766==    at 0x4010EB0: randombytes (lib/randombytes/rng.c:187)
+==11766==    by 0x4002577: sig_perk_generate_keypair (src/keygen.c:114)
+==11766==    by 0x4009E37: crypto_sign_keypair (src/sign.c:32)
+==11766==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==11766== 
+==11766== 
+==11766== 2368 errors in context 3 of 3:
+==11766== Use of uninitialised value of size 8
+==11766==    at 0x400FF78: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==11766==    by 0x4002497: sig_perk_sample_kernel_element (src/keygen.c:101)
+==11766==    by 0x40025B3: sig_perk_generate_keypair (src/keygen.c:122)
+==11766==    by 0x4009E37: crypto_sign_keypair (src/sign.c:32)
+==11766==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==11766==  Uninitialised value was created by a client request
+==11766==    at 0x4010EB0: randombytes (lib/randombytes/rng.c:187)
+==11766==    by 0x4002583: sig_perk_generate_keypair (src/keygen.c:115)
+==11766==    by 0x4009E37: crypto_sign_keypair (src/sign.c:32)
+==11766==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==11766== 
+==11766== ERROR SUMMARY: 2432 errors from 3 contexts (suppressed: 0 from 0)

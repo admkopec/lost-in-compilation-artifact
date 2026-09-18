@@ -1,0 +1,60 @@
+==47332== Memcheck, a memory error detector
+==47332== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==47332== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==47332== Command: ./timecop_sign
+==47332== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==47332== valgrind: Unrecognised instruction at address 0x402b7ed.
+==47332==    at 0x402B7ED: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==47332==    by 0x402B6F8: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==47332==    by 0x4027C2E: field_ext_constant_vect_mult (fields.h:163)
+==47332==    by 0x40275C2: BLC_Commit_memopt (blc/blc_memopt.c:338)
+==47332==    by 0x403EEC4: Sign (sign.c:139)
+==47332==    by 0x403F37F: crypto_sign_signature (sign.c:206)
+==47332==    by 0x403F418: crypto_sign (sign.c:225)
+==47332==    by 0x40014B9: main (ct_tests/taint_sign.c:38)
+==47332== Your program just tried to execute an instruction that Valgrind
+==47332== did not recognise.  There are two possible reasons for this.
+==47332== 1. Your program has a bug and erroneously jumped to a non-code
+==47332==    location.  If you are running Memcheck and you just saw a
+==47332==    warning about a bad jump, it's probably your program's fault.
+==47332== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==47332==    i.e. it's Valgrind's fault.  If you think this is the case or
+==47332==    you are not sure, please let us know and we'll try to fix it.
+==47332== Either way, Valgrind will now raise a SIGILL signal which will
+==47332== probably kill your program.
+==47332== 
+==47332== Process terminating with default action of signal 4 (SIGILL)
+==47332==  Illegal opcode at address 0x402B7ED
+==47332==    at 0x402B7ED: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==47332==    by 0x402B6F8: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==47332==    by 0x4027C2E: field_ext_constant_vect_mult (fields.h:163)
+==47332==    by 0x40275C2: BLC_Commit_memopt (blc/blc_memopt.c:338)
+==47332==    by 0x403EEC4: Sign (sign.c:139)
+==47332==    by 0x403F37F: crypto_sign_signature (sign.c:206)
+==47332==    by 0x403F418: crypto_sign (sign.c:225)
+==47332==    by 0x40014B9: main (ct_tests/taint_sign.c:38)
+==47332== 
+==47332== HEAP SUMMARY:
+==47332==     in use at exit: 7,642 bytes in 2 blocks
+==47332==   total heap usage: 7,233 allocs, 7,231 frees, 4,497,647,066 bytes allocated
+==47332== 
+==47332== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==47332==    at 0x49A53D6: calloc (vg_replace_malloc.c:1616)
+==47332==    by 0x40013D5: main (ct_tests/taint_sign.c:30)
+==47332== 
+==47332== 7,609 bytes in 1 blocks are still reachable in loss record 2 of 2
+==47332==    at 0x49A53D6: calloc (vg_replace_malloc.c:1616)
+==47332==    by 0x40013EE: main (ct_tests/taint_sign.c:31)
+==47332== 
+==47332== LEAK SUMMARY:
+==47332==    definitely lost: 0 bytes in 0 blocks
+==47332==    indirectly lost: 0 bytes in 0 blocks
+==47332==      possibly lost: 0 bytes in 0 blocks
+==47332==    still reachable: 7,642 bytes in 2 blocks
+==47332==         suppressed: 0 bytes in 0 blocks
+==47332== 
+==47332== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

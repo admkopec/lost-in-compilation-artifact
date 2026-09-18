@@ -1,0 +1,38 @@
+==94455== Memcheck, a memory error detector
+==94455== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==94455== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==94455== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde1ff/build_valgrind_default_gcc-O0/ct_tests/timecop-keygen-ryde-1ff
+==94455== 
+==94455== Conditional jump or move depends on uninitialised value(s)
+==94455==    at 0x402ECFA: field_vector_random_full_rank_with_one (field_vector.c:267)
+==94455==    by 0x4028A41: ryde_keygen (keygen.c:63)
+==94455==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==94455==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==94455==  Uninitialised value was created by a client request
+==94455==    at 0x402C38D: randombytes (rng.c:125)
+==94455==    by 0x40288FA: ryde_keygen (keygen.c:47)
+==94455==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==94455==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==94455== 
+==94455== 
+==94455== HEAP SUMMARY:
+==94455==     in use at exit: 0 bytes in 0 blocks
+==94455==   total heap usage: 6,784 allocs, 6,784 frees, 558,505 bytes allocated
+==94455== 
+==94455== All heap blocks were freed -- no leaks are possible
+==94455== 
+==94455== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==94455== 
+==94455== 1 errors in context 1 of 1:
+==94455== Conditional jump or move depends on uninitialised value(s)
+==94455==    at 0x402ECFA: field_vector_random_full_rank_with_one (field_vector.c:267)
+==94455==    by 0x4028A41: ryde_keygen (keygen.c:63)
+==94455==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==94455==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==94455==  Uninitialised value was created by a client request
+==94455==    at 0x402C38D: randombytes (rng.c:125)
+==94455==    by 0x40288FA: ryde_keygen (keygen.c:47)
+==94455==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==94455==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==94455== 
+==94455== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

@@ -1,0 +1,74 @@
+==4031== Memcheck, a memory error detector
+==4031== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==4031== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==4031== Command: ./timecop_keygen
+==4031== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x44 0x24 0x20 0xC5 0xFD 0x6F
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==4031== valgrind: Unrecognised instruction at address 0x4017a4d.
+==4031==    at 0x4017A4D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==4031==    by 0x4017A4D: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==4031==    by 0x4017683: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==4031==    by 0x4017683: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==4031==    by 0x4017683: field_ext_base_mat_mult (fields.h:202)
+==4031==    by 0x4017683: KeyGen (???:61)
+==4031==    by 0x401798C: crypto_sign_keypair (keygen.c:158)
+==4031==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==4031== Your program just tried to execute an instruction that Valgrind
+==4031== did not recognise.  There are two possible reasons for this.
+==4031== 1. Your program has a bug and erroneously jumped to a non-code
+==4031==    location.  If you are running Memcheck and you just saw a
+==4031==    warning about a bad jump, it's probably your program's fault.
+==4031== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==4031==    i.e. it's Valgrind's fault.  If you think this is the case or
+==4031==    you are not sure, please let us know and we'll try to fix it.
+==4031== Either way, Valgrind will now raise a SIGILL signal which will
+==4031== probably kill your program.
+==4031== 
+==4031== Process terminating with default action of signal 4 (SIGILL)
+==4031==  Illegal opcode at address 0x4017A4D
+==4031==    at 0x4017A4D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==4031==    by 0x4017A4D: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==4031==    by 0x4017683: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==4031==    by 0x4017683: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==4031==    by 0x4017683: field_ext_base_mat_mult (fields.h:202)
+==4031==    by 0x4017683: KeyGen (???:61)
+==4031==    by 0x401798C: crypto_sign_keypair (keygen.c:158)
+==4031==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==4031== 
+==4031== HEAP SUMMARY:
+==4031==     in use at exit: 787,478 bytes in 4 blocks
+==4031==   total heap usage: 6 allocs, 2 frees, 904,972 bytes allocated
+==4031== 
+==4031== 122 bytes in 1 blocks are still reachable in loss record 1 of 4
+==4031==    at 0x48963D6: calloc (vg_replace_malloc.c:1616)
+==4031==    by 0x4001333: main (ct_tests/taint_keygen.c:17)
+==4031== 
+==4031== 180 bytes in 1 blocks are still reachable in loss record 2 of 4
+==4031==    at 0x48963D6: calloc (vg_replace_malloc.c:1616)
+==4031==    by 0x4001349: main (ct_tests/taint_keygen.c:18)
+==4031== 
+==4031== 6,728 bytes in 1 blocks are still reachable in loss record 3 of 4
+==4031==    at 0x488E7EF: malloc (vg_replace_malloc.c:447)
+==4031==    by 0x4017496: mqom_malloc (common.h:43)
+==4031==    by 0x4017496: KeyGen (???:29)
+==4031==    by 0x401798C: crypto_sign_keypair (keygen.c:158)
+==4031==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==4031== 
+==4031== 780,448 bytes in 1 blocks are still reachable in loss record 4 of 4
+==4031==    at 0x488E7EF: malloc (vg_replace_malloc.c:447)
+==4031==    by 0x40173B3: mqom_malloc (common.h:43)
+==4031==    by 0x40173B3: KeyGen (???:24)
+==4031==    by 0x401798C: crypto_sign_keypair (keygen.c:158)
+==4031==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==4031== 
+==4031== LEAK SUMMARY:
+==4031==    definitely lost: 0 bytes in 0 blocks
+==4031==    indirectly lost: 0 bytes in 0 blocks
+==4031==      possibly lost: 0 bytes in 0 blocks
+==4031==    still reachable: 787,478 bytes in 4 blocks
+==4031==         suppressed: 0 bytes in 0 blocks
+==4031== 
+==4031== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

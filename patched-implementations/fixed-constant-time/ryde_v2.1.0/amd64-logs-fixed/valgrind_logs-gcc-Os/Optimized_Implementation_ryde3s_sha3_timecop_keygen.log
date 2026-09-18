@@ -1,0 +1,38 @@
+==40713== Memcheck, a memory error detector
+==40713== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==40713== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==40713== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde3s/build_valgrind_sha3_gcc-Os/ct_tests/timecop-keygen-ryde-3s
+==40713== 
+==40713== Conditional jump or move depends on uninitialised value(s)
+==40713==    at 0x4001A16: field_vector_random_full_rank_with_one (field_vector.c:267)
+==40713==    by 0x4001A16: ryde_keygen (keygen.c:63)
+==40713==    by 0x40011AD: crypto_sign_keypair (sign.c:23)
+==40713==    by 0x40011AD: main (taint_crypto_sign_keypair.c:21)
+==40713==  Uninitialised value was created by a client request
+==40713==    at 0x40015FB: randombytes.constprop.0 (rng.c:125)
+==40713==    by 0x400195B: ryde_keygen (keygen.c:47)
+==40713==    by 0x40011AD: crypto_sign_keypair (sign.c:23)
+==40713==    by 0x40011AD: main (taint_crypto_sign_keypair.c:21)
+==40713== 
+==40713== 
+==40713== HEAP SUMMARY:
+==40713==     in use at exit: 0 bytes in 0 blocks
+==40713==   total heap usage: 6,790 allocs, 6,790 frees, 559,841 bytes allocated
+==40713== 
+==40713== All heap blocks were freed -- no leaks are possible
+==40713== 
+==40713== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==40713== 
+==40713== 1 errors in context 1 of 1:
+==40713== Conditional jump or move depends on uninitialised value(s)
+==40713==    at 0x4001A16: field_vector_random_full_rank_with_one (field_vector.c:267)
+==40713==    by 0x4001A16: ryde_keygen (keygen.c:63)
+==40713==    by 0x40011AD: crypto_sign_keypair (sign.c:23)
+==40713==    by 0x40011AD: main (taint_crypto_sign_keypair.c:21)
+==40713==  Uninitialised value was created by a client request
+==40713==    at 0x40015FB: randombytes.constprop.0 (rng.c:125)
+==40713==    by 0x400195B: ryde_keygen (keygen.c:47)
+==40713==    by 0x40011AD: crypto_sign_keypair (sign.c:23)
+==40713==    by 0x40011AD: main (taint_crypto_sign_keypair.c:21)
+==40713== 
+==40713== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

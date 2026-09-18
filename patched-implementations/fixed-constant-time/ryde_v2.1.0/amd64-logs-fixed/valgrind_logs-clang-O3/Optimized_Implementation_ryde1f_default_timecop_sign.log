@@ -1,0 +1,174 @@
+==1754== Memcheck, a memory error detector
+==1754== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==1754== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==1754== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde1f/build_valgrind_default_clang-O3/ct_tests/timecop-sign-ryde-1f
+==1754== 
+==1754== Conditional jump or move depends on uninitialised value(s)
+==1754==    at 0x401004C: cmove_u64 (src/field/field_53.h:49)
+==1754==    by 0x401004C: field_cmov (src/field/field_53.c:123)
+==1754==    by 0x401004C: field_vector_gauss (src/field_vector.c:196)
+==1754==    by 0x401004C: field_vector_get_rank (src/field_vector.c:249)
+==1754==    by 0x401004C: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==1754==    by 0x400155F: ryde_keygen (src/keygen.c:63)
+==1754==    by 0x400155F: crypto_sign_keypair (nist/sign.c:23)
+==1754==    by 0x400155F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==1754==  Uninitialised value was created by a client request
+==1754==    at 0x400F90F: randombytes (src/library/rng/rng.c:124)
+==1754==    by 0x4001446: ryde_keygen (src/keygen.c:48)
+==1754==    by 0x4001446: crypto_sign_keypair (nist/sign.c:23)
+==1754==    by 0x4001446: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==1754== 
+==1754== Conditional jump or move depends on uninitialised value(s)
+==1754==    at 0x4010099: field_get_coefficient (src/field/field_53.c:0)
+==1754==    by 0x4010099: field_vector_gauss (src/field_vector.c:220)
+==1754==    by 0x4010099: field_vector_get_rank (src/field_vector.c:249)
+==1754==    by 0x4010099: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==1754==    by 0x400155F: ryde_keygen (src/keygen.c:63)
+==1754==    by 0x400155F: crypto_sign_keypair (nist/sign.c:23)
+==1754==    by 0x400155F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==1754==  Uninitialised value was created by a client request
+==1754==    at 0x400F90F: randombytes (src/library/rng/rng.c:124)
+==1754==    by 0x4001446: ryde_keygen (src/keygen.c:48)
+==1754==    by 0x4001446: crypto_sign_keypair (nist/sign.c:23)
+==1754==    by 0x4001446: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==1754== 
+==1754== Conditional jump or move depends on uninitialised value(s)
+==1754==    at 0x400FE3C: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==1754==    by 0x400155F: ryde_keygen (src/keygen.c:63)
+==1754==    by 0x400155F: crypto_sign_keypair (nist/sign.c:23)
+==1754==    by 0x400155F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==1754==  Uninitialised value was created by a client request
+==1754==    at 0x400F90F: randombytes (src/library/rng/rng.c:124)
+==1754==    by 0x4001446: ryde_keygen (src/keygen.c:48)
+==1754==    by 0x4001446: crypto_sign_keypair (nist/sign.c:23)
+==1754==    by 0x4001446: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==1754== 
+==1754== Conditional jump or move depends on uninitialised value(s)
+==1754==    at 0x401004C: cmove_u64 (src/field/field_53.h:49)
+==1754==    by 0x401004C: field_cmov (src/field/field_53.c:123)
+==1754==    by 0x401004C: field_vector_gauss (src/field_vector.c:196)
+==1754==    by 0x401004C: field_vector_get_rank (src/field_vector.c:249)
+==1754==    by 0x401004C: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==1754==    by 0x4009AE8: ryde_secret_key_from_string (src/parsing.c:104)
+==1754==    by 0x4009AE8: ryde_sign (src/tcith_sign.c:114)
+==1754==    by 0x4001E7C: crypto_sign (nist/sign.c:45)
+==1754==    by 0x4001E7C: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==1754==  Uninitialised value was created by a client request
+==1754==    at 0x4001E03: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==1754== 
+==1754== Conditional jump or move depends on uninitialised value(s)
+==1754==    at 0x4010099: field_get_coefficient (src/field/field_53.c:0)
+==1754==    by 0x4010099: field_vector_gauss (src/field_vector.c:220)
+==1754==    by 0x4010099: field_vector_get_rank (src/field_vector.c:249)
+==1754==    by 0x4010099: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==1754==    by 0x4009AE8: ryde_secret_key_from_string (src/parsing.c:104)
+==1754==    by 0x4009AE8: ryde_sign (src/tcith_sign.c:114)
+==1754==    by 0x4001E7C: crypto_sign (nist/sign.c:45)
+==1754==    by 0x4001E7C: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==1754==  Uninitialised value was created by a client request
+==1754==    at 0x4001E03: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==1754== 
+==1754== Conditional jump or move depends on uninitialised value(s)
+==1754==    at 0x400FE3C: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==1754==    by 0x4009AE8: ryde_secret_key_from_string (src/parsing.c:104)
+==1754==    by 0x4009AE8: ryde_sign (src/tcith_sign.c:114)
+==1754==    by 0x4001E7C: crypto_sign (nist/sign.c:45)
+==1754==    by 0x4001E7C: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==1754==  Uninitialised value was created by a client request
+==1754==    at 0x4001E03: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==1754== 
+==1754== 
+==1754== HEAP SUMMARY:
+==1754==     in use at exit: 0 bytes in 0 blocks
+==1754==   total heap usage: 6,802 allocs, 6,802 frees, 565,931 bytes allocated
+==1754== 
+==1754== All heap blocks were freed -- no leaks are possible
+==1754== 
+==1754== ERROR SUMMARY: 20 errors from 6 contexts (suppressed: 0 from 0)
+==1754== 
+==1754== 1 errors in context 1 of 6:
+==1754== Conditional jump or move depends on uninitialised value(s)
+==1754==    at 0x400FE3C: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==1754==    by 0x4009AE8: ryde_secret_key_from_string (src/parsing.c:104)
+==1754==    by 0x4009AE8: ryde_sign (src/tcith_sign.c:114)
+==1754==    by 0x4001E7C: crypto_sign (nist/sign.c:45)
+==1754==    by 0x4001E7C: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==1754==  Uninitialised value was created by a client request
+==1754==    at 0x4001E03: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==1754== 
+==1754== 
+==1754== 1 errors in context 2 of 6:
+==1754== Conditional jump or move depends on uninitialised value(s)
+==1754==    at 0x400FE3C: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==1754==    by 0x400155F: ryde_keygen (src/keygen.c:63)
+==1754==    by 0x400155F: crypto_sign_keypair (nist/sign.c:23)
+==1754==    by 0x400155F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==1754==  Uninitialised value was created by a client request
+==1754==    at 0x400F90F: randombytes (src/library/rng/rng.c:124)
+==1754==    by 0x4001446: ryde_keygen (src/keygen.c:48)
+==1754==    by 0x4001446: crypto_sign_keypair (nist/sign.c:23)
+==1754==    by 0x4001446: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==1754== 
+==1754== 
+==1754== 3 errors in context 3 of 6:
+==1754== Conditional jump or move depends on uninitialised value(s)
+==1754==    at 0x4010099: field_get_coefficient (src/field/field_53.c:0)
+==1754==    by 0x4010099: field_vector_gauss (src/field_vector.c:220)
+==1754==    by 0x4010099: field_vector_get_rank (src/field_vector.c:249)
+==1754==    by 0x4010099: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==1754==    by 0x4009AE8: ryde_secret_key_from_string (src/parsing.c:104)
+==1754==    by 0x4009AE8: ryde_sign (src/tcith_sign.c:114)
+==1754==    by 0x4001E7C: crypto_sign (nist/sign.c:45)
+==1754==    by 0x4001E7C: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==1754==  Uninitialised value was created by a client request
+==1754==    at 0x4001E03: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==1754== 
+==1754== 
+==1754== 3 errors in context 4 of 6:
+==1754== Conditional jump or move depends on uninitialised value(s)
+==1754==    at 0x4010099: field_get_coefficient (src/field/field_53.c:0)
+==1754==    by 0x4010099: field_vector_gauss (src/field_vector.c:220)
+==1754==    by 0x4010099: field_vector_get_rank (src/field_vector.c:249)
+==1754==    by 0x4010099: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==1754==    by 0x400155F: ryde_keygen (src/keygen.c:63)
+==1754==    by 0x400155F: crypto_sign_keypair (nist/sign.c:23)
+==1754==    by 0x400155F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==1754==  Uninitialised value was created by a client request
+==1754==    at 0x400F90F: randombytes (src/library/rng/rng.c:124)
+==1754==    by 0x4001446: ryde_keygen (src/keygen.c:48)
+==1754==    by 0x4001446: crypto_sign_keypair (nist/sign.c:23)
+==1754==    by 0x4001446: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==1754== 
+==1754== 
+==1754== 6 errors in context 5 of 6:
+==1754== Conditional jump or move depends on uninitialised value(s)
+==1754==    at 0x401004C: cmove_u64 (src/field/field_53.h:49)
+==1754==    by 0x401004C: field_cmov (src/field/field_53.c:123)
+==1754==    by 0x401004C: field_vector_gauss (src/field_vector.c:196)
+==1754==    by 0x401004C: field_vector_get_rank (src/field_vector.c:249)
+==1754==    by 0x401004C: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==1754==    by 0x4009AE8: ryde_secret_key_from_string (src/parsing.c:104)
+==1754==    by 0x4009AE8: ryde_sign (src/tcith_sign.c:114)
+==1754==    by 0x4001E7C: crypto_sign (nist/sign.c:45)
+==1754==    by 0x4001E7C: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==1754==  Uninitialised value was created by a client request
+==1754==    at 0x4001E03: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==1754== 
+==1754== 
+==1754== 6 errors in context 6 of 6:
+==1754== Conditional jump or move depends on uninitialised value(s)
+==1754==    at 0x401004C: cmove_u64 (src/field/field_53.h:49)
+==1754==    by 0x401004C: field_cmov (src/field/field_53.c:123)
+==1754==    by 0x401004C: field_vector_gauss (src/field_vector.c:196)
+==1754==    by 0x401004C: field_vector_get_rank (src/field_vector.c:249)
+==1754==    by 0x401004C: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==1754==    by 0x400155F: ryde_keygen (src/keygen.c:63)
+==1754==    by 0x400155F: crypto_sign_keypair (nist/sign.c:23)
+==1754==    by 0x400155F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==1754==  Uninitialised value was created by a client request
+==1754==    at 0x400F90F: randombytes (src/library/rng/rng.c:124)
+==1754==    by 0x4001446: ryde_keygen (src/keygen.c:48)
+==1754==    by 0x4001446: crypto_sign_keypair (nist/sign.c:23)
+==1754==    by 0x4001446: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==1754== 
+==1754== ERROR SUMMARY: 20 errors from 6 contexts (suppressed: 0 from 0)

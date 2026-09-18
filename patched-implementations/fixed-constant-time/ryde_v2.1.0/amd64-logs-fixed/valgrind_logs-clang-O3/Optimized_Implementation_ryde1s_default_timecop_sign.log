@@ -1,0 +1,174 @@
+==4152== Memcheck, a memory error detector
+==4152== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==4152== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==4152== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde1s/build_valgrind_default_clang-O3/ct_tests/timecop-sign-ryde-1s
+==4152== 
+==4152== Conditional jump or move depends on uninitialised value(s)
+==4152==    at 0x40123CC: cmove_u64 (src/field/field_53.h:49)
+==4152==    by 0x40123CC: field_cmov (src/field/field_53.c:123)
+==4152==    by 0x40123CC: field_vector_gauss (src/field_vector.c:196)
+==4152==    by 0x40123CC: field_vector_get_rank (src/field_vector.c:249)
+==4152==    by 0x40123CC: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==4152==    by 0x400155F: ryde_keygen (src/keygen.c:63)
+==4152==    by 0x400155F: crypto_sign_keypair (nist/sign.c:23)
+==4152==    by 0x400155F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==4152==  Uninitialised value was created by a client request
+==4152==    at 0x4011C8F: randombytes (src/library/rng/rng.c:125)
+==4152==    by 0x4001446: ryde_keygen (src/keygen.c:47)
+==4152==    by 0x4001446: crypto_sign_keypair (nist/sign.c:23)
+==4152==    by 0x4001446: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==4152== 
+==4152== Conditional jump or move depends on uninitialised value(s)
+==4152==    at 0x4012419: field_get_coefficient (src/field/field_53.c:0)
+==4152==    by 0x4012419: field_vector_gauss (src/field_vector.c:220)
+==4152==    by 0x4012419: field_vector_get_rank (src/field_vector.c:249)
+==4152==    by 0x4012419: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==4152==    by 0x400155F: ryde_keygen (src/keygen.c:63)
+==4152==    by 0x400155F: crypto_sign_keypair (nist/sign.c:23)
+==4152==    by 0x400155F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==4152==  Uninitialised value was created by a client request
+==4152==    at 0x4011C8F: randombytes (src/library/rng/rng.c:125)
+==4152==    by 0x4001446: ryde_keygen (src/keygen.c:47)
+==4152==    by 0x4001446: crypto_sign_keypair (nist/sign.c:23)
+==4152==    by 0x4001446: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==4152== 
+==4152== Conditional jump or move depends on uninitialised value(s)
+==4152==    at 0x40121BC: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==4152==    by 0x400155F: ryde_keygen (src/keygen.c:63)
+==4152==    by 0x400155F: crypto_sign_keypair (nist/sign.c:23)
+==4152==    by 0x400155F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==4152==  Uninitialised value was created by a client request
+==4152==    at 0x4011C8F: randombytes (src/library/rng/rng.c:125)
+==4152==    by 0x4001446: ryde_keygen (src/keygen.c:47)
+==4152==    by 0x4001446: crypto_sign_keypair (nist/sign.c:23)
+==4152==    by 0x4001446: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==4152== 
+==4152== Conditional jump or move depends on uninitialised value(s)
+==4152==    at 0x40123CC: cmove_u64 (src/field/field_53.h:49)
+==4152==    by 0x40123CC: field_cmov (src/field/field_53.c:123)
+==4152==    by 0x40123CC: field_vector_gauss (src/field_vector.c:196)
+==4152==    by 0x40123CC: field_vector_get_rank (src/field_vector.c:249)
+==4152==    by 0x40123CC: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==4152==    by 0x4009A9A: ryde_secret_key_from_string (src/parsing.c:104)
+==4152==    by 0x4009A9A: ryde_sign (src/tcith_sign.c:113)
+==4152==    by 0x4001E7C: crypto_sign (nist/sign.c:45)
+==4152==    by 0x4001E7C: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==4152==  Uninitialised value was created by a client request
+==4152==    at 0x4001E03: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==4152== 
+==4152== Conditional jump or move depends on uninitialised value(s)
+==4152==    at 0x4012419: field_get_coefficient (src/field/field_53.c:0)
+==4152==    by 0x4012419: field_vector_gauss (src/field_vector.c:220)
+==4152==    by 0x4012419: field_vector_get_rank (src/field_vector.c:249)
+==4152==    by 0x4012419: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==4152==    by 0x4009A9A: ryde_secret_key_from_string (src/parsing.c:104)
+==4152==    by 0x4009A9A: ryde_sign (src/tcith_sign.c:113)
+==4152==    by 0x4001E7C: crypto_sign (nist/sign.c:45)
+==4152==    by 0x4001E7C: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==4152==  Uninitialised value was created by a client request
+==4152==    at 0x4001E03: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==4152== 
+==4152== Conditional jump or move depends on uninitialised value(s)
+==4152==    at 0x40121BC: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==4152==    by 0x4009A9A: ryde_secret_key_from_string (src/parsing.c:104)
+==4152==    by 0x4009A9A: ryde_sign (src/tcith_sign.c:113)
+==4152==    by 0x4001E7C: crypto_sign (nist/sign.c:45)
+==4152==    by 0x4001E7C: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==4152==  Uninitialised value was created by a client request
+==4152==    at 0x4001E03: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==4152== 
+==4152== 
+==4152== HEAP SUMMARY:
+==4152==     in use at exit: 0 bytes in 0 blocks
+==4152==   total heap usage: 6,802 allocs, 6,802 frees, 565,449 bytes allocated
+==4152== 
+==4152== All heap blocks were freed -- no leaks are possible
+==4152== 
+==4152== ERROR SUMMARY: 20 errors from 6 contexts (suppressed: 0 from 0)
+==4152== 
+==4152== 1 errors in context 1 of 6:
+==4152== Conditional jump or move depends on uninitialised value(s)
+==4152==    at 0x40121BC: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==4152==    by 0x4009A9A: ryde_secret_key_from_string (src/parsing.c:104)
+==4152==    by 0x4009A9A: ryde_sign (src/tcith_sign.c:113)
+==4152==    by 0x4001E7C: crypto_sign (nist/sign.c:45)
+==4152==    by 0x4001E7C: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==4152==  Uninitialised value was created by a client request
+==4152==    at 0x4001E03: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==4152== 
+==4152== 
+==4152== 1 errors in context 2 of 6:
+==4152== Conditional jump or move depends on uninitialised value(s)
+==4152==    at 0x40121BC: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==4152==    by 0x400155F: ryde_keygen (src/keygen.c:63)
+==4152==    by 0x400155F: crypto_sign_keypair (nist/sign.c:23)
+==4152==    by 0x400155F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==4152==  Uninitialised value was created by a client request
+==4152==    at 0x4011C8F: randombytes (src/library/rng/rng.c:125)
+==4152==    by 0x4001446: ryde_keygen (src/keygen.c:47)
+==4152==    by 0x4001446: crypto_sign_keypair (nist/sign.c:23)
+==4152==    by 0x4001446: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==4152== 
+==4152== 
+==4152== 3 errors in context 3 of 6:
+==4152== Conditional jump or move depends on uninitialised value(s)
+==4152==    at 0x4012419: field_get_coefficient (src/field/field_53.c:0)
+==4152==    by 0x4012419: field_vector_gauss (src/field_vector.c:220)
+==4152==    by 0x4012419: field_vector_get_rank (src/field_vector.c:249)
+==4152==    by 0x4012419: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==4152==    by 0x4009A9A: ryde_secret_key_from_string (src/parsing.c:104)
+==4152==    by 0x4009A9A: ryde_sign (src/tcith_sign.c:113)
+==4152==    by 0x4001E7C: crypto_sign (nist/sign.c:45)
+==4152==    by 0x4001E7C: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==4152==  Uninitialised value was created by a client request
+==4152==    at 0x4001E03: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==4152== 
+==4152== 
+==4152== 3 errors in context 4 of 6:
+==4152== Conditional jump or move depends on uninitialised value(s)
+==4152==    at 0x4012419: field_get_coefficient (src/field/field_53.c:0)
+==4152==    by 0x4012419: field_vector_gauss (src/field_vector.c:220)
+==4152==    by 0x4012419: field_vector_get_rank (src/field_vector.c:249)
+==4152==    by 0x4012419: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==4152==    by 0x400155F: ryde_keygen (src/keygen.c:63)
+==4152==    by 0x400155F: crypto_sign_keypair (nist/sign.c:23)
+==4152==    by 0x400155F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==4152==  Uninitialised value was created by a client request
+==4152==    at 0x4011C8F: randombytes (src/library/rng/rng.c:125)
+==4152==    by 0x4001446: ryde_keygen (src/keygen.c:47)
+==4152==    by 0x4001446: crypto_sign_keypair (nist/sign.c:23)
+==4152==    by 0x4001446: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==4152== 
+==4152== 
+==4152== 6 errors in context 5 of 6:
+==4152== Conditional jump or move depends on uninitialised value(s)
+==4152==    at 0x40123CC: cmove_u64 (src/field/field_53.h:49)
+==4152==    by 0x40123CC: field_cmov (src/field/field_53.c:123)
+==4152==    by 0x40123CC: field_vector_gauss (src/field_vector.c:196)
+==4152==    by 0x40123CC: field_vector_get_rank (src/field_vector.c:249)
+==4152==    by 0x40123CC: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==4152==    by 0x4009A9A: ryde_secret_key_from_string (src/parsing.c:104)
+==4152==    by 0x4009A9A: ryde_sign (src/tcith_sign.c:113)
+==4152==    by 0x4001E7C: crypto_sign (nist/sign.c:45)
+==4152==    by 0x4001E7C: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==4152==  Uninitialised value was created by a client request
+==4152==    at 0x4001E03: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==4152== 
+==4152== 
+==4152== 6 errors in context 6 of 6:
+==4152== Conditional jump or move depends on uninitialised value(s)
+==4152==    at 0x40123CC: cmove_u64 (src/field/field_53.h:49)
+==4152==    by 0x40123CC: field_cmov (src/field/field_53.c:123)
+==4152==    by 0x40123CC: field_vector_gauss (src/field_vector.c:196)
+==4152==    by 0x40123CC: field_vector_get_rank (src/field_vector.c:249)
+==4152==    by 0x40123CC: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==4152==    by 0x400155F: ryde_keygen (src/keygen.c:63)
+==4152==    by 0x400155F: crypto_sign_keypair (nist/sign.c:23)
+==4152==    by 0x400155F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==4152==  Uninitialised value was created by a client request
+==4152==    at 0x4011C8F: randombytes (src/library/rng/rng.c:125)
+==4152==    by 0x4001446: ryde_keygen (src/keygen.c:47)
+==4152==    by 0x4001446: crypto_sign_keypair (nist/sign.c:23)
+==4152==    by 0x4001446: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==4152== 
+==4152== ERROR SUMMARY: 20 errors from 6 contexts (suppressed: 0 from 0)

@@ -1,0 +1,102 @@
+==17305== Memcheck, a memory error detector
+==17305== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==17305== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==17305== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde1ff/build_valgrind_sha3_clang-Os/ct_tests/timecop-keygen-ryde-1ff
+==17305== 
+==17305== Conditional jump or move depends on uninitialised value(s)
+==17305==    at 0x4001479: cmove_u64 (src/field/field_53.h:48)
+==17305==    by 0x4001479: field_cmov (src/field/field_53.c:123)
+==17305==    by 0x4001479: field_vector_gauss (src/field_vector.c:196)
+==17305==    by 0x4001479: field_vector_get_rank (src/field_vector.c:249)
+==17305==    by 0x4001479: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==17305==    by 0x4001479: ryde_keygen (src/keygen.c:63)
+==17305==    by 0x4001479: crypto_sign_keypair (nist/sign.c:23)
+==17305==    by 0x4001479: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==17305==  Uninitialised value was created by a client request
+==17305==    at 0x4006EAF: randombytes (src/library/rng/rng.c:125)
+==17305==    by 0x400135B: ryde_keygen (src/keygen.c:47)
+==17305==    by 0x400135B: crypto_sign_keypair (nist/sign.c:23)
+==17305==    by 0x400135B: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==17305== 
+==17305== Conditional jump or move depends on uninitialised value(s)
+==17305==    at 0x40014BE: cmove_u64 (src/field/field_53.h:48)
+==17305==    by 0x40014BE: field_cmov (src/field/field_53.c:123)
+==17305==    by 0x40014BE: field_vector_gauss (src/field_vector.c:221)
+==17305==    by 0x40014BE: field_vector_get_rank (src/field_vector.c:249)
+==17305==    by 0x40014BE: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==17305==    by 0x40014BE: ryde_keygen (src/keygen.c:63)
+==17305==    by 0x40014BE: crypto_sign_keypair (nist/sign.c:23)
+==17305==    by 0x40014BE: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==17305==  Uninitialised value was created by a client request
+==17305==    at 0x4006EAF: randombytes (src/library/rng/rng.c:125)
+==17305==    by 0x400135B: ryde_keygen (src/keygen.c:47)
+==17305==    by 0x400135B: crypto_sign_keypair (nist/sign.c:23)
+==17305==    by 0x400135B: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==17305== 
+==17305== Conditional jump or move depends on uninitialised value(s)
+==17305==    at 0x400150D: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==17305==    by 0x400150D: ryde_keygen (src/keygen.c:63)
+==17305==    by 0x400150D: crypto_sign_keypair (nist/sign.c:23)
+==17305==    by 0x400150D: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==17305==  Uninitialised value was created by a client request
+==17305==    at 0x4006EAF: randombytes (src/library/rng/rng.c:125)
+==17305==    by 0x400135B: ryde_keygen (src/keygen.c:47)
+==17305==    by 0x400135B: crypto_sign_keypair (nist/sign.c:23)
+==17305==    by 0x400135B: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==17305== 
+==17305== 
+==17305== HEAP SUMMARY:
+==17305==     in use at exit: 0 bytes in 0 blocks
+==17305==   total heap usage: 6,784 allocs, 6,784 frees, 558,505 bytes allocated
+==17305== 
+==17305== All heap blocks were freed -- no leaks are possible
+==17305== 
+==17305== ERROR SUMMARY: 10 errors from 3 contexts (suppressed: 0 from 0)
+==17305== 
+==17305== 1 errors in context 1 of 3:
+==17305== Conditional jump or move depends on uninitialised value(s)
+==17305==    at 0x400150D: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==17305==    by 0x400150D: ryde_keygen (src/keygen.c:63)
+==17305==    by 0x400150D: crypto_sign_keypair (nist/sign.c:23)
+==17305==    by 0x400150D: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==17305==  Uninitialised value was created by a client request
+==17305==    at 0x4006EAF: randombytes (src/library/rng/rng.c:125)
+==17305==    by 0x400135B: ryde_keygen (src/keygen.c:47)
+==17305==    by 0x400135B: crypto_sign_keypair (nist/sign.c:23)
+==17305==    by 0x400135B: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==17305== 
+==17305== 
+==17305== 3 errors in context 2 of 3:
+==17305== Conditional jump or move depends on uninitialised value(s)
+==17305==    at 0x40014BE: cmove_u64 (src/field/field_53.h:48)
+==17305==    by 0x40014BE: field_cmov (src/field/field_53.c:123)
+==17305==    by 0x40014BE: field_vector_gauss (src/field_vector.c:221)
+==17305==    by 0x40014BE: field_vector_get_rank (src/field_vector.c:249)
+==17305==    by 0x40014BE: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==17305==    by 0x40014BE: ryde_keygen (src/keygen.c:63)
+==17305==    by 0x40014BE: crypto_sign_keypair (nist/sign.c:23)
+==17305==    by 0x40014BE: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==17305==  Uninitialised value was created by a client request
+==17305==    at 0x4006EAF: randombytes (src/library/rng/rng.c:125)
+==17305==    by 0x400135B: ryde_keygen (src/keygen.c:47)
+==17305==    by 0x400135B: crypto_sign_keypair (nist/sign.c:23)
+==17305==    by 0x400135B: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==17305== 
+==17305== 
+==17305== 6 errors in context 3 of 3:
+==17305== Conditional jump or move depends on uninitialised value(s)
+==17305==    at 0x4001479: cmove_u64 (src/field/field_53.h:48)
+==17305==    by 0x4001479: field_cmov (src/field/field_53.c:123)
+==17305==    by 0x4001479: field_vector_gauss (src/field_vector.c:196)
+==17305==    by 0x4001479: field_vector_get_rank (src/field_vector.c:249)
+==17305==    by 0x4001479: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==17305==    by 0x4001479: ryde_keygen (src/keygen.c:63)
+==17305==    by 0x4001479: crypto_sign_keypair (nist/sign.c:23)
+==17305==    by 0x4001479: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==17305==  Uninitialised value was created by a client request
+==17305==    at 0x4006EAF: randombytes (src/library/rng/rng.c:125)
+==17305==    by 0x400135B: ryde_keygen (src/keygen.c:47)
+==17305==    by 0x400135B: crypto_sign_keypair (nist/sign.c:23)
+==17305==    by 0x400135B: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==17305== 
+==17305== ERROR SUMMARY: 10 errors from 3 contexts (suppressed: 0 from 0)

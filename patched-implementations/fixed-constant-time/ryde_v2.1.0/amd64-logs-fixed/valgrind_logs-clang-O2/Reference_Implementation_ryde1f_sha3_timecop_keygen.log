@@ -1,0 +1,102 @@
+==46443== Memcheck, a memory error detector
+==46443== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==46443== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==46443== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde1f/build_valgrind_sha3_clang-O2/ct_tests/timecop-keygen-ryde-1f
+==46443== 
+==46443== Conditional jump or move depends on uninitialised value(s)
+==46443==    at 0x4001629: cmove_u64 (src/field/field_53.h:48)
+==46443==    by 0x4001629: field_cmov (src/field/field_53.c:123)
+==46443==    by 0x4001629: field_vector_gauss (src/field_vector.c:196)
+==46443==    by 0x4001629: field_vector_get_rank (src/field_vector.c:249)
+==46443==    by 0x4001629: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==46443==    by 0x4001629: ryde_keygen (src/keygen.c:63)
+==46443==    by 0x4001629: crypto_sign_keypair (nist/sign.c:23)
+==46443==    by 0x4001629: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==46443==  Uninitialised value was created by a client request
+==46443==    at 0x4007B50: randombytes (src/library/rng/rng.c:125)
+==46443==    by 0x4001348: ryde_keygen (src/keygen.c:47)
+==46443==    by 0x4001348: crypto_sign_keypair (nist/sign.c:23)
+==46443==    by 0x4001348: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==46443== 
+==46443== Conditional jump or move depends on uninitialised value(s)
+==46443==    at 0x400168C: cmove_u64 (src/field/field_53.h:48)
+==46443==    by 0x400168C: field_cmov (src/field/field_53.c:123)
+==46443==    by 0x400168C: field_vector_gauss (src/field_vector.c:221)
+==46443==    by 0x400168C: field_vector_get_rank (src/field_vector.c:249)
+==46443==    by 0x400168C: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==46443==    by 0x400168C: ryde_keygen (src/keygen.c:63)
+==46443==    by 0x400168C: crypto_sign_keypair (nist/sign.c:23)
+==46443==    by 0x400168C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==46443==  Uninitialised value was created by a client request
+==46443==    at 0x4007B50: randombytes (src/library/rng/rng.c:125)
+==46443==    by 0x4001348: ryde_keygen (src/keygen.c:47)
+==46443==    by 0x4001348: crypto_sign_keypair (nist/sign.c:23)
+==46443==    by 0x4001348: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==46443== 
+==46443== Conditional jump or move depends on uninitialised value(s)
+==46443==    at 0x400140C: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==46443==    by 0x400140C: ryde_keygen (src/keygen.c:63)
+==46443==    by 0x400140C: crypto_sign_keypair (nist/sign.c:23)
+==46443==    by 0x400140C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==46443==  Uninitialised value was created by a client request
+==46443==    at 0x4007B50: randombytes (src/library/rng/rng.c:125)
+==46443==    by 0x4001348: ryde_keygen (src/keygen.c:47)
+==46443==    by 0x4001348: crypto_sign_keypair (nist/sign.c:23)
+==46443==    by 0x4001348: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==46443== 
+==46443== 
+==46443== HEAP SUMMARY:
+==46443==     in use at exit: 0 bytes in 0 blocks
+==46443==   total heap usage: 6,784 allocs, 6,784 frees, 558,505 bytes allocated
+==46443== 
+==46443== All heap blocks were freed -- no leaks are possible
+==46443== 
+==46443== ERROR SUMMARY: 10 errors from 3 contexts (suppressed: 0 from 0)
+==46443== 
+==46443== 1 errors in context 1 of 3:
+==46443== Conditional jump or move depends on uninitialised value(s)
+==46443==    at 0x400140C: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==46443==    by 0x400140C: ryde_keygen (src/keygen.c:63)
+==46443==    by 0x400140C: crypto_sign_keypair (nist/sign.c:23)
+==46443==    by 0x400140C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==46443==  Uninitialised value was created by a client request
+==46443==    at 0x4007B50: randombytes (src/library/rng/rng.c:125)
+==46443==    by 0x4001348: ryde_keygen (src/keygen.c:47)
+==46443==    by 0x4001348: crypto_sign_keypair (nist/sign.c:23)
+==46443==    by 0x4001348: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==46443== 
+==46443== 
+==46443== 3 errors in context 2 of 3:
+==46443== Conditional jump or move depends on uninitialised value(s)
+==46443==    at 0x400168C: cmove_u64 (src/field/field_53.h:48)
+==46443==    by 0x400168C: field_cmov (src/field/field_53.c:123)
+==46443==    by 0x400168C: field_vector_gauss (src/field_vector.c:221)
+==46443==    by 0x400168C: field_vector_get_rank (src/field_vector.c:249)
+==46443==    by 0x400168C: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==46443==    by 0x400168C: ryde_keygen (src/keygen.c:63)
+==46443==    by 0x400168C: crypto_sign_keypair (nist/sign.c:23)
+==46443==    by 0x400168C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==46443==  Uninitialised value was created by a client request
+==46443==    at 0x4007B50: randombytes (src/library/rng/rng.c:125)
+==46443==    by 0x4001348: ryde_keygen (src/keygen.c:47)
+==46443==    by 0x4001348: crypto_sign_keypair (nist/sign.c:23)
+==46443==    by 0x4001348: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==46443== 
+==46443== 
+==46443== 6 errors in context 3 of 3:
+==46443== Conditional jump or move depends on uninitialised value(s)
+==46443==    at 0x4001629: cmove_u64 (src/field/field_53.h:48)
+==46443==    by 0x4001629: field_cmov (src/field/field_53.c:123)
+==46443==    by 0x4001629: field_vector_gauss (src/field_vector.c:196)
+==46443==    by 0x4001629: field_vector_get_rank (src/field_vector.c:249)
+==46443==    by 0x4001629: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==46443==    by 0x4001629: ryde_keygen (src/keygen.c:63)
+==46443==    by 0x4001629: crypto_sign_keypair (nist/sign.c:23)
+==46443==    by 0x4001629: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==46443==  Uninitialised value was created by a client request
+==46443==    at 0x4007B50: randombytes (src/library/rng/rng.c:125)
+==46443==    by 0x4001348: ryde_keygen (src/keygen.c:47)
+==46443==    by 0x4001348: crypto_sign_keypair (nist/sign.c:23)
+==46443==    by 0x4001348: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==46443== 
+==46443== ERROR SUMMARY: 10 errors from 3 contexts (suppressed: 0 from 0)

@@ -1,0 +1,23 @@
+==74016== Memcheck, a memory error detector
+==74016== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==74016== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==74016== Command: /home/pqdss_ct_tests/masked_dilithium-master/build_ctgrind_arm64/gcc_O2_masked_sign_mode5_order6_mldsa_y/test_ct_masked_sign_mode5_order6_mldsa_y
+==74016== 
+==74016== Conditional jump or move depends on uninitialised value(s)
+==74016==    at 0x40037B4: pqcrystals_dilithium3_ref_make_hint (rounding.c:69)
+==74016==    by 0x40029D3: pqcrystals_dilithium3_ref_poly_make_hint (poly.c:250)
+==74016==    by 0x400247B: pqcrystals_dilithium3_ref_polyveck_make_hint (polyvec.c:393)
+==74016==    by 0x40053D3: masked_crypto_sign_signature (masked_sign.c:191)
+==74016==    by 0xFF188E7BFE6C80B4: ???
+==74016==  Uninitialised value was created by a client request
+==74016==    at 0x4000A38: main (test_ct_masked_sign.c:38)
+==74016== 
+==74016== 
+==74016== HEAP SUMMARY:
+==74016==     in use at exit: 0 bytes in 0 blocks
+==74016==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==74016== 
+==74016== For a detailed leak analysis, rerun with: --leak-check=full
+==74016== 
+==74016== For lists of detected and suppressed errors, rerun with: -s
+==74016== ERROR SUMMARY: 2048 errors from 1 contexts (suppressed: 0 from 0)

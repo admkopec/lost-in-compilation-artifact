@@ -1,0 +1,76 @@
+==70197== Memcheck, a memory error detector
+==70197== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==70197== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==70197== Command: ./timecop_sign
+==70197== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==70197== valgrind: Unrecognised instruction at address 0x403f16b.
+==70197==    at 0x403F16B: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==70197==    by 0x403F16B: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==70197==    by 0x40403AC: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==70197==    by 0x4040420: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==70197==    by 0x40404CF: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==70197==    by 0x4040547: field_ext_base_mat_mult (fields.h:202)
+==70197==    by 0x4040747: KeyGen (keygen.c:61)
+==70197==    by 0x4040928: crypto_sign_keypair (keygen.c:158)
+==70197==    by 0x4001797: main (taint_sign.c:35)
+==70197== Your program just tried to execute an instruction that Valgrind
+==70197== did not recognise.  There are two possible reasons for this.
+==70197== 1. Your program has a bug and erroneously jumped to a non-code
+==70197==    location.  If you are running Memcheck and you just saw a
+==70197==    warning about a bad jump, it's probably your program's fault.
+==70197== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==70197==    i.e. it's Valgrind's fault.  If you think this is the case or
+==70197==    you are not sure, please let us know and we'll try to fix it.
+==70197== Either way, Valgrind will now raise a SIGILL signal which will
+==70197== probably kill your program.
+==70197== 
+==70197== Process terminating with default action of signal 4 (SIGILL)
+==70197==  Illegal opcode at address 0x403F16B
+==70197==    at 0x403F16B: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==70197==    by 0x403F16B: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==70197==    by 0x40403AC: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==70197==    by 0x4040420: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==70197==    by 0x40404CF: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==70197==    by 0x4040547: field_ext_base_mat_mult (fields.h:202)
+==70197==    by 0x4040747: KeyGen (keygen.c:61)
+==70197==    by 0x4040928: crypto_sign_keypair (keygen.c:158)
+==70197==    by 0x4001797: main (taint_sign.c:35)
+==70197== 
+==70197== HEAP SUMMARY:
+==70197==     in use at exit: 308,170 bytes in 4 blocks
+==70197==   total heap usage: 6 allocs, 2 frees, 390,160 bytes allocated
+==70197== 
+==70197== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==70197==    at 0x49A43D6: calloc (vg_replace_malloc.c:1616)
+==70197==    by 0x400171E: main (taint_sign.c:30)
+==70197== 
+==70197== 3,528 bytes in 1 blocks are still reachable in loss record 2 of 4
+==70197==    at 0x499C7EF: malloc (vg_replace_malloc.c:447)
+==70197==    by 0x403D5B1: mqom_malloc (common.h:43)
+==70197==    by 0x40405C4: KeyGen (keygen.c:29)
+==70197==    by 0x4040928: crypto_sign_keypair (keygen.c:158)
+==70197==    by 0x4001797: main (taint_sign.c:35)
+==70197== 
+==70197== 8,257 bytes in 1 blocks are still reachable in loss record 3 of 4
+==70197==    at 0x49A43D6: calloc (vg_replace_malloc.c:1616)
+==70197==    by 0x400173B: main (taint_sign.c:31)
+==70197== 
+==70197== 296,352 bytes in 1 blocks are still reachable in loss record 4 of 4
+==70197==    at 0x499C7EF: malloc (vg_replace_malloc.c:447)
+==70197==    by 0x403D5B1: mqom_malloc (common.h:43)
+==70197==    by 0x40405A0: KeyGen (keygen.c:24)
+==70197==    by 0x4040928: crypto_sign_keypair (keygen.c:158)
+==70197==    by 0x4001797: main (taint_sign.c:35)
+==70197== 
+==70197== LEAK SUMMARY:
+==70197==    definitely lost: 0 bytes in 0 blocks
+==70197==    indirectly lost: 0 bytes in 0 blocks
+==70197==      possibly lost: 0 bytes in 0 blocks
+==70197==    still reachable: 308,170 bytes in 4 blocks
+==70197==         suppressed: 0 bytes in 0 blocks
+==70197== 
+==70197== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

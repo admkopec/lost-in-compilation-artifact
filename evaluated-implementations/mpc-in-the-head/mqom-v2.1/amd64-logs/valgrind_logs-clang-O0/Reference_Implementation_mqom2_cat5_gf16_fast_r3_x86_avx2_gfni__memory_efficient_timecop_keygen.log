@@ -1,0 +1,56 @@
+==8353== Memcheck, a memory error detector
+==8353== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==8353== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==8353== Command: ./timecop_keygen
+==8353== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==8353== valgrind: Unrecognised instruction at address 0x403da3d.
+==8353==    at 0x403DA3D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==8353==    by 0x403CB55: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==8353==    by 0x403C902: field_base_ext_vect_mult (fields.h:192)
+==8353==    by 0x403C714: KeyGen (keygen.c:128)
+==8353==    by 0x403C9BE: crypto_sign_keypair (keygen.c:158)
+==8353==    by 0x4001411: main (ct_tests/taint_keygen.c:22)
+==8353== Your program just tried to execute an instruction that Valgrind
+==8353== did not recognise.  There are two possible reasons for this.
+==8353== 1. Your program has a bug and erroneously jumped to a non-code
+==8353==    location.  If you are running Memcheck and you just saw a
+==8353==    warning about a bad jump, it's probably your program's fault.
+==8353== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==8353==    i.e. it's Valgrind's fault.  If you think this is the case or
+==8353==    you are not sure, please let us know and we'll try to fix it.
+==8353== Either way, Valgrind will now raise a SIGILL signal which will
+==8353== probably kill your program.
+==8353== 
+==8353== Process terminating with default action of signal 4 (SIGILL)
+==8353==  Illegal opcode at address 0x403DA3D
+==8353==    at 0x403DA3D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==8353==    by 0x403CB55: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==8353==    by 0x403C902: field_base_ext_vect_mult (fields.h:192)
+==8353==    by 0x403C714: KeyGen (keygen.c:128)
+==8353==    by 0x403C9BE: crypto_sign_keypair (keygen.c:158)
+==8353==    by 0x4001411: main (ct_tests/taint_keygen.c:22)
+==8353== 
+==8353== HEAP SUMMARY:
+==8353==     in use at exit: 302 bytes in 2 blocks
+==8353==   total heap usage: 3 allocs, 1 frees, 110,894 bytes allocated
+==8353== 
+==8353== 122 bytes in 1 blocks are still reachable in loss record 1 of 2
+==8353==    at 0x49A63D6: calloc (vg_replace_malloc.c:1616)
+==8353==    by 0x4001380: main (ct_tests/taint_keygen.c:17)
+==8353== 
+==8353== 180 bytes in 1 blocks are still reachable in loss record 2 of 2
+==8353==    at 0x49A63D6: calloc (vg_replace_malloc.c:1616)
+==8353==    by 0x4001396: main (ct_tests/taint_keygen.c:18)
+==8353== 
+==8353== LEAK SUMMARY:
+==8353==    definitely lost: 0 bytes in 0 blocks
+==8353==    indirectly lost: 0 bytes in 0 blocks
+==8353==      possibly lost: 0 bytes in 0 blocks
+==8353==    still reachable: 302 bytes in 2 blocks
+==8353==         suppressed: 0 bytes in 0 blocks
+==8353== 
+==8353== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

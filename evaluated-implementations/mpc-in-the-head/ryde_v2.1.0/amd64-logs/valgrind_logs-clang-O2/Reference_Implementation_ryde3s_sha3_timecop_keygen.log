@@ -1,0 +1,102 @@
+==69791== Memcheck, a memory error detector
+==69791== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==69791== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==69791== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde3s/build_valgrind_sha3_clang-O2/ct_tests/timecop-keygen-ryde-3s
+==69791== 
+==69791== Conditional jump or move depends on uninitialised value(s)
+==69791==    at 0x40015EA: cmove_u64 (src/field/field_61.h:48)
+==69791==    by 0x40015EA: field_cmov (src/field/field_61.c:123)
+==69791==    by 0x40015EA: field_vector_gauss (src/field_vector.c:196)
+==69791==    by 0x40015EA: field_vector_get_rank (src/field_vector.c:249)
+==69791==    by 0x40015EA: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==69791==    by 0x40015EA: ryde_keygen (src/keygen.c:63)
+==69791==    by 0x40015EA: crypto_sign_keypair (nist/sign.c:23)
+==69791==    by 0x40015EA: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==69791==  Uninitialised value was created by a client request
+==69791==    at 0x400D794: randombytes (src/library/rng/rng.c:125)
+==69791==    by 0x400136D: ryde_keygen (src/keygen.c:47)
+==69791==    by 0x400136D: crypto_sign_keypair (nist/sign.c:23)
+==69791==    by 0x400136D: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==69791== 
+==69791== Conditional jump or move depends on uninitialised value(s)
+==69791==    at 0x400164C: cmove_u64 (src/field/field_61.h:48)
+==69791==    by 0x400164C: field_cmov (src/field/field_61.c:123)
+==69791==    by 0x400164C: field_vector_gauss (src/field_vector.c:221)
+==69791==    by 0x400164C: field_vector_get_rank (src/field_vector.c:249)
+==69791==    by 0x400164C: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==69791==    by 0x400164C: ryde_keygen (src/keygen.c:63)
+==69791==    by 0x400164C: crypto_sign_keypair (nist/sign.c:23)
+==69791==    by 0x400164C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==69791==  Uninitialised value was created by a client request
+==69791==    at 0x400D794: randombytes (src/library/rng/rng.c:125)
+==69791==    by 0x400136D: ryde_keygen (src/keygen.c:47)
+==69791==    by 0x400136D: crypto_sign_keypair (nist/sign.c:23)
+==69791==    by 0x400136D: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==69791== 
+==69791== Conditional jump or move depends on uninitialised value(s)
+==69791==    at 0x400143C: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==69791==    by 0x400143C: ryde_keygen (src/keygen.c:63)
+==69791==    by 0x400143C: crypto_sign_keypair (nist/sign.c:23)
+==69791==    by 0x400143C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==69791==  Uninitialised value was created by a client request
+==69791==    at 0x400D794: randombytes (src/library/rng/rng.c:125)
+==69791==    by 0x400136D: ryde_keygen (src/keygen.c:47)
+==69791==    by 0x400136D: crypto_sign_keypair (nist/sign.c:23)
+==69791==    by 0x400136D: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==69791== 
+==69791== 
+==69791== HEAP SUMMARY:
+==69791==     in use at exit: 0 bytes in 0 blocks
+==69791==   total heap usage: 6,790 allocs, 6,790 frees, 559,841 bytes allocated
+==69791== 
+==69791== All heap blocks were freed -- no leaks are possible
+==69791== 
+==69791== ERROR SUMMARY: 17 errors from 3 contexts (suppressed: 0 from 0)
+==69791== 
+==69791== 1 errors in context 1 of 3:
+==69791== Conditional jump or move depends on uninitialised value(s)
+==69791==    at 0x400143C: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==69791==    by 0x400143C: ryde_keygen (src/keygen.c:63)
+==69791==    by 0x400143C: crypto_sign_keypair (nist/sign.c:23)
+==69791==    by 0x400143C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==69791==  Uninitialised value was created by a client request
+==69791==    at 0x400D794: randombytes (src/library/rng/rng.c:125)
+==69791==    by 0x400136D: ryde_keygen (src/keygen.c:47)
+==69791==    by 0x400136D: crypto_sign_keypair (nist/sign.c:23)
+==69791==    by 0x400136D: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==69791== 
+==69791== 
+==69791== 6 errors in context 2 of 3:
+==69791== Conditional jump or move depends on uninitialised value(s)
+==69791==    at 0x400164C: cmove_u64 (src/field/field_61.h:48)
+==69791==    by 0x400164C: field_cmov (src/field/field_61.c:123)
+==69791==    by 0x400164C: field_vector_gauss (src/field_vector.c:221)
+==69791==    by 0x400164C: field_vector_get_rank (src/field_vector.c:249)
+==69791==    by 0x400164C: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==69791==    by 0x400164C: ryde_keygen (src/keygen.c:63)
+==69791==    by 0x400164C: crypto_sign_keypair (nist/sign.c:23)
+==69791==    by 0x400164C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==69791==  Uninitialised value was created by a client request
+==69791==    at 0x400D794: randombytes (src/library/rng/rng.c:125)
+==69791==    by 0x400136D: ryde_keygen (src/keygen.c:47)
+==69791==    by 0x400136D: crypto_sign_keypair (nist/sign.c:23)
+==69791==    by 0x400136D: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==69791== 
+==69791== 
+==69791== 10 errors in context 3 of 3:
+==69791== Conditional jump or move depends on uninitialised value(s)
+==69791==    at 0x40015EA: cmove_u64 (src/field/field_61.h:48)
+==69791==    by 0x40015EA: field_cmov (src/field/field_61.c:123)
+==69791==    by 0x40015EA: field_vector_gauss (src/field_vector.c:196)
+==69791==    by 0x40015EA: field_vector_get_rank (src/field_vector.c:249)
+==69791==    by 0x40015EA: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==69791==    by 0x40015EA: ryde_keygen (src/keygen.c:63)
+==69791==    by 0x40015EA: crypto_sign_keypair (nist/sign.c:23)
+==69791==    by 0x40015EA: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==69791==  Uninitialised value was created by a client request
+==69791==    at 0x400D794: randombytes (src/library/rng/rng.c:125)
+==69791==    by 0x400136D: ryde_keygen (src/keygen.c:47)
+==69791==    by 0x400136D: crypto_sign_keypair (nist/sign.c:23)
+==69791==    by 0x400136D: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==69791== 
+==69791== ERROR SUMMARY: 17 errors from 3 contexts (suppressed: 0 from 0)

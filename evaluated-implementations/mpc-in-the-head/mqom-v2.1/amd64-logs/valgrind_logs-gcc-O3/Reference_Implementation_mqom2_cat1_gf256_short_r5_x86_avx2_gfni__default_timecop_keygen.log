@@ -1,0 +1,76 @@
+==59247== Memcheck, a memory error detector
+==59247== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==59247== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==59247== Command: ./timecop_keygen
+==59247== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xC2 0x7D 0xCF 0xC6 0xC5 0xF5 0xEF 0xC8 0x44
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==59247== valgrind: Unrecognised instruction at address 0x4028d41.
+==59247==    at 0x4028D41: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==59247==    by 0x4028D41: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==59247==    by 0x4028D41: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==59247==    by 0x4028D41: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==59247==    by 0x4028D41: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==59247==    by 0x4028D41: field_ext_base_mat_mult (fields.h:202)
+==59247==    by 0x4028D41: KeyGen (keygen.c:61)
+==59247==    by 0x402980F: crypto_sign_keypair (keygen.c:158)
+==59247==    by 0x4001201: main (taint_keygen.c:22)
+==59247== Your program just tried to execute an instruction that Valgrind
+==59247== did not recognise.  There are two possible reasons for this.
+==59247== 1. Your program has a bug and erroneously jumped to a non-code
+==59247==    location.  If you are running Memcheck and you just saw a
+==59247==    warning about a bad jump, it's probably your program's fault.
+==59247== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==59247==    i.e. it's Valgrind's fault.  If you think this is the case or
+==59247==    you are not sure, please let us know and we'll try to fix it.
+==59247== Either way, Valgrind will now raise a SIGILL signal which will
+==59247== probably kill your program.
+==59247== 
+==59247== Process terminating with default action of signal 4 (SIGILL)
+==59247==  Illegal opcode at address 0x4028D41
+==59247==    at 0x4028D41: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==59247==    by 0x4028D41: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==59247==    by 0x4028D41: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==59247==    by 0x4028D41: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==59247==    by 0x4028D41: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==59247==    by 0x4028D41: field_ext_base_mat_mult (fields.h:202)
+==59247==    by 0x4028D41: KeyGen (keygen.c:61)
+==59247==    by 0x402980F: crypto_sign_keypair (keygen.c:158)
+==59247==    by 0x4001201: main (taint_keygen.c:22)
+==59247== 
+==59247== HEAP SUMMARY:
+==59247==     in use at exit: 113,104 bytes in 4 blocks
+==59247==   total heap usage: 6 allocs, 2 frees, 193,888 bytes allocated
+==59247== 
+==59247== 80 bytes in 1 blocks are still reachable in loss record 1 of 4
+==59247==    at 0x48A73D6: calloc (vg_replace_malloc.c:1616)
+==59247==    by 0x400117D: main (taint_keygen.c:17)
+==59247== 
+==59247== 128 bytes in 1 blocks are still reachable in loss record 2 of 4
+==59247==    at 0x48A73D6: calloc (vg_replace_malloc.c:1616)
+==59247==    by 0x4001193: main (taint_keygen.c:18)
+==59247== 
+==59247== 2,304 bytes in 1 blocks are still reachable in loss record 3 of 4
+==59247==    at 0x489F7EF: malloc (vg_replace_malloc.c:447)
+==59247==    by 0x402805A: mqom_malloc (common.h:43)
+==59247==    by 0x402805A: KeyGen (keygen.c:29)
+==59247==    by 0x402980F: crypto_sign_keypair (keygen.c:158)
+==59247==    by 0x4001201: main (taint_keygen.c:22)
+==59247== 
+==59247== 110,592 bytes in 1 blocks are still reachable in loss record 4 of 4
+==59247==    at 0x489F7EF: malloc (vg_replace_malloc.c:447)
+==59247==    by 0x4027B28: mqom_malloc (common.h:43)
+==59247==    by 0x4027B28: KeyGen (keygen.c:24)
+==59247==    by 0x402980F: crypto_sign_keypair (keygen.c:158)
+==59247==    by 0x4001201: main (taint_keygen.c:22)
+==59247== 
+==59247== LEAK SUMMARY:
+==59247==    definitely lost: 0 bytes in 0 blocks
+==59247==    indirectly lost: 0 bytes in 0 blocks
+==59247==      possibly lost: 0 bytes in 0 blocks
+==59247==    still reachable: 113,104 bytes in 4 blocks
+==59247==         suppressed: 0 bytes in 0 blocks
+==59247== 
+==59247== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

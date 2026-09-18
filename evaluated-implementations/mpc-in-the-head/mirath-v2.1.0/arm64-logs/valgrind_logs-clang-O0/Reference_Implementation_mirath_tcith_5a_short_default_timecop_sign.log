@@ -1,0 +1,73 @@
+==4457== Memcheck, a memory error detector
+==4457== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==4457== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==4457== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/mirath_intel/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/build_valgrind_default/timecop_sign_mirath_tcith_5a_short
+==4457== 
+==4457== Use of uninitialised value of size 8
+==4457==    at 0x400570C: mirath_matrix_ff_mu_add_multiple_ff (reference/arith/matrix_ff_mu.h:84)
+==4457==    by 0x400511F: commit_witness_polynomials (tcith/mirath_tcith.c:148)
+==4457==    by 0x400877F: mirath_sign (tcith/mirath_sign.c:60)
+==4457==    by 0x4000FFF: crypto_sign (sign.c:43)
+==4457==    by 0x4000ED7: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==4457==  Uninitialised value was created by a client request
+==4457==    at 0x40019BC: randombytes (rng.c:191)
+==4457==    by 0x40086FB: mirath_sign (tcith/mirath_sign.c:48)
+==4457==    by 0x4000FFF: crypto_sign (sign.c:43)
+==4457==    by 0x4000ED7: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==4457== 
+==4457== Use of uninitialised value of size 8
+==4457==    at 0x400570C: mirath_matrix_ff_mu_add_multiple_ff (reference/arith/matrix_ff_mu.h:84)
+==4457==    by 0x4005147: commit_witness_polynomials (tcith/mirath_tcith.c:149)
+==4457==    by 0x400877F: mirath_sign (tcith/mirath_sign.c:60)
+==4457==    by 0x4000FFF: crypto_sign (sign.c:43)
+==4457==    by 0x4000ED7: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==4457==  Uninitialised value was created by a client request
+==4457==    at 0x40019BC: randombytes (rng.c:191)
+==4457==    by 0x40086FB: mirath_sign (tcith/mirath_sign.c:48)
+==4457==    by 0x4000FFF: crypto_sign (sign.c:43)
+==4457==    by 0x4000ED7: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==4457== 
+==4457== 
+==4457== More than 10000000 total errors detected.  I'm not reporting any more.
+==4457== Final error counts will be inaccurate.  Go fix your program!
+==4457== Rerun with --error-limit=no to disable this cutoff.  Note
+==4457== that errors may occur in your program without prior warning from
+==4457== Valgrind, because errors are no longer being displayed.
+==4457== 
+==4457== 
+==4457== HEAP SUMMARY:
+==4457==     in use at exit: 0 bytes in 0 blocks
+==4457==   total heap usage: 6,742 allocs, 6,742 frees, 564,197 bytes allocated
+==4457== 
+==4457== All heap blocks were freed -- no leaks are possible
+==4457== 
+==4457== ERROR SUMMARY: 10000000 errors from 2 contexts (suppressed: 0 from 0)
+==4457== 
+==4457== 4210480 errors in context 1 of 2:
+==4457== Use of uninitialised value of size 8
+==4457==    at 0x400570C: mirath_matrix_ff_mu_add_multiple_ff (reference/arith/matrix_ff_mu.h:84)
+==4457==    by 0x4005147: commit_witness_polynomials (tcith/mirath_tcith.c:149)
+==4457==    by 0x400877F: mirath_sign (tcith/mirath_sign.c:60)
+==4457==    by 0x4000FFF: crypto_sign (sign.c:43)
+==4457==    by 0x4000ED7: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==4457==  Uninitialised value was created by a client request
+==4457==    at 0x40019BC: randombytes (rng.c:191)
+==4457==    by 0x40086FB: mirath_sign (tcith/mirath_sign.c:48)
+==4457==    by 0x4000FFF: crypto_sign (sign.c:43)
+==4457==    by 0x4000ED7: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==4457== 
+==4457== 
+==4457== 5789520 errors in context 2 of 2:
+==4457== Use of uninitialised value of size 8
+==4457==    at 0x400570C: mirath_matrix_ff_mu_add_multiple_ff (reference/arith/matrix_ff_mu.h:84)
+==4457==    by 0x400511F: commit_witness_polynomials (tcith/mirath_tcith.c:148)
+==4457==    by 0x400877F: mirath_sign (tcith/mirath_sign.c:60)
+==4457==    by 0x4000FFF: crypto_sign (sign.c:43)
+==4457==    by 0x4000ED7: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==4457==  Uninitialised value was created by a client request
+==4457==    at 0x40019BC: randombytes (rng.c:191)
+==4457==    by 0x40086FB: mirath_sign (tcith/mirath_sign.c:48)
+==4457==    by 0x4000FFF: crypto_sign (sign.c:43)
+==4457==    by 0x4000ED7: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==4457== 
+==4457== ERROR SUMMARY: 10000000 errors from 2 contexts (suppressed: 0 from 0)

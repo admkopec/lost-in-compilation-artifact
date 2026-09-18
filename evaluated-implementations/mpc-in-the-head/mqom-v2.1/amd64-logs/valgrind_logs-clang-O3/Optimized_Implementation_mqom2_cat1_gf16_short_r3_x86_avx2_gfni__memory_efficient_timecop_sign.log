@@ -1,0 +1,56 @@
+==18956== Memcheck, a memory error detector
+==18956== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==18956== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==18956== Command: ./timecop_sign
+==18956== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xC0 0xC5 0xFD 0x6F 0x8C 0x24
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==18956== valgrind: Unrecognised instruction at address 0x4018d0a.
+==18956==    at 0x4018D0A: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==18956==    by 0x4018D0A: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==18956==    by 0x4018D0A: field_base_ext_vect_mult (fields.h:192)
+==18956==    by 0x4018B8A: KeyGen (keygen.c:128)
+==18956==    by 0x40192FC: crypto_sign_keypair (keygen.c:158)
+==18956==    by 0x40013B0: main (ct_tests/taint_sign.c:35)
+==18956== Your program just tried to execute an instruction that Valgrind
+==18956== did not recognise.  There are two possible reasons for this.
+==18956== 1. Your program has a bug and erroneously jumped to a non-code
+==18956==    location.  If you are running Memcheck and you just saw a
+==18956==    warning about a bad jump, it's probably your program's fault.
+==18956== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==18956==    i.e. it's Valgrind's fault.  If you think this is the case or
+==18956==    you are not sure, please let us know and we'll try to fix it.
+==18956== Either way, Valgrind will now raise a SIGILL signal which will
+==18956== probably kill your program.
+==18956== 
+==18956== Process terminating with default action of signal 4 (SIGILL)
+==18956==  Illegal opcode at address 0x4018D0A
+==18956==    at 0x4018D0A: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==18956==    by 0x4018D0A: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==18956==    by 0x4018D0A: field_base_ext_vect_mult (fields.h:192)
+==18956==    by 0x4018B8A: KeyGen (keygen.c:128)
+==18956==    by 0x40192FC: crypto_sign_keypair (keygen.c:158)
+==18956==    by 0x40013B0: main (ct_tests/taint_sign.c:35)
+==18956== 
+==18956== HEAP SUMMARY:
+==18956==     in use at exit: 3,126 bytes in 2 blocks
+==18956==   total heap usage: 3 allocs, 1 frees, 109,110 bytes allocated
+==18956== 
+==18956== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==18956==    at 0x48983D6: calloc (vg_replace_malloc.c:1616)
+==18956==    by 0x4001366: main (ct_tests/taint_sign.c:30)
+==18956== 
+==18956== 3,093 bytes in 1 blocks are still reachable in loss record 2 of 2
+==18956==    at 0x48983D6: calloc (vg_replace_malloc.c:1616)
+==18956==    by 0x4001378: main (ct_tests/taint_sign.c:31)
+==18956== 
+==18956== LEAK SUMMARY:
+==18956==    definitely lost: 0 bytes in 0 blocks
+==18956==    indirectly lost: 0 bytes in 0 blocks
+==18956==      possibly lost: 0 bytes in 0 blocks
+==18956==    still reachable: 3,126 bytes in 2 blocks
+==18956==         suppressed: 0 bytes in 0 blocks
+==18956== 
+==18956== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

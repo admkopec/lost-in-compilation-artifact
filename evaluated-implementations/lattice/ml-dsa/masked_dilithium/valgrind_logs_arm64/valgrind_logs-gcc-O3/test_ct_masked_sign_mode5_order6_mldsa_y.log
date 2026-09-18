@@ -1,0 +1,42 @@
+==76653== Memcheck, a memory error detector
+==76653== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==76653== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==76653== Command: /home/pqdss_ct_tests/masked_dilithium-master/build_ctgrind_arm64/gcc_O3_masked_sign_mode5_order6_mldsa_y/test_ct_masked_sign_mode5_order6_mldsa_y
+==76653== 
+disInstr(arm64): unhandled instruction 0xCE000460
+disInstr(arm64): 1100'1110 0000'0000 0000'0100 0110'0000
+==76653== valgrind: Unrecognised instruction at address 0x400cff0.
+==76653==    at 0x400CFF0: KeccakF1600_StatePermute_masked (masked_fips202.c:186)
+==76653==    by 0x4014E5F: keccak_squeezeblocks_masked (masked_fips202.c:552)
+==76653==    by 0x4014E5F: shake256_squeezeblocks_masked (masked_fips202.c:625)
+==76653==    by 0x4014E5F: shake256_masked (masked_fips202.c:689)
+==76653==    by 0x4009F4B: masked_crypto_sign_signature (masked_sign.c:74)
+==76653==    by 0x80C509DE0F97B71E: ???
+==76653== Your program just tried to execute an instruction that Valgrind
+==76653== did not recognise.  There are two possible reasons for this.
+==76653== 1. Your program has a bug and erroneously jumped to a non-code
+==76653==    location.  If you are running Memcheck and you just saw a
+==76653==    warning about a bad jump, it's probably your program's fault.
+==76653== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==76653==    i.e. it's Valgrind's fault.  If you think this is the case or
+==76653==    you are not sure, please let us know and we'll try to fix it.
+==76653== Either way, Valgrind will now raise a SIGILL signal which will
+==76653== probably kill your program.
+==76653== 
+==76653== Process terminating with default action of signal 4 (SIGILL)
+==76653==  Illegal opcode at address 0x400CFF0
+==76653==    at 0x400CFF0: KeccakF1600_StatePermute_masked (masked_fips202.c:186)
+==76653==    by 0x4014E5F: keccak_squeezeblocks_masked (masked_fips202.c:552)
+==76653==    by 0x4014E5F: shake256_squeezeblocks_masked (masked_fips202.c:625)
+==76653==    by 0x4014E5F: shake256_masked (masked_fips202.c:689)
+==76653==    by 0x4009F4B: masked_crypto_sign_signature (masked_sign.c:74)
+==76653==    by 0x80C509DE0F97B71E: ???
+==76653== 
+==76653== HEAP SUMMARY:
+==76653==     in use at exit: 0 bytes in 0 blocks
+==76653==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==76653== 
+==76653== For a detailed leak analysis, rerun with: --leak-check=full
+==76653== 
+==76653== For lists of detected and suppressed errors, rerun with: -s
+==76653== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

@@ -1,0 +1,76 @@
+==70930== Memcheck, a memory error detector
+==70930== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==70930== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==70930== Command: ./timecop_keygen
+==70930== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x4 0x24 0x8D 0x51 0xE0 0x44
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==70930== valgrind: Unrecognised instruction at address 0x402c78e.
+==70930==    at 0x402C78E: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==70930==    by 0x402C78E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==70930==    by 0x402C78E: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==70930==    by 0x402E0E1: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==70930==    by 0x402E0E1: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==70930==    by 0x402E0E1: field_ext_base_mat_mult (fields.h:202)
+==70930==    by 0x402E0E1: KeyGen (keygen.c:61)
+==70930==    by 0x402E87F: crypto_sign_keypair (keygen.c:158)
+==70930==    by 0x4001201: main (taint_keygen.c:22)
+==70930== Your program just tried to execute an instruction that Valgrind
+==70930== did not recognise.  There are two possible reasons for this.
+==70930== 1. Your program has a bug and erroneously jumped to a non-code
+==70930==    location.  If you are running Memcheck and you just saw a
+==70930==    warning about a bad jump, it's probably your program's fault.
+==70930== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==70930==    i.e. it's Valgrind's fault.  If you think this is the case or
+==70930==    you are not sure, please let us know and we'll try to fix it.
+==70930== Either way, Valgrind will now raise a SIGILL signal which will
+==70930== probably kill your program.
+==70930== 
+==70930== Process terminating with default action of signal 4 (SIGILL)
+==70930==  Illegal opcode at address 0x402C78E
+==70930==    at 0x402C78E: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==70930==    by 0x402C78E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==70930==    by 0x402C78E: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==70930==    by 0x402E0E1: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==70930==    by 0x402E0E1: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==70930==    by 0x402E0E1: field_ext_base_mat_mult (fields.h:202)
+==70930==    by 0x402E0E1: KeyGen (keygen.c:61)
+==70930==    by 0x402E87F: crypto_sign_keypair (keygen.c:158)
+==70930==    by 0x4001201: main (taint_keygen.c:22)
+==70930== 
+==70930== HEAP SUMMARY:
+==70930==     in use at exit: 300,102 bytes in 4 blocks
+==70930==   total heap usage: 6 allocs, 2 frees, 382,092 bytes allocated
+==70930== 
+==70930== 90 bytes in 1 blocks are still reachable in loss record 1 of 4
+==70930==    at 0x48AC3D6: calloc (vg_replace_malloc.c:1616)
+==70930==    by 0x400117D: main (taint_keygen.c:17)
+==70930== 
+==70930== 132 bytes in 1 blocks are still reachable in loss record 2 of 4
+==70930==    at 0x48AC3D6: calloc (vg_replace_malloc.c:1616)
+==70930==    by 0x4001193: main (taint_keygen.c:18)
+==70930== 
+==70930== 3,528 bytes in 1 blocks are still reachable in loss record 3 of 4
+==70930==    at 0x48A47EF: malloc (vg_replace_malloc.c:447)
+==70930==    by 0x402D479: mqom_malloc (common.h:43)
+==70930==    by 0x402D479: KeyGen (keygen.c:29)
+==70930==    by 0x402E87F: crypto_sign_keypair (keygen.c:158)
+==70930==    by 0x4001201: main (taint_keygen.c:22)
+==70930== 
+==70930== 296,352 bytes in 1 blocks are still reachable in loss record 4 of 4
+==70930==    at 0x48A47EF: malloc (vg_replace_malloc.c:447)
+==70930==    by 0x402CF46: mqom_malloc (common.h:43)
+==70930==    by 0x402CF46: KeyGen (keygen.c:24)
+==70930==    by 0x402E87F: crypto_sign_keypair (keygen.c:158)
+==70930==    by 0x4001201: main (taint_keygen.c:22)
+==70930== 
+==70930== LEAK SUMMARY:
+==70930==    definitely lost: 0 bytes in 0 blocks
+==70930==    indirectly lost: 0 bytes in 0 blocks
+==70930==      possibly lost: 0 bytes in 0 blocks
+==70930==    still reachable: 300,102 bytes in 4 blocks
+==70930==         suppressed: 0 bytes in 0 blocks
+==70930== 
+==70930== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

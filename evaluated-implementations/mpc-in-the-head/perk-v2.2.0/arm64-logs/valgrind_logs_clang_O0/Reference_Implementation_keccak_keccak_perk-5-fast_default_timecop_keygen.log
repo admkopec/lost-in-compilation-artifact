@@ -1,0 +1,92 @@
+==34162== Memcheck, a memory error detector
+==34162== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==34162== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==34162== Command: ./build/bin/timecop_keygen_perk-5-fast-keccak_keccak
+==34162== 
+==34162== Use of uninitialised value of size 8
+==34162==    at 0x400E448: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==34162==    by 0x40028C3: sig_perk_sample_kernel_element (src/keygen.c:101)
+==34162==    by 0x4002A2F: sig_perk_generate_keypair (src/keygen.c:122)
+==34162==    by 0x40093D7: crypto_sign_keypair (src/sign.c:32)
+==34162==    by 0x4000D57: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==34162==  Uninitialised value was created by a client request
+==34162==    at 0x400F9E4: randombytes (lib/randombytes/rng.c:187)
+==34162==    by 0x40029E7: sig_perk_generate_keypair (src/keygen.c:115)
+==34162==    by 0x40093D7: crypto_sign_keypair (src/sign.c:32)
+==34162==    by 0x4000D57: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==34162== 
+==34162== Use of uninitialised value of size 8
+==34162==    at 0x400E470: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:42)
+==34162==    by 0x40028C3: sig_perk_sample_kernel_element (src/keygen.c:101)
+==34162==    by 0x4002A2F: sig_perk_generate_keypair (src/keygen.c:122)
+==34162==    by 0x40093D7: crypto_sign_keypair (src/sign.c:32)
+==34162==    by 0x4000D57: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==34162==  Uninitialised value was created by a client request
+==34162==    at 0x400F9E4: randombytes (lib/randombytes/rng.c:187)
+==34162==    by 0x40029E7: sig_perk_generate_keypair (src/keygen.c:115)
+==34162==    by 0x40093D7: crypto_sign_keypair (src/sign.c:32)
+==34162==    by 0x4000D57: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==34162== 
+==34162== Conditional jump or move depends on uninitialised value(s)
+==34162==    at 0x400C0E0: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==34162==    by 0x400C1EF: sig_perk_perm_set_random (src/permutation.c:41)
+==34162==    by 0x4002A43: sig_perk_generate_keypair (src/keygen.c:126)
+==34162==    by 0x40093D7: crypto_sign_keypair (src/sign.c:32)
+==34162==    by 0x4000D57: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==34162==  Uninitialised value was created by a client request
+==34162==    at 0x400F9E4: randombytes (lib/randombytes/rng.c:187)
+==34162==    by 0x40029DB: sig_perk_generate_keypair (src/keygen.c:114)
+==34162==    by 0x40093D7: crypto_sign_keypair (src/sign.c:32)
+==34162==    by 0x4000D57: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==34162== 
+==34162== 
+==34162== HEAP SUMMARY:
+==34162==     in use at exit: 0 bytes in 0 blocks
+==34162==   total heap usage: 6,721 allocs, 6,721 frees, 546,954 bytes allocated
+==34162== 
+==34162== All heap blocks were freed -- no leaks are possible
+==34162== 
+==34162== ERROR SUMMARY: 14041 errors from 3 contexts (suppressed: 0 from 0)
+==34162== 
+==34162== 117 errors in context 1 of 3:
+==34162== Conditional jump or move depends on uninitialised value(s)
+==34162==    at 0x400C0E0: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==34162==    by 0x400C1EF: sig_perk_perm_set_random (src/permutation.c:41)
+==34162==    by 0x4002A43: sig_perk_generate_keypair (src/keygen.c:126)
+==34162==    by 0x40093D7: crypto_sign_keypair (src/sign.c:32)
+==34162==    by 0x4000D57: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==34162==  Uninitialised value was created by a client request
+==34162==    at 0x400F9E4: randombytes (lib/randombytes/rng.c:187)
+==34162==    by 0x40029DB: sig_perk_generate_keypair (src/keygen.c:114)
+==34162==    by 0x40093D7: crypto_sign_keypair (src/sign.c:32)
+==34162==    by 0x4000D57: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==34162== 
+==34162== 
+==34162== 6962 errors in context 2 of 3:
+==34162== Use of uninitialised value of size 8
+==34162==    at 0x400E470: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:42)
+==34162==    by 0x40028C3: sig_perk_sample_kernel_element (src/keygen.c:101)
+==34162==    by 0x4002A2F: sig_perk_generate_keypair (src/keygen.c:122)
+==34162==    by 0x40093D7: crypto_sign_keypair (src/sign.c:32)
+==34162==    by 0x4000D57: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==34162==  Uninitialised value was created by a client request
+==34162==    at 0x400F9E4: randombytes (lib/randombytes/rng.c:187)
+==34162==    by 0x40029E7: sig_perk_generate_keypair (src/keygen.c:115)
+==34162==    by 0x40093D7: crypto_sign_keypair (src/sign.c:32)
+==34162==    by 0x4000D57: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==34162== 
+==34162== 
+==34162== 6962 errors in context 3 of 3:
+==34162== Use of uninitialised value of size 8
+==34162==    at 0x400E448: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==34162==    by 0x40028C3: sig_perk_sample_kernel_element (src/keygen.c:101)
+==34162==    by 0x4002A2F: sig_perk_generate_keypair (src/keygen.c:122)
+==34162==    by 0x40093D7: crypto_sign_keypair (src/sign.c:32)
+==34162==    by 0x4000D57: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==34162==  Uninitialised value was created by a client request
+==34162==    at 0x400F9E4: randombytes (lib/randombytes/rng.c:187)
+==34162==    by 0x40029E7: sig_perk_generate_keypair (src/keygen.c:115)
+==34162==    by 0x40093D7: crypto_sign_keypair (src/sign.c:32)
+==34162==    by 0x4000D57: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==34162== 
+==34162== ERROR SUMMARY: 14041 errors from 3 contexts (suppressed: 0 from 0)

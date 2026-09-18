@@ -1,0 +1,56 @@
+==81720== Memcheck, a memory error detector
+==81720== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==81720== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==81720== Command: ./timecop_keygen
+==81720== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x3D 0xCF 0xC1 0xC5 0xBD 0xEF 0xC0 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x8 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==81720== valgrind: Unrecognised instruction at address 0x40154d7.
+==81720==    at 0x40154D7: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==81720==    by 0x40154D7: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==81720==    by 0x40154D7: field_base_ext_vect_mult (fields.h:192)
+==81720==    by 0x40152A5: KeyGen (keygen.c:128)
+==81720==    by 0x40157BC: crypto_sign_keypair (keygen.c:158)
+==81720==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==81720== Your program just tried to execute an instruction that Valgrind
+==81720== did not recognise.  There are two possible reasons for this.
+==81720== 1. Your program has a bug and erroneously jumped to a non-code
+==81720==    location.  If you are running Memcheck and you just saw a
+==81720==    warning about a bad jump, it's probably your program's fault.
+==81720== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==81720==    i.e. it's Valgrind's fault.  If you think this is the case or
+==81720==    you are not sure, please let us know and we'll try to fix it.
+==81720== Either way, Valgrind will now raise a SIGILL signal which will
+==81720== probably kill your program.
+==81720== 
+==81720== Process terminating with default action of signal 4 (SIGILL)
+==81720==  Illegal opcode at address 0x40154D7
+==81720==    at 0x40154D7: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==81720==    by 0x40154D7: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==81720==    by 0x40154D7: field_base_ext_vect_mult (fields.h:192)
+==81720==    by 0x40152A5: KeyGen (keygen.c:128)
+==81720==    by 0x40157BC: crypto_sign_keypair (keygen.c:158)
+==81720==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==81720== 
+==81720== HEAP SUMMARY:
+==81720==     in use at exit: 208 bytes in 2 blocks
+==81720==   total heap usage: 3 allocs, 1 frees, 78,544 bytes allocated
+==81720== 
+==81720== 80 bytes in 1 blocks are still reachable in loss record 1 of 2
+==81720==    at 0x48913D6: calloc (vg_replace_malloc.c:1616)
+==81720==    by 0x4001343: main (ct_tests/taint_keygen.c:17)
+==81720== 
+==81720== 128 bytes in 1 blocks are still reachable in loss record 2 of 2
+==81720==    at 0x48913D6: calloc (vg_replace_malloc.c:1616)
+==81720==    by 0x4001359: main (ct_tests/taint_keygen.c:18)
+==81720== 
+==81720== LEAK SUMMARY:
+==81720==    definitely lost: 0 bytes in 0 blocks
+==81720==    indirectly lost: 0 bytes in 0 blocks
+==81720==      possibly lost: 0 bytes in 0 blocks
+==81720==    still reachable: 208 bytes in 2 blocks
+==81720==         suppressed: 0 bytes in 0 blocks
+==81720== 
+==81720== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

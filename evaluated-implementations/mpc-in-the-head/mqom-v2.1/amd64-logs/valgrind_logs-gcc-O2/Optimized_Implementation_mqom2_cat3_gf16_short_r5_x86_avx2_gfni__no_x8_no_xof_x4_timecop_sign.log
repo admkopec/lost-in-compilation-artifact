@@ -1,0 +1,76 @@
+==55005== Memcheck, a memory error detector
+==55005== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==55005== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==55005== Command: ./timecop_sign
+==55005== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC5 0xED 0xEF 0xD0 0x45
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==55005== valgrind: Unrecognised instruction at address 0x4020152.
+==55005==    at 0x4020152: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==55005==    by 0x4020152: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==55005==    by 0x4020152: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==55005==    by 0x4020A5C: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==55005==    by 0x4020A5C: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==55005==    by 0x4020A5C: field_ext_base_mat_mult (fields.h:202)
+==55005==    by 0x4020A5C: KeyGen (keygen.c:61)
+==55005==    by 0x4020CEF: crypto_sign_keypair (keygen.c:158)
+==55005==    by 0x4001214: main (taint_sign.c:35)
+==55005== Your program just tried to execute an instruction that Valgrind
+==55005== did not recognise.  There are two possible reasons for this.
+==55005== 1. Your program has a bug and erroneously jumped to a non-code
+==55005==    location.  If you are running Memcheck and you just saw a
+==55005==    warning about a bad jump, it's probably your program's fault.
+==55005== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==55005==    i.e. it's Valgrind's fault.  If you think this is the case or
+==55005==    you are not sure, please let us know and we'll try to fix it.
+==55005== Either way, Valgrind will now raise a SIGILL signal which will
+==55005== probably kill your program.
+==55005== 
+==55005== Process terminating with default action of signal 4 (SIGILL)
+==55005==  Illegal opcode at address 0x4020152
+==55005==    at 0x4020152: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==55005==    by 0x4020152: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==55005==    by 0x4020152: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==55005==    by 0x4020A5C: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==55005==    by 0x4020A5C: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==55005==    by 0x4020A5C: field_ext_base_mat_mult (fields.h:202)
+==55005==    by 0x4020A5C: KeyGen (keygen.c:61)
+==55005==    by 0x4020CEF: crypto_sign_keypair (keygen.c:158)
+==55005==    by 0x4001214: main (taint_sign.c:35)
+==55005== 
+==55005== HEAP SUMMARY:
+==55005==     in use at exit: 306,442 bytes in 4 blocks
+==55005==   total heap usage: 6 allocs, 2 frees, 469,910 bytes allocated
+==55005== 
+==55005== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==55005==    at 0x489D3D6: calloc (vg_replace_malloc.c:1616)
+==55005==    by 0x40011C0: main (taint_sign.c:30)
+==55005== 
+==55005== 3,528 bytes in 1 blocks are still reachable in loss record 2 of 4
+==55005==    at 0x48957EF: malloc (vg_replace_malloc.c:447)
+==55005==    by 0x4020759: mqom_malloc (common.h:43)
+==55005==    by 0x4020759: KeyGen (keygen.c:29)
+==55005==    by 0x4020CEF: crypto_sign_keypair (keygen.c:158)
+==55005==    by 0x4001214: main (taint_sign.c:35)
+==55005== 
+==55005== 6,529 bytes in 1 blocks are still reachable in loss record 3 of 4
+==55005==    at 0x489D3D6: calloc (vg_replace_malloc.c:1616)
+==55005==    by 0x40011D2: main (taint_sign.c:31)
+==55005== 
+==55005== 296,352 bytes in 1 blocks are still reachable in loss record 4 of 4
+==55005==    at 0x48957EF: malloc (vg_replace_malloc.c:447)
+==55005==    by 0x40206B3: mqom_malloc (common.h:43)
+==55005==    by 0x40206B3: KeyGen (keygen.c:24)
+==55005==    by 0x4020CEF: crypto_sign_keypair (keygen.c:158)
+==55005==    by 0x4001214: main (taint_sign.c:35)
+==55005== 
+==55005== LEAK SUMMARY:
+==55005==    definitely lost: 0 bytes in 0 blocks
+==55005==    indirectly lost: 0 bytes in 0 blocks
+==55005==      possibly lost: 0 bytes in 0 blocks
+==55005==    still reachable: 306,442 bytes in 4 blocks
+==55005==         suppressed: 0 bytes in 0 blocks
+==55005== 
+==55005== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

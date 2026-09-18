@@ -1,0 +1,66 @@
+==6237== Memcheck, a memory error detector
+==6237== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==6237== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==6237== Command: ./build/bin/timecop_keygen_perk-5-short-aes_keccak
+==6237== 
+==6237== Use of uninitialised value of size 8
+==6237==    at 0x400CEE0: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==6237==    by 0x4002EB1: sig_perk_sample_kernel_element (src/keygen.c:101)
+==6237==    by 0x4002FAF: sig_perk_generate_keypair (src/keygen.c:122)
+==6237==    by 0x4007E4E: crypto_sign_keypair (src/sign.c:32)
+==6237==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==6237==  Uninitialised value was created by a client request
+==6237==    at 0x400D835: randombytes (lib/randombytes/rng.c:187)
+==6237==    by 0x4002F7B: sig_perk_generate_keypair (src/keygen.c:115)
+==6237==    by 0x4007E4E: crypto_sign_keypair (src/sign.c:32)
+==6237==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==6237== 
+==6237== Conditional jump or move depends on uninitialised value(s)
+==6237==    at 0x400A73D: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==6237==    by 0x400A7E0: sig_perk_perm_set_random (src/permutation.c:41)
+==6237==    by 0x4002FBE: sig_perk_generate_keypair (src/keygen.c:126)
+==6237==    by 0x4007E4E: crypto_sign_keypair (src/sign.c:32)
+==6237==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==6237==  Uninitialised value was created by a client request
+==6237==    at 0x400D835: randombytes (lib/randombytes/rng.c:187)
+==6237==    by 0x4002F6E: sig_perk_generate_keypair (src/keygen.c:114)
+==6237==    by 0x4007E4E: crypto_sign_keypair (src/sign.c:32)
+==6237==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==6237== 
+==6237== 
+==6237== HEAP SUMMARY:
+==6237==     in use at exit: 0 bytes in 0 blocks
+==6237==   total heap usage: 6,805 allocs, 6,805 frees, 563,334 bytes allocated
+==6237== 
+==6237== All heap blocks were freed -- no leaks are possible
+==6237== 
+==6237== ERROR SUMMARY: 7079 errors from 2 contexts (suppressed: 0 from 0)
+==6237== 
+==6237== 117 errors in context 1 of 2:
+==6237== Conditional jump or move depends on uninitialised value(s)
+==6237==    at 0x400A73D: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==6237==    by 0x400A7E0: sig_perk_perm_set_random (src/permutation.c:41)
+==6237==    by 0x4002FBE: sig_perk_generate_keypair (src/keygen.c:126)
+==6237==    by 0x4007E4E: crypto_sign_keypair (src/sign.c:32)
+==6237==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==6237==  Uninitialised value was created by a client request
+==6237==    at 0x400D835: randombytes (lib/randombytes/rng.c:187)
+==6237==    by 0x4002F6E: sig_perk_generate_keypair (src/keygen.c:114)
+==6237==    by 0x4007E4E: crypto_sign_keypair (src/sign.c:32)
+==6237==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==6237== 
+==6237== 
+==6237== 6962 errors in context 2 of 2:
+==6237== Use of uninitialised value of size 8
+==6237==    at 0x400CEE0: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==6237==    by 0x4002EB1: sig_perk_sample_kernel_element (src/keygen.c:101)
+==6237==    by 0x4002FAF: sig_perk_generate_keypair (src/keygen.c:122)
+==6237==    by 0x4007E4E: crypto_sign_keypair (src/sign.c:32)
+==6237==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==6237==  Uninitialised value was created by a client request
+==6237==    at 0x400D835: randombytes (lib/randombytes/rng.c:187)
+==6237==    by 0x4002F7B: sig_perk_generate_keypair (src/keygen.c:115)
+==6237==    by 0x4007E4E: crypto_sign_keypair (src/sign.c:32)
+==6237==    by 0x400129F: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==6237== 
+==6237== ERROR SUMMARY: 7079 errors from 2 contexts (suppressed: 0 from 0)

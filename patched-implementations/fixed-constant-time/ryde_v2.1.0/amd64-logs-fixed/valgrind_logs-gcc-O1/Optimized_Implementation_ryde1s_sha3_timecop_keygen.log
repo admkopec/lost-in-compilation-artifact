@@ -1,0 +1,38 @@
+==91305== Memcheck, a memory error detector
+==91305== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==91305== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==91305== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde1s/build_valgrind_sha3_gcc-O1/ct_tests/timecop-keygen-ryde-1s
+==91305== 
+==91305== Conditional jump or move depends on uninitialised value(s)
+==91305==    at 0x4002C7D: field_vector_random_full_rank_with_one (field_vector.c:267)
+==91305==    by 0x4002C7D: ryde_keygen (keygen.c:63)
+==91305==    by 0x4002D7F: crypto_sign_keypair (sign.c:23)
+==91305==    by 0x4002D7F: main (taint_crypto_sign_keypair.c:21)
+==91305==  Uninitialised value was created by a client request
+==91305==    at 0x400185B: randombytes (rng.c:125)
+==91305==    by 0x4002176: ryde_keygen (keygen.c:47)
+==91305==    by 0x4002D7F: crypto_sign_keypair (sign.c:23)
+==91305==    by 0x4002D7F: main (taint_crypto_sign_keypair.c:21)
+==91305== 
+==91305== 
+==91305== HEAP SUMMARY:
+==91305==     in use at exit: 0 bytes in 0 blocks
+==91305==   total heap usage: 6,784 allocs, 6,784 frees, 558,505 bytes allocated
+==91305== 
+==91305== All heap blocks were freed -- no leaks are possible
+==91305== 
+==91305== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==91305== 
+==91305== 1 errors in context 1 of 1:
+==91305== Conditional jump or move depends on uninitialised value(s)
+==91305==    at 0x4002C7D: field_vector_random_full_rank_with_one (field_vector.c:267)
+==91305==    by 0x4002C7D: ryde_keygen (keygen.c:63)
+==91305==    by 0x4002D7F: crypto_sign_keypair (sign.c:23)
+==91305==    by 0x4002D7F: main (taint_crypto_sign_keypair.c:21)
+==91305==  Uninitialised value was created by a client request
+==91305==    at 0x400185B: randombytes (rng.c:125)
+==91305==    by 0x4002176: ryde_keygen (keygen.c:47)
+==91305==    by 0x4002D7F: crypto_sign_keypair (sign.c:23)
+==91305==    by 0x4002D7F: main (taint_crypto_sign_keypair.c:21)
+==91305== 
+==91305== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

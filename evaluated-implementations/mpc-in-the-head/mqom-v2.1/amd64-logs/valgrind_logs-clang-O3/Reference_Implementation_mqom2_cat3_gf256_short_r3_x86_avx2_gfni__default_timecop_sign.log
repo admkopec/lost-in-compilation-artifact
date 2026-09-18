@@ -1,0 +1,74 @@
+==97641== Memcheck, a memory error detector
+==97641== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==97641== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==97641== Command: ./timecop_sign
+==97641== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x65 0xCF 0xD2 0xC5 0xD 0xEF 0xF2 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x3 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==97641== valgrind: Unrecognised instruction at address 0x401f845.
+==97641==    at 0x401F845: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==97641==    by 0x401F845: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==97641==    by 0x401F845: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==97641==    by 0x401F845: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==97641==    by 0x401F845: field_ext_base_mat_mult (fields.h:202)
+==97641==    by 0x401F845: KeyGen (???:61)
+==97641==    by 0x401FC0C: crypto_sign_keypair (keygen.c:158)
+==97641==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==97641== Your program just tried to execute an instruction that Valgrind
+==97641== did not recognise.  There are two possible reasons for this.
+==97641== 1. Your program has a bug and erroneously jumped to a non-code
+==97641==    location.  If you are running Memcheck and you just saw a
+==97641==    warning about a bad jump, it's probably your program's fault.
+==97641== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==97641==    i.e. it's Valgrind's fault.  If you think this is the case or
+==97641==    you are not sure, please let us know and we'll try to fix it.
+==97641== Either way, Valgrind will now raise a SIGILL signal which will
+==97641== probably kill your program.
+==97641== 
+==97641== Process terminating with default action of signal 4 (SIGILL)
+==97641==  Illegal opcode at address 0x401F845
+==97641==    at 0x401F845: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==97641==    by 0x401F845: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==97641==    by 0x401F845: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==97641==    by 0x401F845: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==97641==    by 0x401F845: field_ext_base_mat_mult (fields.h:202)
+==97641==    by 0x401F845: KeyGen (???:61)
+==97641==    by 0x401FC0C: crypto_sign_keypair (keygen.c:158)
+==97641==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==97641== 
+==97641== HEAP SUMMARY:
+==97641==     in use at exit: 386,398 bytes in 4 blocks
+==97641==   total heap usage: 6 allocs, 2 frees, 506,998 bytes allocated
+==97641== 
+==97641== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==97641==    at 0x489F3D6: calloc (vg_replace_malloc.c:1616)
+==97641==    by 0x4001381: main (ct_tests/taint_sign.c:30)
+==97641== 
+==97641== 5,184 bytes in 1 blocks are still reachable in loss record 2 of 4
+==97641==    at 0x48977EF: malloc (vg_replace_malloc.c:447)
+==97641==    by 0x401F176: mqom_malloc (common.h:43)
+==97641==    by 0x401F176: KeyGen (???:29)
+==97641==    by 0x401FC0C: crypto_sign_keypair (keygen.c:158)
+==97641==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==97641== 
+==97641== 7,933 bytes in 1 blocks are still reachable in loss record 3 of 4
+==97641==    at 0x489F3D6: calloc (vg_replace_malloc.c:1616)
+==97641==    by 0x4001393: main (ct_tests/taint_sign.c:31)
+==97641== 
+==97641== 373,248 bytes in 1 blocks are still reachable in loss record 4 of 4
+==97641==    at 0x48977EF: malloc (vg_replace_malloc.c:447)
+==97641==    by 0x401F093: mqom_malloc (common.h:43)
+==97641==    by 0x401F093: KeyGen (???:24)
+==97641==    by 0x401FC0C: crypto_sign_keypair (keygen.c:158)
+==97641==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==97641== 
+==97641== LEAK SUMMARY:
+==97641==    definitely lost: 0 bytes in 0 blocks
+==97641==    indirectly lost: 0 bytes in 0 blocks
+==97641==      possibly lost: 0 bytes in 0 blocks
+==97641==    still reachable: 386,398 bytes in 4 blocks
+==97641==         suppressed: 0 bytes in 0 blocks
+==97641== 
+==97641== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

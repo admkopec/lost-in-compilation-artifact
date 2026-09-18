@@ -1,0 +1,76 @@
+==99642== Memcheck, a memory error detector
+==99642== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==99642== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==99642== Command: ./timecop_sign
+==99642== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==99642== valgrind: Unrecognised instruction at address 0x4042eff.
+==99642==    at 0x4042EFF: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==99642==    by 0x4042EFF: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==99642==    by 0x4044140: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==99642==    by 0x40441B4: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==99642==    by 0x4044263: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==99642==    by 0x40442DB: field_ext_base_mat_mult (fields.h:202)
+==99642==    by 0x40444DB: KeyGen (keygen.c:61)
+==99642==    by 0x40446BC: crypto_sign_keypair (keygen.c:158)
+==99642==    by 0x4001797: main (taint_sign.c:35)
+==99642== Your program just tried to execute an instruction that Valgrind
+==99642== did not recognise.  There are two possible reasons for this.
+==99642== 1. Your program has a bug and erroneously jumped to a non-code
+==99642==    location.  If you are running Memcheck and you just saw a
+==99642==    warning about a bad jump, it's probably your program's fault.
+==99642== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==99642==    i.e. it's Valgrind's fault.  If you think this is the case or
+==99642==    you are not sure, please let us know and we'll try to fix it.
+==99642== Either way, Valgrind will now raise a SIGILL signal which will
+==99642== probably kill your program.
+==99642== 
+==99642== Process terminating with default action of signal 4 (SIGILL)
+==99642==  Illegal opcode at address 0x4042EFF
+==99642==    at 0x4042EFF: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==99642==    by 0x4042EFF: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==99642==    by 0x4044140: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==99642==    by 0x40441B4: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==99642==    by 0x4044263: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==99642==    by 0x40442DB: field_ext_base_mat_mult (fields.h:202)
+==99642==    by 0x40444DB: KeyGen (keygen.c:61)
+==99642==    by 0x40446BC: crypto_sign_keypair (keygen.c:158)
+==99642==    by 0x4001797: main (taint_sign.c:35)
+==99642== 
+==99642== HEAP SUMMARY:
+==99642==     in use at exit: 308,170 bytes in 4 blocks
+==99642==   total heap usage: 6 allocs, 2 frees, 390,160 bytes allocated
+==99642== 
+==99642== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==99642==    at 0x49A83D6: calloc (vg_replace_malloc.c:1616)
+==99642==    by 0x400171E: main (taint_sign.c:30)
+==99642== 
+==99642== 3,528 bytes in 1 blocks are still reachable in loss record 2 of 4
+==99642==    at 0x49A07EF: malloc (vg_replace_malloc.c:447)
+==99642==    by 0x4041345: mqom_malloc (common.h:43)
+==99642==    by 0x4044358: KeyGen (keygen.c:29)
+==99642==    by 0x40446BC: crypto_sign_keypair (keygen.c:158)
+==99642==    by 0x4001797: main (taint_sign.c:35)
+==99642== 
+==99642== 8,257 bytes in 1 blocks are still reachable in loss record 3 of 4
+==99642==    at 0x49A83D6: calloc (vg_replace_malloc.c:1616)
+==99642==    by 0x400173B: main (taint_sign.c:31)
+==99642== 
+==99642== 296,352 bytes in 1 blocks are still reachable in loss record 4 of 4
+==99642==    at 0x49A07EF: malloc (vg_replace_malloc.c:447)
+==99642==    by 0x4041345: mqom_malloc (common.h:43)
+==99642==    by 0x4044334: KeyGen (keygen.c:24)
+==99642==    by 0x40446BC: crypto_sign_keypair (keygen.c:158)
+==99642==    by 0x4001797: main (taint_sign.c:35)
+==99642== 
+==99642== LEAK SUMMARY:
+==99642==    definitely lost: 0 bytes in 0 blocks
+==99642==    indirectly lost: 0 bytes in 0 blocks
+==99642==      possibly lost: 0 bytes in 0 blocks
+==99642==    still reachable: 308,170 bytes in 4 blocks
+==99642==         suppressed: 0 bytes in 0 blocks
+==99642== 
+==99642== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

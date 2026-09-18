@@ -1,0 +1,27 @@
+==76070== Memcheck, a memory error detector
+==76070== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==76070== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==76070== Command: /home/pqdss_ct_tests/masked_dilithium-master/build_ctgrind_arm64/gcc_O3_masked_sign_mode5_order1_randomized_y/test_ct_masked_sign_mode5_order1_randomized_y
+==76070== 
+==76070== Conditional jump or move depends on uninitialised value(s)
+==76070==    at 0x4004BD4: pqcrystals_dilithium3_ref_make_hint (rounding.c:69)
+==76070==    by 0x4002D03: pqcrystals_dilithium3_ref_poly_make_hint (poly.c:250)
+==76070==    by 0x400280B: pqcrystals_dilithium3_ref_polyveck_make_hint (polyvec.c:393)
+==76070==    by 0x400A09F: masked_crypto_sign_signature (masked_sign.c:191)
+==76070==    by 0x4000AEB: main (test_ct_masked_sign.c:44)
+==76070==  Uninitialised value was created by a client request
+==76070==    at 0x40138F4: rand32 (random.c:35)
+==76070==    by 0x4017103: gen_y_fast (fastdilithium_gadgets.c:263)
+==76070==    by 0x400A55B: masked_sample_y (masking_interface.c:42)
+==76070==    by 0x4009EA7: masked_crypto_sign_signature (masked_sign.c:95)
+==76070==    by 0x4000AEB: main (test_ct_masked_sign.c:44)
+==76070== 
+==76070== 
+==76070== HEAP SUMMARY:
+==76070==     in use at exit: 0 bytes in 0 blocks
+==76070==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==76070== 
+==76070== For a detailed leak analysis, rerun with: --leak-check=full
+==76070== 
+==76070== For lists of detected and suppressed errors, rerun with: -s
+==76070== ERROR SUMMARY: 2048 errors from 1 contexts (suppressed: 0 from 0)

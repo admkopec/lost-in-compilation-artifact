@@ -1,0 +1,73 @@
+==62309== Memcheck, a memory error detector
+==62309== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==62309== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==62309== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/mirath/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/build_valgrind_sha3/timecop_sign_mirath_tcith_5a_short
+==62309== 
+==62309== Use of uninitialised value of size 8
+==62309==    at 0x40036E8: mirath_matrix_ff_mu_add_multiple_ff (reference/arith/matrix_ff_mu.h:84)
+==62309==    by 0x40036E8: commit_witness_polynomials (tcith/mirath_tcith.c:148)
+==62309==    by 0x4005895: mirath_sign (tcith/mirath_sign.c:58)
+==62309==    by 0x40014A7: crypto_sign (sign.c:43)
+==62309==    by 0x40013F2: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==62309==  Uninitialised value was created by a client request
+==62309==    at 0x4001924: randombytes (rng.c:191)
+==62309==    by 0x4005801: mirath_sign (tcith/mirath_sign.c:46)
+==62309==    by 0x40014A7: crypto_sign (sign.c:43)
+==62309==    by 0x40013F2: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==62309== 
+==62309== Use of uninitialised value of size 8
+==62309==    at 0x400376D: mirath_matrix_ff_mu_add_multiple_ff (reference/arith/matrix_ff_mu.h:84)
+==62309==    by 0x400376D: commit_witness_polynomials (tcith/mirath_tcith.c:149)
+==62309==    by 0x4005895: mirath_sign (tcith/mirath_sign.c:58)
+==62309==    by 0x40014A7: crypto_sign (sign.c:43)
+==62309==    by 0x40013F2: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==62309==  Uninitialised value was created by a client request
+==62309==    at 0x4001924: randombytes (rng.c:191)
+==62309==    by 0x4005801: mirath_sign (tcith/mirath_sign.c:46)
+==62309==    by 0x40014A7: crypto_sign (sign.c:43)
+==62309==    by 0x40013F2: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==62309== 
+==62309== 
+==62309== More than 10000000 total errors detected.  I'm not reporting any more.
+==62309== Final error counts will be inaccurate.  Go fix your program!
+==62309== Rerun with --error-limit=no to disable this cutoff.  Note
+==62309== that errors may occur in your program without prior warning from
+==62309== Valgrind, because errors are no longer being displayed.
+==62309== 
+==62309== 
+==62309== HEAP SUMMARY:
+==62309==     in use at exit: 0 bytes in 0 blocks
+==62309==   total heap usage: 6,826 allocs, 6,826 frees, 580,577 bytes allocated
+==62309== 
+==62309== All heap blocks were freed -- no leaks are possible
+==62309== 
+==62309== ERROR SUMMARY: 10000000 errors from 2 contexts (suppressed: 0 from 0)
+==62309== 
+==62309== 4210480 errors in context 1 of 2:
+==62309== Use of uninitialised value of size 8
+==62309==    at 0x400376D: mirath_matrix_ff_mu_add_multiple_ff (reference/arith/matrix_ff_mu.h:84)
+==62309==    by 0x400376D: commit_witness_polynomials (tcith/mirath_tcith.c:149)
+==62309==    by 0x4005895: mirath_sign (tcith/mirath_sign.c:58)
+==62309==    by 0x40014A7: crypto_sign (sign.c:43)
+==62309==    by 0x40013F2: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==62309==  Uninitialised value was created by a client request
+==62309==    at 0x4001924: randombytes (rng.c:191)
+==62309==    by 0x4005801: mirath_sign (tcith/mirath_sign.c:46)
+==62309==    by 0x40014A7: crypto_sign (sign.c:43)
+==62309==    by 0x40013F2: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==62309== 
+==62309== 
+==62309== 5789520 errors in context 2 of 2:
+==62309== Use of uninitialised value of size 8
+==62309==    at 0x40036E8: mirath_matrix_ff_mu_add_multiple_ff (reference/arith/matrix_ff_mu.h:84)
+==62309==    by 0x40036E8: commit_witness_polynomials (tcith/mirath_tcith.c:148)
+==62309==    by 0x4005895: mirath_sign (tcith/mirath_sign.c:58)
+==62309==    by 0x40014A7: crypto_sign (sign.c:43)
+==62309==    by 0x40013F2: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==62309==  Uninitialised value was created by a client request
+==62309==    at 0x4001924: randombytes (rng.c:191)
+==62309==    by 0x4005801: mirath_sign (tcith/mirath_sign.c:46)
+==62309==    by 0x40014A7: crypto_sign (sign.c:43)
+==62309==    by 0x40013F2: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==62309== 
+==62309== ERROR SUMMARY: 10000000 errors from 2 contexts (suppressed: 0 from 0)

@@ -1,0 +1,66 @@
+==9334== Memcheck, a memory error detector
+==9334== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==9334== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==9334== Command: ./build/bin/timecop_keygen_perk-5-fast-aes_keccak
+==9334== 
+==9334== Use of uninitialised value of size 8
+==9334==    at 0x4011068: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==9334==    by 0x4002B1F: sig_perk_sample_kernel_element (src/keygen.c:101)
+==9334==    by 0x4002C4F: sig_perk_generate_keypair (src/keygen.c:122)
+==9334==    by 0x4009F8B: crypto_sign_keypair (src/sign.c:32)
+==9334==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==9334==  Uninitialised value was created by a client request
+==9334==    at 0x401208C: randombytes (lib/randombytes/rng.c:187)
+==9334==    by 0x4002C0B: sig_perk_generate_keypair (src/keygen.c:115)
+==9334==    by 0x4009F8B: crypto_sign_keypair (src/sign.c:32)
+==9334==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==9334== 
+==9334== Conditional jump or move depends on uninitialised value(s)
+==9334==    at 0x400E4A8: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==9334==    by 0x400E4A8: sig_perk_perm_set_random (???:41)
+==9334==    by 0x4002C5B: sig_perk_generate_keypair (src/keygen.c:126)
+==9334==    by 0x4009F8B: crypto_sign_keypair (src/sign.c:32)
+==9334==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==9334==  Uninitialised value was created by a client request
+==9334==    at 0x401208C: randombytes (lib/randombytes/rng.c:187)
+==9334==    by 0x4002BFF: sig_perk_generate_keypair (src/keygen.c:114)
+==9334==    by 0x4009F8B: crypto_sign_keypair (src/sign.c:32)
+==9334==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==9334== 
+==9334== 
+==9334== HEAP SUMMARY:
+==9334==     in use at exit: 0 bytes in 0 blocks
+==9334==   total heap usage: 6,721 allocs, 6,721 frees, 546,954 bytes allocated
+==9334== 
+==9334== All heap blocks were freed -- no leaks are possible
+==9334== 
+==9334== ERROR SUMMARY: 7079 errors from 2 contexts (suppressed: 0 from 0)
+==9334== 
+==9334== 117 errors in context 1 of 2:
+==9334== Conditional jump or move depends on uninitialised value(s)
+==9334==    at 0x400E4A8: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==9334==    by 0x400E4A8: sig_perk_perm_set_random (???:41)
+==9334==    by 0x4002C5B: sig_perk_generate_keypair (src/keygen.c:126)
+==9334==    by 0x4009F8B: crypto_sign_keypair (src/sign.c:32)
+==9334==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==9334==  Uninitialised value was created by a client request
+==9334==    at 0x401208C: randombytes (lib/randombytes/rng.c:187)
+==9334==    by 0x4002BFF: sig_perk_generate_keypair (src/keygen.c:114)
+==9334==    by 0x4009F8B: crypto_sign_keypair (src/sign.c:32)
+==9334==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==9334== 
+==9334== 
+==9334== 6962 errors in context 2 of 2:
+==9334== Use of uninitialised value of size 8
+==9334==    at 0x4011068: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==9334==    by 0x4002B1F: sig_perk_sample_kernel_element (src/keygen.c:101)
+==9334==    by 0x4002C4F: sig_perk_generate_keypair (src/keygen.c:122)
+==9334==    by 0x4009F8B: crypto_sign_keypair (src/sign.c:32)
+==9334==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==9334==  Uninitialised value was created by a client request
+==9334==    at 0x401208C: randombytes (lib/randombytes/rng.c:187)
+==9334==    by 0x4002C0B: sig_perk_generate_keypair (src/keygen.c:115)
+==9334==    by 0x4009F8B: crypto_sign_keypair (src/sign.c:32)
+==9334==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==9334== 
+==9334== ERROR SUMMARY: 7079 errors from 2 contexts (suppressed: 0 from 0)

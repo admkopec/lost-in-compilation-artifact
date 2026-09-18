@@ -1,0 +1,76 @@
+==35150== Memcheck, a memory error detector
+==35150== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==35150== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==35150== Command: ./timecop_sign
+==35150== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==35150== valgrind: Unrecognised instruction at address 0x403c291.
+==35150==    at 0x403C291: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==35150==    by 0x403C291: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==35150==    by 0x403C728: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==35150==    by 0x403C793: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==35150==    by 0x403C8C5: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==35150==    by 0x403C93E: field_ext_base_mat_mult (fields.h:202)
+==35150==    by 0x403CB57: KeyGen (keygen.c:61)
+==35150==    by 0x403CD1A: crypto_sign_keypair (keygen.c:158)
+==35150==    by 0x40017DA: main (taint_sign.c:35)
+==35150== Your program just tried to execute an instruction that Valgrind
+==35150== did not recognise.  There are two possible reasons for this.
+==35150== 1. Your program has a bug and erroneously jumped to a non-code
+==35150==    location.  If you are running Memcheck and you just saw a
+==35150==    warning about a bad jump, it's probably your program's fault.
+==35150== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==35150==    i.e. it's Valgrind's fault.  If you think this is the case or
+==35150==    you are not sure, please let us know and we'll try to fix it.
+==35150== Either way, Valgrind will now raise a SIGILL signal which will
+==35150== probably kill your program.
+==35150== 
+==35150== Process terminating with default action of signal 4 (SIGILL)
+==35150==  Illegal opcode at address 0x403C291
+==35150==    at 0x403C291: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==35150==    by 0x403C291: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==35150==    by 0x403C728: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==35150==    by 0x403C793: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==35150==    by 0x403C8C5: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==35150==    by 0x403C93E: field_ext_base_mat_mult (fields.h:202)
+==35150==    by 0x403CB57: KeyGen (keygen.c:61)
+==35150==    by 0x403CD1A: crypto_sign_keypair (keygen.c:158)
+==35150==    by 0x40017DA: main (taint_sign.c:35)
+==35150== 
+==35150== HEAP SUMMARY:
+==35150==     in use at exit: 908,582 bytes in 4 blocks
+==35150==   total heap usage: 6 allocs, 2 frees, 1,070,150 bytes allocated
+==35150== 
+==35150== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==35150==    at 0x49A13D6: calloc (vg_replace_malloc.c:1616)
+==35150==    by 0x4001747: main (taint_sign.c:30)
+==35150== 
+==35150== 9,216 bytes in 1 blocks are still reachable in loss record 2 of 4
+==35150==    at 0x49997EF: malloc (vg_replace_malloc.c:447)
+==35150==    by 0x403AE7F: mqom_malloc (common.h:43)
+==35150==    by 0x403C9BB: KeyGen (keygen.c:29)
+==35150==    by 0x403CD1A: crypto_sign_keypair (keygen.c:158)
+==35150==    by 0x40017DA: main (taint_sign.c:35)
+==35150== 
+==35150== 14,597 bytes in 1 blocks are still reachable in loss record 3 of 4
+==35150==    at 0x49A13D6: calloc (vg_replace_malloc.c:1616)
+==35150==    by 0x4001764: main (taint_sign.c:31)
+==35150== 
+==35150== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==35150==    at 0x49997EF: malloc (vg_replace_malloc.c:447)
+==35150==    by 0x403AE7F: mqom_malloc (common.h:43)
+==35150==    by 0x403C997: KeyGen (keygen.c:24)
+==35150==    by 0x403CD1A: crypto_sign_keypair (keygen.c:158)
+==35150==    by 0x40017DA: main (taint_sign.c:35)
+==35150== 
+==35150== LEAK SUMMARY:
+==35150==    definitely lost: 0 bytes in 0 blocks
+==35150==    indirectly lost: 0 bytes in 0 blocks
+==35150==      possibly lost: 0 bytes in 0 blocks
+==35150==    still reachable: 908,582 bytes in 4 blocks
+==35150==         suppressed: 0 bytes in 0 blocks
+==35150== 
+==35150== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

@@ -1,0 +1,79 @@
+make: Entering directory '/home/pqdss_ct_tests/mldsa-native-main'
+  CT_SIGN    ML-DSA-65:   /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_gcc_-O2_-g_lto_x86-avx2_1_44_65_87_sign_keypair/mldsa65/bin/test_ct_sign65
+valgrind --tool=memcheck --vex-guest-max-insns=55 --track-origins=yes --read-var-info=yes --num-callers=50 --keep-stacktraces=alloc-and-free --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=all --error-exitcode=99 -s --variable-latency-errors=yes --max-stackframe=13743760 --main-stacksize=18388608  /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_gcc_-O2_-g_lto_x86-avx2_1_44_65_87_sign_keypair/mldsa65/bin/test_ct_sign65
+==40934== Memcheck, a memory error detector
+==40934== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==40934== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==40934== Command: /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_gcc_-O2_-g_lto_x86-avx2_1_44_65_87_sign_keypair/mldsa65/bin/test_ct_sign65
+==40934== 
+==40934== Conditional jump or move depends on uninitialised value(s)
+==40934==    at 0x4003F90: mld_make_hint (rounding.h:208)
+==40934==    by 0x4003F90: PQCP_MLDSA_NATIVE_MLDSA65_pack_sig_h (packing.c:118)
+==40934==    by 0x4003F90: mld_attempt_signature_generation (sign.c:868)
+==40934==    by 0x4003F90: PQCP_MLDSA_NATIVE_MLDSA65_signature_internal (sign.c:1007)
+==40934==    by 0x4003F90: PQCP_MLDSA_NATIVE_MLDSA65_signature (sign.c:1091)
+==40934==    by 0x4003F90: main (test_ct_sign.c:37)
+==40934==  Uninitialised value was created by a client request
+==40934==    at 0x4001F06: memcpy (string_fortified.h:29)
+==40934==    by 0x4001F06: PQCP_MLDSA_NATIVE_MLDSA65_unpack_sk (packing.c:60)
+==40934==    by 0x4001F06: PQCP_MLDSA_NATIVE_MLDSA65_signature_internal (sign.c:937)
+==40934==    by 0x4001F06: PQCP_MLDSA_NATIVE_MLDSA65_signature (sign.c:1091)
+==40934==    by 0x4001F06: main (test_ct_sign.c:37)
+==40934== 
+==40934== Conditional jump or move depends on uninitialised value(s)
+==40934==    at 0x4003F98: mld_make_hint (rounding.h:208)
+==40934==    by 0x4003F98: PQCP_MLDSA_NATIVE_MLDSA65_pack_sig_h (packing.c:118)
+==40934==    by 0x4003F98: mld_attempt_signature_generation (sign.c:868)
+==40934==    by 0x4003F98: PQCP_MLDSA_NATIVE_MLDSA65_signature_internal (sign.c:1007)
+==40934==    by 0x4003F98: PQCP_MLDSA_NATIVE_MLDSA65_signature (sign.c:1091)
+==40934==    by 0x4003F98: main (test_ct_sign.c:37)
+==40934==  Uninitialised value was created by a client request
+==40934==    at 0x4001F06: memcpy (string_fortified.h:29)
+==40934==    by 0x4001F06: PQCP_MLDSA_NATIVE_MLDSA65_unpack_sk (packing.c:60)
+==40934==    by 0x4001F06: PQCP_MLDSA_NATIVE_MLDSA65_signature_internal (sign.c:937)
+==40934==    by 0x4001F06: PQCP_MLDSA_NATIVE_MLDSA65_signature (sign.c:1091)
+==40934==    by 0x4001F06: main (test_ct_sign.c:37)
+==40934== 
+==40934== 
+==40934== HEAP SUMMARY:
+==40934==     in use at exit: 0 bytes in 0 blocks
+==40934==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==40934== 
+==40934== All heap blocks were freed -- no leaks are possible
+==40934== 
+==40934== ERROR SUMMARY: 3031 errors from 2 contexts (suppressed: 0 from 0)
+==40934== 
+==40934== 1495 errors in context 1 of 2:
+==40934== Conditional jump or move depends on uninitialised value(s)
+==40934==    at 0x4003F98: mld_make_hint (rounding.h:208)
+==40934==    by 0x4003F98: PQCP_MLDSA_NATIVE_MLDSA65_pack_sig_h (packing.c:118)
+==40934==    by 0x4003F98: mld_attempt_signature_generation (sign.c:868)
+==40934==    by 0x4003F98: PQCP_MLDSA_NATIVE_MLDSA65_signature_internal (sign.c:1007)
+==40934==    by 0x4003F98: PQCP_MLDSA_NATIVE_MLDSA65_signature (sign.c:1091)
+==40934==    by 0x4003F98: main (test_ct_sign.c:37)
+==40934==  Uninitialised value was created by a client request
+==40934==    at 0x4001F06: memcpy (string_fortified.h:29)
+==40934==    by 0x4001F06: PQCP_MLDSA_NATIVE_MLDSA65_unpack_sk (packing.c:60)
+==40934==    by 0x4001F06: PQCP_MLDSA_NATIVE_MLDSA65_signature_internal (sign.c:937)
+==40934==    by 0x4001F06: PQCP_MLDSA_NATIVE_MLDSA65_signature (sign.c:1091)
+==40934==    by 0x4001F06: main (test_ct_sign.c:37)
+==40934== 
+==40934== 
+==40934== 1536 errors in context 2 of 2:
+==40934== Conditional jump or move depends on uninitialised value(s)
+==40934==    at 0x4003F90: mld_make_hint (rounding.h:208)
+==40934==    by 0x4003F90: PQCP_MLDSA_NATIVE_MLDSA65_pack_sig_h (packing.c:118)
+==40934==    by 0x4003F90: mld_attempt_signature_generation (sign.c:868)
+==40934==    by 0x4003F90: PQCP_MLDSA_NATIVE_MLDSA65_signature_internal (sign.c:1007)
+==40934==    by 0x4003F90: PQCP_MLDSA_NATIVE_MLDSA65_signature (sign.c:1091)
+==40934==    by 0x4003F90: main (test_ct_sign.c:37)
+==40934==  Uninitialised value was created by a client request
+==40934==    at 0x4001F06: memcpy (string_fortified.h:29)
+==40934==    by 0x4001F06: PQCP_MLDSA_NATIVE_MLDSA65_unpack_sk (packing.c:60)
+==40934==    by 0x4001F06: PQCP_MLDSA_NATIVE_MLDSA65_signature_internal (sign.c:937)
+==40934==    by 0x4001F06: PQCP_MLDSA_NATIVE_MLDSA65_signature (sign.c:1091)
+==40934==    by 0x4001F06: main (test_ct_sign.c:37)
+==40934== 
+==40934== ERROR SUMMARY: 3031 errors from 2 contexts (suppressed: 0 from 0)
+make: *** [Makefile:115: run_ct_sign_65] Error 99
+make: Leaving directory '/home/pqdss_ct_tests/mldsa-native-main'

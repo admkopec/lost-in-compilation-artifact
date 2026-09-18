@@ -1,0 +1,60 @@
+==21765== Memcheck, a memory error detector
+==21765== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==21765== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==21765== Command: ./timecop_sign
+==21765== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==21765== valgrind: Unrecognised instruction at address 0x4026b8d.
+==21765==    at 0x4026B8D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==21765==    by 0x4026AFE: gf256_constant_vect_mult_avx2 (fields_avx2.h:395)
+==21765==    by 0x402262E: field_ext_constant_vect_mult (fields.h:163)
+==21765==    by 0x4021A7B: BLC_Commit_default (blc/blc_default.c:194)
+==21765==    by 0x403E01D: Sign (sign.c:139)
+==21765==    by 0x403E4DF: crypto_sign_signature (sign.c:206)
+==21765==    by 0x403E578: crypto_sign (sign.c:225)
+==21765==    by 0x40014B9: main (ct_tests/taint_sign.c:38)
+==21765== Your program just tried to execute an instruction that Valgrind
+==21765== did not recognise.  There are two possible reasons for this.
+==21765== 1. Your program has a bug and erroneously jumped to a non-code
+==21765==    location.  If you are running Memcheck and you just saw a
+==21765==    warning about a bad jump, it's probably your program's fault.
+==21765== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==21765==    i.e. it's Valgrind's fault.  If you think this is the case or
+==21765==    you are not sure, please let us know and we'll try to fix it.
+==21765== Either way, Valgrind will now raise a SIGILL signal which will
+==21765== probably kill your program.
+==21765== 
+==21765== Process terminating with default action of signal 4 (SIGILL)
+==21765==  Illegal opcode at address 0x4026B8D
+==21765==    at 0x4026B8D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==21765==    by 0x4026AFE: gf256_constant_vect_mult_avx2 (fields_avx2.h:395)
+==21765==    by 0x402262E: field_ext_constant_vect_mult (fields.h:163)
+==21765==    by 0x4021A7B: BLC_Commit_default (blc/blc_default.c:194)
+==21765==    by 0x403E01D: Sign (sign.c:139)
+==21765==    by 0x403E4DF: crypto_sign_signature (sign.c:206)
+==21765==    by 0x403E578: crypto_sign (sign.c:225)
+==21765==    by 0x40014B9: main (ct_tests/taint_sign.c:38)
+==21765== 
+==21765== HEAP SUMMARY:
+==21765==     in use at exit: 13,190 bytes in 2 blocks
+==21765==   total heap usage: 7 allocs, 5 frees, 5,001,574 bytes allocated
+==21765== 
+==21765== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==21765==    at 0x49A43D6: calloc (vg_replace_malloc.c:1616)
+==21765==    by 0x40013D5: main (ct_tests/taint_sign.c:30)
+==21765== 
+==21765== 13,157 bytes in 1 blocks are still reachable in loss record 2 of 2
+==21765==    at 0x49A43D6: calloc (vg_replace_malloc.c:1616)
+==21765==    by 0x40013EE: main (ct_tests/taint_sign.c:31)
+==21765== 
+==21765== LEAK SUMMARY:
+==21765==    definitely lost: 0 bytes in 0 blocks
+==21765==    indirectly lost: 0 bytes in 0 blocks
+==21765==      possibly lost: 0 bytes in 0 blocks
+==21765==    still reachable: 13,190 bytes in 2 blocks
+==21765==         suppressed: 0 bytes in 0 blocks
+==21765== 
+==21765== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

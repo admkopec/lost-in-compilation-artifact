@@ -1,0 +1,60 @@
+==79969== Memcheck, a memory error detector
+==79969== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==79969== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==79969== Command: ./timecop_sign
+==79969== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x6D 0xCF 0xC9 0xC4 0xE2 0x65 0x8E 0x8C
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x2 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==79969== valgrind: Unrecognised instruction at address 0x40064ad.
+==79969==    at 0x40064AD: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==79969==    by 0x40064AD: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==79969==    by 0x40064AD: field_ext_constant_vect_mult (fields.h:163)
+==79969==    by 0x40064AD: BLC_Commit_default (???:194)
+==79969==    by 0x4011752: Sign (sign.c:139)
+==79969==    by 0x4011A52: crypto_sign_signature (sign.c:206)
+==79969==    by 0x4011AA6: crypto_sign (sign.c:225)
+==79969==    by 0x40013D5: main (ct_tests/taint_sign.c:38)
+==79969== Your program just tried to execute an instruction that Valgrind
+==79969== did not recognise.  There are two possible reasons for this.
+==79969== 1. Your program has a bug and erroneously jumped to a non-code
+==79969==    location.  If you are running Memcheck and you just saw a
+==79969==    warning about a bad jump, it's probably your program's fault.
+==79969== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==79969==    i.e. it's Valgrind's fault.  If you think this is the case or
+==79969==    you are not sure, please let us know and we'll try to fix it.
+==79969== Either way, Valgrind will now raise a SIGILL signal which will
+==79969== probably kill your program.
+==79969== 
+==79969== Process terminating with default action of signal 4 (SIGILL)
+==79969==  Illegal opcode at address 0x40064AD
+==79969==    at 0x40064AD: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==79969==    by 0x40064AD: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==79969==    by 0x40064AD: field_ext_constant_vect_mult (fields.h:163)
+==79969==    by 0x40064AD: BLC_Commit_default (???:194)
+==79969==    by 0x4011752: Sign (sign.c:139)
+==79969==    by 0x4011A52: crypto_sign_signature (sign.c:206)
+==79969==    by 0x4011AA6: crypto_sign (sign.c:225)
+==79969==    by 0x40013D5: main (ct_tests/taint_sign.c:38)
+==79969== 
+==79969== HEAP SUMMARY:
+==79969==     in use at exit: 3,210 bytes in 2 blocks
+==79969==   total heap usage: 7 allocs, 5 frees, 949,754 bytes allocated
+==79969== 
+==79969== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==79969==    at 0x488D3D6: calloc (vg_replace_malloc.c:1616)
+==79969==    by 0x400133A: main (ct_tests/taint_sign.c:30)
+==79969== 
+==79969== 3,177 bytes in 1 blocks are still reachable in loss record 2 of 2
+==79969==    at 0x488D3D6: calloc (vg_replace_malloc.c:1616)
+==79969==    by 0x400134C: main (ct_tests/taint_sign.c:31)
+==79969== 
+==79969== LEAK SUMMARY:
+==79969==    definitely lost: 0 bytes in 0 blocks
+==79969==    indirectly lost: 0 bytes in 0 blocks
+==79969==      possibly lost: 0 bytes in 0 blocks
+==79969==    still reachable: 3,210 bytes in 2 blocks
+==79969==         suppressed: 0 bytes in 0 blocks
+==79969== 
+==79969== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

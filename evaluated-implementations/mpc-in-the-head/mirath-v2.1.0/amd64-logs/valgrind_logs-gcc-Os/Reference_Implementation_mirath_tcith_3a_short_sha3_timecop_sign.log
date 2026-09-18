@@ -1,0 +1,122 @@
+==23259== Memcheck, a memory error detector
+==23259== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==23259== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==23259== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/mirath/Reference_Implementation/mirath_tcith/mirath_tcith_3a_short/build_valgrind_sha3/timecop_sign_mirath_tcith_3a_short
+==23259== 
+==23259== Use of uninitialised value of size 8
+==23259==    at 0x400321C: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:85)
+==23259==    by 0x4004199: commit_witness_polynomials (mirath_tcith.c:148)
+==23259==    by 0x4005130: mirath_sign (mirath_sign.c:58)
+==23259==    by 0x40015F5: crypto_sign (sign.c:43)
+==23259==    by 0x4001394: main (taint_crypto_sign.c:33)
+==23259==  Uninitialised value was created by a client request
+==23259==    at 0x4001AA8: randombytes (rng.c:191)
+==23259==    by 0x400507E: mirath_sign (mirath_sign.c:46)
+==23259==    by 0x40015F5: crypto_sign (sign.c:43)
+==23259==    by 0x4001394: main (taint_crypto_sign.c:33)
+==23259== 
+==23259== Use of uninitialised value of size 8
+==23259==    at 0x400321C: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:85)
+==23259==    by 0x40041B8: commit_witness_polynomials (mirath_tcith.c:149)
+==23259==    by 0x4005130: mirath_sign (mirath_sign.c:58)
+==23259==    by 0x40015F5: crypto_sign (sign.c:43)
+==23259==    by 0x4001394: main (taint_crypto_sign.c:33)
+==23259==  Uninitialised value was created by a client request
+==23259==    at 0x4001AA8: randombytes (rng.c:191)
+==23259==    by 0x400507E: mirath_sign (mirath_sign.c:46)
+==23259==    by 0x40015F5: crypto_sign (sign.c:43)
+==23259==    by 0x4001394: main (taint_crypto_sign.c:33)
+==23259== 
+==23259== Use of uninitialised value of size 8
+==23259==    at 0x400317A: mirath_matrix_ff_mu_add_mu1ff (matrix_ff_mu.h:58)
+==23259==    by 0x40049D0: compute_polynomial_proof (mirath_tcith.c:327)
+==23259==    by 0x4005257: mirath_sign (mirath_sign.c:88)
+==23259==    by 0x40015F5: crypto_sign (sign.c:43)
+==23259==    by 0x4001394: main (taint_crypto_sign.c:33)
+==23259== 
+==23259== Use of uninitialised value of size 8
+==23259==    at 0x400317A: mirath_matrix_ff_mu_add_mu1ff (matrix_ff_mu.h:58)
+==23259==    by 0x40049F3: compute_polynomial_proof (mirath_tcith.c:329)
+==23259==    by 0x4005257: mirath_sign (mirath_sign.c:88)
+==23259==    by 0x40015F5: crypto_sign (sign.c:43)
+==23259==    by 0x4001394: main (taint_crypto_sign.c:33)
+==23259==  Uninitialised value was created by a client request
+==23259==    at 0x4001375: main (taint_crypto_sign.c:33)
+==23259== 
+==23259== Use of uninitialised value of size 8
+==23259==    at 0x400317A: mirath_matrix_ff_mu_add_mu1ff (matrix_ff_mu.h:58)
+==23259==    by 0x4004A6E: compute_polynomial_proof (mirath_tcith.c:337)
+==23259==    by 0x4005257: mirath_sign (mirath_sign.c:88)
+==23259==    by 0x40015F5: crypto_sign (sign.c:43)
+==23259==    by 0x4001394: main (taint_crypto_sign.c:33)
+==23259==  Uninitialised value was created by a stack allocation
+==23259==    at 0x400488C: compute_polynomial_proof (mirath_tcith.c:296)
+==23259== 
+==23259== 
+==23259== HEAP SUMMARY:
+==23259==     in use at exit: 0 bytes in 0 blocks
+==23259==   total heap usage: 6,823 allocs, 6,823 frees, 574,298 bytes allocated
+==23259== 
+==23259== All heap blocks were freed -- no leaks are possible
+==23259== 
+==23259== ERROR SUMMARY: 6428669 errors from 5 contexts (suppressed: 0 from 0)
+==23259== 
+==23259== 1330 errors in context 1 of 5:
+==23259== Use of uninitialised value of size 8
+==23259==    at 0x400317A: mirath_matrix_ff_mu_add_mu1ff (matrix_ff_mu.h:58)
+==23259==    by 0x40049F3: compute_polynomial_proof (mirath_tcith.c:329)
+==23259==    by 0x4005257: mirath_sign (mirath_sign.c:88)
+==23259==    by 0x40015F5: crypto_sign (sign.c:43)
+==23259==    by 0x4001394: main (taint_crypto_sign.c:33)
+==23259==  Uninitialised value was created by a client request
+==23259==    at 0x4001375: main (taint_crypto_sign.c:33)
+==23259== 
+==23259== 
+==23259== 1805 errors in context 2 of 5:
+==23259== Use of uninitialised value of size 8
+==23259==    at 0x400317A: mirath_matrix_ff_mu_add_mu1ff (matrix_ff_mu.h:58)
+==23259==    by 0x40049D0: compute_polynomial_proof (mirath_tcith.c:327)
+==23259==    by 0x4005257: mirath_sign (mirath_sign.c:88)
+==23259==    by 0x40015F5: crypto_sign (sign.c:43)
+==23259==    by 0x4001394: main (taint_crypto_sign.c:33)
+==23259== 
+==23259== 
+==23259== 5054 errors in context 3 of 5:
+==23259== Use of uninitialised value of size 8
+==23259==    at 0x400317A: mirath_matrix_ff_mu_add_mu1ff (matrix_ff_mu.h:58)
+==23259==    by 0x4004A6E: compute_polynomial_proof (mirath_tcith.c:337)
+==23259==    by 0x4005257: mirath_sign (mirath_sign.c:88)
+==23259==    by 0x40015F5: crypto_sign (sign.c:43)
+==23259==    by 0x4001394: main (taint_crypto_sign.c:33)
+==23259==  Uninitialised value was created by a stack allocation
+==23259==    at 0x400488C: compute_polynomial_proof (mirath_tcith.c:296)
+==23259== 
+==23259== 
+==23259== 2723840 errors in context 4 of 5:
+==23259== Use of uninitialised value of size 8
+==23259==    at 0x400321C: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:85)
+==23259==    by 0x40041B8: commit_witness_polynomials (mirath_tcith.c:149)
+==23259==    by 0x4005130: mirath_sign (mirath_sign.c:58)
+==23259==    by 0x40015F5: crypto_sign (sign.c:43)
+==23259==    by 0x4001394: main (taint_crypto_sign.c:33)
+==23259==  Uninitialised value was created by a client request
+==23259==    at 0x4001AA8: randombytes (rng.c:191)
+==23259==    by 0x400507E: mirath_sign (mirath_sign.c:46)
+==23259==    by 0x40015F5: crypto_sign (sign.c:43)
+==23259==    by 0x4001394: main (taint_crypto_sign.c:33)
+==23259== 
+==23259== 
+==23259== 3696640 errors in context 5 of 5:
+==23259== Use of uninitialised value of size 8
+==23259==    at 0x400321C: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:85)
+==23259==    by 0x4004199: commit_witness_polynomials (mirath_tcith.c:148)
+==23259==    by 0x4005130: mirath_sign (mirath_sign.c:58)
+==23259==    by 0x40015F5: crypto_sign (sign.c:43)
+==23259==    by 0x4001394: main (taint_crypto_sign.c:33)
+==23259==  Uninitialised value was created by a client request
+==23259==    at 0x4001AA8: randombytes (rng.c:191)
+==23259==    by 0x400507E: mirath_sign (mirath_sign.c:46)
+==23259==    by 0x40015F5: crypto_sign (sign.c:43)
+==23259==    by 0x4001394: main (taint_crypto_sign.c:33)
+==23259== 
+==23259== ERROR SUMMARY: 6428669 errors from 5 contexts (suppressed: 0 from 0)

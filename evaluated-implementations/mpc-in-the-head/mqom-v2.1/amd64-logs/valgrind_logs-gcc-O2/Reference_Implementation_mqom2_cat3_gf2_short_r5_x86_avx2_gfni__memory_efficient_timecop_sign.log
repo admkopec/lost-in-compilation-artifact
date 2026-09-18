@@ -1,0 +1,64 @@
+==41137== Memcheck, a memory error detector
+==41137== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==41137== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==41137== Command: ./timecop_sign
+==41137== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x5D 0xCF 0xC1 0xC4 0xE2 0x5D 0x0 0xD3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x4 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==41137== valgrind: Unrecognised instruction at address 0x4007eee.
+==41137==    at 0x4007EEE: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==41137==    by 0x4007EEE: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==41137==    by 0x4007EEE: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==41137==    by 0x4007EEE: gf256to2_constant_vect_mult_avx2.constprop.0 (fields_avx2.h:784)
+==41137==    by 0x400897E: field_ext_constant_vect_mult (fields.h:163)
+==41137==    by 0x400897E: BLC_Commit_memopt (blc_memopt.c:338)
+==41137==    by 0x4021BCC: Sign (sign.c:139)
+==41137==    by 0x4021F23: crypto_sign_signature (sign.c:206)
+==41137==    by 0x4021F75: crypto_sign (sign.c:225)
+==41137==    by 0x4001293: main (taint_sign.c:38)
+==41137== Your program just tried to execute an instruction that Valgrind
+==41137== did not recognise.  There are two possible reasons for this.
+==41137== 1. Your program has a bug and erroneously jumped to a non-code
+==41137==    location.  If you are running Memcheck and you just saw a
+==41137==    warning about a bad jump, it's probably your program's fault.
+==41137== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==41137==    i.e. it's Valgrind's fault.  If you think this is the case or
+==41137==    you are not sure, please let us know and we'll try to fix it.
+==41137== Either way, Valgrind will now raise a SIGILL signal which will
+==41137== probably kill your program.
+==41137== 
+==41137== Process terminating with default action of signal 4 (SIGILL)
+==41137==  Illegal opcode at address 0x4007EEE
+==41137==    at 0x4007EEE: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==41137==    by 0x4007EEE: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==41137==    by 0x4007EEE: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==41137==    by 0x4007EEE: gf256to2_constant_vect_mult_avx2.constprop.0 (fields_avx2.h:784)
+==41137==    by 0x400897E: field_ext_constant_vect_mult (fields.h:163)
+==41137==    by 0x400897E: BLC_Commit_memopt (blc_memopt.c:338)
+==41137==    by 0x4021BCC: Sign (sign.c:139)
+==41137==    by 0x4021F23: crypto_sign_signature (sign.c:206)
+==41137==    by 0x4021F75: crypto_sign (sign.c:225)
+==41137==    by 0x4001293: main (taint_sign.c:38)
+==41137== 
+==41137== HEAP SUMMARY:
+==41137==     in use at exit: 6,346 bytes in 2 blocks
+==41137==   total heap usage: 3,618 allocs, 3,616 frees, 4,497,645,770 bytes allocated
+==41137== 
+==41137== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==41137==    at 0x489E3D6: calloc (vg_replace_malloc.c:1616)
+==41137==    by 0x40011C9: main (taint_sign.c:30)
+==41137== 
+==41137== 6,313 bytes in 1 blocks are still reachable in loss record 2 of 2
+==41137==    at 0x489E3D6: calloc (vg_replace_malloc.c:1616)
+==41137==    by 0x40011DB: main (taint_sign.c:31)
+==41137== 
+==41137== LEAK SUMMARY:
+==41137==    definitely lost: 0 bytes in 0 blocks
+==41137==    indirectly lost: 0 bytes in 0 blocks
+==41137==      possibly lost: 0 bytes in 0 blocks
+==41137==    still reachable: 6,346 bytes in 2 blocks
+==41137==         suppressed: 0 bytes in 0 blocks
+==41137== 
+==41137== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

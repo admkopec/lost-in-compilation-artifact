@@ -1,0 +1,38 @@
+==2244== Memcheck, a memory error detector
+==2244== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==2244== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==2244== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde5ff/build_valgrind_default_gcc-O0/ct_tests/timecop-keygen-ryde-5ff
+==2244== 
+==2244== Conditional jump or move depends on uninitialised value(s)
+==2244==    at 0x402F37F: field_vector_random_full_rank_with_one (field_vector.c:267)
+==2244==    by 0x4028A85: ryde_keygen (keygen.c:63)
+==2244==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==2244==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==2244==  Uninitialised value was created by a client request
+==2244==    at 0x402C9E2: randombytes (rng.c:125)
+==2244==    by 0x402893E: ryde_keygen (keygen.c:47)
+==2244==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==2244==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==2244== 
+==2244== 
+==2244== HEAP SUMMARY:
+==2244==     in use at exit: 0 bytes in 0 blocks
+==2244==   total heap usage: 6,790 allocs, 6,790 frees, 559,888 bytes allocated
+==2244== 
+==2244== All heap blocks were freed -- no leaks are possible
+==2244== 
+==2244== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==2244== 
+==2244== 1 errors in context 1 of 1:
+==2244== Conditional jump or move depends on uninitialised value(s)
+==2244==    at 0x402F37F: field_vector_random_full_rank_with_one (field_vector.c:267)
+==2244==    by 0x4028A85: ryde_keygen (keygen.c:63)
+==2244==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==2244==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==2244==  Uninitialised value was created by a client request
+==2244==    at 0x402C9E2: randombytes (rng.c:125)
+==2244==    by 0x402893E: ryde_keygen (keygen.c:47)
+==2244==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==2244==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==2244== 
+==2244== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

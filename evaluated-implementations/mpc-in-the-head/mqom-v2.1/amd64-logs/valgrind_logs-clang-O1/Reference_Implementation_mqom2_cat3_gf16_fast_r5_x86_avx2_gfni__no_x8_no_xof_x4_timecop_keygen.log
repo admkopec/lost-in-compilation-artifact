@@ -1,0 +1,74 @@
+==90702== Memcheck, a memory error detector
+==90702== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==90702== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==90702== Command: ./timecop_keygen
+==90702== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x84 0x24 0x80 0x0 0x0 0x0
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==90702== valgrind: Unrecognised instruction at address 0x4016c6e.
+==90702==    at 0x4016C6E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==90702==    by 0x4016C6E: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==90702==    by 0x4016A61: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==90702==    by 0x4016A61: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==90702==    by 0x4016A61: field_ext_base_mat_mult (fields.h:202)
+==90702==    by 0x4016A61: KeyGen (???:61)
+==90702==    by 0x4016B8C: crypto_sign_keypair (keygen.c:158)
+==90702==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==90702== Your program just tried to execute an instruction that Valgrind
+==90702== did not recognise.  There are two possible reasons for this.
+==90702== 1. Your program has a bug and erroneously jumped to a non-code
+==90702==    location.  If you are running Memcheck and you just saw a
+==90702==    warning about a bad jump, it's probably your program's fault.
+==90702== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==90702==    i.e. it's Valgrind's fault.  If you think this is the case or
+==90702==    you are not sure, please let us know and we'll try to fix it.
+==90702== Either way, Valgrind will now raise a SIGILL signal which will
+==90702== probably kill your program.
+==90702== 
+==90702== Process terminating with default action of signal 4 (SIGILL)
+==90702==  Illegal opcode at address 0x4016C6E
+==90702==    at 0x4016C6E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==90702==    by 0x4016C6E: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==90702==    by 0x4016A61: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==90702==    by 0x4016A61: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==90702==    by 0x4016A61: field_ext_base_mat_mult (fields.h:202)
+==90702==    by 0x4016A61: KeyGen (???:61)
+==90702==    by 0x4016B8C: crypto_sign_keypair (keygen.c:158)
+==90702==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==90702== 
+==90702== HEAP SUMMARY:
+==90702==     in use at exit: 300,102 bytes in 4 blocks
+==90702==   total heap usage: 6 allocs, 2 frees, 382,092 bytes allocated
+==90702== 
+==90702== 90 bytes in 1 blocks are still reachable in loss record 1 of 4
+==90702==    at 0x48933D6: calloc (vg_replace_malloc.c:1616)
+==90702==    by 0x4001343: main (ct_tests/taint_keygen.c:17)
+==90702== 
+==90702== 132 bytes in 1 blocks are still reachable in loss record 2 of 4
+==90702==    at 0x48933D6: calloc (vg_replace_malloc.c:1616)
+==90702==    by 0x4001359: main (ct_tests/taint_keygen.c:18)
+==90702== 
+==90702== 3,528 bytes in 1 blocks are still reachable in loss record 3 of 4
+==90702==    at 0x488B7EF: malloc (vg_replace_malloc.c:447)
+==90702==    by 0x4016711: mqom_malloc (common.h:43)
+==90702==    by 0x4016711: KeyGen (???:29)
+==90702==    by 0x4016B8C: crypto_sign_keypair (keygen.c:158)
+==90702==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==90702== 
+==90702== 296,352 bytes in 1 blocks are still reachable in loss record 4 of 4
+==90702==    at 0x488B7EF: malloc (vg_replace_malloc.c:447)
+==90702==    by 0x4016643: mqom_malloc (common.h:43)
+==90702==    by 0x4016643: KeyGen (???:24)
+==90702==    by 0x4016B8C: crypto_sign_keypair (keygen.c:158)
+==90702==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==90702== 
+==90702== LEAK SUMMARY:
+==90702==    definitely lost: 0 bytes in 0 blocks
+==90702==    indirectly lost: 0 bytes in 0 blocks
+==90702==      possibly lost: 0 bytes in 0 blocks
+==90702==    still reachable: 300,102 bytes in 4 blocks
+==90702==         suppressed: 0 bytes in 0 blocks
+==90702== 
+==90702== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

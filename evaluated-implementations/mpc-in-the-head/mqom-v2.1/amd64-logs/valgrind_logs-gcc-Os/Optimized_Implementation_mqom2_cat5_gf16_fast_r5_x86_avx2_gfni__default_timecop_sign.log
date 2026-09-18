@@ -1,0 +1,76 @@
+==74841== Memcheck, a memory error detector
+==74841== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==74841== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==74841== Command: ./timecop_sign
+==74841== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x44 0x24 0x40 0xC5 0xFD 0x6F
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==74841== valgrind: Unrecognised instruction at address 0x400f1de.
+==74841==    at 0x400F1DE: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==74841==    by 0x400F1DE: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==74841==    by 0x400F1DE: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==74841==    by 0x400F3E8: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==74841==    by 0x400F3E8: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==74841==    by 0x400F3E8: field_ext_base_mat_mult (fields.h:202)
+==74841==    by 0x400F3E8: KeyGen (keygen.c:61)
+==74841==    by 0x400F564: crypto_sign_keypair (keygen.c:158)
+==74841==    by 0x4001192: main (taint_sign.c:35)
+==74841== Your program just tried to execute an instruction that Valgrind
+==74841== did not recognise.  There are two possible reasons for this.
+==74841== 1. Your program has a bug and erroneously jumped to a non-code
+==74841==    location.  If you are running Memcheck and you just saw a
+==74841==    warning about a bad jump, it's probably your program's fault.
+==74841== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==74841==    i.e. it's Valgrind's fault.  If you think this is the case or
+==74841==    you are not sure, please let us know and we'll try to fix it.
+==74841== Either way, Valgrind will now raise a SIGILL signal which will
+==74841== probably kill your program.
+==74841== 
+==74841== Process terminating with default action of signal 4 (SIGILL)
+==74841==  Illegal opcode at address 0x400F1DE
+==74841==    at 0x400F1DE: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==74841==    by 0x400F1DE: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==74841==    by 0x400F1DE: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==74841==    by 0x400F3E8: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==74841==    by 0x400F3E8: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==74841==    by 0x400F3E8: field_ext_base_mat_mult (fields.h:202)
+==74841==    by 0x400F3E8: KeyGen (keygen.c:61)
+==74841==    by 0x400F564: crypto_sign_keypair (keygen.c:158)
+==74841==    by 0x4001192: main (taint_sign.c:35)
+==74841== 
+==74841== HEAP SUMMARY:
+==74841==     in use at exit: 801,014 bytes in 4 blocks
+==74841==   total heap usage: 6 allocs, 2 frees, 918,508 bytes allocated
+==74841== 
+==74841== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==74841==    at 0x488C3D6: calloc (vg_replace_malloc.c:1616)
+==74841==    by 0x4001155: main (taint_sign.c:30)
+==74841== 
+==74841== 6,728 bytes in 1 blocks are still reachable in loss record 2 of 4
+==74841==    at 0x48847EF: malloc (vg_replace_malloc.c:447)
+==74841==    by 0x400ED9B: mqom_malloc (common.h:43)
+==74841==    by 0x400F2BA: KeyGen (keygen.c:29)
+==74841==    by 0x400F564: crypto_sign_keypair (keygen.c:158)
+==74841==    by 0x4001192: main (taint_sign.c:35)
+==74841== 
+==74841== 13,805 bytes in 1 blocks are still reachable in loss record 3 of 4
+==74841==    at 0x488C3D6: calloc (vg_replace_malloc.c:1616)
+==74841==    by 0x4001167: main (taint_sign.c:31)
+==74841== 
+==74841== 780,448 bytes in 1 blocks are still reachable in loss record 4 of 4
+==74841==    at 0x48847EF: malloc (vg_replace_malloc.c:447)
+==74841==    by 0x400ED9B: mqom_malloc (common.h:43)
+==74841==    by 0x400F2A2: KeyGen (keygen.c:24)
+==74841==    by 0x400F564: crypto_sign_keypair (keygen.c:158)
+==74841==    by 0x4001192: main (taint_sign.c:35)
+==74841== 
+==74841== LEAK SUMMARY:
+==74841==    definitely lost: 0 bytes in 0 blocks
+==74841==    indirectly lost: 0 bytes in 0 blocks
+==74841==      possibly lost: 0 bytes in 0 blocks
+==74841==    still reachable: 801,014 bytes in 4 blocks
+==74841==         suppressed: 0 bytes in 0 blocks
+==74841== 
+==74841== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

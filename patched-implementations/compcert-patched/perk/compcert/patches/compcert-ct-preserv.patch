@@ -1,0 +1,41 @@
+--- a/src/rijndael_impl.h
++++ b/src/rijndael_impl.h
+@@ -151,24 +151,20 @@
+ 
+ static void shift_row(aes_block_t state, unsigned int block_words) {
+     aes_block_t new_state = {0};
+-    switch (block_words) {
+-        case 4:
+-        case 6:
+-            for (unsigned int i = 0; i < block_words; ++i) {
+-                new_state[i][0] = state[i][0];
+-                new_state[i][1] = state[(i + 1) % block_words][1];
+-                new_state[i][2] = state[(i + 2) % block_words][2];
+-                new_state[i][3] = state[(i + 3) % block_words][3];
+-            }
+-            break;
+-        case 8:
+-            for (unsigned int i = 0; i < block_words; i++) {
+-                new_state[i][0] = state[i][0];
+-                new_state[i][1] = state[(i + 1) % 8][1];
+-                new_state[i][2] = state[(i + 3) % 8][2];
+-                new_state[i][3] = state[(i + 4) % 8][3];
+-            }
+-            break;
++    if (block_words == 4 || block_words == 6) {
++        for (unsigned int i = 0; i < block_words; ++i) {
++            new_state[i][0] = state[i][0];
++            new_state[i][1] = state[(i + 1) % block_words][1];
++            new_state[i][2] = state[(i + 2) % block_words][2];
++            new_state[i][3] = state[(i + 3) % block_words][3];
++        }
++    } else if (block_words == 8) {
++        for (unsigned int i = 0; i < block_words; i++) {
++            new_state[i][0] = state[i][0];
++            new_state[i][1] = state[(i + 1) % 8][1];
++            new_state[i][2] = state[(i + 3) % 8][2];
++            new_state[i][3] = state[(i + 4) % 8][3];
++        }
+     }
+ 
+     for (unsigned int i = 0; i < block_words; ++i) {

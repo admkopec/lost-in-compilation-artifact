@@ -1,0 +1,76 @@
+==50038== Memcheck, a memory error detector
+==50038== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==50038== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==50038== Command: ./timecop_keygen
+==50038== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC5 0xFD 0xEF 0x14 0x24
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==50038== valgrind: Unrecognised instruction at address 0x401e86e.
+==50038==    at 0x401E86E: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==50038==    by 0x401E86E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==50038==    by 0x401E86E: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==50038==    by 0x401EB3C: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==50038==    by 0x401EB3C: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==50038==    by 0x401EB3C: field_ext_base_mat_mult (fields.h:202)
+==50038==    by 0x401EB3C: KeyGen (keygen.c:61)
+==50038==    by 0x401EDF7: crypto_sign_keypair (keygen.c:158)
+==50038==    by 0x40013FF: main (taint_keygen.c:22)
+==50038== Your program just tried to execute an instruction that Valgrind
+==50038== did not recognise.  There are two possible reasons for this.
+==50038== 1. Your program has a bug and erroneously jumped to a non-code
+==50038==    location.  If you are running Memcheck and you just saw a
+==50038==    warning about a bad jump, it's probably your program's fault.
+==50038== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==50038==    i.e. it's Valgrind's fault.  If you think this is the case or
+==50038==    you are not sure, please let us know and we'll try to fix it.
+==50038== Either way, Valgrind will now raise a SIGILL signal which will
+==50038== probably kill your program.
+==50038== 
+==50038== Process terminating with default action of signal 4 (SIGILL)
+==50038==  Illegal opcode at address 0x401E86E
+==50038==    at 0x401E86E: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==50038==    by 0x401E86E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==50038==    by 0x401E86E: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==50038==    by 0x401EB3C: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==50038==    by 0x401EB3C: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==50038==    by 0x401EB3C: field_ext_base_mat_mult (fields.h:202)
+==50038==    by 0x401EB3C: KeyGen (keygen.c:61)
+==50038==    by 0x401EDF7: crypto_sign_keypair (keygen.c:158)
+==50038==    by 0x40013FF: main (taint_keygen.c:22)
+==50038== 
+==50038== HEAP SUMMARY:
+==50038==     in use at exit: 89,524 bytes in 4 blocks
+==50038==   total heap usage: 6 allocs, 2 frees, 198,812 bytes allocated
+==50038== 
+==50038== 60 bytes in 1 blocks are still reachable in loss record 1 of 4
+==50038==    at 0x489C3D6: calloc (vg_replace_malloc.c:1616)
+==50038==    by 0x4001376: main (taint_keygen.c:17)
+==50038== 
+==50038== 88 bytes in 1 blocks are still reachable in loss record 2 of 4
+==50038==    at 0x489C3D6: calloc (vg_replace_malloc.c:1616)
+==50038==    by 0x400138C: main (taint_keygen.c:18)
+==50038== 
+==50038== 1,568 bytes in 1 blocks are still reachable in loss record 3 of 4
+==50038==    at 0x48947EF: malloc (vg_replace_malloc.c:447)
+==50038==    by 0x401ED7A: mqom_malloc (common.h:43)
+==50038==    by 0x401ED7A: KeyGen (keygen.c:29)
+==50038==    by 0x401EDF7: crypto_sign_keypair (keygen.c:158)
+==50038==    by 0x40013FF: main (taint_keygen.c:22)
+==50038== 
+==50038== 87,808 bytes in 1 blocks are still reachable in loss record 4 of 4
+==50038==    at 0x48947EF: malloc (vg_replace_malloc.c:447)
+==50038==    by 0x401E984: mqom_malloc (common.h:43)
+==50038==    by 0x401E984: KeyGen (keygen.c:24)
+==50038==    by 0x401EDF7: crypto_sign_keypair (keygen.c:158)
+==50038==    by 0x40013FF: main (taint_keygen.c:22)
+==50038== 
+==50038== LEAK SUMMARY:
+==50038==    definitely lost: 0 bytes in 0 blocks
+==50038==    indirectly lost: 0 bytes in 0 blocks
+==50038==      possibly lost: 0 bytes in 0 blocks
+==50038==    still reachable: 89,524 bytes in 4 blocks
+==50038==         suppressed: 0 bytes in 0 blocks
+==50038== 
+==50038== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

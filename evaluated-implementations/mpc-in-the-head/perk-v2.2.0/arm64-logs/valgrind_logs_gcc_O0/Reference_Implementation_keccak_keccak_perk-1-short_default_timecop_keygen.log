@@ -1,0 +1,92 @@
+==3127== Memcheck, a memory error detector
+==3127== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==3127== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==3127== Command: ./build/bin/timecop_keygen_perk-1-short-keccak_keccak
+==3127== 
+==3127== Use of uninitialised value of size 8
+==3127==    at 0x4010C04: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==3127==    by 0x4003127: sig_perk_sample_kernel_element (keygen.c:101)
+==3127==    by 0x40032B3: sig_perk_generate_keypair (keygen.c:122)
+==3127==    by 0x400AAAB: crypto_sign_keypair (sign.c:32)
+==3127==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==3127==  Uninitialised value was created by a client request
+==3127==    at 0x40124E0: randombytes (rng.c:187)
+==3127==    by 0x4003277: sig_perk_generate_keypair (keygen.c:115)
+==3127==    by 0x400AAAB: crypto_sign_keypair (sign.c:32)
+==3127==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==3127== 
+==3127== Use of uninitialised value of size 8
+==3127==    at 0x4010C48: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==3127==    by 0x4003127: sig_perk_sample_kernel_element (keygen.c:101)
+==3127==    by 0x40032B3: sig_perk_generate_keypair (keygen.c:122)
+==3127==    by 0x400AAAB: crypto_sign_keypair (sign.c:32)
+==3127==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==3127==  Uninitialised value was created by a client request
+==3127==    at 0x40124E0: randombytes (rng.c:187)
+==3127==    by 0x4003277: sig_perk_generate_keypair (keygen.c:115)
+==3127==    by 0x400AAAB: crypto_sign_keypair (sign.c:32)
+==3127==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==3127== 
+==3127== Conditional jump or move depends on uninitialised value(s)
+==3127==    at 0x400E260: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==3127==    by 0x400E3B3: sig_perk_perm_set_random (permutation.c:41)
+==3127==    by 0x40032C3: sig_perk_generate_keypair (keygen.c:126)
+==3127==    by 0x400AAAB: crypto_sign_keypair (sign.c:32)
+==3127==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==3127==  Uninitialised value was created by a client request
+==3127==    at 0x40124E0: randombytes (rng.c:187)
+==3127==    by 0x400326B: sig_perk_generate_keypair (keygen.c:114)
+==3127==    by 0x400AAAB: crypto_sign_keypair (sign.c:32)
+==3127==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==3127== 
+==3127== 
+==3127== HEAP SUMMARY:
+==3127==     in use at exit: 0 bytes in 0 blocks
+==3127==   total heap usage: 6,712 allocs, 6,712 frees, 544,824 bytes allocated
+==3127== 
+==3127== All heap blocks were freed -- no leaks are possible
+==3127== 
+==3127== ERROR SUMMARY: 4799 errors from 3 contexts (suppressed: 0 from 0)
+==3127== 
+==3127== 63 errors in context 1 of 3:
+==3127== Conditional jump or move depends on uninitialised value(s)
+==3127==    at 0x400E260: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==3127==    by 0x400E3B3: sig_perk_perm_set_random (permutation.c:41)
+==3127==    by 0x40032C3: sig_perk_generate_keypair (keygen.c:126)
+==3127==    by 0x400AAAB: crypto_sign_keypair (sign.c:32)
+==3127==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==3127==  Uninitialised value was created by a client request
+==3127==    at 0x40124E0: randombytes (rng.c:187)
+==3127==    by 0x400326B: sig_perk_generate_keypair (keygen.c:114)
+==3127==    by 0x400AAAB: crypto_sign_keypair (sign.c:32)
+==3127==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==3127== 
+==3127== 
+==3127== 2368 errors in context 2 of 3:
+==3127== Use of uninitialised value of size 8
+==3127==    at 0x4010C48: sig_perk_gf2_q_mul (gf_common_arithmetic.c:42)
+==3127==    by 0x4003127: sig_perk_sample_kernel_element (keygen.c:101)
+==3127==    by 0x40032B3: sig_perk_generate_keypair (keygen.c:122)
+==3127==    by 0x400AAAB: crypto_sign_keypair (sign.c:32)
+==3127==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==3127==  Uninitialised value was created by a client request
+==3127==    at 0x40124E0: randombytes (rng.c:187)
+==3127==    by 0x4003277: sig_perk_generate_keypair (keygen.c:115)
+==3127==    by 0x400AAAB: crypto_sign_keypair (sign.c:32)
+==3127==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==3127== 
+==3127== 
+==3127== 2368 errors in context 3 of 3:
+==3127== Use of uninitialised value of size 8
+==3127==    at 0x4010C04: sig_perk_gf2_q_mul (gf_common_arithmetic.c:41)
+==3127==    by 0x4003127: sig_perk_sample_kernel_element (keygen.c:101)
+==3127==    by 0x40032B3: sig_perk_generate_keypair (keygen.c:122)
+==3127==    by 0x400AAAB: crypto_sign_keypair (sign.c:32)
+==3127==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==3127==  Uninitialised value was created by a client request
+==3127==    at 0x40124E0: randombytes (rng.c:187)
+==3127==    by 0x4003277: sig_perk_generate_keypair (keygen.c:115)
+==3127==    by 0x400AAAB: crypto_sign_keypair (sign.c:32)
+==3127==    by 0x40010AB: main (taint_crypto_sign_keypair.c:21)
+==3127== 
+==3127== ERROR SUMMARY: 4799 errors from 3 contexts (suppressed: 0 from 0)

@@ -1,0 +1,58 @@
+==78546== Memcheck, a memory error detector
+==78546== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==78546== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==78546== Command: ./timecop_keygen
+==78546== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==78546== valgrind: Unrecognised instruction at address 0x404008f.
+==78546==    at 0x404008F: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==78546==    by 0x404008F: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==78546==    by 0x40412D0: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==78546==    by 0x4041344: field_base_ext_vect_mult (fields.h:192)
+==78546==    by 0x4041507: KeyGen (keygen.c:128)
+==78546==    by 0x40416A5: crypto_sign_keypair (keygen.c:158)
+==78546==    by 0x4001738: main (taint_keygen.c:22)
+==78546== Your program just tried to execute an instruction that Valgrind
+==78546== did not recognise.  There are two possible reasons for this.
+==78546== 1. Your program has a bug and erroneously jumped to a non-code
+==78546==    location.  If you are running Memcheck and you just saw a
+==78546==    warning about a bad jump, it's probably your program's fault.
+==78546== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==78546==    i.e. it's Valgrind's fault.  If you think this is the case or
+==78546==    you are not sure, please let us know and we'll try to fix it.
+==78546== Either way, Valgrind will now raise a SIGILL signal which will
+==78546== probably kill your program.
+==78546== 
+==78546== Process terminating with default action of signal 4 (SIGILL)
+==78546==  Illegal opcode at address 0x404008F
+==78546==    at 0x404008F: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==78546==    by 0x404008F: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==78546==    by 0x40412D0: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==78546==    by 0x4041344: field_base_ext_vect_mult (fields.h:192)
+==78546==    by 0x4041507: KeyGen (keygen.c:128)
+==78546==    by 0x40416A5: crypto_sign_keypair (keygen.c:158)
+==78546==    by 0x4001738: main (taint_keygen.c:22)
+==78546== 
+==78546== HEAP SUMMARY:
+==78546==     in use at exit: 148 bytes in 2 blocks
+==78546==   total heap usage: 3 allocs, 1 frees, 53,396 bytes allocated
+==78546== 
+==78546== 60 bytes in 1 blocks are still reachable in loss record 1 of 2
+==78546==    at 0x49A53D6: calloc (vg_replace_malloc.c:1616)
+==78546==    by 0x400169C: main (taint_keygen.c:17)
+==78546== 
+==78546== 88 bytes in 1 blocks are still reachable in loss record 2 of 2
+==78546==    at 0x49A53D6: calloc (vg_replace_malloc.c:1616)
+==78546==    by 0x40016B2: main (taint_keygen.c:18)
+==78546== 
+==78546== LEAK SUMMARY:
+==78546==    definitely lost: 0 bytes in 0 blocks
+==78546==    indirectly lost: 0 bytes in 0 blocks
+==78546==      possibly lost: 0 bytes in 0 blocks
+==78546==    still reachable: 148 bytes in 2 blocks
+==78546==         suppressed: 0 bytes in 0 blocks
+==78546== 
+==78546== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

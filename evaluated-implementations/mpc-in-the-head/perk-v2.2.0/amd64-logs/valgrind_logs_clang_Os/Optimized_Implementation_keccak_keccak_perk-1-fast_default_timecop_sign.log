@@ -1,0 +1,76 @@
+==2270== Memcheck, a memory error detector
+==2270== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==2270== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==2270== Command: ./build/bin/timecop_sign_perk-1-fast-keccak_keccak
+==2270== 
+==2270== Conditional jump or move depends on uninitialised value(s)
+==2270==    at 0x4008C21: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==2270==    by 0x4008D11: sig_perk_perm_set_random (src/permutation.c:41)
+==2270==    by 0x40026F0: sig_perk_generate_keypair (src/keygen.c:126)
+==2270==    by 0x400689A: crypto_sign_keypair (src/sign.c:32)
+==2270==    by 0x40013D5: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==2270==  Uninitialised value was created by a client request
+==2270==    at 0x400AAB2: randombytes (lib/randombytes/rng.c:187)
+==2270==    by 0x4002693: sig_perk_generate_keypair (src/keygen.c:114)
+==2270==    by 0x400689A: crypto_sign_keypair (src/sign.c:32)
+==2270==    by 0x40013D5: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==2270== 
+==2270== Conditional jump or move depends on uninitialised value(s)
+==2270==    at 0x4008C21: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==2270==    by 0x4008D11: sig_perk_perm_set_random (src/permutation.c:41)
+==2270==    by 0x400698D: crypto_sign (src/sign.c:57)
+==2270==    by 0x4001431: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==2270==  Uninitialised value was created by a client request
+==2270==    at 0x4001414: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==2270== 
+==2270== Conditional jump or move depends on uninitialised value(s)
+==2270==    at 0x4003E75: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==2270==    by 0x4003E75: sig_perk_compute_x_prime (???:174)
+==2270==    by 0x4004C63: sig_perk_check_pkp (src/prove_pkp.c:330)
+==2270==    by 0x40077D8: sig_perk_sign (src/signature.c:148)
+==2270==    by 0x4006A85: crypto_sign (src/sign.c:72)
+==2270==    by 0x4001431: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==2270== 
+==2270== 
+==2270== HEAP SUMMARY:
+==2270==     in use at exit: 0 bytes in 0 blocks
+==2270==   total heap usage: 6,811 allocs, 6,811 frees, 568,578 bytes allocated
+==2270== 
+==2270== All heap blocks were freed -- no leaks are possible
+==2270== 
+==2270== ERROR SUMMARY: 4222 errors from 3 contexts (suppressed: 0 from 0)
+==2270== 
+==2270== 63 errors in context 1 of 3:
+==2270== Conditional jump or move depends on uninitialised value(s)
+==2270==    at 0x4008C21: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==2270==    by 0x4008D11: sig_perk_perm_set_random (src/permutation.c:41)
+==2270==    by 0x400698D: crypto_sign (src/sign.c:57)
+==2270==    by 0x4001431: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==2270==  Uninitialised value was created by a client request
+==2270==    at 0x4001414: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==2270== 
+==2270== 
+==2270== 63 errors in context 2 of 3:
+==2270== Conditional jump or move depends on uninitialised value(s)
+==2270==    at 0x4008C21: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==2270==    by 0x4008D11: sig_perk_perm_set_random (src/permutation.c:41)
+==2270==    by 0x40026F0: sig_perk_generate_keypair (src/keygen.c:126)
+==2270==    by 0x400689A: crypto_sign_keypair (src/sign.c:32)
+==2270==    by 0x40013D5: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==2270==  Uninitialised value was created by a client request
+==2270==    at 0x400AAB2: randombytes (lib/randombytes/rng.c:187)
+==2270==    by 0x4002693: sig_perk_generate_keypair (src/keygen.c:114)
+==2270==    by 0x400689A: crypto_sign_keypair (src/sign.c:32)
+==2270==    by 0x40013D5: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==2270== 
+==2270== 
+==2270== 4096 errors in context 3 of 3:
+==2270== Conditional jump or move depends on uninitialised value(s)
+==2270==    at 0x4003E75: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==2270==    by 0x4003E75: sig_perk_compute_x_prime (???:174)
+==2270==    by 0x4004C63: sig_perk_check_pkp (src/prove_pkp.c:330)
+==2270==    by 0x40077D8: sig_perk_sign (src/signature.c:148)
+==2270==    by 0x4006A85: crypto_sign (src/sign.c:72)
+==2270==    by 0x4001431: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==2270== 
+==2270== ERROR SUMMARY: 4222 errors from 3 contexts (suppressed: 0 from 0)

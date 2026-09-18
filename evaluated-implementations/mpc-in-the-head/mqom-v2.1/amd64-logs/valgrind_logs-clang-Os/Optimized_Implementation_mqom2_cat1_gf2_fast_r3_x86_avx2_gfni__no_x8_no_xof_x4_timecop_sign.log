@@ -1,0 +1,60 @@
+==78577== Memcheck, a memory error detector
+==78577== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==78577== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==78577== Command: ./timecop_sign
+==78577== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xC0 0xC4 0xE2 0x6D 0x8E 0x84
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==78577== valgrind: Unrecognised instruction at address 0x40064c9.
+==78577==    at 0x40064C9: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==78577==    by 0x40064C9: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==78577==    by 0x40064C9: field_ext_constant_vect_mult (fields.h:163)
+==78577==    by 0x40064C9: BLC_Commit_default (???:194)
+==78577==    by 0x400F9E4: Sign (sign.c:139)
+==78577==    by 0x400FCFD: crypto_sign_signature (sign.c:206)
+==78577==    by 0x400FD51: crypto_sign (sign.c:225)
+==78577==    by 0x40013D5: main (ct_tests/taint_sign.c:38)
+==78577== Your program just tried to execute an instruction that Valgrind
+==78577== did not recognise.  There are two possible reasons for this.
+==78577== 1. Your program has a bug and erroneously jumped to a non-code
+==78577==    location.  If you are running Memcheck and you just saw a
+==78577==    warning about a bad jump, it's probably your program's fault.
+==78577== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==78577==    i.e. it's Valgrind's fault.  If you think this is the case or
+==78577==    you are not sure, please let us know and we'll try to fix it.
+==78577== Either way, Valgrind will now raise a SIGILL signal which will
+==78577== probably kill your program.
+==78577== 
+==78577== Process terminating with default action of signal 4 (SIGILL)
+==78577==  Illegal opcode at address 0x40064C9
+==78577==    at 0x40064C9: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==78577==    by 0x40064C9: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==78577==    by 0x40064C9: field_ext_constant_vect_mult (fields.h:163)
+==78577==    by 0x40064C9: BLC_Commit_default (???:194)
+==78577==    by 0x400F9E4: Sign (sign.c:139)
+==78577==    by 0x400FCFD: crypto_sign_signature (sign.c:206)
+==78577==    by 0x400FD51: crypto_sign (sign.c:225)
+==78577==    by 0x40013D5: main (ct_tests/taint_sign.c:38)
+==78577== 
+==78577== HEAP SUMMARY:
+==78577==     in use at exit: 3,278 bytes in 2 blocks
+==78577==   total heap usage: 7 allocs, 5 frees, 949,822 bytes allocated
+==78577== 
+==78577== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==78577==    at 0x488B3D6: calloc (vg_replace_malloc.c:1616)
+==78577==    by 0x400133A: main (ct_tests/taint_sign.c:30)
+==78577== 
+==78577== 3,245 bytes in 1 blocks are still reachable in loss record 2 of 2
+==78577==    at 0x488B3D6: calloc (vg_replace_malloc.c:1616)
+==78577==    by 0x400134C: main (ct_tests/taint_sign.c:31)
+==78577== 
+==78577== LEAK SUMMARY:
+==78577==    definitely lost: 0 bytes in 0 blocks
+==78577==    indirectly lost: 0 bytes in 0 blocks
+==78577==      possibly lost: 0 bytes in 0 blocks
+==78577==    still reachable: 3,278 bytes in 2 blocks
+==78577==         suppressed: 0 bytes in 0 blocks
+==78577== 
+==78577== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

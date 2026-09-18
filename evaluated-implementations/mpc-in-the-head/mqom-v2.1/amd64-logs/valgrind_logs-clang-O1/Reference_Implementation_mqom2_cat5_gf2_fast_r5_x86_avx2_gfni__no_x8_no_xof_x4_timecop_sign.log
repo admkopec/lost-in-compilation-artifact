@@ -1,0 +1,60 @@
+==21365== Memcheck, a memory error detector
+==21365== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==21365== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==21365== Command: ./timecop_sign
+==21365== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xC0 0xC5 0xFE 0x7F 0x84 0x24
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==21365== valgrind: Unrecognised instruction at address 0x40067af.
+==21365==    at 0x40067AF: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==21365==    by 0x40067AF: gf256_constant_vect_mult_avx2 (fields_avx2.h:395)
+==21365==    by 0x40067AF: field_ext_constant_vect_mult (fields.h:163)
+==21365==    by 0x40067AF: BLC_Commit_default (???:194)
+==21365==    by 0x4013009: Sign (sign.c:139)
+==21365==    by 0x40133BF: crypto_sign_signature (sign.c:206)
+==21365==    by 0x40133BF: crypto_sign (???:225)
+==21365==    by 0x4001455: main (ct_tests/taint_sign.c:38)
+==21365== Your program just tried to execute an instruction that Valgrind
+==21365== did not recognise.  There are two possible reasons for this.
+==21365== 1. Your program has a bug and erroneously jumped to a non-code
+==21365==    location.  If you are running Memcheck and you just saw a
+==21365==    warning about a bad jump, it's probably your program's fault.
+==21365== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==21365==    i.e. it's Valgrind's fault.  If you think this is the case or
+==21365==    you are not sure, please let us know and we'll try to fix it.
+==21365== Either way, Valgrind will now raise a SIGILL signal which will
+==21365== probably kill your program.
+==21365== 
+==21365== Process terminating with default action of signal 4 (SIGILL)
+==21365==  Illegal opcode at address 0x40067AF
+==21365==    at 0x40067AF: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==21365==    by 0x40067AF: gf256_constant_vect_mult_avx2 (fields_avx2.h:395)
+==21365==    by 0x40067AF: field_ext_constant_vect_mult (fields.h:163)
+==21365==    by 0x40067AF: BLC_Commit_default (???:194)
+==21365==    by 0x4013009: Sign (sign.c:139)
+==21365==    by 0x40133BF: crypto_sign_signature (sign.c:206)
+==21365==    by 0x40133BF: crypto_sign (???:225)
+==21365==    by 0x4001455: main (ct_tests/taint_sign.c:38)
+==21365== 
+==21365== HEAP SUMMARY:
+==21365==     in use at exit: 13,190 bytes in 2 blocks
+==21365==   total heap usage: 7 allocs, 5 frees, 5,001,574 bytes allocated
+==21365== 
+==21365== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==21365==    at 0x488E3D6: calloc (vg_replace_malloc.c:1616)
+==21365==    by 0x4001388: main (ct_tests/taint_sign.c:30)
+==21365== 
+==21365== 13,157 bytes in 1 blocks are still reachable in loss record 2 of 2
+==21365==    at 0x488E3D6: calloc (vg_replace_malloc.c:1616)
+==21365==    by 0x400139A: main (ct_tests/taint_sign.c:31)
+==21365== 
+==21365== LEAK SUMMARY:
+==21365==    definitely lost: 0 bytes in 0 blocks
+==21365==    indirectly lost: 0 bytes in 0 blocks
+==21365==      possibly lost: 0 bytes in 0 blocks
+==21365==    still reachable: 13,190 bytes in 2 blocks
+==21365==         suppressed: 0 bytes in 0 blocks
+==21365== 
+==21365== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

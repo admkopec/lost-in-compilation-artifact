@@ -1,0 +1,56 @@
+==93357== Memcheck, a memory error detector
+==93357== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==93357== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==93357== Command: ./timecop_sign
+==93357== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x35 0xCF 0xCA 0xC5 0xB5 0xEF 0xC0 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x9 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==93357== valgrind: Unrecognised instruction at address 0x401c6c4.
+==93357==    at 0x401C6C4: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==93357==    by 0x401C6C4: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==93357==    by 0x401C6C4: field_base_ext_vect_mult (fields.h:192)
+==93357==    by 0x401C3FD: KeyGen (keygen.c:128)
+==93357==    by 0x401C9BC: crypto_sign_keypair (keygen.c:158)
+==93357==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==93357== Your program just tried to execute an instruction that Valgrind
+==93357== did not recognise.  There are two possible reasons for this.
+==93357== 1. Your program has a bug and erroneously jumped to a non-code
+==93357==    location.  If you are running Memcheck and you just saw a
+==93357==    warning about a bad jump, it's probably your program's fault.
+==93357== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==93357==    i.e. it's Valgrind's fault.  If you think this is the case or
+==93357==    you are not sure, please let us know and we'll try to fix it.
+==93357== Either way, Valgrind will now raise a SIGILL signal which will
+==93357== probably kill your program.
+==93357== 
+==93357== Process terminating with default action of signal 4 (SIGILL)
+==93357==  Illegal opcode at address 0x401C6C4
+==93357==    at 0x401C6C4: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==93357==    by 0x401C6C4: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==93357==    by 0x401C6C4: field_base_ext_vect_mult (fields.h:192)
+==93357==    by 0x401C3FD: KeyGen (keygen.c:128)
+==93357==    by 0x401C9BC: crypto_sign_keypair (keygen.c:158)
+==93357==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==93357== 
+==93357== HEAP SUMMARY:
+==93357==     in use at exit: 7,966 bytes in 2 blocks
+==93357==   total heap usage: 3 allocs, 1 frees, 123,166 bytes allocated
+==93357== 
+==93357== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==93357==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==93357==    by 0x4001381: main (ct_tests/taint_sign.c:30)
+==93357== 
+==93357== 7,933 bytes in 1 blocks are still reachable in loss record 2 of 2
+==93357==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==93357==    by 0x4001393: main (ct_tests/taint_sign.c:31)
+==93357== 
+==93357== LEAK SUMMARY:
+==93357==    definitely lost: 0 bytes in 0 blocks
+==93357==    indirectly lost: 0 bytes in 0 blocks
+==93357==      possibly lost: 0 bytes in 0 blocks
+==93357==    still reachable: 7,966 bytes in 2 blocks
+==93357==         suppressed: 0 bytes in 0 blocks
+==93357== 
+==93357== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

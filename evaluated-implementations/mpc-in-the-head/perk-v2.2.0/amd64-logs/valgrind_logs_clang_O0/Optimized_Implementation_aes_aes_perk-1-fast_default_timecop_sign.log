@@ -1,0 +1,82 @@
+==7458== Memcheck, a memory error detector
+==7458== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==7458== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==7458== Command: ./build/bin/timecop_sign_perk-1-fast-aes_aes
+==7458== 
+==7458== Conditional jump or move depends on uninitialised value(s)
+==7458==    at 0x400EC35: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==7458==    by 0x400ED45: sig_perk_perm_set_random (src/permutation.c:41)
+==7458==    by 0x4003630: sig_perk_generate_keypair (src/keygen.c:126)
+==7458==    by 0x400AD6B: crypto_sign_keypair (src/sign.c:31)
+==7458==    by 0x4001455: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==7458==  Uninitialised value was created by a client request
+==7458==    at 0x4011892: randombytes (lib/randombytes/rng.c:186)
+==7458==    by 0x40035D5: sig_perk_generate_keypair (src/keygen.c:114)
+==7458==    by 0x400AD6B: crypto_sign_keypair (src/sign.c:31)
+==7458==    by 0x4001455: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==7458== 
+==7458== Conditional jump or move depends on uninitialised value(s)
+==7458==    at 0x400EC35: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==7458==    by 0x400ED45: sig_perk_perm_set_random (src/permutation.c:41)
+==7458==    by 0x4001986: sig_perk_private_key_from_bytes (src/parsing.c:126)
+==7458==    by 0x400AE84: crypto_sign (src/sign.c:56)
+==7458==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==7458==  Uninitialised value was created by a client request
+==7458==    at 0x40014B9: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==7458== 
+==7458== Conditional jump or move depends on uninitialised value(s)
+==7458==    at 0x400635E: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==7458==    by 0x4006289: sig_perk_compute_x_prime (src/prove_pkp.c:174)
+==7458==    by 0x4007398: sig_perk_check_pkp (src/prove_pkp.c:330)
+==7458==    by 0x400C253: sig_perk_sign (src/signature.c:148)
+==7458==    by 0x400AFAD: crypto_sign (src/sign.c:71)
+==7458==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==7458==  Uninitialised value was created by a client request
+==7458==    at 0x40014B9: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==7458== 
+==7458== 
+==7458== HEAP SUMMARY:
+==7458==     in use at exit: 0 bytes in 0 blocks
+==7458==   total heap usage: 6,811 allocs, 6,811 frees, 568,578 bytes allocated
+==7458== 
+==7458== All heap blocks were freed -- no leaks are possible
+==7458== 
+==7458== ERROR SUMMARY: 4222 errors from 3 contexts (suppressed: 0 from 0)
+==7458== 
+==7458== 63 errors in context 1 of 3:
+==7458== Conditional jump or move depends on uninitialised value(s)
+==7458==    at 0x400EC35: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==7458==    by 0x400ED45: sig_perk_perm_set_random (src/permutation.c:41)
+==7458==    by 0x4001986: sig_perk_private_key_from_bytes (src/parsing.c:126)
+==7458==    by 0x400AE84: crypto_sign (src/sign.c:56)
+==7458==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==7458==  Uninitialised value was created by a client request
+==7458==    at 0x40014B9: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==7458== 
+==7458== 
+==7458== 63 errors in context 2 of 3:
+==7458== Conditional jump or move depends on uninitialised value(s)
+==7458==    at 0x400EC35: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==7458==    by 0x400ED45: sig_perk_perm_set_random (src/permutation.c:41)
+==7458==    by 0x4003630: sig_perk_generate_keypair (src/keygen.c:126)
+==7458==    by 0x400AD6B: crypto_sign_keypair (src/sign.c:31)
+==7458==    by 0x4001455: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==7458==  Uninitialised value was created by a client request
+==7458==    at 0x4011892: randombytes (lib/randombytes/rng.c:186)
+==7458==    by 0x40035D5: sig_perk_generate_keypair (src/keygen.c:114)
+==7458==    by 0x400AD6B: crypto_sign_keypair (src/sign.c:31)
+==7458==    by 0x4001455: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==7458== 
+==7458== 
+==7458== 4096 errors in context 3 of 3:
+==7458== Conditional jump or move depends on uninitialised value(s)
+==7458==    at 0x400635E: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==7458==    by 0x4006289: sig_perk_compute_x_prime (src/prove_pkp.c:174)
+==7458==    by 0x4007398: sig_perk_check_pkp (src/prove_pkp.c:330)
+==7458==    by 0x400C253: sig_perk_sign (src/signature.c:148)
+==7458==    by 0x400AFAD: crypto_sign (src/sign.c:71)
+==7458==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==7458==  Uninitialised value was created by a client request
+==7458==    at 0x40014B9: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==7458== 
+==7458== ERROR SUMMARY: 4222 errors from 3 contexts (suppressed: 0 from 0)

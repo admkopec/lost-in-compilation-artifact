@@ -1,0 +1,64 @@
+==97695== Memcheck, a memory error detector
+==97695== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==97695== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==97695== Command: ./timecop_sign
+==97695== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==97695== valgrind: Unrecognised instruction at address 0x4023231.
+==97695==    at 0x4023231: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==97695==    by 0x4023231: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==97695==    by 0x4023C7D: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==97695==    by 0x4024127: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:784)
+==97695==    by 0x4024C7A: field_ext_constant_vect_mult (fields.h:163)
+==97695==    by 0x4025CAB: BLC_Commit_default (blc_default.c:194)
+==97695==    by 0x4041EF5: Sign (sign.c:139)
+==97695==    by 0x404238F: crypto_sign_signature (sign.c:206)
+==97695==    by 0x4042437: crypto_sign (sign.c:225)
+==97695==    by 0x40017FE: main (taint_sign.c:38)
+==97695== Your program just tried to execute an instruction that Valgrind
+==97695== did not recognise.  There are two possible reasons for this.
+==97695== 1. Your program has a bug and erroneously jumped to a non-code
+==97695==    location.  If you are running Memcheck and you just saw a
+==97695==    warning about a bad jump, it's probably your program's fault.
+==97695== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==97695==    i.e. it's Valgrind's fault.  If you think this is the case or
+==97695==    you are not sure, please let us know and we'll try to fix it.
+==97695== Either way, Valgrind will now raise a SIGILL signal which will
+==97695== probably kill your program.
+==97695== 
+==97695== Process terminating with default action of signal 4 (SIGILL)
+==97695==  Illegal opcode at address 0x4023231
+==97695==    at 0x4023231: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==97695==    by 0x4023231: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==97695==    by 0x4023C7D: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==97695==    by 0x4024127: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:784)
+==97695==    by 0x4024C7A: field_ext_constant_vect_mult (fields.h:163)
+==97695==    by 0x4025CAB: BLC_Commit_default (blc_default.c:194)
+==97695==    by 0x4041EF5: Sign (sign.c:139)
+==97695==    by 0x404238F: crypto_sign_signature (sign.c:206)
+==97695==    by 0x4042437: crypto_sign (sign.c:225)
+==97695==    by 0x40017FE: main (taint_sign.c:38)
+==97695== 
+==97695== HEAP SUMMARY:
+==97695==     in use at exit: 2,886 bytes in 2 blocks
+==97695==   total heap usage: 7 allocs, 5 frees, 1,379,750 bytes allocated
+==97695== 
+==97695== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==97695==    at 0x49A53D6: calloc (vg_replace_malloc.c:1616)
+==97695==    by 0x4001705: main (taint_sign.c:30)
+==97695== 
+==97695== 2,853 bytes in 1 blocks are still reachable in loss record 2 of 2
+==97695==    at 0x49A53D6: calloc (vg_replace_malloc.c:1616)
+==97695==    by 0x4001722: main (taint_sign.c:31)
+==97695== 
+==97695== LEAK SUMMARY:
+==97695==    definitely lost: 0 bytes in 0 blocks
+==97695==    indirectly lost: 0 bytes in 0 blocks
+==97695==      possibly lost: 0 bytes in 0 blocks
+==97695==    still reachable: 2,886 bytes in 2 blocks
+==97695==         suppressed: 0 bytes in 0 blocks
+==97695== 
+==97695== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

@@ -1,0 +1,76 @@
+==86523== Memcheck, a memory error detector
+==86523== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==86523== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==86523== Command: ./timecop_sign
+==86523== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x6D 0xCF 0xD0 0xC5 0xE5 0xEF 0xDA 0xEB
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x2 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==86523== valgrind: Unrecognised instruction at address 0x400ed49.
+==86523==    at 0x400ED49: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==86523==    by 0x400ED49: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==86523==    by 0x400ED49: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==86523==    by 0x400EF27: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==86523==    by 0x400EF27: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==86523==    by 0x400EF27: field_ext_base_mat_mult (fields.h:202)
+==86523==    by 0x400EF27: KeyGen (keygen.c:61)
+==86523==    by 0x400F08C: crypto_sign_keypair (keygen.c:158)
+==86523==    by 0x4001196: main (taint_sign.c:35)
+==86523== Your program just tried to execute an instruction that Valgrind
+==86523== did not recognise.  There are two possible reasons for this.
+==86523== 1. Your program has a bug and erroneously jumped to a non-code
+==86523==    location.  If you are running Memcheck and you just saw a
+==86523==    warning about a bad jump, it's probably your program's fault.
+==86523== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==86523==    i.e. it's Valgrind's fault.  If you think this is the case or
+==86523==    you are not sure, please let us know and we'll try to fix it.
+==86523== Either way, Valgrind will now raise a SIGILL signal which will
+==86523== probably kill your program.
+==86523== 
+==86523== Process terminating with default action of signal 4 (SIGILL)
+==86523==  Illegal opcode at address 0x400ED49
+==86523==    at 0x400ED49: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==86523==    by 0x400ED49: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==86523==    by 0x400ED49: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==86523==    by 0x400EF27: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==86523==    by 0x400EF27: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==86523==    by 0x400EF27: field_ext_base_mat_mult (fields.h:202)
+==86523==    by 0x400EF27: KeyGen (keygen.c:61)
+==86523==    by 0x400F08C: crypto_sign_keypair (keygen.c:158)
+==86523==    by 0x4001196: main (taint_sign.c:35)
+==86523== 
+==86523== HEAP SUMMARY:
+==86523==     in use at exit: 906,982 bytes in 4 blocks
+==86523==   total heap usage: 6 allocs, 2 frees, 1,068,550 bytes allocated
+==86523== 
+==86523== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==86523==    at 0x488B3D6: calloc (vg_replace_malloc.c:1616)
+==86523==    by 0x4001153: main (taint_sign.c:30)
+==86523== 
+==86523== 9,216 bytes in 1 blocks are still reachable in loss record 2 of 4
+==86523==    at 0x48837EF: malloc (vg_replace_malloc.c:447)
+==86523==    by 0x400EABC: mqom_malloc (common.h:43)
+==86523==    by 0x400EDFB: KeyGen (keygen.c:29)
+==86523==    by 0x400F08C: crypto_sign_keypair (keygen.c:158)
+==86523==    by 0x4001196: main (taint_sign.c:35)
+==86523== 
+==86523== 12,997 bytes in 1 blocks are still reachable in loss record 3 of 4
+==86523==    at 0x488B3D6: calloc (vg_replace_malloc.c:1616)
+==86523==    by 0x4001165: main (taint_sign.c:31)
+==86523== 
+==86523== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==86523==    at 0x48837EF: malloc (vg_replace_malloc.c:447)
+==86523==    by 0x400EABC: mqom_malloc (common.h:43)
+==86523==    by 0x400EDE3: KeyGen (keygen.c:24)
+==86523==    by 0x400F08C: crypto_sign_keypair (keygen.c:158)
+==86523==    by 0x4001196: main (taint_sign.c:35)
+==86523== 
+==86523== LEAK SUMMARY:
+==86523==    definitely lost: 0 bytes in 0 blocks
+==86523==    indirectly lost: 0 bytes in 0 blocks
+==86523==      possibly lost: 0 bytes in 0 blocks
+==86523==    still reachable: 906,982 bytes in 4 blocks
+==86523==         suppressed: 0 bytes in 0 blocks
+==86523== 
+==86523== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

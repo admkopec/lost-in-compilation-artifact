@@ -1,0 +1,38 @@
+==37722== Memcheck, a memory error detector
+==37722== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==37722== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==37722== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde5s/build_valgrind_sha3_gcc-O3/ct_tests/timecop-keygen-ryde-5s
+==37722== 
+==37722== Conditional jump or move depends on uninitialised value(s)
+==37722==    at 0x4012304: field_vector_random_full_rank_with_one (field_vector.c:267)
+==37722==    by 0x4012304: ryde_keygen (keygen.c:63)
+==37722==    by 0x4001255: crypto_sign_keypair (sign.c:23)
+==37722==    by 0x4001255: main (taint_crypto_sign_keypair.c:21)
+==37722==  Uninitialised value was created by a client request
+==37722==    at 0x4011459: randombytes.constprop.0 (rng.c:125)
+==37722==    by 0x4011E38: ryde_keygen (keygen.c:47)
+==37722==    by 0x4001255: crypto_sign_keypair (sign.c:23)
+==37722==    by 0x4001255: main (taint_crypto_sign_keypair.c:21)
+==37722== 
+==37722== 
+==37722== HEAP SUMMARY:
+==37722==     in use at exit: 0 bytes in 0 blocks
+==37722==   total heap usage: 6,790 allocs, 6,790 frees, 559,888 bytes allocated
+==37722== 
+==37722== All heap blocks were freed -- no leaks are possible
+==37722== 
+==37722== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==37722== 
+==37722== 1 errors in context 1 of 1:
+==37722== Conditional jump or move depends on uninitialised value(s)
+==37722==    at 0x4012304: field_vector_random_full_rank_with_one (field_vector.c:267)
+==37722==    by 0x4012304: ryde_keygen (keygen.c:63)
+==37722==    by 0x4001255: crypto_sign_keypair (sign.c:23)
+==37722==    by 0x4001255: main (taint_crypto_sign_keypair.c:21)
+==37722==  Uninitialised value was created by a client request
+==37722==    at 0x4011459: randombytes.constprop.0 (rng.c:125)
+==37722==    by 0x4011E38: ryde_keygen (keygen.c:47)
+==37722==    by 0x4001255: crypto_sign_keypair (sign.c:23)
+==37722==    by 0x4001255: main (taint_crypto_sign_keypair.c:21)
+==37722== 
+==37722== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

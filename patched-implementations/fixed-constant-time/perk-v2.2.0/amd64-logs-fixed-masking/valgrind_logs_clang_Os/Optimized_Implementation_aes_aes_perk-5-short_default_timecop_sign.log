@@ -1,0 +1,70 @@
+==915== Memcheck, a memory error detector
+==915== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==915== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==915== Command: ./build/bin/timecop_sign_perk-5-short-aes_aes
+==915== 
+==915== Conditional jump or move depends on uninitialised value(s)
+==915==    at 0x400CA19: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==915==    by 0x400CCD3: sig_perk_perm_set_random (src/permutation.c:41)
+==915==    by 0x4002CB8: sig_perk_generate_keypair (src/keygen.c:126)
+==915==    by 0x4009A13: crypto_sign_keypair (src/sign.c:32)
+==915==    by 0x400140F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==915==  Uninitialised value was created by a client request
+==915==    at 0x400F6CA: randombytes (lib/randombytes/rng.c:186)
+==915==    by 0x4002C34: sig_perk_generate_keypair (src/keygen.c:114)
+==915==    by 0x4009A13: crypto_sign_keypair (src/sign.c:32)
+==915==    by 0x400140F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==915== 
+==915== Conditional jump or move depends on uninitialised value(s)
+==915==    at 0x400CA19: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==915==    by 0x400CCD3: sig_perk_perm_set_random (src/permutation.c:41)
+==915==    by 0x4009B05: crypto_sign (src/sign.c:57)
+==915==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==915==  Uninitialised value was created by a client request
+==915==    at 0x400144E: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==915== 
+==915== Conditional jump or move depends on uninitialised value(s)
+==915==    at 0x40015A6: sig_perk_public_key_from_bytes (src/parsing.c:105)
+==915==    by 0x4009B14: crypto_sign (src/sign.c:58)
+==915==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==915== 
+==915== 
+==915== HEAP SUMMARY:
+==915==     in use at exit: 0 bytes in 0 blocks
+==915==   total heap usage: 6,826 allocs, 6,826 frees, 582,316 bytes allocated
+==915== 
+==915== All heap blocks were freed -- no leaks are possible
+==915== 
+==915== ERROR SUMMARY: 235 errors from 3 contexts (suppressed: 0 from 0)
+==915== 
+==915== 1 errors in context 1 of 3:
+==915== Conditional jump or move depends on uninitialised value(s)
+==915==    at 0x40015A6: sig_perk_public_key_from_bytes (src/parsing.c:105)
+==915==    by 0x4009B14: crypto_sign (src/sign.c:58)
+==915==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==915== 
+==915== 
+==915== 117 errors in context 2 of 3:
+==915== Conditional jump or move depends on uninitialised value(s)
+==915==    at 0x400CA19: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==915==    by 0x400CCD3: sig_perk_perm_set_random (src/permutation.c:41)
+==915==    by 0x4009B05: crypto_sign (src/sign.c:57)
+==915==    by 0x400146B: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==915==  Uninitialised value was created by a client request
+==915==    at 0x400144E: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==915== 
+==915== 
+==915== 117 errors in context 3 of 3:
+==915== Conditional jump or move depends on uninitialised value(s)
+==915==    at 0x400CA19: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==915==    by 0x400CCD3: sig_perk_perm_set_random (src/permutation.c:41)
+==915==    by 0x4002CB8: sig_perk_generate_keypair (src/keygen.c:126)
+==915==    by 0x4009A13: crypto_sign_keypair (src/sign.c:32)
+==915==    by 0x400140F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==915==  Uninitialised value was created by a client request
+==915==    at 0x400F6CA: randombytes (lib/randombytes/rng.c:186)
+==915==    by 0x4002C34: sig_perk_generate_keypair (src/keygen.c:114)
+==915==    by 0x4009A13: crypto_sign_keypair (src/sign.c:32)
+==915==    by 0x400140F: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==915== 
+==915== ERROR SUMMARY: 235 errors from 3 contexts (suppressed: 0 from 0)

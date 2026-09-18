@@ -1,0 +1,74 @@
+==55879== Memcheck, a memory error detector
+==55879== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==55879== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==55879== Command: ./timecop_keygen
+==55879== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC5 0xED 0xEF 0xD0 0x41
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==55879== valgrind: Unrecognised instruction at address 0x401b9f6.
+==55879==    at 0x401B9F6: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==55879==    by 0x401B9F6: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==55879==    by 0x401B9F6: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==55879==    by 0x401BC7C: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==55879==    by 0x401BC7C: field_ext_base_mat_mult (fields.h:202)
+==55879==    by 0x401BC7C: KeyGen (keygen.c:61)
+==55879==    by 0x401BF48: crypto_sign_keypair (keygen.c:158)
+==55879==    by 0x40013FF: main (taint_keygen.c:22)
+==55879== Your program just tried to execute an instruction that Valgrind
+==55879== did not recognise.  There are two possible reasons for this.
+==55879== 1. Your program has a bug and erroneously jumped to a non-code
+==55879==    location.  If you are running Memcheck and you just saw a
+==55879==    warning about a bad jump, it's probably your program's fault.
+==55879== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==55879==    i.e. it's Valgrind's fault.  If you think this is the case or
+==55879==    you are not sure, please let us know and we'll try to fix it.
+==55879== Either way, Valgrind will now raise a SIGILL signal which will
+==55879== probably kill your program.
+==55879== 
+==55879== Process terminating with default action of signal 4 (SIGILL)
+==55879==  Illegal opcode at address 0x401B9F6
+==55879==    at 0x401B9F6: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==55879==    by 0x401B9F6: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==55879==    by 0x401B9F6: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==55879==    by 0x401BC7C: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==55879==    by 0x401BC7C: field_ext_base_mat_mult (fields.h:202)
+==55879==    by 0x401BC7C: KeyGen (keygen.c:61)
+==55879==    by 0x401BF48: crypto_sign_keypair (keygen.c:158)
+==55879==    by 0x40013FF: main (taint_keygen.c:22)
+==55879== 
+==55879== HEAP SUMMARY:
+==55879==     in use at exit: 113,104 bytes in 4 blocks
+==55879==   total heap usage: 6 allocs, 2 frees, 153,752 bytes allocated
+==55879== 
+==55879== 80 bytes in 1 blocks are still reachable in loss record 1 of 4
+==55879==    at 0x48983D6: calloc (vg_replace_malloc.c:1616)
+==55879==    by 0x4001376: main (taint_keygen.c:17)
+==55879== 
+==55879== 128 bytes in 1 blocks are still reachable in loss record 2 of 4
+==55879==    at 0x48983D6: calloc (vg_replace_malloc.c:1616)
+==55879==    by 0x400138C: main (taint_keygen.c:18)
+==55879== 
+==55879== 2,304 bytes in 1 blocks are still reachable in loss record 3 of 4
+==55879==    at 0x48907EF: malloc (vg_replace_malloc.c:447)
+==55879==    by 0x401BECA: mqom_malloc (common.h:43)
+==55879==    by 0x401BECA: KeyGen (keygen.c:29)
+==55879==    by 0x401BF48: crypto_sign_keypair (keygen.c:158)
+==55879==    by 0x40013FF: main (taint_keygen.c:22)
+==55879== 
+==55879== 110,592 bytes in 1 blocks are still reachable in loss record 4 of 4
+==55879==    at 0x48907EF: malloc (vg_replace_malloc.c:447)
+==55879==    by 0x401BAD4: mqom_malloc (common.h:43)
+==55879==    by 0x401BAD4: KeyGen (keygen.c:24)
+==55879==    by 0x401BF48: crypto_sign_keypair (keygen.c:158)
+==55879==    by 0x40013FF: main (taint_keygen.c:22)
+==55879== 
+==55879== LEAK SUMMARY:
+==55879==    definitely lost: 0 bytes in 0 blocks
+==55879==    indirectly lost: 0 bytes in 0 blocks
+==55879==      possibly lost: 0 bytes in 0 blocks
+==55879==    still reachable: 113,104 bytes in 4 blocks
+==55879==         suppressed: 0 bytes in 0 blocks
+==55879== 
+==55879== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

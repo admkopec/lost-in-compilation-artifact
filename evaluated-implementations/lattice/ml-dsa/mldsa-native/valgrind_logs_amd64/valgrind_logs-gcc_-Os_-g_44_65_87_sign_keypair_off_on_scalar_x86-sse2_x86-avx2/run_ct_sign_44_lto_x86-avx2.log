@@ -1,0 +1,79 @@
+make: Entering directory '/home/pqdss_ct_tests/mldsa-native-main'
+  CT_SIGN    ML-DSA-44:   /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_gcc_-Os_-g_lto_x86-avx2_1_44_65_87_sign_keypair/mldsa44/bin/test_ct_sign44
+valgrind --tool=memcheck --vex-guest-max-insns=55 --track-origins=yes --read-var-info=yes --num-callers=50 --keep-stacktraces=alloc-and-free --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=all --error-exitcode=99 -s --variable-latency-errors=yes --max-stackframe=13743760 --main-stacksize=18388608  /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_gcc_-Os_-g_lto_x86-avx2_1_44_65_87_sign_keypair/mldsa44/bin/test_ct_sign44
+==54151== Memcheck, a memory error detector
+==54151== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==54151== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==54151== Command: /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_gcc_-Os_-g_lto_x86-avx2_1_44_65_87_sign_keypair/mldsa44/bin/test_ct_sign44
+==54151== 
+==54151== Conditional jump or move depends on uninitialised value(s)
+==54151==    at 0x40023B7: mld_make_hint (rounding.h:208)
+==54151==    by 0x40023B7: PQCP_MLDSA_NATIVE_MLDSA44_pack_sig_h (packing.c:118)
+==54151==    by 0x40023B7: mld_attempt_signature_generation (sign.c:868)
+==54151==    by 0x40023B7: PQCP_MLDSA_NATIVE_MLDSA44_signature_internal (sign.c:1007)
+==54151==    by 0x40023B7: PQCP_MLDSA_NATIVE_MLDSA44_signature (sign.c:1091)
+==54151==    by 0x40023B7: main (test_ct_sign.c:37)
+==54151==  Uninitialised value was created by a client request
+==54151==    at 0x40017CF: memcpy (string_fortified.h:29)
+==54151==    by 0x40017CF: PQCP_MLDSA_NATIVE_MLDSA44_unpack_sk (packing.c:60)
+==54151==    by 0x40017CF: PQCP_MLDSA_NATIVE_MLDSA44_signature_internal (sign.c:937)
+==54151==    by 0x40017CF: PQCP_MLDSA_NATIVE_MLDSA44_signature (sign.c:1091)
+==54151==    by 0x40017CF: main (test_ct_sign.c:37)
+==54151== 
+==54151== Conditional jump or move depends on uninitialised value(s)
+==54151==    at 0x40023C3: mld_make_hint (rounding.h:208)
+==54151==    by 0x40023C3: PQCP_MLDSA_NATIVE_MLDSA44_pack_sig_h (packing.c:118)
+==54151==    by 0x40023C3: mld_attempt_signature_generation (sign.c:868)
+==54151==    by 0x40023C3: PQCP_MLDSA_NATIVE_MLDSA44_signature_internal (sign.c:1007)
+==54151==    by 0x40023C3: PQCP_MLDSA_NATIVE_MLDSA44_signature (sign.c:1091)
+==54151==    by 0x40023C3: main (test_ct_sign.c:37)
+==54151==  Uninitialised value was created by a client request
+==54151==    at 0x40017CF: memcpy (string_fortified.h:29)
+==54151==    by 0x40017CF: PQCP_MLDSA_NATIVE_MLDSA44_unpack_sk (packing.c:60)
+==54151==    by 0x40017CF: PQCP_MLDSA_NATIVE_MLDSA44_signature_internal (sign.c:937)
+==54151==    by 0x40017CF: PQCP_MLDSA_NATIVE_MLDSA44_signature (sign.c:1091)
+==54151==    by 0x40017CF: main (test_ct_sign.c:37)
+==54151== 
+==54151== 
+==54151== HEAP SUMMARY:
+==54151==     in use at exit: 0 bytes in 0 blocks
+==54151==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==54151== 
+==54151== All heap blocks were freed -- no leaks are possible
+==54151== 
+==54151== ERROR SUMMARY: 1975 errors from 2 contexts (suppressed: 0 from 0)
+==54151== 
+==54151== 951 errors in context 1 of 2:
+==54151== Conditional jump or move depends on uninitialised value(s)
+==54151==    at 0x40023C3: mld_make_hint (rounding.h:208)
+==54151==    by 0x40023C3: PQCP_MLDSA_NATIVE_MLDSA44_pack_sig_h (packing.c:118)
+==54151==    by 0x40023C3: mld_attempt_signature_generation (sign.c:868)
+==54151==    by 0x40023C3: PQCP_MLDSA_NATIVE_MLDSA44_signature_internal (sign.c:1007)
+==54151==    by 0x40023C3: PQCP_MLDSA_NATIVE_MLDSA44_signature (sign.c:1091)
+==54151==    by 0x40023C3: main (test_ct_sign.c:37)
+==54151==  Uninitialised value was created by a client request
+==54151==    at 0x40017CF: memcpy (string_fortified.h:29)
+==54151==    by 0x40017CF: PQCP_MLDSA_NATIVE_MLDSA44_unpack_sk (packing.c:60)
+==54151==    by 0x40017CF: PQCP_MLDSA_NATIVE_MLDSA44_signature_internal (sign.c:937)
+==54151==    by 0x40017CF: PQCP_MLDSA_NATIVE_MLDSA44_signature (sign.c:1091)
+==54151==    by 0x40017CF: main (test_ct_sign.c:37)
+==54151== 
+==54151== 
+==54151== 1024 errors in context 2 of 2:
+==54151== Conditional jump or move depends on uninitialised value(s)
+==54151==    at 0x40023B7: mld_make_hint (rounding.h:208)
+==54151==    by 0x40023B7: PQCP_MLDSA_NATIVE_MLDSA44_pack_sig_h (packing.c:118)
+==54151==    by 0x40023B7: mld_attempt_signature_generation (sign.c:868)
+==54151==    by 0x40023B7: PQCP_MLDSA_NATIVE_MLDSA44_signature_internal (sign.c:1007)
+==54151==    by 0x40023B7: PQCP_MLDSA_NATIVE_MLDSA44_signature (sign.c:1091)
+==54151==    by 0x40023B7: main (test_ct_sign.c:37)
+==54151==  Uninitialised value was created by a client request
+==54151==    at 0x40017CF: memcpy (string_fortified.h:29)
+==54151==    by 0x40017CF: PQCP_MLDSA_NATIVE_MLDSA44_unpack_sk (packing.c:60)
+==54151==    by 0x40017CF: PQCP_MLDSA_NATIVE_MLDSA44_signature_internal (sign.c:937)
+==54151==    by 0x40017CF: PQCP_MLDSA_NATIVE_MLDSA44_signature (sign.c:1091)
+==54151==    by 0x40017CF: main (test_ct_sign.c:37)
+==54151== 
+==54151== ERROR SUMMARY: 1975 errors from 2 contexts (suppressed: 0 from 0)
+make: *** [Makefile:113: run_ct_sign_44] Error 99
+make: Leaving directory '/home/pqdss_ct_tests/mldsa-native-main'

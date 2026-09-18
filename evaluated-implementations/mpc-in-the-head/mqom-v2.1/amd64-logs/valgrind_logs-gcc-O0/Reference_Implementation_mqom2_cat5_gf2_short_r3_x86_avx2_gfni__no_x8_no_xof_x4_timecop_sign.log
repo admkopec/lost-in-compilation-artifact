@@ -1,0 +1,64 @@
+==13333== Memcheck, a memory error detector
+==13333== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==13333== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==13333== Command: ./timecop_sign
+==13333== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==13333== valgrind: Unrecognised instruction at address 0x4023293.
+==13333==    at 0x4023293: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==13333==    by 0x4023293: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==13333==    by 0x4023CDF: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==13333==    by 0x40241D6: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:790)
+==13333==    by 0x4024CDC: field_ext_constant_vect_mult (fields.h:163)
+==13333==    by 0x4025D21: BLC_Commit_default (blc_default.c:194)
+==13333==    by 0x403EA0A: Sign (sign.c:139)
+==13333==    by 0x403EECC: crypto_sign_signature (sign.c:206)
+==13333==    by 0x403EF74: crypto_sign (sign.c:225)
+==13333==    by 0x400183D: main (taint_sign.c:38)
+==13333== Your program just tried to execute an instruction that Valgrind
+==13333== did not recognise.  There are two possible reasons for this.
+==13333== 1. Your program has a bug and erroneously jumped to a non-code
+==13333==    location.  If you are running Memcheck and you just saw a
+==13333==    warning about a bad jump, it's probably your program's fault.
+==13333== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==13333==    i.e. it's Valgrind's fault.  If you think this is the case or
+==13333==    you are not sure, please let us know and we'll try to fix it.
+==13333== Either way, Valgrind will now raise a SIGILL signal which will
+==13333== probably kill your program.
+==13333== 
+==13333== Process terminating with default action of signal 4 (SIGILL)
+==13333==  Illegal opcode at address 0x4023293
+==13333==    at 0x4023293: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==13333==    by 0x4023293: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==13333==    by 0x4023CDF: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==13333==    by 0x40241D6: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:790)
+==13333==    by 0x4024CDC: field_ext_constant_vect_mult (fields.h:163)
+==13333==    by 0x4025D21: BLC_Commit_default (blc_default.c:194)
+==13333==    by 0x403EA0A: Sign (sign.c:139)
+==13333==    by 0x403EECC: crypto_sign_signature (sign.c:206)
+==13333==    by 0x403EF74: crypto_sign (sign.c:225)
+==13333==    by 0x400183D: main (taint_sign.c:38)
+==13333== 
+==13333== HEAP SUMMARY:
+==13333==     in use at exit: 11,830 bytes in 2 blocks
+==13333==   total heap usage: 7 allocs, 5 frees, 5,878,774 bytes allocated
+==13333== 
+==13333== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==13333==    at 0x49A23D6: calloc (vg_replace_malloc.c:1616)
+==13333==    by 0x400172B: main (taint_sign.c:30)
+==13333== 
+==13333== 11,797 bytes in 1 blocks are still reachable in loss record 2 of 2
+==13333==    at 0x49A23D6: calloc (vg_replace_malloc.c:1616)
+==13333==    by 0x4001748: main (taint_sign.c:31)
+==13333== 
+==13333== LEAK SUMMARY:
+==13333==    definitely lost: 0 bytes in 0 blocks
+==13333==    indirectly lost: 0 bytes in 0 blocks
+==13333==      possibly lost: 0 bytes in 0 blocks
+==13333==    still reachable: 11,830 bytes in 2 blocks
+==13333==         suppressed: 0 bytes in 0 blocks
+==13333== 
+==13333== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

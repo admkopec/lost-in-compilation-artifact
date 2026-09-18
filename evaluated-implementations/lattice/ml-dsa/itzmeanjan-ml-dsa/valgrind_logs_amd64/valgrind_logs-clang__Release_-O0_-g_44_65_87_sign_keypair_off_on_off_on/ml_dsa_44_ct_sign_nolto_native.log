@@ -1,0 +1,910 @@
+==61758== Memcheck, a memory error detector
+==61758== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==61758== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==61758== Command: /home/pqdss_ct_tests/ml-dsa-master/build_valgrind_clang__Release_-O0_-g_nolto_native_44_65_87_sign_keypair/ml_dsa_44_ct_sign
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x41458BC: decompose<190464U> (include/ml_dsa/internals/math/reduction.hpp:58)
+==61758==    by 0x41458BC: highbits<190464U> (include/ml_dsa/internals/math/reduction.hpp:70)
+==61758==    by 0x41458BC: highbits<190464U> (include/ml_dsa/internals/poly/poly.hpp:67)
+==61758==    by 0x41458BC: highbits<4UL, 190464U> (include/ml_dsa/internals/poly/polyvec.hpp:169)
+==61758==    by 0x41458BC: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:229)
+==61758==    by 0x41458BC: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x41458BC: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x41458BC: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418C163: decompose<190464U> (include/ml_dsa/internals/math/reduction.hpp:58)
+==61758==    by 0x418C163: lowbits<190464U> (include/ml_dsa/internals/math/reduction.hpp:80)
+==61758==    by 0x418C163: lowbits<190464U> (include/ml_dsa/internals/poly/poly.hpp:77)
+==61758==    by 0x418C163: lowbits<4UL, 190464U> (include/ml_dsa/internals/poly/polyvec.hpp:180)
+==61758==    by 0x418C163: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:255)
+==61758==    by 0x418C163: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418C163: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418C163: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418C595: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x418C595: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:92)
+==61758==    by 0x418C595: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418C595: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:257)
+==61758==    by 0x418C595: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418C595: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418C595: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418C5C9: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x418C5C9: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:92)
+==61758==    by 0x418C5C9: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418C5C9: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:257)
+==61758==    by 0x418C5C9: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418C5C9: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418C5C9: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x4196670: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x4196670: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418C6B9: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:93)
+==61758==    by 0x418C6B9: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418C6B9: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:257)
+==61758==    by 0x418C6B9: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418C6B9: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418C6B9: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x419668F: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x419668F: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418C6B9: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:93)
+==61758==    by 0x418C6B9: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418C6B9: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:257)
+==61758==    by 0x418C6B9: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418C6B9: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418C6B9: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x4196670: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x4196670: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418C6D9: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:95)
+==61758==    by 0x418C6D9: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418C6D9: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:257)
+==61758==    by 0x418C6D9: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418C6D9: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418C6D9: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x419668F: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x419668F: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418C6D9: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:95)
+==61758==    by 0x418C6D9: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418C6D9: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:257)
+==61758==    by 0x418C6D9: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418C6D9: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418C6D9: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x4196670: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x4196670: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418C71D: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418C71D: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:257)
+==61758==    by 0x418C71D: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418C71D: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418C71D: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x419668F: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x419668F: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418C71D: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418C71D: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:257)
+==61758==    by 0x418C71D: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418C71D: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418C71D: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418C91D: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x418C91D: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:92)
+==61758==    by 0x418C91D: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418C91D: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:258)
+==61758==    by 0x418C91D: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418C91D: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418C91D: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418C951: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x418C951: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:92)
+==61758==    by 0x418C951: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418C951: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:258)
+==61758==    by 0x418C951: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418C951: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418C951: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x4196670: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x4196670: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418CA41: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:93)
+==61758==    by 0x418CA41: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418CA41: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:258)
+==61758==    by 0x418CA41: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418CA41: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418CA41: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x419668F: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x419668F: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418CA41: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:93)
+==61758==    by 0x418CA41: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418CA41: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:258)
+==61758==    by 0x418CA41: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418CA41: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418CA41: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x4196670: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x4196670: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418CA61: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:95)
+==61758==    by 0x418CA61: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418CA61: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:258)
+==61758==    by 0x418CA61: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418CA61: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418CA61: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x419668F: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x419668F: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418CA61: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:95)
+==61758==    by 0x418CA61: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418CA61: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:258)
+==61758==    by 0x418CA61: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418CA61: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418CA61: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x4196670: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x4196670: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418CAA5: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418CAA5: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:258)
+==61758==    by 0x418CAA5: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418CAA5: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418CAA5: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x419668F: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x419668F: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418CAA5: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418CAA5: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:258)
+==61758==    by 0x418CAA5: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418CAA5: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418CAA5: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418CB52: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x418CB52: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:259)
+==61758==    by 0x418CB52: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418CB52: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418CB52: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418CB86: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x418CB86: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:259)
+==61758==    by 0x418CB86: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418CB86: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418CB86: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418CD0F: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x418CD0F: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:260)
+==61758==    by 0x418CD0F: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418CD0F: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418CD0F: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418CD43: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x418CD43: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:260)
+==61758==    by 0x418CD43: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418CD43: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418CD43: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418E271: decompose<190464U> (include/ml_dsa/internals/math/reduction.hpp:58)
+==61758==    by 0x418E271: highbits<190464U> (include/ml_dsa/internals/math/reduction.hpp:70)
+==61758==    by 0x418E271: make_hint<190464U> (include/ml_dsa/internals/math/reduction.hpp:93)
+==61758==    by 0x418E271: make_hint<190464U> (include/ml_dsa/internals/poly/poly.hpp:116)
+==61758==    by 0x418E271: make_hint<4UL, 190464U> (include/ml_dsa/internals/poly/polyvec.hpp:223)
+==61758==    by 0x418E271: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:275)
+==61758==    by 0x418E271: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418E271: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418E271: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418E84F: decompose<190464U> (include/ml_dsa/internals/math/reduction.hpp:58)
+==61758==    by 0x418E84F: highbits<190464U> (include/ml_dsa/internals/math/reduction.hpp:70)
+==61758==    by 0x418E84F: make_hint<190464U> (include/ml_dsa/internals/math/reduction.hpp:94)
+==61758==    by 0x418E84F: make_hint<190464U> (include/ml_dsa/internals/poly/poly.hpp:116)
+==61758==    by 0x418E84F: make_hint<4UL, 190464U> (include/ml_dsa/internals/poly/polyvec.hpp:223)
+==61758==    by 0x418E84F: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:275)
+==61758==    by 0x418E84F: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418E84F: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418E84F: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418ECE8: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x418ECE8: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:92)
+==61758==    by 0x418ECE8: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418ECE8: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:277)
+==61758==    by 0x418ECE8: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418ECE8: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418ECE8: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418ED1C: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x418ED1C: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:92)
+==61758==    by 0x418ED1C: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418ED1C: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:277)
+==61758==    by 0x418ED1C: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418ED1C: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418ED1C: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x4196670: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x4196670: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418EE2C: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:95)
+==61758==    by 0x418EE2C: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418EE2C: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:277)
+==61758==    by 0x418EE2C: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418EE2C: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418EE2C: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x419668F: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x419668F: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418EE2C: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:95)
+==61758==    by 0x418EE2C: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418EE2C: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:277)
+==61758==    by 0x418EE2C: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418EE2C: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418EE2C: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x4196670: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x4196670: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418EE0C: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:93)
+==61758==    by 0x418EE0C: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418EE0C: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:277)
+==61758==    by 0x418EE0C: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418EE0C: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418EE0C: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x419668F: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x419668F: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418EE0C: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:93)
+==61758==    by 0x418EE0C: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418EE0C: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:277)
+==61758==    by 0x418EE0C: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418EE0C: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418EE0C: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x4196670: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x4196670: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418EE70: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418EE70: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:277)
+==61758==    by 0x418EE70: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418EE70: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418EE70: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x419668F: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x419668F: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418EE70: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418EE70: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:277)
+==61758==    by 0x418EE70: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418EE70: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418EE70: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418F058: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x418F058: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:279)
+==61758==    by 0x418F058: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418F058: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418F058: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418F08C: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x418F08C: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:279)
+==61758==    by 0x418F08C: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418F08C: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418F08C: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== HEAP SUMMARY:
+==61758==     in use at exit: 0 bytes in 0 blocks
+==61758==   total heap usage: 3 allocs, 3 frees, 73,796 bytes allocated
+==61758== 
+==61758== All heap blocks were freed -- no leaks are possible
+==61758== 
+==61758== ERROR SUMMARY: 57454 errors from 34 contexts (suppressed: 0 from 0)
+==61758== 
+==61758== 1 errors in context 1 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418F08C: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x418F08C: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:279)
+==61758==    by 0x418F08C: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418F08C: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418F08C: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 1 errors in context 2 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418F058: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x418F058: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:279)
+==61758==    by 0x418F058: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418F058: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418F058: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 4 errors in context 3 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x419668F: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x419668F: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418EE70: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418EE70: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:277)
+==61758==    by 0x418EE70: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418EE70: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418EE70: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 4 errors in context 4 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x4196670: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x4196670: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418EE70: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418EE70: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:277)
+==61758==    by 0x418EE70: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418EE70: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418EE70: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 5 errors in context 5 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418CD43: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x418CD43: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:260)
+==61758==    by 0x418CD43: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418CD43: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418CD43: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 5 errors in context 6 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418CD0F: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x418CD0F: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:260)
+==61758==    by 0x418CD0F: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418CD0F: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418CD0F: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 5 errors in context 7 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418CB86: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x418CB86: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:259)
+==61758==    by 0x418CB86: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418CB86: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418CB86: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 5 errors in context 8 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418CB52: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x418CB52: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:259)
+==61758==    by 0x418CB52: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418CB52: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418CB52: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 20 errors in context 9 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x419668F: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x419668F: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418CAA5: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418CAA5: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:258)
+==61758==    by 0x418CAA5: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418CAA5: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418CAA5: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 20 errors in context 10 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x4196670: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x4196670: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418CAA5: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418CAA5: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:258)
+==61758==    by 0x418CAA5: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418CAA5: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418CAA5: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 20 errors in context 11 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x419668F: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x419668F: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418C71D: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418C71D: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:257)
+==61758==    by 0x418C71D: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418C71D: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418C71D: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 20 errors in context 12 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x4196670: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x4196670: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418C71D: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418C71D: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:257)
+==61758==    by 0x418C71D: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418C71D: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418C71D: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 505 errors in context 13 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x419668F: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x419668F: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418EE0C: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:93)
+==61758==    by 0x418EE0C: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418EE0C: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:277)
+==61758==    by 0x418EE0C: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418EE0C: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418EE0C: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 505 errors in context 14 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x4196670: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x4196670: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418EE0C: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:93)
+==61758==    by 0x418EE0C: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418EE0C: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:277)
+==61758==    by 0x418EE0C: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418EE0C: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418EE0C: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 519 errors in context 15 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x419668F: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x419668F: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418EE2C: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:95)
+==61758==    by 0x418EE2C: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418EE2C: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:277)
+==61758==    by 0x418EE2C: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418EE2C: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418EE2C: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 519 errors in context 16 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x4196670: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x4196670: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418EE2C: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:95)
+==61758==    by 0x418EE2C: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418EE2C: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:277)
+==61758==    by 0x418EE2C: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418EE2C: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418EE2C: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 1024 errors in context 17 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418ED1C: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x418ED1C: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:92)
+==61758==    by 0x418ED1C: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418ED1C: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:277)
+==61758==    by 0x418ED1C: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418ED1C: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418ED1C: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 1024 errors in context 18 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418ECE8: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x418ECE8: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:92)
+==61758==    by 0x418ECE8: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418ECE8: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:277)
+==61758==    by 0x418ECE8: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418ECE8: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418ECE8: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 1024 errors in context 19 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418E84F: decompose<190464U> (include/ml_dsa/internals/math/reduction.hpp:58)
+==61758==    by 0x418E84F: highbits<190464U> (include/ml_dsa/internals/math/reduction.hpp:70)
+==61758==    by 0x418E84F: make_hint<190464U> (include/ml_dsa/internals/math/reduction.hpp:94)
+==61758==    by 0x418E84F: make_hint<190464U> (include/ml_dsa/internals/poly/poly.hpp:116)
+==61758==    by 0x418E84F: make_hint<4UL, 190464U> (include/ml_dsa/internals/poly/polyvec.hpp:223)
+==61758==    by 0x418E84F: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:275)
+==61758==    by 0x418E84F: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418E84F: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418E84F: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 1024 errors in context 20 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418E271: decompose<190464U> (include/ml_dsa/internals/math/reduction.hpp:58)
+==61758==    by 0x418E271: highbits<190464U> (include/ml_dsa/internals/math/reduction.hpp:70)
+==61758==    by 0x418E271: make_hint<190464U> (include/ml_dsa/internals/math/reduction.hpp:93)
+==61758==    by 0x418E271: make_hint<190464U> (include/ml_dsa/internals/poly/poly.hpp:116)
+==61758==    by 0x418E271: make_hint<4UL, 190464U> (include/ml_dsa/internals/poly/polyvec.hpp:223)
+==61758==    by 0x418E271: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:275)
+==61758==    by 0x418E271: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418E271: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418E271: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 2498 errors in context 21 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x419668F: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x419668F: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418CA61: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:95)
+==61758==    by 0x418CA61: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418CA61: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:258)
+==61758==    by 0x418CA61: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418CA61: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418CA61: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 2498 errors in context 22 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x4196670: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x4196670: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418CA61: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:95)
+==61758==    by 0x418CA61: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418CA61: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:258)
+==61758==    by 0x418CA61: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418CA61: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418CA61: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 2506 errors in context 23 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x419668F: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x419668F: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418C6D9: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:95)
+==61758==    by 0x418C6D9: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418C6D9: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:257)
+==61758==    by 0x418C6D9: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418C6D9: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418C6D9: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 2506 errors in context 24 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x4196670: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x4196670: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418C6D9: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:95)
+==61758==    by 0x418C6D9: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418C6D9: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:257)
+==61758==    by 0x418C6D9: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418C6D9: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418C6D9: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 2614 errors in context 25 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x419668F: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x419668F: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418C6B9: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:93)
+==61758==    by 0x418C6B9: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418C6B9: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:257)
+==61758==    by 0x418C6B9: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418C6B9: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418C6B9: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 2614 errors in context 26 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x4196670: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x4196670: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418C6B9: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:93)
+==61758==    by 0x418C6B9: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418C6B9: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:257)
+==61758==    by 0x418C6B9: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418C6B9: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418C6B9: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 2622 errors in context 27 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x419668F: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x419668F: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418CA41: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:93)
+==61758==    by 0x418CA41: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418CA41: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:258)
+==61758==    by 0x418CA41: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418CA41: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418CA41: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 2622 errors in context 28 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x4196670: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x4196670: ml_dsa_field::zq_t const& std::max<ml_dsa_field::zq_t>(ml_dsa_field::zq_t const&, ml_dsa_field::zq_t const&) (stl_algobase.h:262)
+==61758==    by 0x418CA41: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:93)
+==61758==    by 0x418CA41: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418CA41: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:258)
+==61758==    by 0x418CA41: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418CA41: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418CA41: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 5120 errors in context 29 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418C951: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x418C951: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:92)
+==61758==    by 0x418C951: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418C951: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:258)
+==61758==    by 0x418C951: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418C951: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418C951: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 5120 errors in context 30 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418C91D: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x418C91D: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:92)
+==61758==    by 0x418C91D: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418C91D: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:258)
+==61758==    by 0x418C91D: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418C91D: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418C91D: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 5120 errors in context 31 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418C5C9: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x418C5C9: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:92)
+==61758==    by 0x418C5C9: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418C5C9: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:257)
+==61758==    by 0x418C5C9: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418C5C9: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418C5C9: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 5120 errors in context 32 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418C595: operator<=> (include/ml_dsa/internals/math/field.hpp:154)
+==61758==    by 0x418C595: infinity_norm (include/ml_dsa/internals/poly/poly.hpp:92)
+==61758==    by 0x418C595: infinity_norm<4UL> (include/ml_dsa/internals/poly/polyvec.hpp:207)
+==61758==    by 0x418C595: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:257)
+==61758==    by 0x418C595: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418C595: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418C595: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 5120 errors in context 33 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x418C163: decompose<190464U> (include/ml_dsa/internals/math/reduction.hpp:58)
+==61758==    by 0x418C163: lowbits<190464U> (include/ml_dsa/internals/math/reduction.hpp:80)
+==61758==    by 0x418C163: lowbits<190464U> (include/ml_dsa/internals/poly/poly.hpp:77)
+==61758==    by 0x418C163: lowbits<4UL, 190464U> (include/ml_dsa/internals/poly/polyvec.hpp:180)
+==61758==    by 0x418C163: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:255)
+==61758==    by 0x418C163: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x418C163: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x418C163: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== 
+==61758== 5120 errors in context 34 of 34:
+==61758== Conditional jump or move depends on uninitialised value(s)
+==61758==    at 0x41458BC: decompose<190464U> (include/ml_dsa/internals/math/reduction.hpp:58)
+==61758==    by 0x41458BC: highbits<190464U> (include/ml_dsa/internals/math/reduction.hpp:70)
+==61758==    by 0x41458BC: highbits<190464U> (include/ml_dsa/internals/poly/poly.hpp:67)
+==61758==    by 0x41458BC: highbits<4UL, 190464U> (include/ml_dsa/internals/poly/polyvec.hpp:169)
+==61758==    by 0x41458BC: sign_core<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:229)
+==61758==    by 0x41458BC: sign_internal<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:350)
+==61758==    by 0x41458BC: sign<4UL, 4UL, 13UL, 2U, 131072U, 95232U, 39U, 78U, 80UL, 128UL> (include/ml_dsa/internals/ml_dsa.hpp:385)
+==61758==    by 0x41458BC: ml_dsa_44::sign(std::span<unsigned char const, 32ul>, std::span<unsigned char const, 2560ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char const, 18446744073709551615ul>, std::span<unsigned char, 2420ul>) (include/ml_dsa/ml_dsa_44.hpp:55)
+==61758==    by 0x403D13E: main (ct-tests/timecop/taint_crypto_sign.cpp:47)
+==61758==  Uninitialised value was created by a client request
+==61758==    at 0x403D096: main (ct-tests/timecop/taint_crypto_sign.cpp:46)
+==61758== 
+==61758== ERROR SUMMARY: 57454 errors from 34 contexts (suppressed: 0 from 0)

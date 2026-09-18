@@ -1,0 +1,82 @@
+==8346== Memcheck, a memory error detector
+==8346== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==8346== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==8346== Command: ./build/bin/timecop_sign_perk-1-fast-aes_keccak
+==8346== 
+==8346== Conditional jump or move depends on uninitialised value(s)
+==8346==    at 0x400EAE5: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==8346==    by 0x400EBF5: sig_perk_perm_set_random (src/permutation.c:41)
+==8346==    by 0x4003630: sig_perk_generate_keypair (src/keygen.c:126)
+==8346==    by 0x400AC6B: crypto_sign_keypair (src/sign.c:32)
+==8346==    by 0x4001455: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==8346==  Uninitialised value was created by a client request
+==8346==    at 0x4011742: randombytes (lib/randombytes/rng.c:187)
+==8346==    by 0x40035D5: sig_perk_generate_keypair (src/keygen.c:114)
+==8346==    by 0x400AC6B: crypto_sign_keypair (src/sign.c:32)
+==8346==    by 0x4001455: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==8346== 
+==8346== Conditional jump or move depends on uninitialised value(s)
+==8346==    at 0x400EAE5: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==8346==    by 0x400EBF5: sig_perk_perm_set_random (src/permutation.c:41)
+==8346==    by 0x4001986: sig_perk_private_key_from_bytes (src/parsing.c:126)
+==8346==    by 0x400AD84: crypto_sign (src/sign.c:57)
+==8346==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==8346==  Uninitialised value was created by a client request
+==8346==    at 0x40014B9: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==8346== 
+==8346== Conditional jump or move depends on uninitialised value(s)
+==8346==    at 0x400635E: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==8346==    by 0x4006289: sig_perk_compute_x_prime (src/prove_pkp.c:174)
+==8346==    by 0x4007398: sig_perk_check_pkp (src/prove_pkp.c:330)
+==8346==    by 0x400C153: sig_perk_sign (src/signature.c:148)
+==8346==    by 0x400AEAD: crypto_sign (src/sign.c:72)
+==8346==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==8346==  Uninitialised value was created by a client request
+==8346==    at 0x40014B9: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==8346== 
+==8346== 
+==8346== HEAP SUMMARY:
+==8346==     in use at exit: 0 bytes in 0 blocks
+==8346==   total heap usage: 6,811 allocs, 6,811 frees, 568,578 bytes allocated
+==8346== 
+==8346== All heap blocks were freed -- no leaks are possible
+==8346== 
+==8346== ERROR SUMMARY: 4222 errors from 3 contexts (suppressed: 0 from 0)
+==8346== 
+==8346== 63 errors in context 1 of 3:
+==8346== Conditional jump or move depends on uninitialised value(s)
+==8346==    at 0x400EAE5: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==8346==    by 0x400EBF5: sig_perk_perm_set_random (src/permutation.c:41)
+==8346==    by 0x4001986: sig_perk_private_key_from_bytes (src/parsing.c:126)
+==8346==    by 0x400AD84: crypto_sign (src/sign.c:57)
+==8346==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==8346==  Uninitialised value was created by a client request
+==8346==    at 0x40014B9: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==8346== 
+==8346== 
+==8346== 63 errors in context 2 of 3:
+==8346== Conditional jump or move depends on uninitialised value(s)
+==8346==    at 0x400EAE5: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==8346==    by 0x400EBF5: sig_perk_perm_set_random (src/permutation.c:41)
+==8346==    by 0x4003630: sig_perk_generate_keypair (src/keygen.c:126)
+==8346==    by 0x400AC6B: crypto_sign_keypair (src/sign.c:32)
+==8346==    by 0x4001455: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==8346==  Uninitialised value was created by a client request
+==8346==    at 0x4011742: randombytes (lib/randombytes/rng.c:187)
+==8346==    by 0x40035D5: sig_perk_generate_keypair (src/keygen.c:114)
+==8346==    by 0x400AC6B: crypto_sign_keypair (src/sign.c:32)
+==8346==    by 0x4001455: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==8346== 
+==8346== 
+==8346== 4096 errors in context 3 of 3:
+==8346== Conditional jump or move depends on uninitialised value(s)
+==8346==    at 0x400635E: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==8346==    by 0x4006289: sig_perk_compute_x_prime (src/prove_pkp.c:174)
+==8346==    by 0x4007398: sig_perk_check_pkp (src/prove_pkp.c:330)
+==8346==    by 0x400C153: sig_perk_sign (src/signature.c:148)
+==8346==    by 0x400AEAD: crypto_sign (src/sign.c:72)
+==8346==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==8346==  Uninitialised value was created by a client request
+==8346==    at 0x40014B9: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==8346== 
+==8346== ERROR SUMMARY: 4222 errors from 3 contexts (suppressed: 0 from 0)

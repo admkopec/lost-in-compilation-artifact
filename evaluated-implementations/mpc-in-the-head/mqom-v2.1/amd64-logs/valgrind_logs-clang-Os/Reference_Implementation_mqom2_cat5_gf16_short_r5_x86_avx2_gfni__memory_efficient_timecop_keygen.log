@@ -1,0 +1,56 @@
+==62493== Memcheck, a memory error detector
+==62493== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==62493== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==62493== Command: ./timecop_keygen
+==62493== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xC0 0xC5 0xFD 0x6F 0x8C 0x24
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==62493== valgrind: Unrecognised instruction at address 0x40138a7.
+==62493==    at 0x40138A7: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==62493==    by 0x40138A7: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==62493==    by 0x40138A7: field_base_ext_vect_mult (fields.h:192)
+==62493==    by 0x401328A: KeyGen (keygen.c:128)
+==62493==    by 0x40139D4: crypto_sign_keypair (keygen.c:158)
+==62493==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==62493== Your program just tried to execute an instruction that Valgrind
+==62493== did not recognise.  There are two possible reasons for this.
+==62493== 1. Your program has a bug and erroneously jumped to a non-code
+==62493==    location.  If you are running Memcheck and you just saw a
+==62493==    warning about a bad jump, it's probably your program's fault.
+==62493== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==62493==    i.e. it's Valgrind's fault.  If you think this is the case or
+==62493==    you are not sure, please let us know and we'll try to fix it.
+==62493== Either way, Valgrind will now raise a SIGILL signal which will
+==62493== probably kill your program.
+==62493== 
+==62493== Process terminating with default action of signal 4 (SIGILL)
+==62493==  Illegal opcode at address 0x40138A7
+==62493==    at 0x40138A7: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==62493==    by 0x40138A7: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==62493==    by 0x40138A7: field_base_ext_vect_mult (fields.h:192)
+==62493==    by 0x401328A: KeyGen (keygen.c:128)
+==62493==    by 0x40139D4: crypto_sign_keypair (keygen.c:158)
+==62493==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==62493== 
+==62493== HEAP SUMMARY:
+==62493==     in use at exit: 302 bytes in 2 blocks
+==62493==   total heap usage: 3 allocs, 1 frees, 221,486 bytes allocated
+==62493== 
+==62493== 122 bytes in 1 blocks are still reachable in loss record 1 of 2
+==62493==    at 0x488F3D6: calloc (vg_replace_malloc.c:1616)
+==62493==    by 0x4001309: main (ct_tests/taint_keygen.c:17)
+==62493== 
+==62493== 180 bytes in 1 blocks are still reachable in loss record 2 of 2
+==62493==    at 0x488F3D6: calloc (vg_replace_malloc.c:1616)
+==62493==    by 0x4001325: main (ct_tests/taint_keygen.c:18)
+==62493== 
+==62493== LEAK SUMMARY:
+==62493==    definitely lost: 0 bytes in 0 blocks
+==62493==    indirectly lost: 0 bytes in 0 blocks
+==62493==      possibly lost: 0 bytes in 0 blocks
+==62493==    still reachable: 302 bytes in 2 blocks
+==62493==         suppressed: 0 bytes in 0 blocks
+==62493== 
+==62493== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

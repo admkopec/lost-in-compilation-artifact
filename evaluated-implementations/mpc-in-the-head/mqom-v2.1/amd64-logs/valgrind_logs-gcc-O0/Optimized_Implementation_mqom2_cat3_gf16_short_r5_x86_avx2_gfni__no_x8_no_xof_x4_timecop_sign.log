@@ -1,0 +1,76 @@
+==5945== Memcheck, a memory error detector
+==5945== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==5945== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==5945== Command: ./timecop_sign
+==5945== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==5945== valgrind: Unrecognised instruction at address 0x40434bf.
+==5945==    at 0x40434BF: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==5945==    by 0x40434BF: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==5945==    by 0x4044A89: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==5945==    by 0x4044B08: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==5945==    by 0x4044BC8: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==5945==    by 0x4044C41: field_ext_base_mat_mult (fields.h:202)
+==5945==    by 0x4044E50: KeyGen (keygen.c:61)
+==5945==    by 0x404502C: crypto_sign_keypair (keygen.c:158)
+==5945==    by 0x4001797: main (taint_sign.c:35)
+==5945== Your program just tried to execute an instruction that Valgrind
+==5945== did not recognise.  There are two possible reasons for this.
+==5945== 1. Your program has a bug and erroneously jumped to a non-code
+==5945==    location.  If you are running Memcheck and you just saw a
+==5945==    warning about a bad jump, it's probably your program's fault.
+==5945== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==5945==    i.e. it's Valgrind's fault.  If you think this is the case or
+==5945==    you are not sure, please let us know and we'll try to fix it.
+==5945== Either way, Valgrind will now raise a SIGILL signal which will
+==5945== probably kill your program.
+==5945== 
+==5945== Process terminating with default action of signal 4 (SIGILL)
+==5945==  Illegal opcode at address 0x40434BF
+==5945==    at 0x40434BF: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==5945==    by 0x40434BF: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==5945==    by 0x4044A89: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==5945==    by 0x4044B08: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==5945==    by 0x4044BC8: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==5945==    by 0x4044C41: field_ext_base_mat_mult (fields.h:202)
+==5945==    by 0x4044E50: KeyGen (keygen.c:61)
+==5945==    by 0x404502C: crypto_sign_keypair (keygen.c:158)
+==5945==    by 0x4001797: main (taint_sign.c:35)
+==5945== 
+==5945== HEAP SUMMARY:
+==5945==     in use at exit: 306,442 bytes in 4 blocks
+==5945==   total heap usage: 6 allocs, 2 frees, 469,910 bytes allocated
+==5945== 
+==5945== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==5945==    at 0x49A93D6: calloc (vg_replace_malloc.c:1616)
+==5945==    by 0x400171E: main (taint_sign.c:30)
+==5945== 
+==5945== 3,528 bytes in 1 blocks are still reachable in loss record 2 of 4
+==5945==    at 0x49A17EF: malloc (vg_replace_malloc.c:447)
+==5945==    by 0x404183D: mqom_malloc (common.h:43)
+==5945==    by 0x4044CBE: KeyGen (keygen.c:29)
+==5945==    by 0x404502C: crypto_sign_keypair (keygen.c:158)
+==5945==    by 0x4001797: main (taint_sign.c:35)
+==5945== 
+==5945== 6,529 bytes in 1 blocks are still reachable in loss record 3 of 4
+==5945==    at 0x49A93D6: calloc (vg_replace_malloc.c:1616)
+==5945==    by 0x400173B: main (taint_sign.c:31)
+==5945== 
+==5945== 296,352 bytes in 1 blocks are still reachable in loss record 4 of 4
+==5945==    at 0x49A17EF: malloc (vg_replace_malloc.c:447)
+==5945==    by 0x404183D: mqom_malloc (common.h:43)
+==5945==    by 0x4044C9A: KeyGen (keygen.c:24)
+==5945==    by 0x404502C: crypto_sign_keypair (keygen.c:158)
+==5945==    by 0x4001797: main (taint_sign.c:35)
+==5945== 
+==5945== LEAK SUMMARY:
+==5945==    definitely lost: 0 bytes in 0 blocks
+==5945==    indirectly lost: 0 bytes in 0 blocks
+==5945==      possibly lost: 0 bytes in 0 blocks
+==5945==    still reachable: 306,442 bytes in 4 blocks
+==5945==         suppressed: 0 bytes in 0 blocks
+==5945== 
+==5945== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

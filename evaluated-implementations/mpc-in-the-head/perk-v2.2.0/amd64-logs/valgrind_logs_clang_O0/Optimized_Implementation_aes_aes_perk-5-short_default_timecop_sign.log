@@ -1,0 +1,82 @@
+==8198== Memcheck, a memory error detector
+==8198== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==8198== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==8198== Command: ./build/bin/timecop_sign_perk-5-short-aes_aes
+==8198== 
+==8198== Conditional jump or move depends on uninitialised value(s)
+==8198==    at 0x4012645: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==8198==    by 0x4012755: sig_perk_perm_set_random (src/permutation.c:41)
+==8198==    by 0x40039D0: sig_perk_generate_keypair (src/keygen.c:126)
+==8198==    by 0x400CBAB: crypto_sign_keypair (src/sign.c:32)
+==8198==    by 0x4001455: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==8198==  Uninitialised value was created by a client request
+==8198==    at 0x4015B12: randombytes (lib/randombytes/rng.c:186)
+==8198==    by 0x4003975: sig_perk_generate_keypair (src/keygen.c:114)
+==8198==    by 0x400CBAB: crypto_sign_keypair (src/sign.c:32)
+==8198==    by 0x4001455: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==8198== 
+==8198== Conditional jump or move depends on uninitialised value(s)
+==8198==    at 0x4012645: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==8198==    by 0x4012755: sig_perk_perm_set_random (src/permutation.c:41)
+==8198==    by 0x40019F6: sig_perk_private_key_from_bytes (src/parsing.c:126)
+==8198==    by 0x400CCCA: crypto_sign (src/sign.c:57)
+==8198==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==8198==  Uninitialised value was created by a client request
+==8198==    at 0x40014B9: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==8198== 
+==8198== Conditional jump or move depends on uninitialised value(s)
+==8198==    at 0x4006BAE: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==8198==    by 0x4006A3D: sig_perk_compute_x_prime (src/prove_pkp.c:174)
+==8198==    by 0x4007D88: sig_perk_check_pkp (src/prove_pkp.c:330)
+==8198==    by 0x400E096: sig_perk_sign (src/signature.c:148)
+==8198==    by 0x400CDF6: crypto_sign (src/sign.c:72)
+==8198==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==8198==  Uninitialised value was created by a client request
+==8198==    at 0x40014B9: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==8198== 
+==8198== 
+==8198== HEAP SUMMARY:
+==8198==     in use at exit: 0 bytes in 0 blocks
+==8198==   total heap usage: 6,826 allocs, 6,826 frees, 582,316 bytes allocated
+==8198== 
+==8198== All heap blocks were freed -- no leaks are possible
+==8198== 
+==8198== ERROR SUMMARY: 14158 errors from 3 contexts (suppressed: 0 from 0)
+==8198== 
+==8198== 117 errors in context 1 of 3:
+==8198== Conditional jump or move depends on uninitialised value(s)
+==8198==    at 0x4012645: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==8198==    by 0x4012755: sig_perk_perm_set_random (src/permutation.c:41)
+==8198==    by 0x40019F6: sig_perk_private_key_from_bytes (src/parsing.c:126)
+==8198==    by 0x400CCCA: crypto_sign (src/sign.c:57)
+==8198==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==8198==  Uninitialised value was created by a client request
+==8198==    at 0x40014B9: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==8198== 
+==8198== 
+==8198== 117 errors in context 2 of 3:
+==8198== Conditional jump or move depends on uninitialised value(s)
+==8198==    at 0x4012645: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==8198==    by 0x4012755: sig_perk_perm_set_random (src/permutation.c:41)
+==8198==    by 0x40039D0: sig_perk_generate_keypair (src/keygen.c:126)
+==8198==    by 0x400CBAB: crypto_sign_keypair (src/sign.c:32)
+==8198==    by 0x4001455: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==8198==  Uninitialised value was created by a client request
+==8198==    at 0x4015B12: randombytes (lib/randombytes/rng.c:186)
+==8198==    by 0x4003975: sig_perk_generate_keypair (src/keygen.c:114)
+==8198==    by 0x400CBAB: crypto_sign_keypair (src/sign.c:32)
+==8198==    by 0x4001455: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==8198== 
+==8198== 
+==8198== 13924 errors in context 3 of 3:
+==8198== Conditional jump or move depends on uninitialised value(s)
+==8198==    at 0x4006BAE: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==8198==    by 0x4006A3D: sig_perk_compute_x_prime (src/prove_pkp.c:174)
+==8198==    by 0x4007D88: sig_perk_check_pkp (src/prove_pkp.c:330)
+==8198==    by 0x400E096: sig_perk_sign (src/signature.c:148)
+==8198==    by 0x400CDF6: crypto_sign (src/sign.c:72)
+==8198==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==8198==  Uninitialised value was created by a client request
+==8198==    at 0x40014B9: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==8198== 
+==8198== ERROR SUMMARY: 14158 errors from 3 contexts (suppressed: 0 from 0)

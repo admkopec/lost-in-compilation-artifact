@@ -1,0 +1,38 @@
+==39131== Memcheck, a memory error detector
+==39131== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==39131== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==39131== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde3ff/build_valgrind_default_gcc-Os/ct_tests/timecop-keygen-ryde-3ff
+==39131== 
+==39131== Conditional jump or move depends on uninitialised value(s)
+==39131==    at 0x4001A16: field_vector_random_full_rank_with_one (field_vector.c:267)
+==39131==    by 0x4001A16: ryde_keygen (keygen.c:63)
+==39131==    by 0x40011AD: crypto_sign_keypair (sign.c:23)
+==39131==    by 0x40011AD: main (taint_crypto_sign_keypair.c:21)
+==39131==  Uninitialised value was created by a client request
+==39131==    at 0x40015FB: randombytes.constprop.0 (rng.c:125)
+==39131==    by 0x400195B: ryde_keygen (keygen.c:47)
+==39131==    by 0x40011AD: crypto_sign_keypair (sign.c:23)
+==39131==    by 0x40011AD: main (taint_crypto_sign_keypair.c:21)
+==39131== 
+==39131== 
+==39131== HEAP SUMMARY:
+==39131==     in use at exit: 0 bytes in 0 blocks
+==39131==   total heap usage: 6,790 allocs, 6,790 frees, 559,841 bytes allocated
+==39131== 
+==39131== All heap blocks were freed -- no leaks are possible
+==39131== 
+==39131== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==39131== 
+==39131== 1 errors in context 1 of 1:
+==39131== Conditional jump or move depends on uninitialised value(s)
+==39131==    at 0x4001A16: field_vector_random_full_rank_with_one (field_vector.c:267)
+==39131==    by 0x4001A16: ryde_keygen (keygen.c:63)
+==39131==    by 0x40011AD: crypto_sign_keypair (sign.c:23)
+==39131==    by 0x40011AD: main (taint_crypto_sign_keypair.c:21)
+==39131==  Uninitialised value was created by a client request
+==39131==    at 0x40015FB: randombytes.constprop.0 (rng.c:125)
+==39131==    by 0x400195B: ryde_keygen (keygen.c:47)
+==39131==    by 0x40011AD: crypto_sign_keypair (sign.c:23)
+==39131==    by 0x40011AD: main (taint_crypto_sign_keypair.c:21)
+==39131== 
+==39131== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

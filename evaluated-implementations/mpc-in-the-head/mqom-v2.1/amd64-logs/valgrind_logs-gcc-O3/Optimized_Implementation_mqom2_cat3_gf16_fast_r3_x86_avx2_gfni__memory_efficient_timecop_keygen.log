@@ -1,0 +1,58 @@
+==98911== Memcheck, a memory error detector
+==98911== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==98911== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==98911== Command: ./timecop_keygen
+==98911== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x4 0x24 0x8D 0x51 0xE0 0x44
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==98911== valgrind: Unrecognised instruction at address 0x402c02e.
+==98911==    at 0x402C02E: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==98911==    by 0x402C02E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==98911==    by 0x402C02E: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==98911==    by 0x402C924: field_base_ext_vect_mult (fields.h:192)
+==98911==    by 0x402C924: KeyGen (keygen.c:128)
+==98911==    by 0x402CA6F: crypto_sign_keypair (keygen.c:158)
+==98911==    by 0x4001201: main (taint_keygen.c:22)
+==98911== Your program just tried to execute an instruction that Valgrind
+==98911== did not recognise.  There are two possible reasons for this.
+==98911== 1. Your program has a bug and erroneously jumped to a non-code
+==98911==    location.  If you are running Memcheck and you just saw a
+==98911==    warning about a bad jump, it's probably your program's fault.
+==98911== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==98911==    i.e. it's Valgrind's fault.  If you think this is the case or
+==98911==    you are not sure, please let us know and we'll try to fix it.
+==98911== Either way, Valgrind will now raise a SIGILL signal which will
+==98911== probably kill your program.
+==98911== 
+==98911== Process terminating with default action of signal 4 (SIGILL)
+==98911==  Illegal opcode at address 0x402C02E
+==98911==    at 0x402C02E: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==98911==    by 0x402C02E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==98911==    by 0x402C02E: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==98911==    by 0x402C924: field_base_ext_vect_mult (fields.h:192)
+==98911==    by 0x402C924: KeyGen (keygen.c:128)
+==98911==    by 0x402CA6F: crypto_sign_keypair (keygen.c:158)
+==98911==    by 0x4001201: main (taint_keygen.c:22)
+==98911== 
+==98911== HEAP SUMMARY:
+==98911==     in use at exit: 222 bytes in 2 blocks
+==98911==   total heap usage: 3 allocs, 1 frees, 78,558 bytes allocated
+==98911== 
+==98911== 90 bytes in 1 blocks are still reachable in loss record 1 of 2
+==98911==    at 0x48AB3D6: calloc (vg_replace_malloc.c:1616)
+==98911==    by 0x400117D: main (taint_keygen.c:17)
+==98911== 
+==98911== 132 bytes in 1 blocks are still reachable in loss record 2 of 2
+==98911==    at 0x48AB3D6: calloc (vg_replace_malloc.c:1616)
+==98911==    by 0x4001193: main (taint_keygen.c:18)
+==98911== 
+==98911== LEAK SUMMARY:
+==98911==    definitely lost: 0 bytes in 0 blocks
+==98911==    indirectly lost: 0 bytes in 0 blocks
+==98911==      possibly lost: 0 bytes in 0 blocks
+==98911==    still reachable: 222 bytes in 2 blocks
+==98911==         suppressed: 0 bytes in 0 blocks
+==98911== 
+==98911== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

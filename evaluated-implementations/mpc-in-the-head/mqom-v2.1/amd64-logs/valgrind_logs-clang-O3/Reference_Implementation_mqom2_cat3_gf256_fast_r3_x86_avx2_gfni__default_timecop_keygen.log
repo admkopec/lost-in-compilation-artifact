@@ -1,0 +1,72 @@
+==94604== Memcheck, a memory error detector
+==94604== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==94604== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==94604== Command: ./timecop_keygen
+==94604== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x6D 0xCF 0xD3 0xC5 0xF5 0xEF 0xCA 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x2 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==94604== valgrind: Unrecognised instruction at address 0x4020add.
+==94604==    at 0x4020ADD: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==94604==    by 0x4020ADD: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==94604==    by 0x4020ADD: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==94604==    by 0x4020ADD: field_ext_base_mat_mult (fields.h:202)
+==94604==    by 0x4020ADD: KeyGen (???:61)
+==94604==    by 0x402106C: crypto_sign_keypair (keygen.c:158)
+==94604==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==94604== Your program just tried to execute an instruction that Valgrind
+==94604== did not recognise.  There are two possible reasons for this.
+==94604== 1. Your program has a bug and erroneously jumped to a non-code
+==94604==    location.  If you are running Memcheck and you just saw a
+==94604==    warning about a bad jump, it's probably your program's fault.
+==94604== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==94604==    i.e. it's Valgrind's fault.  If you think this is the case or
+==94604==    you are not sure, please let us know and we'll try to fix it.
+==94604== Either way, Valgrind will now raise a SIGILL signal which will
+==94604== probably kill your program.
+==94604== 
+==94604== Process terminating with default action of signal 4 (SIGILL)
+==94604==  Illegal opcode at address 0x4020ADD
+==94604==    at 0x4020ADD: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==94604==    by 0x4020ADD: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==94604==    by 0x4020ADD: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==94604==    by 0x4020ADD: field_ext_base_mat_mult (fields.h:202)
+==94604==    by 0x4020ADD: KeyGen (???:61)
+==94604==    by 0x402106C: crypto_sign_keypair (keygen.c:158)
+==94604==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==94604== 
+==94604== HEAP SUMMARY:
+==94604==     in use at exit: 378,744 bytes in 4 blocks
+==94604==   total heap usage: 6 allocs, 2 frees, 439,300 bytes allocated
+==94604== 
+==94604== 120 bytes in 1 blocks are still reachable in loss record 1 of 4
+==94604==    at 0x489F3D6: calloc (vg_replace_malloc.c:1616)
+==94604==    by 0x4001333: main (ct_tests/taint_keygen.c:17)
+==94604== 
+==94604== 192 bytes in 1 blocks are still reachable in loss record 2 of 4
+==94604==    at 0x489F3D6: calloc (vg_replace_malloc.c:1616)
+==94604==    by 0x4001349: main (ct_tests/taint_keygen.c:18)
+==94604== 
+==94604== 5,184 bytes in 1 blocks are still reachable in loss record 3 of 4
+==94604==    at 0x48977EF: malloc (vg_replace_malloc.c:447)
+==94604==    by 0x4020396: mqom_malloc (common.h:43)
+==94604==    by 0x4020396: KeyGen (???:29)
+==94604==    by 0x402106C: crypto_sign_keypair (keygen.c:158)
+==94604==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==94604== 
+==94604== 373,248 bytes in 1 blocks are still reachable in loss record 4 of 4
+==94604==    at 0x48977EF: malloc (vg_replace_malloc.c:447)
+==94604==    by 0x40202BA: mqom_malloc (common.h:43)
+==94604==    by 0x40202BA: KeyGen (???:24)
+==94604==    by 0x402106C: crypto_sign_keypair (keygen.c:158)
+==94604==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==94604== 
+==94604== LEAK SUMMARY:
+==94604==    definitely lost: 0 bytes in 0 blocks
+==94604==    indirectly lost: 0 bytes in 0 blocks
+==94604==      possibly lost: 0 bytes in 0 blocks
+==94604==    still reachable: 378,744 bytes in 4 blocks
+==94604==         suppressed: 0 bytes in 0 blocks
+==94604== 
+==94604== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

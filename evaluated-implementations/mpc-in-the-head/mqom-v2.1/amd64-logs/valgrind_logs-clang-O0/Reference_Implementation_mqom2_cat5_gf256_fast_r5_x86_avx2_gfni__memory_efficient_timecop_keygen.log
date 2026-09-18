@@ -1,0 +1,56 @@
+==15944== Memcheck, a memory error detector
+==15944== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==15944== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==15944== Command: ./timecop_keygen
+==15944== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==15944== valgrind: Unrecognised instruction at address 0x403909d.
+==15944==    at 0x403909D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==15944==    by 0x4038FCC: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==15944==    by 0x4038E32: field_base_ext_vect_mult (fields.h:192)
+==15944==    by 0x4038C94: KeyGen (keygen.c:128)
+==15944==    by 0x4038EBE: crypto_sign_keypair (keygen.c:158)
+==15944==    by 0x4001411: main (ct_tests/taint_keygen.c:22)
+==15944== Your program just tried to execute an instruction that Valgrind
+==15944== did not recognise.  There are two possible reasons for this.
+==15944== 1. Your program has a bug and erroneously jumped to a non-code
+==15944==    location.  If you are running Memcheck and you just saw a
+==15944==    warning about a bad jump, it's probably your program's fault.
+==15944== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==15944==    i.e. it's Valgrind's fault.  If you think this is the case or
+==15944==    you are not sure, please let us know and we'll try to fix it.
+==15944== Either way, Valgrind will now raise a SIGILL signal which will
+==15944== probably kill your program.
+==15944== 
+==15944== Process terminating with default action of signal 4 (SIGILL)
+==15944==  Illegal opcode at address 0x403909D
+==15944==    at 0x403909D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==15944==    by 0x4038FCC: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==15944==    by 0x4038E32: field_base_ext_vect_mult (fields.h:192)
+==15944==    by 0x4038C94: KeyGen (keygen.c:128)
+==15944==    by 0x4038EBE: crypto_sign_keypair (keygen.c:158)
+==15944==    by 0x4001411: main (ct_tests/taint_keygen.c:22)
+==15944== 
+==15944== HEAP SUMMARY:
+==15944==     in use at exit: 416 bytes in 2 blocks
+==15944==   total heap usage: 3 allocs, 1 frees, 76,704 bytes allocated
+==15944== 
+==15944== 160 bytes in 1 blocks are still reachable in loss record 1 of 2
+==15944==    at 0x49A03D6: calloc (vg_replace_malloc.c:1616)
+==15944==    by 0x4001380: main (ct_tests/taint_keygen.c:17)
+==15944== 
+==15944== 256 bytes in 1 blocks are still reachable in loss record 2 of 2
+==15944==    at 0x49A03D6: calloc (vg_replace_malloc.c:1616)
+==15944==    by 0x4001396: main (ct_tests/taint_keygen.c:18)
+==15944== 
+==15944== LEAK SUMMARY:
+==15944==    definitely lost: 0 bytes in 0 blocks
+==15944==    indirectly lost: 0 bytes in 0 blocks
+==15944==      possibly lost: 0 bytes in 0 blocks
+==15944==    still reachable: 416 bytes in 2 blocks
+==15944==         suppressed: 0 bytes in 0 blocks
+==15944== 
+==15944== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

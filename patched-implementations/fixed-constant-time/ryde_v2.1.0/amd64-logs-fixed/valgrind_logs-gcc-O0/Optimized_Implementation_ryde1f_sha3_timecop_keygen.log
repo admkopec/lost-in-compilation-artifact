@@ -1,0 +1,38 @@
+==84388== Memcheck, a memory error detector
+==84388== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==84388== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==84388== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde1f/build_valgrind_sha3_gcc-O0/ct_tests/timecop-keygen-ryde-1f
+==84388== 
+==84388== Conditional jump or move depends on uninitialised value(s)
+==84388==    at 0x410BF91: field_vector_random_full_rank_with_one (field_vector.c:267)
+==84388==    by 0x4106A50: ryde_keygen (keygen.c:63)
+==84388==    by 0x400163E: crypto_sign_keypair (sign.c:23)
+==84388==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==84388==  Uninitialised value was created by a client request
+==84388==    at 0x410A0C9: randombytes (rng.c:124)
+==84388==    by 0x41068E6: ryde_keygen (keygen.c:48)
+==84388==    by 0x400163E: crypto_sign_keypair (sign.c:23)
+==84388==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==84388== 
+==84388== 
+==84388== HEAP SUMMARY:
+==84388==     in use at exit: 0 bytes in 0 blocks
+==84388==   total heap usage: 6,784 allocs, 6,784 frees, 558,505 bytes allocated
+==84388== 
+==84388== All heap blocks were freed -- no leaks are possible
+==84388== 
+==84388== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==84388== 
+==84388== 1 errors in context 1 of 1:
+==84388== Conditional jump or move depends on uninitialised value(s)
+==84388==    at 0x410BF91: field_vector_random_full_rank_with_one (field_vector.c:267)
+==84388==    by 0x4106A50: ryde_keygen (keygen.c:63)
+==84388==    by 0x400163E: crypto_sign_keypair (sign.c:23)
+==84388==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==84388==  Uninitialised value was created by a client request
+==84388==    at 0x410A0C9: randombytes (rng.c:124)
+==84388==    by 0x41068E6: ryde_keygen (keygen.c:48)
+==84388==    by 0x400163E: crypto_sign_keypair (sign.c:23)
+==84388==    by 0x400157B: main (taint_crypto_sign_keypair.c:21)
+==84388== 
+==84388== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

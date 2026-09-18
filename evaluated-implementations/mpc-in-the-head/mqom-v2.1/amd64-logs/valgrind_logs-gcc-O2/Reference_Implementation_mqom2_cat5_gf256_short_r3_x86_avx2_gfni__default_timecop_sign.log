@@ -1,0 +1,76 @@
+==54444== Memcheck, a memory error detector
+==54444== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==54444== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==54444== Command: ./timecop_sign
+==54444== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC5 0xED 0xEF 0xD0 0x45
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==54444== valgrind: Unrecognised instruction at address 0x401e485.
+==54444==    at 0x401E485: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==54444==    by 0x401E485: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==54444==    by 0x401E485: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==54444==    by 0x401EB9C: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==54444==    by 0x401EB9C: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==54444==    by 0x401EB9C: field_ext_base_mat_mult (fields.h:202)
+==54444==    by 0x401EB9C: KeyGen (keygen.c:61)
+==54444==    by 0x401EE5F: crypto_sign_keypair (keygen.c:158)
+==54444==    by 0x400124F: main (taint_sign.c:35)
+==54444== Your program just tried to execute an instruction that Valgrind
+==54444== did not recognise.  There are two possible reasons for this.
+==54444== 1. Your program has a bug and erroneously jumped to a non-code
+==54444==    location.  If you are running Memcheck and you just saw a
+==54444==    warning about a bad jump, it's probably your program's fault.
+==54444== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==54444==    i.e. it's Valgrind's fault.  If you think this is the case or
+==54444==    you are not sure, please let us know and we'll try to fix it.
+==54444== Either way, Valgrind will now raise a SIGILL signal which will
+==54444== probably kill your program.
+==54444== 
+==54444== Process terminating with default action of signal 4 (SIGILL)
+==54444==  Illegal opcode at address 0x401E485
+==54444==    at 0x401E485: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==54444==    by 0x401E485: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==54444==    by 0x401E485: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==54444==    by 0x401EB9C: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==54444==    by 0x401EB9C: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==54444==    by 0x401EB9C: field_ext_base_mat_mult (fields.h:202)
+==54444==    by 0x401EB9C: KeyGen (keygen.c:61)
+==54444==    by 0x401EE5F: crypto_sign_keypair (keygen.c:158)
+==54444==    by 0x400124F: main (taint_sign.c:35)
+==54444== 
+==54444== HEAP SUMMARY:
+==54444==     in use at exit: 908,582 bytes in 4 blocks
+==54444==   total heap usage: 6 allocs, 2 frees, 1,070,150 bytes allocated
+==54444== 
+==54444== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==54444==    at 0x489C3D6: calloc (vg_replace_malloc.c:1616)
+==54444==    by 0x40011E9: main (taint_sign.c:30)
+==54444== 
+==54444== 9,216 bytes in 1 blocks are still reachable in loss record 2 of 4
+==54444==    at 0x48947EF: malloc (vg_replace_malloc.c:447)
+==54444==    by 0x401E899: mqom_malloc (common.h:43)
+==54444==    by 0x401E899: KeyGen (keygen.c:29)
+==54444==    by 0x401EE5F: crypto_sign_keypair (keygen.c:158)
+==54444==    by 0x400124F: main (taint_sign.c:35)
+==54444== 
+==54444== 14,597 bytes in 1 blocks are still reachable in loss record 3 of 4
+==54444==    at 0x489C3D6: calloc (vg_replace_malloc.c:1616)
+==54444==    by 0x40011FB: main (taint_sign.c:31)
+==54444== 
+==54444== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==54444==    at 0x48947EF: malloc (vg_replace_malloc.c:447)
+==54444==    by 0x401E7F5: mqom_malloc (common.h:43)
+==54444==    by 0x401E7F5: KeyGen (keygen.c:24)
+==54444==    by 0x401EE5F: crypto_sign_keypair (keygen.c:158)
+==54444==    by 0x400124F: main (taint_sign.c:35)
+==54444== 
+==54444== LEAK SUMMARY:
+==54444==    definitely lost: 0 bytes in 0 blocks
+==54444==    indirectly lost: 0 bytes in 0 blocks
+==54444==      possibly lost: 0 bytes in 0 blocks
+==54444==    still reachable: 908,582 bytes in 4 blocks
+==54444==         suppressed: 0 bytes in 0 blocks
+==54444== 
+==54444== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

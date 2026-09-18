@@ -1,0 +1,76 @@
+==8241== Memcheck, a memory error detector
+==8241== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==8241== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==8241== Command: ./timecop_sign
+==8241== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x6D 0xCF 0xD0 0xC5 0xE5 0xEF 0xDA 0xEB
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x2 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==8241== valgrind: Unrecognised instruction at address 0x400e442.
+==8241==    at 0x400E442: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==8241==    by 0x400E442: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==8241==    by 0x400E442: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==8241==    by 0x400E61E: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==8241==    by 0x400E61E: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==8241==    by 0x400E61E: field_ext_base_mat_mult (fields.h:202)
+==8241==    by 0x400E61E: KeyGen (keygen.c:61)
+==8241==    by 0x400E77D: crypto_sign_keypair (keygen.c:158)
+==8241==    by 0x4001192: main (taint_sign.c:35)
+==8241== Your program just tried to execute an instruction that Valgrind
+==8241== did not recognise.  There are two possible reasons for this.
+==8241== 1. Your program has a bug and erroneously jumped to a non-code
+==8241==    location.  If you are running Memcheck and you just saw a
+==8241==    warning about a bad jump, it's probably your program's fault.
+==8241== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==8241==    i.e. it's Valgrind's fault.  If you think this is the case or
+==8241==    you are not sure, please let us know and we'll try to fix it.
+==8241== Either way, Valgrind will now raise a SIGILL signal which will
+==8241== probably kill your program.
+==8241== 
+==8241== Process terminating with default action of signal 4 (SIGILL)
+==8241==  Illegal opcode at address 0x400E442
+==8241==    at 0x400E442: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==8241==    by 0x400E442: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==8241==    by 0x400E442: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==8241==    by 0x400E61E: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==8241==    by 0x400E61E: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==8241==    by 0x400E61E: field_ext_base_mat_mult (fields.h:202)
+==8241==    by 0x400E61E: KeyGen (keygen.c:61)
+==8241==    by 0x400E77D: crypto_sign_keypair (keygen.c:158)
+==8241==    by 0x4001192: main (taint_sign.c:35)
+==8241== 
+==8241== HEAP SUMMARY:
+==8241==     in use at exit: 116,502 bytes in 4 blocks
+==8241==   total heap usage: 6 allocs, 2 frees, 197,286 bytes allocated
+==8241== 
+==8241== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==8241==    at 0x488B3D6: calloc (vg_replace_malloc.c:1616)
+==8241==    by 0x4001155: main (taint_sign.c:30)
+==8241== 
+==8241== 2,304 bytes in 1 blocks are still reachable in loss record 2 of 4
+==8241==    at 0x48837EF: malloc (vg_replace_malloc.c:447)
+==8241==    by 0x400E1B5: mqom_malloc (common.h:43)
+==8241==    by 0x400E4F5: KeyGen (keygen.c:29)
+==8241==    by 0x400E77D: crypto_sign_keypair (keygen.c:158)
+==8241==    by 0x4001192: main (taint_sign.c:35)
+==8241== 
+==8241== 3,573 bytes in 1 blocks are still reachable in loss record 3 of 4
+==8241==    at 0x488B3D6: calloc (vg_replace_malloc.c:1616)
+==8241==    by 0x4001167: main (taint_sign.c:31)
+==8241== 
+==8241== 110,592 bytes in 1 blocks are still reachable in loss record 4 of 4
+==8241==    at 0x48837EF: malloc (vg_replace_malloc.c:447)
+==8241==    by 0x400E1B5: mqom_malloc (common.h:43)
+==8241==    by 0x400E4DD: KeyGen (keygen.c:24)
+==8241==    by 0x400E77D: crypto_sign_keypair (keygen.c:158)
+==8241==    by 0x4001192: main (taint_sign.c:35)
+==8241== 
+==8241== LEAK SUMMARY:
+==8241==    definitely lost: 0 bytes in 0 blocks
+==8241==    indirectly lost: 0 bytes in 0 blocks
+==8241==      possibly lost: 0 bytes in 0 blocks
+==8241==    still reachable: 116,502 bytes in 4 blocks
+==8241==         suppressed: 0 bytes in 0 blocks
+==8241== 
+==8241== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

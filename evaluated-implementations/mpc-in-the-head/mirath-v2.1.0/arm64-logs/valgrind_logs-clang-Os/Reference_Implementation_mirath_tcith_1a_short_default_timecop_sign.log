@@ -1,0 +1,126 @@
+==96093== Memcheck, a memory error detector
+==96093== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==96093== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==96093== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/mirath_intel/Reference_Implementation/mirath_tcith/mirath_tcith_1a_short/build_valgrind_default/timecop_sign_mirath_tcith_1a_short
+==96093== 
+==96093== Use of uninitialised value of size 8
+==96093==    at 0x4003068: mirath_matrix_ff_mu_add_multiple_ff (reference/arith/matrix_ff_mu.h:84)
+==96093==    by 0x4003068: commit_witness_polynomials (tcith/mirath_tcith.c:148)
+==96093==    by 0x4004EEB: mirath_sign (tcith/mirath_sign.c:60)
+==96093==    by 0x4000F07: crypto_sign (sign.c:43)
+==96093==    by 0x4000E2F: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==96093==  Uninitialised value was created by a client request
+==96093==    at 0x4001458: randombytes (rng.c:191)
+==96093==    by 0x4004E5B: mirath_sign (tcith/mirath_sign.c:48)
+==96093==    by 0x4000F07: crypto_sign (sign.c:43)
+==96093==    by 0x4000E2F: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==96093== 
+==96093== Use of uninitialised value of size 8
+==96093==    at 0x40030C8: mirath_matrix_ff_mu_add_multiple_ff (reference/arith/matrix_ff_mu.h:84)
+==96093==    by 0x40030C8: commit_witness_polynomials (tcith/mirath_tcith.c:149)
+==96093==    by 0x4004EEB: mirath_sign (tcith/mirath_sign.c:60)
+==96093==    by 0x4000F07: crypto_sign (sign.c:43)
+==96093==    by 0x4000E2F: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==96093==  Uninitialised value was created by a client request
+==96093==    at 0x4001458: randombytes (rng.c:191)
+==96093==    by 0x4004E5B: mirath_sign (tcith/mirath_sign.c:48)
+==96093==    by 0x4000F07: crypto_sign (sign.c:43)
+==96093==    by 0x4000E2F: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==96093== 
+==96093== Use of uninitialised value of size 8
+==96093==    at 0x40039D8: mirath_matrix_ff_mu_add_mu1ff (reference/arith/matrix_ff_mu.h:58)
+==96093==    by 0x40039D8: compute_polynomial_proof (tcith/mirath_tcith.c:327)
+==96093==    by 0x4004FB7: mirath_sign (tcith/mirath_sign.c:90)
+==96093==    by 0x4000F07: crypto_sign (sign.c:43)
+==96093==    by 0x4000E2F: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==96093==  Uninitialised value was created by a client request
+==96093==    at 0x4000E18: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==96093== 
+==96093== Use of uninitialised value of size 8
+==96093==    at 0x4003A34: mirath_matrix_ff_mu_add_mu1ff (reference/arith/matrix_ff_mu.h:58)
+==96093==    by 0x4003A34: compute_polynomial_proof (tcith/mirath_tcith.c:329)
+==96093==    by 0x4004FB7: mirath_sign (tcith/mirath_sign.c:90)
+==96093==    by 0x4000F07: crypto_sign (sign.c:43)
+==96093==    by 0x4000E2F: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==96093==  Uninitialised value was created by a client request
+==96093==    at 0x4000E18: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==96093== 
+==96093== Use of uninitialised value of size 8
+==96093==    at 0x4003B3C: mirath_matrix_ff_mu_add_mu1ff (reference/arith/matrix_ff_mu.h:58)
+==96093==    by 0x4003B3C: compute_polynomial_proof (tcith/mirath_tcith.c:337)
+==96093==    by 0x4004FB7: mirath_sign (tcith/mirath_sign.c:90)
+==96093==    by 0x4000F07: crypto_sign (sign.c:43)
+==96093==    by 0x4000E2F: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==96093==  Uninitialised value was created by a stack allocation
+==96093==    at 0x40037C0: compute_polynomial_proof (tcith/mirath_tcith.c:296)
+==96093== 
+==96093== 
+==96093== HEAP SUMMARY:
+==96093==     in use at exit: 0 bytes in 0 blocks
+==96093==   total heap usage: 6,727 allocs, 6,727 frees, 551,068 bytes allocated
+==96093== 
+==96093== All heap blocks were freed -- no leaks are possible
+==96093== 
+==96093== ERROR SUMMARY: 2756160 errors from 5 contexts (suppressed: 0 from 0)
+==96093== 
+==96093== 576 errors in context 1 of 5:
+==96093== Use of uninitialised value of size 8
+==96093==    at 0x4003A34: mirath_matrix_ff_mu_add_mu1ff (reference/arith/matrix_ff_mu.h:58)
+==96093==    by 0x4003A34: compute_polynomial_proof (tcith/mirath_tcith.c:329)
+==96093==    by 0x4004FB7: mirath_sign (tcith/mirath_sign.c:90)
+==96093==    by 0x4000F07: crypto_sign (sign.c:43)
+==96093==    by 0x4000E2F: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==96093==  Uninitialised value was created by a client request
+==96093==    at 0x4000E18: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==96093== 
+==96093== 
+==96093== 768 errors in context 2 of 5:
+==96093== Use of uninitialised value of size 8
+==96093==    at 0x40039D8: mirath_matrix_ff_mu_add_mu1ff (reference/arith/matrix_ff_mu.h:58)
+==96093==    by 0x40039D8: compute_polynomial_proof (tcith/mirath_tcith.c:327)
+==96093==    by 0x4004FB7: mirath_sign (tcith/mirath_sign.c:90)
+==96093==    by 0x4000F07: crypto_sign (sign.c:43)
+==96093==    by 0x4000E2F: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==96093==  Uninitialised value was created by a client request
+==96093==    at 0x4000E18: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==96093== 
+==96093== 
+==96093== 2304 errors in context 3 of 5:
+==96093== Use of uninitialised value of size 8
+==96093==    at 0x4003B3C: mirath_matrix_ff_mu_add_mu1ff (reference/arith/matrix_ff_mu.h:58)
+==96093==    by 0x4003B3C: compute_polynomial_proof (tcith/mirath_tcith.c:337)
+==96093==    by 0x4004FB7: mirath_sign (tcith/mirath_sign.c:90)
+==96093==    by 0x4000F07: crypto_sign (sign.c:43)
+==96093==    by 0x4000E2F: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==96093==  Uninitialised value was created by a stack allocation
+==96093==    at 0x40037C0: compute_polynomial_proof (tcith/mirath_tcith.c:296)
+==96093== 
+==96093== 
+==96093== 1179648 errors in context 4 of 5:
+==96093== Use of uninitialised value of size 8
+==96093==    at 0x40030C8: mirath_matrix_ff_mu_add_multiple_ff (reference/arith/matrix_ff_mu.h:84)
+==96093==    by 0x40030C8: commit_witness_polynomials (tcith/mirath_tcith.c:149)
+==96093==    by 0x4004EEB: mirath_sign (tcith/mirath_sign.c:60)
+==96093==    by 0x4000F07: crypto_sign (sign.c:43)
+==96093==    by 0x4000E2F: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==96093==  Uninitialised value was created by a client request
+==96093==    at 0x4001458: randombytes (rng.c:191)
+==96093==    by 0x4004E5B: mirath_sign (tcith/mirath_sign.c:48)
+==96093==    by 0x4000F07: crypto_sign (sign.c:43)
+==96093==    by 0x4000E2F: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==96093== 
+==96093== 
+==96093== 1572864 errors in context 5 of 5:
+==96093== Use of uninitialised value of size 8
+==96093==    at 0x4003068: mirath_matrix_ff_mu_add_multiple_ff (reference/arith/matrix_ff_mu.h:84)
+==96093==    by 0x4003068: commit_witness_polynomials (tcith/mirath_tcith.c:148)
+==96093==    by 0x4004EEB: mirath_sign (tcith/mirath_sign.c:60)
+==96093==    by 0x4000F07: crypto_sign (sign.c:43)
+==96093==    by 0x4000E2F: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==96093==  Uninitialised value was created by a client request
+==96093==    at 0x4001458: randombytes (rng.c:191)
+==96093==    by 0x4004E5B: mirath_sign (tcith/mirath_sign.c:48)
+==96093==    by 0x4000F07: crypto_sign (sign.c:43)
+==96093==    by 0x4000E2F: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==96093== 
+==96093== ERROR SUMMARY: 2756160 errors from 5 contexts (suppressed: 0 from 0)

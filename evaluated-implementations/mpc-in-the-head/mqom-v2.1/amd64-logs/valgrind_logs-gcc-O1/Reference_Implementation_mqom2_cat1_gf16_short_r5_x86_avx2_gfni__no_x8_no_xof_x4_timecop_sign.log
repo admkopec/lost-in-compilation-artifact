@@ -1,0 +1,76 @@
+==52147== Memcheck, a memory error detector
+==52147== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==52147== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==52147== Command: ./timecop_sign
+==52147== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC5 0xFD 0xEF 0x14 0x24
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==52147== valgrind: Unrecognised instruction at address 0x401aa4b.
+==52147==    at 0x401AA4B: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==52147==    by 0x401AA4B: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==52147==    by 0x401AA4B: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==52147==    by 0x401AD19: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==52147==    by 0x401AD19: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==52147==    by 0x401AD19: field_ext_base_mat_mult (fields.h:202)
+==52147==    by 0x401AD19: KeyGen (keygen.c:61)
+==52147==    by 0x401AFD4: crypto_sign_keypair (keygen.c:158)
+==52147==    by 0x4001408: main (taint_sign.c:35)
+==52147== Your program just tried to execute an instruction that Valgrind
+==52147== did not recognise.  There are two possible reasons for this.
+==52147== 1. Your program has a bug and erroneously jumped to a non-code
+==52147==    location.  If you are running Memcheck and you just saw a
+==52147==    warning about a bad jump, it's probably your program's fault.
+==52147== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==52147==    i.e. it's Valgrind's fault.  If you think this is the case or
+==52147==    you are not sure, please let us know and we'll try to fix it.
+==52147== Either way, Valgrind will now raise a SIGILL signal which will
+==52147== probably kill your program.
+==52147== 
+==52147== Process terminating with default action of signal 4 (SIGILL)
+==52147==  Illegal opcode at address 0x401AA4B
+==52147==    at 0x401AA4B: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==52147==    by 0x401AA4B: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==52147==    by 0x401AA4B: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==52147==    by 0x401AD19: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==52147==    by 0x401AD19: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==52147==    by 0x401AD19: field_ext_base_mat_mult (fields.h:202)
+==52147==    by 0x401AD19: KeyGen (keygen.c:61)
+==52147==    by 0x401AFD4: crypto_sign_keypair (keygen.c:158)
+==52147==    by 0x4001408: main (taint_sign.c:35)
+==52147== 
+==52147== HEAP SUMMARY:
+==52147==     in use at exit: 92,358 bytes in 4 blocks
+==52147==   total heap usage: 6 allocs, 2 frees, 201,646 bytes allocated
+==52147== 
+==52147== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==52147==    at 0x48983D6: calloc (vg_replace_malloc.c:1616)
+==52147==    by 0x40013B4: main (taint_sign.c:30)
+==52147== 
+==52147== 1,568 bytes in 1 blocks are still reachable in loss record 2 of 4
+==52147==    at 0x48907EF: malloc (vg_replace_malloc.c:447)
+==52147==    by 0x401AF57: mqom_malloc (common.h:43)
+==52147==    by 0x401AF57: KeyGen (keygen.c:29)
+==52147==    by 0x401AFD4: crypto_sign_keypair (keygen.c:158)
+==52147==    by 0x4001408: main (taint_sign.c:35)
+==52147== 
+==52147== 2,949 bytes in 1 blocks are still reachable in loss record 3 of 4
+==52147==    at 0x48983D6: calloc (vg_replace_malloc.c:1616)
+==52147==    by 0x40013C6: main (taint_sign.c:31)
+==52147== 
+==52147== 87,808 bytes in 1 blocks are still reachable in loss record 4 of 4
+==52147==    at 0x48907EF: malloc (vg_replace_malloc.c:447)
+==52147==    by 0x401AB61: mqom_malloc (common.h:43)
+==52147==    by 0x401AB61: KeyGen (keygen.c:24)
+==52147==    by 0x401AFD4: crypto_sign_keypair (keygen.c:158)
+==52147==    by 0x4001408: main (taint_sign.c:35)
+==52147== 
+==52147== LEAK SUMMARY:
+==52147==    definitely lost: 0 bytes in 0 blocks
+==52147==    indirectly lost: 0 bytes in 0 blocks
+==52147==      possibly lost: 0 bytes in 0 blocks
+==52147==    still reachable: 92,358 bytes in 4 blocks
+==52147==         suppressed: 0 bytes in 0 blocks
+==52147== 
+==52147== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

@@ -1,0 +1,56 @@
+==69068== Memcheck, a memory error detector
+==69068== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==69068== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==69068== Command: ./timecop_sign
+==69068== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xC0 0xC5 0xFD 0x6F 0x8C 0x24
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==69068== valgrind: Unrecognised instruction at address 0x4015efa.
+==69068==    at 0x4015EFA: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==69068==    by 0x4015EFA: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==69068==    by 0x4015EFA: field_base_ext_vect_mult (fields.h:192)
+==69068==    by 0x4015D7A: KeyGen (keygen.c:128)
+==69068==    by 0x40164EC: crypto_sign_keypair (keygen.c:158)
+==69068==    by 0x40013B0: main (ct_tests/taint_sign.c:35)
+==69068== Your program just tried to execute an instruction that Valgrind
+==69068== did not recognise.  There are two possible reasons for this.
+==69068== 1. Your program has a bug and erroneously jumped to a non-code
+==69068==    location.  If you are running Memcheck and you just saw a
+==69068==    warning about a bad jump, it's probably your program's fault.
+==69068== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==69068==    i.e. it's Valgrind's fault.  If you think this is the case or
+==69068==    you are not sure, please let us know and we'll try to fix it.
+==69068== Either way, Valgrind will now raise a SIGILL signal which will
+==69068== probably kill your program.
+==69068== 
+==69068== Process terminating with default action of signal 4 (SIGILL)
+==69068==  Illegal opcode at address 0x4015EFA
+==69068==    at 0x4015EFA: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==69068==    by 0x4015EFA: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==69068==    by 0x4015EFA: field_base_ext_vect_mult (fields.h:192)
+==69068==    by 0x4015D7A: KeyGen (keygen.c:128)
+==69068==    by 0x40164EC: crypto_sign_keypair (keygen.c:158)
+==69068==    by 0x40013B0: main (ct_tests/taint_sign.c:35)
+==69068== 
+==69068== HEAP SUMMARY:
+==69068==     in use at exit: 3,126 bytes in 2 blocks
+==69068==   total heap usage: 3 allocs, 1 frees, 109,110 bytes allocated
+==69068== 
+==69068== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==69068==    at 0x48953D6: calloc (vg_replace_malloc.c:1616)
+==69068==    by 0x4001366: main (ct_tests/taint_sign.c:30)
+==69068== 
+==69068== 3,093 bytes in 1 blocks are still reachable in loss record 2 of 2
+==69068==    at 0x48953D6: calloc (vg_replace_malloc.c:1616)
+==69068==    by 0x4001378: main (ct_tests/taint_sign.c:31)
+==69068== 
+==69068== LEAK SUMMARY:
+==69068==    definitely lost: 0 bytes in 0 blocks
+==69068==    indirectly lost: 0 bytes in 0 blocks
+==69068==      possibly lost: 0 bytes in 0 blocks
+==69068==    still reachable: 3,126 bytes in 2 blocks
+==69068==         suppressed: 0 bytes in 0 blocks
+==69068== 
+==69068== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

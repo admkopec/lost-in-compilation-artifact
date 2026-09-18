@@ -1,0 +1,70 @@
+diff --git a/timecop_declassify.h b/timecop_declassify.h
+new file mode 100644
+--- /dev/null
++++ b/timecop_declassify.h
+@@ -0,0 +1,19 @@
++#ifndef MIRATH_TIMECOP_DECLASSIFY_H
++#define MIRATH_TIMECOP_DECLASSIFY_H
++
++#include <stddef.h>
++
++/*
++ * Keep Valgrind client requests out of code parsed by CompCert.  Valgrind-only
++ * objects call a small helper compiled by the host compiler; performance
++ * objects preprocess this operation away completely.
++ */
++#ifdef MIRATH_TIMECOP_CT_CHECK
++void mirath_timecop_unpoison(void *address, size_t length);
++#define MIRATH_TIMECOP_UNPOISON(SRC, LEN) \
++    mirath_timecop_unpoison((void *)(SRC), (size_t)(LEN))
++#else
++#define MIRATH_TIMECOP_UNPOISON(SRC, LEN) ((void)0)
++#endif
++
++#endif /* MIRATH_TIMECOP_DECLASSIFY_H */
+diff --git a/mirath_keygen.c b/mirath_keygen.c
+--- a/mirath_keygen.c
++++ b/mirath_keygen.c
+@@ -3,6 +3,7 @@
+ #include "mirath_matrix_ff.h"
+ #include "random.h"
+ #include "mirath_parsing.h"
++#include "timecop_declassify.h"
+ 
+ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+     seed_t seed_sk;
+@@ -17,6 +18,7 @@ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+ 
+     //step 2
+     randombytes(seed_pk, MIRATH_SECURITY_BYTES);
++    MIRATH_TIMECOP_UNPOISON(seed_pk, MIRATH_SECURITY_BYTES);
+ 
+     // step 3
+     mirath_matrix_expand_seed_secret_matrix(S, C, seed_sk);
+diff --git a/tcith/mirath_sign.c b/tcith/mirath_sign.c
+--- a/tcith/mirath_sign.c
++++ b/tcith/mirath_sign.c
+@@ -6,6 +6,7 @@
+ #include "mirath_parsing.h"
+ #include "mirath_ggm_tree.h"
+ #include "mirath_tcith.h"
++#include "timecop_declassify.h"
+ 
+ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     uint8_t salt[MIRATH_PARAM_SALT_BYTES] = {0};
+@@ -39,6 +40,7 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     mirath_matrix_decompress_secret_key(S, C, H, pk, (const uint8_t *)sk);
+     // step 2
+     randombytes(salt, MIRATH_PARAM_SALT_BYTES);
++    MIRATH_TIMECOP_UNPOISON(salt, MIRATH_PARAM_SALT_BYTES);
+ 
+     // step 3
+     randombytes(rseed, MIRATH_SECURITY_BYTES);
+@@ -92,6 +94,7 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+ 
+     // step 8
+     hash_finalize(h_mpc, &hash_mpc_ctx);
++    MIRATH_TIMECOP_UNPOISON(h_mpc, sizeof(h_mpc));
+ 
+     /*
+      * Phase 3: Sharing Opening.

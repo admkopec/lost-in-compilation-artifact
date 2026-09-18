@@ -1,0 +1,76 @@
+==27361== Memcheck, a memory error detector
+==27361== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==27361== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==27361== Command: ./timecop_keygen
+==27361== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==27361== valgrind: Unrecognised instruction at address 0x4040924.
+==27361==    at 0x4040924: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==27361==    by 0x4040924: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==27361==    by 0x4041EEE: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==27361==    by 0x4041F6D: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==27361==    by 0x404202D: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==27361==    by 0x40420A6: field_ext_base_mat_mult (fields.h:202)
+==27361==    by 0x40422B5: KeyGen (keygen.c:61)
+==27361==    by 0x404246C: crypto_sign_keypair (keygen.c:158)
+==27361==    by 0x4001738: main (taint_keygen.c:22)
+==27361== Your program just tried to execute an instruction that Valgrind
+==27361== did not recognise.  There are two possible reasons for this.
+==27361== 1. Your program has a bug and erroneously jumped to a non-code
+==27361==    location.  If you are running Memcheck and you just saw a
+==27361==    warning about a bad jump, it's probably your program's fault.
+==27361== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==27361==    i.e. it's Valgrind's fault.  If you think this is the case or
+==27361==    you are not sure, please let us know and we'll try to fix it.
+==27361== Either way, Valgrind will now raise a SIGILL signal which will
+==27361== probably kill your program.
+==27361== 
+==27361== Process terminating with default action of signal 4 (SIGILL)
+==27361==  Illegal opcode at address 0x4040924
+==27361==    at 0x4040924: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==27361==    by 0x4040924: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==27361==    by 0x4041EEE: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==27361==    by 0x4041F6D: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==27361==    by 0x404202D: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==27361==    by 0x40420A6: field_ext_base_mat_mult (fields.h:202)
+==27361==    by 0x40422B5: KeyGen (keygen.c:61)
+==27361==    by 0x404246C: crypto_sign_keypair (keygen.c:158)
+==27361==    by 0x4001738: main (taint_keygen.c:22)
+==27361== 
+==27361== HEAP SUMMARY:
+==27361==     in use at exit: 787,478 bytes in 4 blocks
+==27361==   total heap usage: 6 allocs, 2 frees, 1,022,466 bytes allocated
+==27361== 
+==27361== 122 bytes in 1 blocks are still reachable in loss record 1 of 4
+==27361==    at 0x49A63D6: calloc (vg_replace_malloc.c:1616)
+==27361==    by 0x400169C: main (taint_keygen.c:17)
+==27361== 
+==27361== 180 bytes in 1 blocks are still reachable in loss record 2 of 4
+==27361==    at 0x49A63D6: calloc (vg_replace_malloc.c:1616)
+==27361==    by 0x40016B2: main (taint_keygen.c:18)
+==27361== 
+==27361== 6,728 bytes in 1 blocks are still reachable in loss record 3 of 4
+==27361==    at 0x499E7EF: malloc (vg_replace_malloc.c:447)
+==27361==    by 0x403ECA2: mqom_malloc (common.h:43)
+==27361==    by 0x4042123: KeyGen (keygen.c:29)
+==27361==    by 0x404246C: crypto_sign_keypair (keygen.c:158)
+==27361==    by 0x4001738: main (taint_keygen.c:22)
+==27361== 
+==27361== 780,448 bytes in 1 blocks are still reachable in loss record 4 of 4
+==27361==    at 0x499E7EF: malloc (vg_replace_malloc.c:447)
+==27361==    by 0x403ECA2: mqom_malloc (common.h:43)
+==27361==    by 0x40420FF: KeyGen (keygen.c:24)
+==27361==    by 0x404246C: crypto_sign_keypair (keygen.c:158)
+==27361==    by 0x4001738: main (taint_keygen.c:22)
+==27361== 
+==27361== LEAK SUMMARY:
+==27361==    definitely lost: 0 bytes in 0 blocks
+==27361==    indirectly lost: 0 bytes in 0 blocks
+==27361==      possibly lost: 0 bytes in 0 blocks
+==27361==    still reachable: 787,478 bytes in 4 blocks
+==27361==         suppressed: 0 bytes in 0 blocks
+==27361== 
+==27361== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

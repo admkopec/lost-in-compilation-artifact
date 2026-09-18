@@ -1,0 +1,58 @@
+==91281== Memcheck, a memory error detector
+==91281== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==91281== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==91281== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde5ff/build_valgrind_default_gcc-O0/ct_tests/timecop-sign-ryde-5ff
+==91281== 
+==91281== Conditional jump or move depends on uninitialised value(s)
+==91281==    at 0x410D35F: field_vector_random_full_rank_with_one (field_vector.c:267)
+==91281==    by 0x4106CA7: ryde_keygen (keygen.c:63)
+==91281==    by 0x4001878: crypto_sign_keypair (sign.c:23)
+==91281==    by 0x4001706: main (taint_crypto_sign.c:30)
+==91281==  Uninitialised value was created by a client request
+==91281==    at 0x410A541: randombytes (rng.c:125)
+==91281==    by 0x4106B52: ryde_keygen (keygen.c:47)
+==91281==    by 0x4001878: crypto_sign_keypair (sign.c:23)
+==91281==    by 0x4001706: main (taint_crypto_sign.c:30)
+==91281== 
+==91281== Conditional jump or move depends on uninitialised value(s)
+==91281==    at 0x410D35F: field_vector_random_full_rank_with_one (field_vector.c:267)
+==91281==    by 0x410E990: ryde_secret_key_from_string (parsing.c:104)
+==91281==    by 0x410770A: ryde_sign (tcith_sign.c:113)
+==91281==    by 0x4001927: crypto_sign (sign.c:45)
+==91281==    by 0x4001793: main (taint_crypto_sign.c:33)
+==91281==  Uninitialised value was created by a client request
+==91281==    at 0x4001760: main (taint_crypto_sign.c:32)
+==91281== 
+==91281== 
+==91281== HEAP SUMMARY:
+==91281==     in use at exit: 0 bytes in 0 blocks
+==91281==   total heap usage: 6,817 allocs, 6,817 frees, 586,404 bytes allocated
+==91281== 
+==91281== All heap blocks were freed -- no leaks are possible
+==91281== 
+==91281== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)
+==91281== 
+==91281== 1 errors in context 1 of 2:
+==91281== Conditional jump or move depends on uninitialised value(s)
+==91281==    at 0x410D35F: field_vector_random_full_rank_with_one (field_vector.c:267)
+==91281==    by 0x410E990: ryde_secret_key_from_string (parsing.c:104)
+==91281==    by 0x410770A: ryde_sign (tcith_sign.c:113)
+==91281==    by 0x4001927: crypto_sign (sign.c:45)
+==91281==    by 0x4001793: main (taint_crypto_sign.c:33)
+==91281==  Uninitialised value was created by a client request
+==91281==    at 0x4001760: main (taint_crypto_sign.c:32)
+==91281== 
+==91281== 
+==91281== 1 errors in context 2 of 2:
+==91281== Conditional jump or move depends on uninitialised value(s)
+==91281==    at 0x410D35F: field_vector_random_full_rank_with_one (field_vector.c:267)
+==91281==    by 0x4106CA7: ryde_keygen (keygen.c:63)
+==91281==    by 0x4001878: crypto_sign_keypair (sign.c:23)
+==91281==    by 0x4001706: main (taint_crypto_sign.c:30)
+==91281==  Uninitialised value was created by a client request
+==91281==    at 0x410A541: randombytes (rng.c:125)
+==91281==    by 0x4106B52: ryde_keygen (keygen.c:47)
+==91281==    by 0x4001878: crypto_sign_keypair (sign.c:23)
+==91281==    by 0x4001706: main (taint_crypto_sign.c:30)
+==91281== 
+==91281== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

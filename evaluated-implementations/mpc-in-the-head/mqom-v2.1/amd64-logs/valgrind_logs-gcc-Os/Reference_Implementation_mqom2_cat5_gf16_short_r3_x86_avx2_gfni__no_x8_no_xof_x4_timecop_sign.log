@@ -1,0 +1,76 @@
+==47343== Memcheck, a memory error detector
+==47343== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==47343== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==47343== Command: ./timecop_sign
+==47343== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x6D 0xCF 0xD0 0xC5 0xF5 0xEF 0xCA 0xE9
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x2 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==47343== valgrind: Unrecognised instruction at address 0x400d8cc.
+==47343==    at 0x400D8CC: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==47343==    by 0x400D8CC: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==47343==    by 0x400D8CC: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==47343==    by 0x400DAC2: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==47343==    by 0x400DAC2: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==47343==    by 0x400DAC2: field_ext_base_mat_mult (fields.h:202)
+==47343==    by 0x400DAC2: KeyGen (keygen.c:61)
+==47343==    by 0x400DC3D: crypto_sign_keypair (keygen.c:158)
+==47343==    by 0x4001192: main (taint_sign.c:35)
+==47343== Your program just tried to execute an instruction that Valgrind
+==47343== did not recognise.  There are two possible reasons for this.
+==47343== 1. Your program has a bug and erroneously jumped to a non-code
+==47343==    location.  If you are running Memcheck and you just saw a
+==47343==    warning about a bad jump, it's probably your program's fault.
+==47343== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==47343==    i.e. it's Valgrind's fault.  If you think this is the case or
+==47343==    you are not sure, please let us know and we'll try to fix it.
+==47343== Either way, Valgrind will now raise a SIGILL signal which will
+==47343== probably kill your program.
+==47343== 
+==47343== Process terminating with default action of signal 4 (SIGILL)
+==47343==  Illegal opcode at address 0x400D8CC
+==47343==    at 0x400D8CC: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==47343==    by 0x400D8CC: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==47343==    by 0x400D8CC: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==47343==    by 0x400DAC2: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==47343==    by 0x400DAC2: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==47343==    by 0x400DAC2: field_ext_base_mat_mult (fields.h:202)
+==47343==    by 0x400DAC2: KeyGen (keygen.c:61)
+==47343==    by 0x400DC3D: crypto_sign_keypair (keygen.c:158)
+==47343==    by 0x4001192: main (taint_sign.c:35)
+==47343== 
+==47343== HEAP SUMMARY:
+==47343==     in use at exit: 799,906 bytes in 4 blocks
+==47343==   total heap usage: 6 allocs, 2 frees, 1,034,894 bytes allocated
+==47343== 
+==47343== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==47343==    at 0x488A3D6: calloc (vg_replace_malloc.c:1616)
+==47343==    by 0x4001155: main (taint_sign.c:30)
+==47343== 
+==47343== 6,728 bytes in 1 blocks are still reachable in loss record 2 of 4
+==47343==    at 0x48827EF: malloc (vg_replace_malloc.c:447)
+==47343==    by 0x400D4BE: mqom_malloc (common.h:43)
+==47343==    by 0x400D997: KeyGen (keygen.c:29)
+==47343==    by 0x400DC3D: crypto_sign_keypair (keygen.c:158)
+==47343==    by 0x4001192: main (taint_sign.c:35)
+==47343== 
+==47343== 12,697 bytes in 1 blocks are still reachable in loss record 3 of 4
+==47343==    at 0x488A3D6: calloc (vg_replace_malloc.c:1616)
+==47343==    by 0x4001167: main (taint_sign.c:31)
+==47343== 
+==47343== 780,448 bytes in 1 blocks are still reachable in loss record 4 of 4
+==47343==    at 0x48827EF: malloc (vg_replace_malloc.c:447)
+==47343==    by 0x400D4BE: mqom_malloc (common.h:43)
+==47343==    by 0x400D97F: KeyGen (keygen.c:24)
+==47343==    by 0x400DC3D: crypto_sign_keypair (keygen.c:158)
+==47343==    by 0x4001192: main (taint_sign.c:35)
+==47343== 
+==47343== LEAK SUMMARY:
+==47343==    definitely lost: 0 bytes in 0 blocks
+==47343==    indirectly lost: 0 bytes in 0 blocks
+==47343==      possibly lost: 0 bytes in 0 blocks
+==47343==    still reachable: 799,906 bytes in 4 blocks
+==47343==         suppressed: 0 bytes in 0 blocks
+==47343== 
+==47343== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

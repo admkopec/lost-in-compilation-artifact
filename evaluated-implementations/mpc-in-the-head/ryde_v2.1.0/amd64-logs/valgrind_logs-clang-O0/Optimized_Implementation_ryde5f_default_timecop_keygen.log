@@ -1,0 +1,38 @@
+==83666== Memcheck, a memory error detector
+==83666== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==83666== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==83666== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde5f/build_valgrind_default_clang-O0/ct_tests/timecop-keygen-ryde-5f
+==83666== 
+==83666== Conditional jump or move depends on uninitialised value(s)
+==83666==    at 0x40023D8: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==83666==    by 0x4001592: ryde_keygen (src/keygen.c:63)
+==83666==    by 0x400134C: crypto_sign_keypair (nist/sign.c:23)
+==83666==    by 0x40012A1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==83666==  Uninitialised value was created by a client request
+==83666==    at 0x40019C3: randombytes (src/library/rng/rng.c:125)
+==83666==    by 0x400146B: ryde_keygen (src/keygen.c:47)
+==83666==    by 0x400134C: crypto_sign_keypair (nist/sign.c:23)
+==83666==    by 0x40012A1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==83666== 
+==83666== 
+==83666== HEAP SUMMARY:
+==83666==     in use at exit: 0 bytes in 0 blocks
+==83666==   total heap usage: 6,790 allocs, 6,790 frees, 559,888 bytes allocated
+==83666== 
+==83666== All heap blocks were freed -- no leaks are possible
+==83666== 
+==83666== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==83666== 
+==83666== 1 errors in context 1 of 1:
+==83666== Conditional jump or move depends on uninitialised value(s)
+==83666==    at 0x40023D8: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==83666==    by 0x4001592: ryde_keygen (src/keygen.c:63)
+==83666==    by 0x400134C: crypto_sign_keypair (nist/sign.c:23)
+==83666==    by 0x40012A1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==83666==  Uninitialised value was created by a client request
+==83666==    at 0x40019C3: randombytes (src/library/rng/rng.c:125)
+==83666==    by 0x400146B: ryde_keygen (src/keygen.c:47)
+==83666==    by 0x400134C: crypto_sign_keypair (nist/sign.c:23)
+==83666==    by 0x40012A1: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==83666== 
+==83666== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

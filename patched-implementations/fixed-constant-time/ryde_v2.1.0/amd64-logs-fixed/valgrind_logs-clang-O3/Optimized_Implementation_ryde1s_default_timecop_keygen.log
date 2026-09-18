@@ -1,0 +1,100 @@
+==4125== Memcheck, a memory error detector
+==4125== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==4125== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==4125== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde1s/build_valgrind_default_clang-O3/ct_tests/timecop-keygen-ryde-1s
+==4125== 
+==4125== Conditional jump or move depends on uninitialised value(s)
+==4125==    at 0x40016BD: cmove_u64 (src/field/field_53.h:49)
+==4125==    by 0x40016BD: field_cmov (src/field/field_53.c:123)
+==4125==    by 0x40016BD: field_vector_gauss (src/field_vector.c:196)
+==4125==    by 0x40016BD: field_vector_get_rank (src/field_vector.c:249)
+==4125==    by 0x40016BD: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==4125==    by 0x40016BD: ryde_keygen (src/keygen.c:63)
+==4125==    by 0x40016BD: crypto_sign_keypair (nist/sign.c:23)
+==4125==    by 0x40016BD: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4125==  Uninitialised value was created by a client request
+==4125==    at 0x4002A22: randombytes (src/library/rng/rng.c:125)
+==4125==    by 0x40013DB: ryde_keygen (src/keygen.c:47)
+==4125==    by 0x40013DB: crypto_sign_keypair (nist/sign.c:23)
+==4125==    by 0x40013DB: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4125== 
+==4125== Conditional jump or move depends on uninitialised value(s)
+==4125==    at 0x400170A: field_get_coefficient (src/field/field_53.c:0)
+==4125==    by 0x400170A: field_vector_gauss (src/field_vector.c:220)
+==4125==    by 0x400170A: field_vector_get_rank (src/field_vector.c:249)
+==4125==    by 0x400170A: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==4125==    by 0x400170A: ryde_keygen (src/keygen.c:63)
+==4125==    by 0x400170A: crypto_sign_keypair (nist/sign.c:23)
+==4125==    by 0x400170A: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4125==  Uninitialised value was created by a client request
+==4125==    at 0x4002A22: randombytes (src/library/rng/rng.c:125)
+==4125==    by 0x40013DB: ryde_keygen (src/keygen.c:47)
+==4125==    by 0x40013DB: crypto_sign_keypair (nist/sign.c:23)
+==4125==    by 0x40013DB: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4125== 
+==4125== Conditional jump or move depends on uninitialised value(s)
+==4125==    at 0x400149C: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==4125==    by 0x400149C: ryde_keygen (src/keygen.c:63)
+==4125==    by 0x400149C: crypto_sign_keypair (nist/sign.c:23)
+==4125==    by 0x400149C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4125==  Uninitialised value was created by a client request
+==4125==    at 0x4002A22: randombytes (src/library/rng/rng.c:125)
+==4125==    by 0x40013DB: ryde_keygen (src/keygen.c:47)
+==4125==    by 0x40013DB: crypto_sign_keypair (nist/sign.c:23)
+==4125==    by 0x40013DB: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4125== 
+==4125== 
+==4125== HEAP SUMMARY:
+==4125==     in use at exit: 0 bytes in 0 blocks
+==4125==   total heap usage: 6,784 allocs, 6,784 frees, 558,505 bytes allocated
+==4125== 
+==4125== All heap blocks were freed -- no leaks are possible
+==4125== 
+==4125== ERROR SUMMARY: 10 errors from 3 contexts (suppressed: 0 from 0)
+==4125== 
+==4125== 1 errors in context 1 of 3:
+==4125== Conditional jump or move depends on uninitialised value(s)
+==4125==    at 0x400149C: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==4125==    by 0x400149C: ryde_keygen (src/keygen.c:63)
+==4125==    by 0x400149C: crypto_sign_keypair (nist/sign.c:23)
+==4125==    by 0x400149C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4125==  Uninitialised value was created by a client request
+==4125==    at 0x4002A22: randombytes (src/library/rng/rng.c:125)
+==4125==    by 0x40013DB: ryde_keygen (src/keygen.c:47)
+==4125==    by 0x40013DB: crypto_sign_keypair (nist/sign.c:23)
+==4125==    by 0x40013DB: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4125== 
+==4125== 
+==4125== 3 errors in context 2 of 3:
+==4125== Conditional jump or move depends on uninitialised value(s)
+==4125==    at 0x400170A: field_get_coefficient (src/field/field_53.c:0)
+==4125==    by 0x400170A: field_vector_gauss (src/field_vector.c:220)
+==4125==    by 0x400170A: field_vector_get_rank (src/field_vector.c:249)
+==4125==    by 0x400170A: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==4125==    by 0x400170A: ryde_keygen (src/keygen.c:63)
+==4125==    by 0x400170A: crypto_sign_keypair (nist/sign.c:23)
+==4125==    by 0x400170A: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4125==  Uninitialised value was created by a client request
+==4125==    at 0x4002A22: randombytes (src/library/rng/rng.c:125)
+==4125==    by 0x40013DB: ryde_keygen (src/keygen.c:47)
+==4125==    by 0x40013DB: crypto_sign_keypair (nist/sign.c:23)
+==4125==    by 0x40013DB: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4125== 
+==4125== 
+==4125== 6 errors in context 3 of 3:
+==4125== Conditional jump or move depends on uninitialised value(s)
+==4125==    at 0x40016BD: cmove_u64 (src/field/field_53.h:49)
+==4125==    by 0x40016BD: field_cmov (src/field/field_53.c:123)
+==4125==    by 0x40016BD: field_vector_gauss (src/field_vector.c:196)
+==4125==    by 0x40016BD: field_vector_get_rank (src/field_vector.c:249)
+==4125==    by 0x40016BD: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==4125==    by 0x40016BD: ryde_keygen (src/keygen.c:63)
+==4125==    by 0x40016BD: crypto_sign_keypair (nist/sign.c:23)
+==4125==    by 0x40016BD: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4125==  Uninitialised value was created by a client request
+==4125==    at 0x4002A22: randombytes (src/library/rng/rng.c:125)
+==4125==    by 0x40013DB: ryde_keygen (src/keygen.c:47)
+==4125==    by 0x40013DB: crypto_sign_keypair (nist/sign.c:23)
+==4125==    by 0x40013DB: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4125== 
+==4125== ERROR SUMMARY: 10 errors from 3 contexts (suppressed: 0 from 0)

@@ -1,0 +1,74 @@
+==55261== Memcheck, a memory error detector
+==55261== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==55261== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==55261== Command: ./timecop_keygen
+==55261== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xC0 0xC5 0xFD 0x6F 0x8C 0x24
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==55261== valgrind: Unrecognised instruction at address 0x40195ca.
+==55261==    at 0x40195CA: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==55261==    by 0x40195CA: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==55261==    by 0x4019203: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==55261==    by 0x4019203: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==55261==    by 0x4019203: field_ext_base_mat_mult (fields.h:202)
+==55261==    by 0x4019203: KeyGen (???:61)
+==55261==    by 0x401950C: crypto_sign_keypair (keygen.c:158)
+==55261==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==55261== Your program just tried to execute an instruction that Valgrind
+==55261== did not recognise.  There are two possible reasons for this.
+==55261== 1. Your program has a bug and erroneously jumped to a non-code
+==55261==    location.  If you are running Memcheck and you just saw a
+==55261==    warning about a bad jump, it's probably your program's fault.
+==55261== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==55261==    i.e. it's Valgrind's fault.  If you think this is the case or
+==55261==    you are not sure, please let us know and we'll try to fix it.
+==55261== Either way, Valgrind will now raise a SIGILL signal which will
+==55261== probably kill your program.
+==55261== 
+==55261== Process terminating with default action of signal 4 (SIGILL)
+==55261==  Illegal opcode at address 0x40195CA
+==55261==    at 0x40195CA: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==55261==    by 0x40195CA: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==55261==    by 0x4019203: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==55261==    by 0x4019203: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==55261==    by 0x4019203: field_ext_base_mat_mult (fields.h:202)
+==55261==    by 0x4019203: KeyGen (???:61)
+==55261==    by 0x401950C: crypto_sign_keypair (keygen.c:158)
+==55261==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==55261== 
+==55261== HEAP SUMMARY:
+==55261==     in use at exit: 787,478 bytes in 4 blocks
+==55261==   total heap usage: 6 allocs, 2 frees, 1,022,466 bytes allocated
+==55261== 
+==55261== 122 bytes in 1 blocks are still reachable in loss record 1 of 4
+==55261==    at 0x48983D6: calloc (vg_replace_malloc.c:1616)
+==55261==    by 0x4001333: main (ct_tests/taint_keygen.c:17)
+==55261== 
+==55261== 180 bytes in 1 blocks are still reachable in loss record 2 of 4
+==55261==    at 0x48983D6: calloc (vg_replace_malloc.c:1616)
+==55261==    by 0x4001349: main (ct_tests/taint_keygen.c:18)
+==55261== 
+==55261== 6,728 bytes in 1 blocks are still reachable in loss record 3 of 4
+==55261==    at 0x48907EF: malloc (vg_replace_malloc.c:447)
+==55261==    by 0x4019016: mqom_malloc (common.h:43)
+==55261==    by 0x4019016: KeyGen (???:29)
+==55261==    by 0x401950C: crypto_sign_keypair (keygen.c:158)
+==55261==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==55261== 
+==55261== 780,448 bytes in 1 blocks are still reachable in loss record 4 of 4
+==55261==    at 0x48907EF: malloc (vg_replace_malloc.c:447)
+==55261==    by 0x4018F33: mqom_malloc (common.h:43)
+==55261==    by 0x4018F33: KeyGen (???:24)
+==55261==    by 0x401950C: crypto_sign_keypair (keygen.c:158)
+==55261==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==55261== 
+==55261== LEAK SUMMARY:
+==55261==    definitely lost: 0 bytes in 0 blocks
+==55261==    indirectly lost: 0 bytes in 0 blocks
+==55261==      possibly lost: 0 bytes in 0 blocks
+==55261==    still reachable: 787,478 bytes in 4 blocks
+==55261==         suppressed: 0 bytes in 0 blocks
+==55261== 
+==55261== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

@@ -1,0 +1,118 @@
+==4143== Memcheck, a memory error detector
+==4143== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==4143== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==4143== Command: ./build/bin/timecop_keygen_perk-5-short-aes_keccak
+==4143== 
+==4143== Use of uninitialised value of size 8
+==4143==    at 0x40183F9: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==4143==    by 0x400446E: sig_perk_sample_kernel_element (src/keygen.c:101)
+==4143==    by 0x40045DF: sig_perk_generate_keypair (src/keygen.c:122)
+==4143==    by 0x400E302: crypto_sign_keypair (src/sign.c:32)
+==4143==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4143==  Uninitialised value was created by a client request
+==4143==    at 0x4019507: randombytes (lib/randombytes/rng.c:187)
+==4143==    by 0x400455D: sig_perk_generate_keypair (src/keygen.c:115)
+==4143==    by 0x400E302: crypto_sign_keypair (src/sign.c:32)
+==4143==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4143== 
+==4143== Conditional jump or move depends on uninitialised value(s)
+==4143==    at 0x40148EF: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==4143==    by 0x40148EF: sig_perk_perm_set_random (???:41)
+==4143==    by 0x40045EE: sig_perk_generate_keypair (src/keygen.c:126)
+==4143==    by 0x400E302: crypto_sign_keypair (src/sign.c:32)
+==4143==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4143==  Uninitialised value was created by a client request
+==4143==    at 0x4019507: randombytes (lib/randombytes/rng.c:187)
+==4143==    by 0x4004548: sig_perk_generate_keypair (src/keygen.c:114)
+==4143==    by 0x400E302: crypto_sign_keypair (src/sign.c:32)
+==4143==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4143== 
+==4143== Conditional jump or move depends on uninitialised value(s)
+==4143==    at 0x4014904: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==4143==    by 0x4014904: sig_perk_perm_set_random (???:41)
+==4143==    by 0x40045EE: sig_perk_generate_keypair (src/keygen.c:126)
+==4143==    by 0x400E302: crypto_sign_keypair (src/sign.c:32)
+==4143==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4143==  Uninitialised value was created by a client request
+==4143==    at 0x4019507: randombytes (lib/randombytes/rng.c:187)
+==4143==    by 0x4004548: sig_perk_generate_keypair (src/keygen.c:114)
+==4143==    by 0x400E302: crypto_sign_keypair (src/sign.c:32)
+==4143==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4143== 
+==4143== Conditional jump or move depends on uninitialised value(s)
+==4143==    at 0x4014919: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==4143==    by 0x4014919: sig_perk_perm_set_random (???:41)
+==4143==    by 0x40045EE: sig_perk_generate_keypair (src/keygen.c:126)
+==4143==    by 0x400E302: crypto_sign_keypair (src/sign.c:32)
+==4143==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4143==  Uninitialised value was created by a client request
+==4143==    at 0x4019507: randombytes (lib/randombytes/rng.c:187)
+==4143==    by 0x4004548: sig_perk_generate_keypair (src/keygen.c:114)
+==4143==    by 0x400E302: crypto_sign_keypair (src/sign.c:32)
+==4143==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4143== 
+==4143== 
+==4143== HEAP SUMMARY:
+==4143==     in use at exit: 0 bytes in 0 blocks
+==4143==   total heap usage: 6,805 allocs, 6,805 frees, 563,334 bytes allocated
+==4143== 
+==4143== All heap blocks were freed -- no leaks are possible
+==4143== 
+==4143== ERROR SUMMARY: 7079 errors from 4 contexts (suppressed: 0 from 0)
+==4143== 
+==4143== 39 errors in context 1 of 4:
+==4143== Conditional jump or move depends on uninitialised value(s)
+==4143==    at 0x4014919: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==4143==    by 0x4014919: sig_perk_perm_set_random (???:41)
+==4143==    by 0x40045EE: sig_perk_generate_keypair (src/keygen.c:126)
+==4143==    by 0x400E302: crypto_sign_keypair (src/sign.c:32)
+==4143==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4143==  Uninitialised value was created by a client request
+==4143==    at 0x4019507: randombytes (lib/randombytes/rng.c:187)
+==4143==    by 0x4004548: sig_perk_generate_keypair (src/keygen.c:114)
+==4143==    by 0x400E302: crypto_sign_keypair (src/sign.c:32)
+==4143==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4143== 
+==4143== 
+==4143== 39 errors in context 2 of 4:
+==4143== Conditional jump or move depends on uninitialised value(s)
+==4143==    at 0x4014904: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==4143==    by 0x4014904: sig_perk_perm_set_random (???:41)
+==4143==    by 0x40045EE: sig_perk_generate_keypair (src/keygen.c:126)
+==4143==    by 0x400E302: crypto_sign_keypair (src/sign.c:32)
+==4143==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4143==  Uninitialised value was created by a client request
+==4143==    at 0x4019507: randombytes (lib/randombytes/rng.c:187)
+==4143==    by 0x4004548: sig_perk_generate_keypair (src/keygen.c:114)
+==4143==    by 0x400E302: crypto_sign_keypair (src/sign.c:32)
+==4143==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4143== 
+==4143== 
+==4143== 39 errors in context 3 of 4:
+==4143== Conditional jump or move depends on uninitialised value(s)
+==4143==    at 0x40148EF: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==4143==    by 0x40148EF: sig_perk_perm_set_random (???:41)
+==4143==    by 0x40045EE: sig_perk_generate_keypair (src/keygen.c:126)
+==4143==    by 0x400E302: crypto_sign_keypair (src/sign.c:32)
+==4143==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4143==  Uninitialised value was created by a client request
+==4143==    at 0x4019507: randombytes (lib/randombytes/rng.c:187)
+==4143==    by 0x4004548: sig_perk_generate_keypair (src/keygen.c:114)
+==4143==    by 0x400E302: crypto_sign_keypair (src/sign.c:32)
+==4143==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4143== 
+==4143== 
+==4143== 6962 errors in context 4 of 4:
+==4143== Use of uninitialised value of size 8
+==4143==    at 0x40183F9: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==4143==    by 0x400446E: sig_perk_sample_kernel_element (src/keygen.c:101)
+==4143==    by 0x40045DF: sig_perk_generate_keypair (src/keygen.c:122)
+==4143==    by 0x400E302: crypto_sign_keypair (src/sign.c:32)
+==4143==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4143==  Uninitialised value was created by a client request
+==4143==    at 0x4019507: randombytes (lib/randombytes/rng.c:187)
+==4143==    by 0x400455D: sig_perk_generate_keypair (src/keygen.c:115)
+==4143==    by 0x400E302: crypto_sign_keypair (src/sign.c:32)
+==4143==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4143== 
+==4143== ERROR SUMMARY: 7079 errors from 4 contexts (suppressed: 0 from 0)

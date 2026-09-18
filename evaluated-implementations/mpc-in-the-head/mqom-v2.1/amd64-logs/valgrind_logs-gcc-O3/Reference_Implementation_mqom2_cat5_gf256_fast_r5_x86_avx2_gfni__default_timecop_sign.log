@@ -1,0 +1,74 @@
+==2385== Memcheck, a memory error detector
+==2385== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==2385== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==2385== Command: ./timecop_sign
+==2385== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x83 0xEA 0x20 0x48 0x83
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==2385== valgrind: Unrecognised instruction at address 0x4028708.
+==2385==    at 0x4028708: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==2385==    by 0x4028708: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==2385==    by 0x4028708: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==2385==    by 0x4028708: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==2385==    by 0x4028708: field_ext_base_mat_mult (fields.h:202)
+==2385==    by 0x4028708: KeyGen (keygen.c:61)
+==2385==    by 0x4028D5F: crypto_sign_keypair (keygen.c:158)
+==2385==    by 0x400120F: main (taint_sign.c:35)
+==2385== Your program just tried to execute an instruction that Valgrind
+==2385== did not recognise.  There are two possible reasons for this.
+==2385== 1. Your program has a bug and erroneously jumped to a non-code
+==2385==    location.  If you are running Memcheck and you just saw a
+==2385==    warning about a bad jump, it's probably your program's fault.
+==2385== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==2385==    i.e. it's Valgrind's fault.  If you think this is the case or
+==2385==    you are not sure, please let us know and we'll try to fix it.
+==2385== Either way, Valgrind will now raise a SIGILL signal which will
+==2385== probably kill your program.
+==2385== 
+==2385== Process terminating with default action of signal 4 (SIGILL)
+==2385==  Illegal opcode at address 0x4028708
+==2385==    at 0x4028708: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==2385==    by 0x4028708: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==2385==    by 0x4028708: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==2385==    by 0x4028708: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==2385==    by 0x4028708: field_ext_base_mat_mult (fields.h:202)
+==2385==    by 0x4028708: KeyGen (keygen.c:61)
+==2385==    by 0x4028D5F: crypto_sign_keypair (keygen.c:158)
+==2385==    by 0x400120F: main (taint_sign.c:35)
+==2385== 
+==2385== HEAP SUMMARY:
+==2385==     in use at exit: 909,158 bytes in 4 blocks
+==2385==   total heap usage: 6 allocs, 2 frees, 990,198 bytes allocated
+==2385== 
+==2385== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==2385==    at 0x48A73D6: calloc (vg_replace_malloc.c:1616)
+==2385==    by 0x40011A9: main (taint_sign.c:30)
+==2385== 
+==2385== 9,216 bytes in 1 blocks are still reachable in loss record 2 of 4
+==2385==    at 0x489F7EF: malloc (vg_replace_malloc.c:447)
+==2385==    by 0x40273E2: mqom_malloc (common.h:43)
+==2385==    by 0x40273E2: KeyGen (keygen.c:29)
+==2385==    by 0x4028D5F: crypto_sign_keypair (keygen.c:158)
+==2385==    by 0x400120F: main (taint_sign.c:35)
+==2385== 
+==2385== 15,173 bytes in 1 blocks are still reachable in loss record 3 of 4
+==2385==    at 0x48A73D6: calloc (vg_replace_malloc.c:1616)
+==2385==    by 0x40011BB: main (taint_sign.c:31)
+==2385== 
+==2385== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==2385==    at 0x489F7EF: malloc (vg_replace_malloc.c:447)
+==2385==    by 0x4026EA5: mqom_malloc (common.h:43)
+==2385==    by 0x4026EA5: KeyGen (keygen.c:24)
+==2385==    by 0x4028D5F: crypto_sign_keypair (keygen.c:158)
+==2385==    by 0x400120F: main (taint_sign.c:35)
+==2385== 
+==2385== LEAK SUMMARY:
+==2385==    definitely lost: 0 bytes in 0 blocks
+==2385==    indirectly lost: 0 bytes in 0 blocks
+==2385==      possibly lost: 0 bytes in 0 blocks
+==2385==    still reachable: 909,158 bytes in 4 blocks
+==2385==         suppressed: 0 bytes in 0 blocks
+==2385== 
+==2385== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

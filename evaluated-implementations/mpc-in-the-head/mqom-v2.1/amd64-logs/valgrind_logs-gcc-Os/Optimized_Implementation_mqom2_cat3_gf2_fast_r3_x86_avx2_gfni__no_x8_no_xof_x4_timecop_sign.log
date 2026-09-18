@@ -1,0 +1,82 @@
+==65266== Memcheck, a memory error detector
+==65266== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==65266== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==65266== Command: ./timecop_sign
+==65266== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC2 0x5D 0x49 0x8D 0x65 0xF0
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==65266== valgrind: Unrecognised instruction at address 0x40057d3.
+==65266==    at 0x40057D3: store_incomplete_m256 (fields_avx2.h:400)
+==65266==    by 0x40057D3: gf256_constant_vect_mult_avx2.constprop.0 (fields_avx2.h:389)
+==65266==    by 0x400633D: field_ext_constant_vect_mult (fields.h:163)
+==65266==    by 0x400633D: BLC_Commit_default (blc_default.c:194)
+==65266==    by 0x1FFEF5C065: ???
+==65266==    by 0x1FFF00034B: ???
+==65266==    by 0x1FFEF5C38F: ???
+==65266==    by 0x1FFEF5BA11: ???
+==65266==    by 0x400E058: Sign (sign.c:139)
+==65266==    by 0x1FFEF5BA11: ???
+==65266==    by 0x1FFEF5BD3B: ???
+==65266==    by 0x1FFEF5BD3B: ???
+==65266==    by 0x1FFF0001D7: ???
+==65266==    by 0x4AB3E64: ???
+==65266==    by 0x1FFF0000AB: ???
+==65266==    by 0x1FFEF5E009: ???
+==65266==    by 0x1FFEF5C6B9: ???
+==65266==    by 0x4AB20E8: ???
+==65266==    by 0x1FFEF5B927: ???
+==65266== Your program just tried to execute an instruction that Valgrind
+==65266== did not recognise.  There are two possible reasons for this.
+==65266== 1. Your program has a bug and erroneously jumped to a non-code
+==65266==    location.  If you are running Memcheck and you just saw a
+==65266==    warning about a bad jump, it's probably your program's fault.
+==65266== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==65266==    i.e. it's Valgrind's fault.  If you think this is the case or
+==65266==    you are not sure, please let us know and we'll try to fix it.
+==65266== Either way, Valgrind will now raise a SIGILL signal which will
+==65266== probably kill your program.
+==65266== 
+==65266== Process terminating with default action of signal 4 (SIGILL)
+==65266==  Illegal opcode at address 0x40057D3
+==65266==    at 0x40057D3: store_incomplete_m256 (fields_avx2.h:400)
+==65266==    by 0x40057D3: gf256_constant_vect_mult_avx2.constprop.0 (fields_avx2.h:389)
+==65266==    by 0x400633D: field_ext_constant_vect_mult (fields.h:163)
+==65266==    by 0x400633D: BLC_Commit_default (blc_default.c:194)
+==65266==    by 0x1FFEF5C065: ???
+==65266==    by 0x1FFF00034B: ???
+==65266==    by 0x1FFEF5C38F: ???
+==65266==    by 0x1FFEF5BA11: ???
+==65266==    by 0x400E058: Sign (sign.c:139)
+==65266==    by 0x1FFEF5BA11: ???
+==65266==    by 0x1FFEF5BD3B: ???
+==65266==    by 0x1FFEF5BD3B: ???
+==65266==    by 0x1FFF0001D7: ???
+==65266==    by 0x4AB3E64: ???
+==65266==    by 0x1FFF0000AB: ???
+==65266==    by 0x1FFEF5E009: ???
+==65266==    by 0x1FFEF5C6B9: ???
+==65266==    by 0x4AB20E8: ???
+==65266==    by 0x1FFEF5B927: ???
+==65266== 
+==65266== HEAP SUMMARY:
+==65266==     in use at exit: 7,642 bytes in 2 blocks
+==65266==   total heap usage: 7 allocs, 5 frees, 2,395,106 bytes allocated
+==65266== 
+==65266== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==65266==    at 0x488A3D6: calloc (vg_replace_malloc.c:1616)
+==65266==    by 0x4001155: main (taint_sign.c:30)
+==65266== 
+==65266== 7,609 bytes in 1 blocks are still reachable in loss record 2 of 2
+==65266==    at 0x488A3D6: calloc (vg_replace_malloc.c:1616)
+==65266==    by 0x4001167: main (taint_sign.c:31)
+==65266== 
+==65266== LEAK SUMMARY:
+==65266==    definitely lost: 0 bytes in 0 blocks
+==65266==    indirectly lost: 0 bytes in 0 blocks
+==65266==      possibly lost: 0 bytes in 0 blocks
+==65266==    still reachable: 7,642 bytes in 2 blocks
+==65266==         suppressed: 0 bytes in 0 blocks
+==65266== 
+==65266== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

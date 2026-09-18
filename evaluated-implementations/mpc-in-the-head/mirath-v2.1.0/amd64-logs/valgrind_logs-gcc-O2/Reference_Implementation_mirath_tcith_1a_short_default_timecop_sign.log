@@ -1,0 +1,126 @@
+==31377== Memcheck, a memory error detector
+==31377== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==31377== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==31377== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/mirath/Reference_Implementation/mirath_tcith/mirath_tcith_1a_short/build_valgrind_default/timecop_sign_mirath_tcith_1a_short
+==31377== 
+==31377== Use of uninitialised value of size 8
+==31377==    at 0x4005F41: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:84)
+==31377==    by 0x4005F41: commit_witness_polynomials (mirath_tcith.c:148)
+==31377==    by 0x4009629: mirath_sign (mirath_sign.c:58)
+==31377==    by 0x40016A7: crypto_sign (sign.c:43)
+==31377==    by 0x4001409: main (taint_crypto_sign.c:33)
+==31377==  Uninitialised value was created by a client request
+==31377==    at 0x4001C80: randombytes (rng.c:191)
+==31377==    by 0x4009596: mirath_sign (mirath_sign.c:46)
+==31377==    by 0x40016A7: crypto_sign (sign.c:43)
+==31377==    by 0x4001409: main (taint_crypto_sign.c:33)
+==31377== 
+==31377== Use of uninitialised value of size 8
+==31377==    at 0x4006269: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:84)
+==31377==    by 0x4006269: commit_witness_polynomials (mirath_tcith.c:149)
+==31377==    by 0x4009629: mirath_sign (mirath_sign.c:58)
+==31377==    by 0x40016A7: crypto_sign (sign.c:43)
+==31377==    by 0x4001409: main (taint_crypto_sign.c:33)
+==31377==  Uninitialised value was created by a client request
+==31377==    at 0x4001C80: randombytes (rng.c:191)
+==31377==    by 0x4009596: mirath_sign (mirath_sign.c:46)
+==31377==    by 0x40016A7: crypto_sign (sign.c:43)
+==31377==    by 0x4001409: main (taint_crypto_sign.c:33)
+==31377== 
+==31377== Use of uninitialised value of size 8
+==31377==    at 0x4008A3E: mirath_matrix_ff_mu_add_mu1ff (matrix_ff_mu.h:58)
+==31377==    by 0x4008A3E: compute_polynomial_proof (mirath_tcith.c:327)
+==31377==    by 0x400976B: mirath_sign (mirath_sign.c:88)
+==31377==    by 0x40016A7: crypto_sign (sign.c:43)
+==31377==    by 0x4001409: main (taint_crypto_sign.c:33)
+==31377==  Uninitialised value was created by a client request
+==31377==    at 0x40013E8: main (taint_crypto_sign.c:33)
+==31377== 
+==31377== Use of uninitialised value of size 8
+==31377==    at 0x4008AB7: mirath_matrix_ff_mu_add_mu1ff (matrix_ff_mu.h:58)
+==31377==    by 0x4008AB7: compute_polynomial_proof (mirath_tcith.c:329)
+==31377==    by 0x400976B: mirath_sign (mirath_sign.c:88)
+==31377==    by 0x40016A7: crypto_sign (sign.c:43)
+==31377==    by 0x4001409: main (taint_crypto_sign.c:33)
+==31377==  Uninitialised value was created by a client request
+==31377==    at 0x40013E8: main (taint_crypto_sign.c:33)
+==31377== 
+==31377== Use of uninitialised value of size 8
+==31377==    at 0x4008BB9: mirath_matrix_ff_mu_add_mu1ff (matrix_ff_mu.h:58)
+==31377==    by 0x4008BB9: compute_polynomial_proof (mirath_tcith.c:337)
+==31377==    by 0x400976B: mirath_sign (mirath_sign.c:88)
+==31377==    by 0x40016A7: crypto_sign (sign.c:43)
+==31377==    by 0x4001409: main (taint_crypto_sign.c:33)
+==31377==  Uninitialised value was created by a stack allocation
+==31377==    at 0x4008754: compute_polynomial_proof (mirath_tcith.c:296)
+==31377== 
+==31377== 
+==31377== HEAP SUMMARY:
+==31377==     in use at exit: 0 bytes in 0 blocks
+==31377==   total heap usage: 6,811 allocs, 6,811 frees, 567,448 bytes allocated
+==31377== 
+==31377== All heap blocks were freed -- no leaks are possible
+==31377== 
+==31377== ERROR SUMMARY: 2756160 errors from 5 contexts (suppressed: 0 from 0)
+==31377== 
+==31377== 576 errors in context 1 of 5:
+==31377== Use of uninitialised value of size 8
+==31377==    at 0x4008AB7: mirath_matrix_ff_mu_add_mu1ff (matrix_ff_mu.h:58)
+==31377==    by 0x4008AB7: compute_polynomial_proof (mirath_tcith.c:329)
+==31377==    by 0x400976B: mirath_sign (mirath_sign.c:88)
+==31377==    by 0x40016A7: crypto_sign (sign.c:43)
+==31377==    by 0x4001409: main (taint_crypto_sign.c:33)
+==31377==  Uninitialised value was created by a client request
+==31377==    at 0x40013E8: main (taint_crypto_sign.c:33)
+==31377== 
+==31377== 
+==31377== 768 errors in context 2 of 5:
+==31377== Use of uninitialised value of size 8
+==31377==    at 0x4008A3E: mirath_matrix_ff_mu_add_mu1ff (matrix_ff_mu.h:58)
+==31377==    by 0x4008A3E: compute_polynomial_proof (mirath_tcith.c:327)
+==31377==    by 0x400976B: mirath_sign (mirath_sign.c:88)
+==31377==    by 0x40016A7: crypto_sign (sign.c:43)
+==31377==    by 0x4001409: main (taint_crypto_sign.c:33)
+==31377==  Uninitialised value was created by a client request
+==31377==    at 0x40013E8: main (taint_crypto_sign.c:33)
+==31377== 
+==31377== 
+==31377== 2304 errors in context 3 of 5:
+==31377== Use of uninitialised value of size 8
+==31377==    at 0x4008BB9: mirath_matrix_ff_mu_add_mu1ff (matrix_ff_mu.h:58)
+==31377==    by 0x4008BB9: compute_polynomial_proof (mirath_tcith.c:337)
+==31377==    by 0x400976B: mirath_sign (mirath_sign.c:88)
+==31377==    by 0x40016A7: crypto_sign (sign.c:43)
+==31377==    by 0x4001409: main (taint_crypto_sign.c:33)
+==31377==  Uninitialised value was created by a stack allocation
+==31377==    at 0x4008754: compute_polynomial_proof (mirath_tcith.c:296)
+==31377== 
+==31377== 
+==31377== 1179648 errors in context 4 of 5:
+==31377== Use of uninitialised value of size 8
+==31377==    at 0x4006269: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:84)
+==31377==    by 0x4006269: commit_witness_polynomials (mirath_tcith.c:149)
+==31377==    by 0x4009629: mirath_sign (mirath_sign.c:58)
+==31377==    by 0x40016A7: crypto_sign (sign.c:43)
+==31377==    by 0x4001409: main (taint_crypto_sign.c:33)
+==31377==  Uninitialised value was created by a client request
+==31377==    at 0x4001C80: randombytes (rng.c:191)
+==31377==    by 0x4009596: mirath_sign (mirath_sign.c:46)
+==31377==    by 0x40016A7: crypto_sign (sign.c:43)
+==31377==    by 0x4001409: main (taint_crypto_sign.c:33)
+==31377== 
+==31377== 
+==31377== 1572864 errors in context 5 of 5:
+==31377== Use of uninitialised value of size 8
+==31377==    at 0x4005F41: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:84)
+==31377==    by 0x4005F41: commit_witness_polynomials (mirath_tcith.c:148)
+==31377==    by 0x4009629: mirath_sign (mirath_sign.c:58)
+==31377==    by 0x40016A7: crypto_sign (sign.c:43)
+==31377==    by 0x4001409: main (taint_crypto_sign.c:33)
+==31377==  Uninitialised value was created by a client request
+==31377==    at 0x4001C80: randombytes (rng.c:191)
+==31377==    by 0x4009596: mirath_sign (mirath_sign.c:46)
+==31377==    by 0x40016A7: crypto_sign (sign.c:43)
+==31377==    by 0x4001409: main (taint_crypto_sign.c:33)
+==31377== 
+==31377== ERROR SUMMARY: 2756160 errors from 5 contexts (suppressed: 0 from 0)

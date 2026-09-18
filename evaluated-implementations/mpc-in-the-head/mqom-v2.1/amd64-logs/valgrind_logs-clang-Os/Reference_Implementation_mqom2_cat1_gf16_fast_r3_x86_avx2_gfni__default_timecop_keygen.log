@@ -1,0 +1,74 @@
+==21255== Memcheck, a memory error detector
+==21255== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==21255== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==21255== Command: ./timecop_keygen
+==21255== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x44 0x24 0x40 0xC5 0xFD 0x6F
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==21255== valgrind: Unrecognised instruction at address 0x4011d85.
+==21255==    at 0x4011D85: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==21255==    by 0x4011D85: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==21255==    by 0x40115A8: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==21255==    by 0x40115A8: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==21255==    by 0x40115A8: field_ext_base_mat_mult (fields.h:202)
+==21255==    by 0x40115A8: KeyGen (???:61)
+==21255==    by 0x40117B6: crypto_sign_keypair (keygen.c:158)
+==21255==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==21255== Your program just tried to execute an instruction that Valgrind
+==21255== did not recognise.  There are two possible reasons for this.
+==21255== 1. Your program has a bug and erroneously jumped to a non-code
+==21255==    location.  If you are running Memcheck and you just saw a
+==21255==    warning about a bad jump, it's probably your program's fault.
+==21255== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==21255==    i.e. it's Valgrind's fault.  If you think this is the case or
+==21255==    you are not sure, please let us know and we'll try to fix it.
+==21255== Either way, Valgrind will now raise a SIGILL signal which will
+==21255== probably kill your program.
+==21255== 
+==21255== Process terminating with default action of signal 4 (SIGILL)
+==21255==  Illegal opcode at address 0x4011D85
+==21255==    at 0x4011D85: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==21255==    by 0x4011D85: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==21255==    by 0x40115A8: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==21255==    by 0x40115A8: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==21255==    by 0x40115A8: field_ext_base_mat_mult (fields.h:202)
+==21255==    by 0x40115A8: KeyGen (???:61)
+==21255==    by 0x40117B6: crypto_sign_keypair (keygen.c:158)
+==21255==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==21255== 
+==21255== HEAP SUMMARY:
+==21255==     in use at exit: 89,524 bytes in 4 blocks
+==21255==   total heap usage: 6 allocs, 2 frees, 144,424 bytes allocated
+==21255== 
+==21255== 60 bytes in 1 blocks are still reachable in loss record 1 of 4
+==21255==    at 0x488D3D6: calloc (vg_replace_malloc.c:1616)
+==21255==    by 0x4001309: main (ct_tests/taint_keygen.c:17)
+==21255== 
+==21255== 88 bytes in 1 blocks are still reachable in loss record 2 of 4
+==21255==    at 0x488D3D6: calloc (vg_replace_malloc.c:1616)
+==21255==    by 0x4001325: main (ct_tests/taint_keygen.c:18)
+==21255== 
+==21255== 1,568 bytes in 1 blocks are still reachable in loss record 3 of 4
+==21255==    at 0x48857EF: malloc (vg_replace_malloc.c:447)
+==21255==    by 0x4011427: mqom_malloc (common.h:43)
+==21255==    by 0x4011427: KeyGen (???:29)
+==21255==    by 0x40117B6: crypto_sign_keypair (keygen.c:158)
+==21255==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==21255== 
+==21255== 87,808 bytes in 1 blocks are still reachable in loss record 4 of 4
+==21255==    at 0x48857EF: malloc (vg_replace_malloc.c:447)
+==21255==    by 0x401139B: mqom_malloc (common.h:43)
+==21255==    by 0x401139B: KeyGen (???:24)
+==21255==    by 0x40117B6: crypto_sign_keypair (keygen.c:158)
+==21255==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==21255== 
+==21255== LEAK SUMMARY:
+==21255==    definitely lost: 0 bytes in 0 blocks
+==21255==    indirectly lost: 0 bytes in 0 blocks
+==21255==      possibly lost: 0 bytes in 0 blocks
+==21255==    still reachable: 89,524 bytes in 4 blocks
+==21255==         suppressed: 0 bytes in 0 blocks
+==21255== 
+==21255== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

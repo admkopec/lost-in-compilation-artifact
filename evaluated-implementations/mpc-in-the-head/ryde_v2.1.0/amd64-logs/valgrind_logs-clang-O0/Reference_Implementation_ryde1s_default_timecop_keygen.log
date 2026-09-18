@@ -1,0 +1,38 @@
+==89215== Memcheck, a memory error detector
+==89215== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==89215== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==89215== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde1s/build_valgrind_default_clang-O0/ct_tests/timecop-keygen-ryde-1s
+==89215== 
+==89215== Conditional jump or move depends on uninitialised value(s)
+==89215==    at 0x40240D8: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==89215==    by 0x4023282: ryde_keygen (src/keygen.c:63)
+==89215==    by 0x400133C: crypto_sign_keypair (nist/sign.c:23)
+==89215==    by 0x4001291: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==89215==  Uninitialised value was created by a client request
+==89215==    at 0x40236B3: randombytes (src/library/rng/rng.c:125)
+==89215==    by 0x402315B: ryde_keygen (src/keygen.c:47)
+==89215==    by 0x400133C: crypto_sign_keypair (nist/sign.c:23)
+==89215==    by 0x4001291: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==89215== 
+==89215== 
+==89215== HEAP SUMMARY:
+==89215==     in use at exit: 0 bytes in 0 blocks
+==89215==   total heap usage: 6,784 allocs, 6,784 frees, 558,505 bytes allocated
+==89215== 
+==89215== All heap blocks were freed -- no leaks are possible
+==89215== 
+==89215== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==89215== 
+==89215== 1 errors in context 1 of 1:
+==89215== Conditional jump or move depends on uninitialised value(s)
+==89215==    at 0x40240D8: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==89215==    by 0x4023282: ryde_keygen (src/keygen.c:63)
+==89215==    by 0x400133C: crypto_sign_keypair (nist/sign.c:23)
+==89215==    by 0x4001291: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==89215==  Uninitialised value was created by a client request
+==89215==    at 0x40236B3: randombytes (src/library/rng/rng.c:125)
+==89215==    by 0x402315B: ryde_keygen (src/keygen.c:47)
+==89215==    by 0x400133C: crypto_sign_keypair (nist/sign.c:23)
+==89215==    by 0x4001291: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==89215== 
+==89215== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

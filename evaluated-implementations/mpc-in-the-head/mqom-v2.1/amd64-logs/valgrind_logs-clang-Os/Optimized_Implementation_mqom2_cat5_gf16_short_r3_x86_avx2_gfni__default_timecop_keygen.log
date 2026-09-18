@@ -1,0 +1,74 @@
+==6075== Memcheck, a memory error detector
+==6075== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==6075== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==6075== Command: ./timecop_keygen
+==6075== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xC0 0xC5 0xFD 0x6F 0x8C 0x24
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==6075== valgrind: Unrecognised instruction at address 0x4013859.
+==6075==    at 0x4013859: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==6075==    by 0x4013859: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==6075==    by 0x40130E8: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==6075==    by 0x40130E8: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==6075==    by 0x40130E8: field_ext_base_mat_mult (fields.h:202)
+==6075==    by 0x40130E8: KeyGen (???:61)
+==6075==    by 0x401331C: crypto_sign_keypair (keygen.c:158)
+==6075==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==6075== Your program just tried to execute an instruction that Valgrind
+==6075== did not recognise.  There are two possible reasons for this.
+==6075== 1. Your program has a bug and erroneously jumped to a non-code
+==6075==    location.  If you are running Memcheck and you just saw a
+==6075==    warning about a bad jump, it's probably your program's fault.
+==6075== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==6075==    i.e. it's Valgrind's fault.  If you think this is the case or
+==6075==    you are not sure, please let us know and we'll try to fix it.
+==6075== Either way, Valgrind will now raise a SIGILL signal which will
+==6075== probably kill your program.
+==6075== 
+==6075== Process terminating with default action of signal 4 (SIGILL)
+==6075==  Illegal opcode at address 0x4013859
+==6075==    at 0x4013859: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==6075==    by 0x4013859: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==6075==    by 0x40130E8: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==6075==    by 0x40130E8: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==6075==    by 0x40130E8: field_ext_base_mat_mult (fields.h:202)
+==6075==    by 0x40130E8: KeyGen (???:61)
+==6075==    by 0x401331C: crypto_sign_keypair (keygen.c:158)
+==6075==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==6075== 
+==6075== HEAP SUMMARY:
+==6075==     in use at exit: 787,478 bytes in 4 blocks
+==6075==   total heap usage: 6 allocs, 2 frees, 1,022,466 bytes allocated
+==6075== 
+==6075== 122 bytes in 1 blocks are still reachable in loss record 1 of 4
+==6075==    at 0x488F3D6: calloc (vg_replace_malloc.c:1616)
+==6075==    by 0x4001309: main (ct_tests/taint_keygen.c:17)
+==6075== 
+==6075== 180 bytes in 1 blocks are still reachable in loss record 2 of 4
+==6075==    at 0x488F3D6: calloc (vg_replace_malloc.c:1616)
+==6075==    by 0x4001325: main (ct_tests/taint_keygen.c:18)
+==6075== 
+==6075== 6,728 bytes in 1 blocks are still reachable in loss record 3 of 4
+==6075==    at 0x48877EF: malloc (vg_replace_malloc.c:447)
+==6075==    by 0x4012F4F: mqom_malloc (common.h:43)
+==6075==    by 0x4012F4F: KeyGen (???:29)
+==6075==    by 0x401331C: crypto_sign_keypair (keygen.c:158)
+==6075==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==6075== 
+==6075== 780,448 bytes in 1 blocks are still reachable in loss record 4 of 4
+==6075==    at 0x48877EF: malloc (vg_replace_malloc.c:447)
+==6075==    by 0x4012EC3: mqom_malloc (common.h:43)
+==6075==    by 0x4012EC3: KeyGen (???:24)
+==6075==    by 0x401331C: crypto_sign_keypair (keygen.c:158)
+==6075==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==6075== 
+==6075== LEAK SUMMARY:
+==6075==    definitely lost: 0 bytes in 0 blocks
+==6075==    indirectly lost: 0 bytes in 0 blocks
+==6075==      possibly lost: 0 bytes in 0 blocks
+==6075==    still reachable: 787,478 bytes in 4 blocks
+==6075==         suppressed: 0 bytes in 0 blocks
+==6075== 
+==6075== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

@@ -1,0 +1,64 @@
+==47056== Memcheck, a memory error detector
+==47056== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==47056== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==47056== Command: ./timecop_sign
+==47056== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x5D 0xCF 0xC1 0xC4 0xE2 0x5D 0x0 0xD3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x4 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==47056== valgrind: Unrecognised instruction at address 0x400590e.
+==47056==    at 0x400590E: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==47056==    by 0x400590E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==47056==    by 0x400590E: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==47056==    by 0x400590E: gf256to2_constant_vect_mult_avx2.constprop.0 (fields_avx2.h:784)
+==47056==    by 0x400644E: field_ext_constant_vect_mult (fields.h:163)
+==47056==    by 0x400644E: BLC_Commit_default (blc_default.c:194)
+==47056==    by 0x401CEAE: Sign (sign.c:139)
+==47056==    by 0x401D1E3: crypto_sign_signature (sign.c:206)
+==47056==    by 0x401D235: crypto_sign (sign.c:225)
+==47056==    by 0x400127C: main (taint_sign.c:38)
+==47056== Your program just tried to execute an instruction that Valgrind
+==47056== did not recognise.  There are two possible reasons for this.
+==47056== 1. Your program has a bug and erroneously jumped to a non-code
+==47056==    location.  If you are running Memcheck and you just saw a
+==47056==    warning about a bad jump, it's probably your program's fault.
+==47056== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==47056==    i.e. it's Valgrind's fault.  If you think this is the case or
+==47056==    you are not sure, please let us know and we'll try to fix it.
+==47056== Either way, Valgrind will now raise a SIGILL signal which will
+==47056== probably kill your program.
+==47056== 
+==47056== Process terminating with default action of signal 4 (SIGILL)
+==47056==  Illegal opcode at address 0x400590E
+==47056==    at 0x400590E: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==47056==    by 0x400590E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==47056==    by 0x400590E: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==47056==    by 0x400590E: gf256to2_constant_vect_mult_avx2.constprop.0 (fields_avx2.h:784)
+==47056==    by 0x400644E: field_ext_constant_vect_mult (fields.h:163)
+==47056==    by 0x400644E: BLC_Commit_default (blc_default.c:194)
+==47056==    by 0x401CEAE: Sign (sign.c:139)
+==47056==    by 0x401D1E3: crypto_sign_signature (sign.c:206)
+==47056==    by 0x401D235: crypto_sign (sign.c:225)
+==47056==    by 0x400127C: main (taint_sign.c:38)
+==47056== 
+==47056== HEAP SUMMARY:
+==47056==     in use at exit: 2,886 bytes in 2 blocks
+==47056==   total heap usage: 7 allocs, 5 frees, 1,379,750 bytes allocated
+==47056== 
+==47056== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==47056==    at 0x48993D6: calloc (vg_replace_malloc.c:1616)
+==47056==    by 0x40011BF: main (taint_sign.c:30)
+==47056== 
+==47056== 2,853 bytes in 1 blocks are still reachable in loss record 2 of 2
+==47056==    at 0x48993D6: calloc (vg_replace_malloc.c:1616)
+==47056==    by 0x40011D1: main (taint_sign.c:31)
+==47056== 
+==47056== LEAK SUMMARY:
+==47056==    definitely lost: 0 bytes in 0 blocks
+==47056==    indirectly lost: 0 bytes in 0 blocks
+==47056==      possibly lost: 0 bytes in 0 blocks
+==47056==    still reachable: 2,886 bytes in 2 blocks
+==47056==         suppressed: 0 bytes in 0 blocks
+==47056== 
+==47056== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

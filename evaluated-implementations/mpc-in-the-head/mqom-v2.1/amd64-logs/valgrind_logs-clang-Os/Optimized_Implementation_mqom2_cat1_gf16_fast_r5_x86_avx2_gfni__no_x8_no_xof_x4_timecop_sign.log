@@ -1,0 +1,74 @@
+==67950== Memcheck, a memory error detector
+==67950== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==67950== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==67950== Command: ./timecop_sign
+==67950== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x44 0x24 0x40 0xC5 0xFD 0x6F
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==67950== valgrind: Unrecognised instruction at address 0x4010ac5.
+==67950==    at 0x4010AC5: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==67950==    by 0x4010AC5: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==67950==    by 0x40102E8: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==67950==    by 0x40102E8: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==67950==    by 0x40102E8: field_ext_base_mat_mult (fields.h:202)
+==67950==    by 0x40102E8: KeyGen (???:61)
+==67950==    by 0x40104F6: crypto_sign_keypair (keygen.c:158)
+==67950==    by 0x400137B: main (ct_tests/taint_sign.c:35)
+==67950== Your program just tried to execute an instruction that Valgrind
+==67950== did not recognise.  There are two possible reasons for this.
+==67950== 1. Your program has a bug and erroneously jumped to a non-code
+==67950==    location.  If you are running Memcheck and you just saw a
+==67950==    warning about a bad jump, it's probably your program's fault.
+==67950== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==67950==    i.e. it's Valgrind's fault.  If you think this is the case or
+==67950==    you are not sure, please let us know and we'll try to fix it.
+==67950== Either way, Valgrind will now raise a SIGILL signal which will
+==67950== probably kill your program.
+==67950== 
+==67950== Process terminating with default action of signal 4 (SIGILL)
+==67950==  Illegal opcode at address 0x4010AC5
+==67950==    at 0x4010AC5: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==67950==    by 0x4010AC5: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==67950==    by 0x40102E8: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==67950==    by 0x40102E8: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==67950==    by 0x40102E8: field_ext_base_mat_mult (fields.h:202)
+==67950==    by 0x40102E8: KeyGen (???:61)
+==67950==    by 0x40104F6: crypto_sign_keypair (keygen.c:158)
+==67950==    by 0x400137B: main (ct_tests/taint_sign.c:35)
+==67950== 
+==67950== HEAP SUMMARY:
+==67950==     in use at exit: 92,722 bytes in 4 blocks
+==67950==   total heap usage: 6 allocs, 2 frees, 147,622 bytes allocated
+==67950== 
+==67950== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==67950==    at 0x488C3D6: calloc (vg_replace_malloc.c:1616)
+==67950==    by 0x400133C: main (ct_tests/taint_sign.c:30)
+==67950== 
+==67950== 1,568 bytes in 1 blocks are still reachable in loss record 2 of 4
+==67950==    at 0x48847EF: malloc (vg_replace_malloc.c:447)
+==67950==    by 0x4010167: mqom_malloc (common.h:43)
+==67950==    by 0x4010167: KeyGen (???:29)
+==67950==    by 0x40104F6: crypto_sign_keypair (keygen.c:158)
+==67950==    by 0x400137B: main (ct_tests/taint_sign.c:35)
+==67950== 
+==67950== 3,313 bytes in 1 blocks are still reachable in loss record 3 of 4
+==67950==    at 0x488C3D6: calloc (vg_replace_malloc.c:1616)
+==67950==    by 0x400134E: main (ct_tests/taint_sign.c:31)
+==67950== 
+==67950== 87,808 bytes in 1 blocks are still reachable in loss record 4 of 4
+==67950==    at 0x48847EF: malloc (vg_replace_malloc.c:447)
+==67950==    by 0x40100DB: mqom_malloc (common.h:43)
+==67950==    by 0x40100DB: KeyGen (???:24)
+==67950==    by 0x40104F6: crypto_sign_keypair (keygen.c:158)
+==67950==    by 0x400137B: main (ct_tests/taint_sign.c:35)
+==67950== 
+==67950== LEAK SUMMARY:
+==67950==    definitely lost: 0 bytes in 0 blocks
+==67950==    indirectly lost: 0 bytes in 0 blocks
+==67950==      possibly lost: 0 bytes in 0 blocks
+==67950==    still reachable: 92,722 bytes in 4 blocks
+==67950==         suppressed: 0 bytes in 0 blocks
+==67950== 
+==67950== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

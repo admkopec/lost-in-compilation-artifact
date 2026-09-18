@@ -1,0 +1,72 @@
+==40082== Memcheck, a memory error detector
+==40082== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==40082== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==40082== Command: ./timecop_sign
+==40082== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x6D 0xCF 0xD3 0xC5 0xF5 0xEF 0xCA 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x2 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==40082== valgrind: Unrecognised instruction at address 0x401dccd.
+==40082==    at 0x401DCCD: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==40082==    by 0x401DCCD: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==40082==    by 0x401DCCD: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==40082==    by 0x401DCCD: field_ext_base_mat_mult (fields.h:202)
+==40082==    by 0x401DCCD: KeyGen (???:61)
+==40082==    by 0x401E25C: crypto_sign_keypair (keygen.c:158)
+==40082==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==40082== Your program just tried to execute an instruction that Valgrind
+==40082== did not recognise.  There are two possible reasons for this.
+==40082== 1. Your program has a bug and erroneously jumped to a non-code
+==40082==    location.  If you are running Memcheck and you just saw a
+==40082==    warning about a bad jump, it's probably your program's fault.
+==40082== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==40082==    i.e. it's Valgrind's fault.  If you think this is the case or
+==40082==    you are not sure, please let us know and we'll try to fix it.
+==40082== Either way, Valgrind will now raise a SIGILL signal which will
+==40082== probably kill your program.
+==40082== 
+==40082== Process terminating with default action of signal 4 (SIGILL)
+==40082==  Illegal opcode at address 0x401DCCD
+==40082==    at 0x401DCCD: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==40082==    by 0x401DCCD: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==40082==    by 0x401DCCD: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==40082==    by 0x401DCCD: field_ext_base_mat_mult (fields.h:202)
+==40082==    by 0x401DCCD: KeyGen (???:61)
+==40082==    by 0x401E25C: crypto_sign_keypair (keygen.c:158)
+==40082==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==40082== 
+==40082== HEAP SUMMARY:
+==40082==     in use at exit: 388,342 bytes in 4 blocks
+==40082==   total heap usage: 6 allocs, 2 frees, 448,898 bytes allocated
+==40082== 
+==40082== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==40082==    at 0x489C3D6: calloc (vg_replace_malloc.c:1616)
+==40082==    by 0x4001381: main (ct_tests/taint_sign.c:30)
+==40082== 
+==40082== 5,184 bytes in 1 blocks are still reachable in loss record 2 of 4
+==40082==    at 0x48947EF: malloc (vg_replace_malloc.c:447)
+==40082==    by 0x401D586: mqom_malloc (common.h:43)
+==40082==    by 0x401D586: KeyGen (???:29)
+==40082==    by 0x401E25C: crypto_sign_keypair (keygen.c:158)
+==40082==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==40082== 
+==40082== 9,877 bytes in 1 blocks are still reachable in loss record 3 of 4
+==40082==    at 0x489C3D6: calloc (vg_replace_malloc.c:1616)
+==40082==    by 0x4001393: main (ct_tests/taint_sign.c:31)
+==40082== 
+==40082== 373,248 bytes in 1 blocks are still reachable in loss record 4 of 4
+==40082==    at 0x48947EF: malloc (vg_replace_malloc.c:447)
+==40082==    by 0x401D4AA: mqom_malloc (common.h:43)
+==40082==    by 0x401D4AA: KeyGen (???:24)
+==40082==    by 0x401E25C: crypto_sign_keypair (keygen.c:158)
+==40082==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==40082== 
+==40082== LEAK SUMMARY:
+==40082==    definitely lost: 0 bytes in 0 blocks
+==40082==    indirectly lost: 0 bytes in 0 blocks
+==40082==      possibly lost: 0 bytes in 0 blocks
+==40082==    still reachable: 388,342 bytes in 4 blocks
+==40082==         suppressed: 0 bytes in 0 blocks
+==40082== 
+==40082== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

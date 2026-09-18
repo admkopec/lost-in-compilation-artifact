@@ -1,0 +1,76 @@
+==2455== Memcheck, a memory error detector
+==2455== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==2455== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==2455== Command: ./build/bin/timecop_sign_perk-1-short-keccak_keccak
+==2455== 
+==2455== Conditional jump or move depends on uninitialised value(s)
+==2455==    at 0x4008AB5: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==2455==    by 0x4008BA5: sig_perk_perm_set_random (src/permutation.c:41)
+==2455==    by 0x40026F0: sig_perk_generate_keypair (src/keygen.c:126)
+==2455==    by 0x40067AA: crypto_sign_keypair (src/sign.c:32)
+==2455==    by 0x40013D5: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==2455==  Uninitialised value was created by a client request
+==2455==    at 0x400A946: randombytes (lib/randombytes/rng.c:187)
+==2455==    by 0x4002693: sig_perk_generate_keypair (src/keygen.c:114)
+==2455==    by 0x40067AA: crypto_sign_keypair (src/sign.c:32)
+==2455==    by 0x40013D5: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==2455== 
+==2455== Conditional jump or move depends on uninitialised value(s)
+==2455==    at 0x4008AB5: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==2455==    by 0x4008BA5: sig_perk_perm_set_random (src/permutation.c:41)
+==2455==    by 0x400689D: crypto_sign (src/sign.c:57)
+==2455==    by 0x4001431: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==2455==  Uninitialised value was created by a client request
+==2455==    at 0x4001414: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==2455== 
+==2455== Conditional jump or move depends on uninitialised value(s)
+==2455==    at 0x4003E75: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==2455==    by 0x4003E75: sig_perk_compute_x_prime (???:174)
+==2455==    by 0x4004C63: sig_perk_check_pkp (src/prove_pkp.c:330)
+==2455==    by 0x40076E8: sig_perk_sign (src/signature.c:148)
+==2455==    by 0x4006995: crypto_sign (src/sign.c:72)
+==2455==    by 0x4001431: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==2455== 
+==2455== 
+==2455== HEAP SUMMARY:
+==2455==     in use at exit: 0 bytes in 0 blocks
+==2455==   total heap usage: 6,811 allocs, 6,811 frees, 567,739 bytes allocated
+==2455== 
+==2455== All heap blocks were freed -- no leaks are possible
+==2455== 
+==2455== ERROR SUMMARY: 4222 errors from 3 contexts (suppressed: 0 from 0)
+==2455== 
+==2455== 63 errors in context 1 of 3:
+==2455== Conditional jump or move depends on uninitialised value(s)
+==2455==    at 0x4008AB5: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==2455==    by 0x4008BA5: sig_perk_perm_set_random (src/permutation.c:41)
+==2455==    by 0x400689D: crypto_sign (src/sign.c:57)
+==2455==    by 0x4001431: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==2455==  Uninitialised value was created by a client request
+==2455==    at 0x4001414: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==2455== 
+==2455== 
+==2455== 63 errors in context 2 of 3:
+==2455== Conditional jump or move depends on uninitialised value(s)
+==2455==    at 0x4008AB5: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==2455==    by 0x4008BA5: sig_perk_perm_set_random (src/permutation.c:41)
+==2455==    by 0x40026F0: sig_perk_generate_keypair (src/keygen.c:126)
+==2455==    by 0x40067AA: crypto_sign_keypair (src/sign.c:32)
+==2455==    by 0x40013D5: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==2455==  Uninitialised value was created by a client request
+==2455==    at 0x400A946: randombytes (lib/randombytes/rng.c:187)
+==2455==    by 0x4002693: sig_perk_generate_keypair (src/keygen.c:114)
+==2455==    by 0x40067AA: crypto_sign_keypair (src/sign.c:32)
+==2455==    by 0x40013D5: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==2455== 
+==2455== 
+==2455== 4096 errors in context 3 of 3:
+==2455== Conditional jump or move depends on uninitialised value(s)
+==2455==    at 0x4003E75: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==2455==    by 0x4003E75: sig_perk_compute_x_prime (???:174)
+==2455==    by 0x4004C63: sig_perk_check_pkp (src/prove_pkp.c:330)
+==2455==    by 0x40076E8: sig_perk_sign (src/signature.c:148)
+==2455==    by 0x4006995: crypto_sign (src/sign.c:72)
+==2455==    by 0x4001431: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==2455== 
+==2455== ERROR SUMMARY: 4222 errors from 3 contexts (suppressed: 0 from 0)

@@ -1,0 +1,76 @@
+==7491== Memcheck, a memory error detector
+==7491== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==7491== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==7491== Command: ./timecop_keygen
+==7491== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==7491== valgrind: Unrecognised instruction at address 0x403c467.
+==7491==    at 0x403C467: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==7491==    by 0x403C467: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==7491==    by 0x403C8FE: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==7491==    by 0x403C969: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==7491==    by 0x403CA9B: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==7491==    by 0x403CB14: field_ext_base_mat_mult (fields.h:202)
+==7491==    by 0x403CD2D: KeyGen (keygen.c:61)
+==7491==    by 0x403CEF0: crypto_sign_keypair (keygen.c:158)
+==7491==    by 0x4001738: main (taint_keygen.c:22)
+==7491== Your program just tried to execute an instruction that Valgrind
+==7491== did not recognise.  There are two possible reasons for this.
+==7491== 1. Your program has a bug and erroneously jumped to a non-code
+==7491==    location.  If you are running Memcheck and you just saw a
+==7491==    warning about a bad jump, it's probably your program's fault.
+==7491== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==7491==    i.e. it's Valgrind's fault.  If you think this is the case or
+==7491==    you are not sure, please let us know and we'll try to fix it.
+==7491== Either way, Valgrind will now raise a SIGILL signal which will
+==7491== probably kill your program.
+==7491== 
+==7491== Process terminating with default action of signal 4 (SIGILL)
+==7491==  Illegal opcode at address 0x403C467
+==7491==    at 0x403C467: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==7491==    by 0x403C467: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==7491==    by 0x403C8FE: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==7491==    by 0x403C969: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==7491==    by 0x403CA9B: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==7491==    by 0x403CB14: field_ext_base_mat_mult (fields.h:202)
+==7491==    by 0x403CD2D: KeyGen (keygen.c:61)
+==7491==    by 0x403CEF0: crypto_sign_keypair (keygen.c:158)
+==7491==    by 0x4001738: main (taint_keygen.c:22)
+==7491== 
+==7491== HEAP SUMMARY:
+==7491==     in use at exit: 894,368 bytes in 4 blocks
+==7491==   total heap usage: 6 allocs, 2 frees, 1,055,936 bytes allocated
+==7491== 
+==7491== 160 bytes in 1 blocks are still reachable in loss record 1 of 4
+==7491==    at 0x49A13D6: calloc (vg_replace_malloc.c:1616)
+==7491==    by 0x400169C: main (taint_keygen.c:17)
+==7491== 
+==7491== 256 bytes in 1 blocks are still reachable in loss record 2 of 4
+==7491==    at 0x49A13D6: calloc (vg_replace_malloc.c:1616)
+==7491==    by 0x40016B2: main (taint_keygen.c:18)
+==7491== 
+==7491== 9,216 bytes in 1 blocks are still reachable in loss record 3 of 4
+==7491==    at 0x49997EF: malloc (vg_replace_malloc.c:447)
+==7491==    by 0x403B055: mqom_malloc (common.h:43)
+==7491==    by 0x403CB91: KeyGen (keygen.c:29)
+==7491==    by 0x403CEF0: crypto_sign_keypair (keygen.c:158)
+==7491==    by 0x4001738: main (taint_keygen.c:22)
+==7491== 
+==7491== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==7491==    at 0x49997EF: malloc (vg_replace_malloc.c:447)
+==7491==    by 0x403B055: mqom_malloc (common.h:43)
+==7491==    by 0x403CB6D: KeyGen (keygen.c:24)
+==7491==    by 0x403CEF0: crypto_sign_keypair (keygen.c:158)
+==7491==    by 0x4001738: main (taint_keygen.c:22)
+==7491== 
+==7491== LEAK SUMMARY:
+==7491==    definitely lost: 0 bytes in 0 blocks
+==7491==    indirectly lost: 0 bytes in 0 blocks
+==7491==      possibly lost: 0 bytes in 0 blocks
+==7491==    still reachable: 894,368 bytes in 4 blocks
+==7491==         suppressed: 0 bytes in 0 blocks
+==7491== 
+==7491== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

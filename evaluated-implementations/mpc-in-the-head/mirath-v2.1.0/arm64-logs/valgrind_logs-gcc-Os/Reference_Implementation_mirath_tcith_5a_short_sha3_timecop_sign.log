@@ -1,0 +1,65 @@
+==37759== Memcheck, a memory error detector
+==37759== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==37759== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==37759== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/mirath_intel/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/build_valgrind_sha3/timecop_sign_mirath_tcith_5a_short
+==37759== 
+==37759== Use of uninitialised value of size 8
+==37759==    at 0x40030B0: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:85)
+==37759==    by 0x4004063: commit_witness_polynomials (mirath_tcith.c:148)
+==37759==    by 0x4004E7F: mirath_sign (mirath_sign.c:57)
+==37759==    by 0x4D22F6CE0F713315: ???
+==37759==  Uninitialised value was created by a client request
+==37759==    at 0x400170C: randombytes (rng.c:191)
+==37759==    by 0x4004E23: mirath_sign (mirath_sign.c:45)
+==37759==    by 0x4D22F6CE0F713315: ???
+==37759== 
+==37759== Use of uninitialised value of size 8
+==37759==    at 0x40030B0: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:85)
+==37759==    by 0x400407F: commit_witness_polynomials (mirath_tcith.c:149)
+==37759==    by 0x4004E7F: mirath_sign (mirath_sign.c:57)
+==37759==    by 0x4D22F6CE0F713315: ???
+==37759==  Uninitialised value was created by a client request
+==37759==    at 0x400170C: randombytes (rng.c:191)
+==37759==    by 0x4004E23: mirath_sign (mirath_sign.c:45)
+==37759==    by 0x4D22F6CE0F713315: ???
+==37759== 
+==37759== 
+==37759== More than 10000000 total errors detected.  I'm not reporting any more.
+==37759== Final error counts will be inaccurate.  Go fix your program!
+==37759== Rerun with --error-limit=no to disable this cutoff.  Note
+==37759== that errors may occur in your program without prior warning from
+==37759== Valgrind, because errors are no longer being displayed.
+==37759== 
+==37759== 
+==37759== HEAP SUMMARY:
+==37759==     in use at exit: 0 bytes in 0 blocks
+==37759==   total heap usage: 6,742 allocs, 6,742 frees, 564,197 bytes allocated
+==37759== 
+==37759== All heap blocks were freed -- no leaks are possible
+==37759== 
+==37759== ERROR SUMMARY: 10000000 errors from 2 contexts (suppressed: 0 from 0)
+==37759== 
+==37759== 4210480 errors in context 1 of 2:
+==37759== Use of uninitialised value of size 8
+==37759==    at 0x40030B0: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:85)
+==37759==    by 0x400407F: commit_witness_polynomials (mirath_tcith.c:149)
+==37759==    by 0x4004E7F: mirath_sign (mirath_sign.c:57)
+==37759==    by 0x4D22F6CE0F713315: ???
+==37759==  Uninitialised value was created by a client request
+==37759==    at 0x400170C: randombytes (rng.c:191)
+==37759==    by 0x4004E23: mirath_sign (mirath_sign.c:45)
+==37759==    by 0x4D22F6CE0F713315: ???
+==37759== 
+==37759== 
+==37759== 5789520 errors in context 2 of 2:
+==37759== Use of uninitialised value of size 8
+==37759==    at 0x40030B0: mirath_matrix_ff_mu_add_multiple_ff (matrix_ff_mu.h:85)
+==37759==    by 0x4004063: commit_witness_polynomials (mirath_tcith.c:148)
+==37759==    by 0x4004E7F: mirath_sign (mirath_sign.c:57)
+==37759==    by 0x4D22F6CE0F713315: ???
+==37759==  Uninitialised value was created by a client request
+==37759==    at 0x400170C: randombytes (rng.c:191)
+==37759==    by 0x4004E23: mirath_sign (mirath_sign.c:45)
+==37759==    by 0x4D22F6CE0F713315: ???
+==37759== 
+==37759== ERROR SUMMARY: 10000000 errors from 2 contexts (suppressed: 0 from 0)

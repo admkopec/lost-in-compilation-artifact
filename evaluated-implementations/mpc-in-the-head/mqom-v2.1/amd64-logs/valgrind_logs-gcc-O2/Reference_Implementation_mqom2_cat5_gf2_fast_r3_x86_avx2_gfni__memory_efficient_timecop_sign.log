@@ -1,0 +1,62 @@
+==58660== Memcheck, a memory error detector
+==58660== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==58660== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==58660== Command: ./timecop_sign
+==58660== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xC8 0xC5 0xFE 0x7F 0xA 0xC4
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==58660== valgrind: Unrecognised instruction at address 0x4007815.
+==58660==    at 0x4007815: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==58660==    by 0x4007815: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==58660==    by 0x4007815: gf256_constant_vect_mult_avx2.constprop.0 (fields_avx2.h:395)
+==58660==    by 0x4007FEB: field_ext_constant_vect_mult (fields.h:163)
+==58660==    by 0x4007FEB: BLC_Commit_memopt (blc_memopt.c:338)
+==58660==    by 0x401CA3D: Sign (sign.c:139)
+==58660==    by 0x401CD73: crypto_sign_signature (sign.c:206)
+==58660==    by 0x401CDC5: crypto_sign (sign.c:225)
+==58660==    by 0x40012A4: main (taint_sign.c:38)
+==58660== Your program just tried to execute an instruction that Valgrind
+==58660== did not recognise.  There are two possible reasons for this.
+==58660== 1. Your program has a bug and erroneously jumped to a non-code
+==58660==    location.  If you are running Memcheck and you just saw a
+==58660==    warning about a bad jump, it's probably your program's fault.
+==58660== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==58660==    i.e. it's Valgrind's fault.  If you think this is the case or
+==58660==    you are not sure, please let us know and we'll try to fix it.
+==58660== Either way, Valgrind will now raise a SIGILL signal which will
+==58660== probably kill your program.
+==58660== 
+==58660== Process terminating with default action of signal 4 (SIGILL)
+==58660==  Illegal opcode at address 0x4007815
+==58660==    at 0x4007815: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==58660==    by 0x4007815: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==58660==    by 0x4007815: gf256_constant_vect_mult_avx2.constprop.0 (fields_avx2.h:395)
+==58660==    by 0x4007FEB: field_ext_constant_vect_mult (fields.h:163)
+==58660==    by 0x4007FEB: BLC_Commit_memopt (blc_memopt.c:338)
+==58660==    by 0x401CA3D: Sign (sign.c:139)
+==58660==    by 0x401CD73: crypto_sign_signature (sign.c:206)
+==58660==    by 0x401CDC5: crypto_sign (sign.c:225)
+==58660==    by 0x40012A4: main (taint_sign.c:38)
+==58660== 
+==58660== HEAP SUMMARY:
+==58660==     in use at exit: 13,478 bytes in 2 blocks
+==58660==   total heap usage: 12,843 allocs, 12,841 frees, 10,617,153,702 bytes allocated
+==58660== 
+==58660== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==58660==    at 0x48993D6: calloc (vg_replace_malloc.c:1616)
+==58660==    by 0x40011D2: main (taint_sign.c:30)
+==58660== 
+==58660== 13,445 bytes in 1 blocks are still reachable in loss record 2 of 2
+==58660==    at 0x48993D6: calloc (vg_replace_malloc.c:1616)
+==58660==    by 0x40011E4: main (taint_sign.c:31)
+==58660== 
+==58660== LEAK SUMMARY:
+==58660==    definitely lost: 0 bytes in 0 blocks
+==58660==    indirectly lost: 0 bytes in 0 blocks
+==58660==      possibly lost: 0 bytes in 0 blocks
+==58660==    still reachable: 13,478 bytes in 2 blocks
+==58660==         suppressed: 0 bytes in 0 blocks
+==58660== 
+==58660== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

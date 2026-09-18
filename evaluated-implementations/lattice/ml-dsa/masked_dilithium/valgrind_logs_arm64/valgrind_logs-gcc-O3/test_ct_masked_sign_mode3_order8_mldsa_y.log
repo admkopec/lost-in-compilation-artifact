@@ -1,0 +1,42 @@
+==75986== Memcheck, a memory error detector
+==75986== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==75986== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==75986== Command: /home/pqdss_ct_tests/masked_dilithium-master/build_ctgrind_arm64/gcc_O3_masked_sign_mode3_order8_mldsa_y/test_ct_masked_sign_mode3_order8_mldsa_y
+==75986== 
+disInstr(arm64): unhandled instruction 0xCE000460
+disInstr(arm64): 1100'1110 0000'0000 0000'0100 0110'0000
+==75986== valgrind: Unrecognised instruction at address 0x400cc40.
+==75986==    at 0x400CC40: KeccakF1600_StatePermute_masked (masked_fips202.c:186)
+==75986==    by 0x40160DF: keccak_squeezeblocks_masked (masked_fips202.c:552)
+==75986==    by 0x40160DF: shake256_squeezeblocks_masked (masked_fips202.c:625)
+==75986==    by 0x40160DF: shake256_masked (masked_fips202.c:689)
+==75986==    by 0x4009767: masked_crypto_sign_signature (masked_sign.c:74)
+==75986==    by 0x4000AEF: main (test_ct_masked_sign.c:44)
+==75986== Your program just tried to execute an instruction that Valgrind
+==75986== did not recognise.  There are two possible reasons for this.
+==75986== 1. Your program has a bug and erroneously jumped to a non-code
+==75986==    location.  If you are running Memcheck and you just saw a
+==75986==    warning about a bad jump, it's probably your program's fault.
+==75986== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==75986==    i.e. it's Valgrind's fault.  If you think this is the case or
+==75986==    you are not sure, please let us know and we'll try to fix it.
+==75986== Either way, Valgrind will now raise a SIGILL signal which will
+==75986== probably kill your program.
+==75986== 
+==75986== Process terminating with default action of signal 4 (SIGILL)
+==75986==  Illegal opcode at address 0x400CC40
+==75986==    at 0x400CC40: KeccakF1600_StatePermute_masked (masked_fips202.c:186)
+==75986==    by 0x40160DF: keccak_squeezeblocks_masked (masked_fips202.c:552)
+==75986==    by 0x40160DF: shake256_squeezeblocks_masked (masked_fips202.c:625)
+==75986==    by 0x40160DF: shake256_masked (masked_fips202.c:689)
+==75986==    by 0x4009767: masked_crypto_sign_signature (masked_sign.c:74)
+==75986==    by 0x4000AEF: main (test_ct_masked_sign.c:44)
+==75986== 
+==75986== HEAP SUMMARY:
+==75986==     in use at exit: 0 bytes in 0 blocks
+==75986==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==75986== 
+==75986== For a detailed leak analysis, rerun with: --leak-check=full
+==75986== 
+==75986== For lists of detected and suppressed errors, rerun with: -s
+==75986== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

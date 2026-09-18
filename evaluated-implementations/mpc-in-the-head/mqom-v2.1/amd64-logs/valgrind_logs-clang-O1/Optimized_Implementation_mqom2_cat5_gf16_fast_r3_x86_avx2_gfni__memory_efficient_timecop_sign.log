@@ -1,0 +1,56 @@
+==52878== Memcheck, a memory error detector
+==52878== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==52878== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==52878== Command: ./timecop_sign
+==52878== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x84 0x24 0x80 0x0 0x0 0x0
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==52878== valgrind: Unrecognised instruction at address 0x401622e.
+==52878==    at 0x401622E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==52878==    by 0x401622E: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==52878==    by 0x401622E: field_base_ext_vect_mult (fields.h:192)
+==52878==    by 0x4016034: KeyGen (keygen.c:128)
+==52878==    by 0x401690C: crypto_sign_keypair (keygen.c:158)
+==52878==    by 0x40013ED: main (ct_tests/taint_sign.c:35)
+==52878== Your program just tried to execute an instruction that Valgrind
+==52878== did not recognise.  There are two possible reasons for this.
+==52878== 1. Your program has a bug and erroneously jumped to a non-code
+==52878==    location.  If you are running Memcheck and you just saw a
+==52878==    warning about a bad jump, it's probably your program's fault.
+==52878== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==52878==    i.e. it's Valgrind's fault.  If you think this is the case or
+==52878==    you are not sure, please let us know and we'll try to fix it.
+==52878== Either way, Valgrind will now raise a SIGILL signal which will
+==52878== probably kill your program.
+==52878== 
+==52878== Process terminating with default action of signal 4 (SIGILL)
+==52878==  Illegal opcode at address 0x401622E
+==52878==    at 0x401622E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==52878==    by 0x401622E: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==52878==    by 0x401622E: field_base_ext_vect_mult (fields.h:192)
+==52878==    by 0x4016034: KeyGen (keygen.c:128)
+==52878==    by 0x401690C: crypto_sign_keypair (keygen.c:158)
+==52878==    by 0x40013ED: main (ct_tests/taint_sign.c:35)
+==52878== 
+==52878== HEAP SUMMARY:
+==52878==     in use at exit: 14,774 bytes in 2 blocks
+==52878==   total heap usage: 3 allocs, 1 frees, 125,366 bytes allocated
+==52878== 
+==52878== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==52878==    at 0x48923D6: calloc (vg_replace_malloc.c:1616)
+==52878==    by 0x4001391: main (ct_tests/taint_sign.c:30)
+==52878== 
+==52878== 14,741 bytes in 1 blocks are still reachable in loss record 2 of 2
+==52878==    at 0x48923D6: calloc (vg_replace_malloc.c:1616)
+==52878==    by 0x40013A3: main (ct_tests/taint_sign.c:31)
+==52878== 
+==52878== LEAK SUMMARY:
+==52878==    definitely lost: 0 bytes in 0 blocks
+==52878==    indirectly lost: 0 bytes in 0 blocks
+==52878==      possibly lost: 0 bytes in 0 blocks
+==52878==    still reachable: 14,774 bytes in 2 blocks
+==52878==         suppressed: 0 bytes in 0 blocks
+==52878== 
+==52878== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

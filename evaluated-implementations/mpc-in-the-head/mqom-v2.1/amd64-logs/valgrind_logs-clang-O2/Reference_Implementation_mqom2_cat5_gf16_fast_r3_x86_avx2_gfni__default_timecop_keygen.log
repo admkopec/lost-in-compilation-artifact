@@ -1,0 +1,74 @@
+==57161== Memcheck, a memory error detector
+==57161== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==57161== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==57161== Command: ./timecop_keygen
+==57161== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x44 0x24 0x20 0xC5 0xFD 0x6F
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==57161== valgrind: Unrecognised instruction at address 0x40173ad.
+==57161==    at 0x40173AD: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==57161==    by 0x40173AD: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==57161==    by 0x4016FE3: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==57161==    by 0x4016FE3: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==57161==    by 0x4016FE3: field_ext_base_mat_mult (fields.h:202)
+==57161==    by 0x4016FE3: KeyGen (???:61)
+==57161==    by 0x40172EC: crypto_sign_keypair (keygen.c:158)
+==57161==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==57161== Your program just tried to execute an instruction that Valgrind
+==57161== did not recognise.  There are two possible reasons for this.
+==57161== 1. Your program has a bug and erroneously jumped to a non-code
+==57161==    location.  If you are running Memcheck and you just saw a
+==57161==    warning about a bad jump, it's probably your program's fault.
+==57161== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==57161==    i.e. it's Valgrind's fault.  If you think this is the case or
+==57161==    you are not sure, please let us know and we'll try to fix it.
+==57161== Either way, Valgrind will now raise a SIGILL signal which will
+==57161== probably kill your program.
+==57161== 
+==57161== Process terminating with default action of signal 4 (SIGILL)
+==57161==  Illegal opcode at address 0x40173AD
+==57161==    at 0x40173AD: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==57161==    by 0x40173AD: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==57161==    by 0x4016FE3: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==57161==    by 0x4016FE3: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==57161==    by 0x4016FE3: field_ext_base_mat_mult (fields.h:202)
+==57161==    by 0x4016FE3: KeyGen (???:61)
+==57161==    by 0x40172EC: crypto_sign_keypair (keygen.c:158)
+==57161==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==57161== 
+==57161== HEAP SUMMARY:
+==57161==     in use at exit: 787,478 bytes in 4 blocks
+==57161==   total heap usage: 6 allocs, 2 frees, 904,972 bytes allocated
+==57161== 
+==57161== 122 bytes in 1 blocks are still reachable in loss record 1 of 4
+==57161==    at 0x48963D6: calloc (vg_replace_malloc.c:1616)
+==57161==    by 0x4001333: main (ct_tests/taint_keygen.c:17)
+==57161== 
+==57161== 180 bytes in 1 blocks are still reachable in loss record 2 of 4
+==57161==    at 0x48963D6: calloc (vg_replace_malloc.c:1616)
+==57161==    by 0x4001349: main (ct_tests/taint_keygen.c:18)
+==57161== 
+==57161== 6,728 bytes in 1 blocks are still reachable in loss record 3 of 4
+==57161==    at 0x488E7EF: malloc (vg_replace_malloc.c:447)
+==57161==    by 0x4016DF6: mqom_malloc (common.h:43)
+==57161==    by 0x4016DF6: KeyGen (???:29)
+==57161==    by 0x40172EC: crypto_sign_keypair (keygen.c:158)
+==57161==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==57161== 
+==57161== 780,448 bytes in 1 blocks are still reachable in loss record 4 of 4
+==57161==    at 0x488E7EF: malloc (vg_replace_malloc.c:447)
+==57161==    by 0x4016D13: mqom_malloc (common.h:43)
+==57161==    by 0x4016D13: KeyGen (???:24)
+==57161==    by 0x40172EC: crypto_sign_keypair (keygen.c:158)
+==57161==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==57161== 
+==57161== LEAK SUMMARY:
+==57161==    definitely lost: 0 bytes in 0 blocks
+==57161==    indirectly lost: 0 bytes in 0 blocks
+==57161==      possibly lost: 0 bytes in 0 blocks
+==57161==    still reachable: 787,478 bytes in 4 blocks
+==57161==         suppressed: 0 bytes in 0 blocks
+==57161== 
+==57161== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

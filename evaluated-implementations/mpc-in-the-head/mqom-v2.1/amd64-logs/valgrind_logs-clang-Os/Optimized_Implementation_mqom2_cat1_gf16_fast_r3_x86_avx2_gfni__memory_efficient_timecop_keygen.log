@@ -1,0 +1,56 @@
+==66557== Memcheck, a memory error detector
+==66557== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==66557== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==66557== Command: ./timecop_keygen
+==66557== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x44 0x24 0x40 0xC5 0xFD 0x6F
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==66557== valgrind: Unrecognised instruction at address 0x4011b20.
+==66557==    at 0x4011B20: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==66557==    by 0x4011B20: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==66557==    by 0x4011B20: field_base_ext_vect_mult (fields.h:192)
+==66557==    by 0x4011492: KeyGen (keygen.c:128)
+==66557==    by 0x4011C53: crypto_sign_keypair (keygen.c:158)
+==66557==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==66557== Your program just tried to execute an instruction that Valgrind
+==66557== did not recognise.  There are two possible reasons for this.
+==66557== 1. Your program has a bug and erroneously jumped to a non-code
+==66557==    location.  If you are running Memcheck and you just saw a
+==66557==    warning about a bad jump, it's probably your program's fault.
+==66557== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==66557==    i.e. it's Valgrind's fault.  If you think this is the case or
+==66557==    you are not sure, please let us know and we'll try to fix it.
+==66557== Either way, Valgrind will now raise a SIGILL signal which will
+==66557== probably kill your program.
+==66557== 
+==66557== Process terminating with default action of signal 4 (SIGILL)
+==66557==  Illegal opcode at address 0x4011B20
+==66557==    at 0x4011B20: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==66557==    by 0x4011B20: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==66557==    by 0x4011B20: field_base_ext_vect_mult (fields.h:192)
+==66557==    by 0x4011492: KeyGen (keygen.c:128)
+==66557==    by 0x4011C53: crypto_sign_keypair (keygen.c:158)
+==66557==    by 0x4001384: main (ct_tests/taint_keygen.c:22)
+==66557== 
+==66557== HEAP SUMMARY:
+==66557==     in use at exit: 148 bytes in 2 blocks
+==66557==   total heap usage: 3 allocs, 1 frees, 53,396 bytes allocated
+==66557== 
+==66557== 60 bytes in 1 blocks are still reachable in loss record 1 of 2
+==66557==    at 0x488D3D6: calloc (vg_replace_malloc.c:1616)
+==66557==    by 0x4001309: main (ct_tests/taint_keygen.c:17)
+==66557== 
+==66557== 88 bytes in 1 blocks are still reachable in loss record 2 of 2
+==66557==    at 0x488D3D6: calloc (vg_replace_malloc.c:1616)
+==66557==    by 0x4001325: main (ct_tests/taint_keygen.c:18)
+==66557== 
+==66557== LEAK SUMMARY:
+==66557==    definitely lost: 0 bytes in 0 blocks
+==66557==    indirectly lost: 0 bytes in 0 blocks
+==66557==      possibly lost: 0 bytes in 0 blocks
+==66557==    still reachable: 148 bytes in 2 blocks
+==66557==         suppressed: 0 bytes in 0 blocks
+==66557== 
+==66557== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

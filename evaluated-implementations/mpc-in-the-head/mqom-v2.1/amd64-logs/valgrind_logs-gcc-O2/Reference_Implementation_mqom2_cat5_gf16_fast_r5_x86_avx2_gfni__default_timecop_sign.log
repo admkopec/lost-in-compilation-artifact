@@ -1,0 +1,76 @@
+==44709== Memcheck, a memory error detector
+==44709== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==44709== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==44709== Command: ./timecop_sign
+==44709== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x44 0x24 0x60 0x41 0x83 0xEF
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==44709== valgrind: Unrecognised instruction at address 0x401e17d.
+==44709==    at 0x401E17D: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==44709==    by 0x401E17D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==44709==    by 0x401E17D: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==44709==    by 0x401EAB1: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==44709==    by 0x401EAB1: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==44709==    by 0x401EAB1: field_ext_base_mat_mult (fields.h:202)
+==44709==    by 0x401EAB1: KeyGen (keygen.c:61)
+==44709==    by 0x401ED4F: crypto_sign_keypair (keygen.c:158)
+==44709==    by 0x4001234: main (taint_sign.c:35)
+==44709== Your program just tried to execute an instruction that Valgrind
+==44709== did not recognise.  There are two possible reasons for this.
+==44709== 1. Your program has a bug and erroneously jumped to a non-code
+==44709==    location.  If you are running Memcheck and you just saw a
+==44709==    warning about a bad jump, it's probably your program's fault.
+==44709== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==44709==    i.e. it's Valgrind's fault.  If you think this is the case or
+==44709==    you are not sure, please let us know and we'll try to fix it.
+==44709== Either way, Valgrind will now raise a SIGILL signal which will
+==44709== probably kill your program.
+==44709== 
+==44709== Process terminating with default action of signal 4 (SIGILL)
+==44709==  Illegal opcode at address 0x401E17D
+==44709==    at 0x401E17D: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==44709==    by 0x401E17D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==44709==    by 0x401E17D: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==44709==    by 0x401EAB1: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==44709==    by 0x401EAB1: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==44709==    by 0x401EAB1: field_ext_base_mat_mult (fields.h:202)
+==44709==    by 0x401EAB1: KeyGen (keygen.c:61)
+==44709==    by 0x401ED4F: crypto_sign_keypair (keygen.c:158)
+==44709==    by 0x4001234: main (taint_sign.c:35)
+==44709== 
+==44709== HEAP SUMMARY:
+==44709==     in use at exit: 801,014 bytes in 4 blocks
+==44709==   total heap usage: 6 allocs, 2 frees, 918,508 bytes allocated
+==44709== 
+==44709== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==44709==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==44709==    by 0x40011D7: main (taint_sign.c:30)
+==44709== 
+==44709== 6,728 bytes in 1 blocks are still reachable in loss record 2 of 4
+==44709==    at 0x48937EF: malloc (vg_replace_malloc.c:447)
+==44709==    by 0x401E791: mqom_malloc (common.h:43)
+==44709==    by 0x401E791: KeyGen (keygen.c:29)
+==44709==    by 0x401ED4F: crypto_sign_keypair (keygen.c:158)
+==44709==    by 0x4001234: main (taint_sign.c:35)
+==44709== 
+==44709== 13,805 bytes in 1 blocks are still reachable in loss record 3 of 4
+==44709==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==44709==    by 0x40011E9: main (taint_sign.c:31)
+==44709== 
+==44709== 780,448 bytes in 1 blocks are still reachable in loss record 4 of 4
+==44709==    at 0x48937EF: malloc (vg_replace_malloc.c:447)
+==44709==    by 0x401E6E5: mqom_malloc (common.h:43)
+==44709==    by 0x401E6E5: KeyGen (keygen.c:24)
+==44709==    by 0x401ED4F: crypto_sign_keypair (keygen.c:158)
+==44709==    by 0x4001234: main (taint_sign.c:35)
+==44709== 
+==44709== LEAK SUMMARY:
+==44709==    definitely lost: 0 bytes in 0 blocks
+==44709==    indirectly lost: 0 bytes in 0 blocks
+==44709==      possibly lost: 0 bytes in 0 blocks
+==44709==    still reachable: 801,014 bytes in 4 blocks
+==44709==         suppressed: 0 bytes in 0 blocks
+==44709== 
+==44709== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

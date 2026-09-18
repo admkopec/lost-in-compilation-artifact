@@ -1,0 +1,98 @@
+==2603== Memcheck, a memory error detector
+==2603== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==2603== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==2603== Command: ./build/bin/timecop_sign_perk-3-fast-keccak_keccak
+==2603== 
+==2603== Conditional jump or move depends on uninitialised value(s)
+==2603==    at 0x400A681: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==2603==    by 0x400A929: sig_perk_perm_set_random (src/permutation.c:41)
+==2603==    by 0x4002C79: sig_perk_generate_keypair (src/keygen.c:126)
+==2603==    by 0x4007C4A: crypto_sign_keypair (src/sign.c:32)
+==2603==    by 0x40013ED: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==2603==  Uninitialised value was created by a client request
+==2603==    at 0x400D306: randombytes (lib/randombytes/rng.c:187)
+==2603==    by 0x4002C07: sig_perk_generate_keypair (src/keygen.c:114)
+==2603==    by 0x4007C4A: crypto_sign_keypair (src/sign.c:32)
+==2603==    by 0x40013ED: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==2603== 
+==2603== Conditional jump or move depends on uninitialised value(s)
+==2603==    at 0x400A681: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==2603==    by 0x400A929: sig_perk_perm_set_random (src/permutation.c:41)
+==2603==    by 0x4007D34: crypto_sign (src/sign.c:57)
+==2603==    by 0x4001449: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==2603==  Uninitialised value was created by a client request
+==2603==    at 0x400142C: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==2603== 
+==2603== Conditional jump or move depends on uninitialised value(s)
+==2603==    at 0x400157A: sig_perk_public_key_from_bytes (src/parsing.c:105)
+==2603==    by 0x4007D43: crypto_sign (src/sign.c:58)
+==2603==    by 0x4001449: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==2603== 
+==2603== Conditional jump or move depends on uninitialised value(s)
+==2603==    at 0x4004B6E: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==2603==    by 0x4004B6E: sig_perk_compute_x_prime (???:174)
+==2603==    by 0x4005B66: sig_perk_check_pkp (src/prove_pkp.c:330)
+==2603==    by 0x4008BD2: sig_perk_sign (src/signature.c:148)
+==2603==    by 0x4007E29: crypto_sign (src/sign.c:72)
+==2603==    by 0x4001449: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==2603==  Uninitialised value was created by a client request
+==2603==    at 0x400D306: randombytes (lib/randombytes/rng.c:187)
+==2603==    by 0x400873B: sig_perk_sign (src/signature.c:89)
+==2603==    by 0x4007E29: crypto_sign (src/sign.c:72)
+==2603==    by 0x4001449: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==2603== 
+==2603== 
+==2603== HEAP SUMMARY:
+==2603==     in use at exit: 0 bytes in 0 blocks
+==2603==   total heap usage: 6,823 allocs, 6,823 frees, 577,265 bytes allocated
+==2603== 
+==2603== All heap blocks were freed -- no leaks are possible
+==2603== 
+==2603== ERROR SUMMARY: 8647 errors from 4 contexts (suppressed: 0 from 0)
+==2603== 
+==2603== 1 errors in context 1 of 4:
+==2603== Conditional jump or move depends on uninitialised value(s)
+==2603==    at 0x400157A: sig_perk_public_key_from_bytes (src/parsing.c:105)
+==2603==    by 0x4007D43: crypto_sign (src/sign.c:58)
+==2603==    by 0x4001449: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==2603== 
+==2603== 
+==2603== 91 errors in context 2 of 4:
+==2603== Conditional jump or move depends on uninitialised value(s)
+==2603==    at 0x400A681: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==2603==    by 0x400A929: sig_perk_perm_set_random (src/permutation.c:41)
+==2603==    by 0x4007D34: crypto_sign (src/sign.c:57)
+==2603==    by 0x4001449: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==2603==  Uninitialised value was created by a client request
+==2603==    at 0x400142C: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==2603== 
+==2603== 
+==2603== 91 errors in context 3 of 4:
+==2603== Conditional jump or move depends on uninitialised value(s)
+==2603==    at 0x400A681: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==2603==    by 0x400A929: sig_perk_perm_set_random (src/permutation.c:41)
+==2603==    by 0x4002C79: sig_perk_generate_keypair (src/keygen.c:126)
+==2603==    by 0x4007C4A: crypto_sign_keypair (src/sign.c:32)
+==2603==    by 0x40013ED: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==2603==  Uninitialised value was created by a client request
+==2603==    at 0x400D306: randombytes (lib/randombytes/rng.c:187)
+==2603==    by 0x4002C07: sig_perk_generate_keypair (src/keygen.c:114)
+==2603==    by 0x4007C4A: crypto_sign_keypair (src/sign.c:32)
+==2603==    by 0x40013ED: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==2603== 
+==2603== 
+==2603== 8464 errors in context 4 of 4:
+==2603== Conditional jump or move depends on uninitialised value(s)
+==2603==    at 0x4004B6E: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==2603==    by 0x4004B6E: sig_perk_compute_x_prime (???:174)
+==2603==    by 0x4005B66: sig_perk_check_pkp (src/prove_pkp.c:330)
+==2603==    by 0x4008BD2: sig_perk_sign (src/signature.c:148)
+==2603==    by 0x4007E29: crypto_sign (src/sign.c:72)
+==2603==    by 0x4001449: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==2603==  Uninitialised value was created by a client request
+==2603==    at 0x400D306: randombytes (lib/randombytes/rng.c:187)
+==2603==    by 0x400873B: sig_perk_sign (src/signature.c:89)
+==2603==    by 0x4007E29: crypto_sign (src/sign.c:72)
+==2603==    by 0x4001449: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==2603== 
+==2603== ERROR SUMMARY: 8647 errors from 4 contexts (suppressed: 0 from 0)

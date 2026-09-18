@@ -1,0 +1,62 @@
+==31900== Memcheck, a memory error detector
+==31900== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==31900== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==31900== Command: ./timecop_sign
+==31900== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==31900== valgrind: Unrecognised instruction at address 0x402743d.
+==31900==    at 0x402743D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==31900==    by 0x402721A: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==31900==    by 0x402675E: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:784)
+==31900==    by 0x40225C0: field_ext_constant_vect_mult (fields.h:163)
+==31900==    by 0x40219BB: BLC_Commit_default (blc/blc_default.c:194)
+==31900==    by 0x40406E9: Sign (sign.c:139)
+==31900==    by 0x4040C2F: crypto_sign_signature (sign.c:206)
+==31900==    by 0x4040CC8: crypto_sign (sign.c:225)
+==31900==    by 0x40014A1: main (ct_tests/taint_sign.c:38)
+==31900== Your program just tried to execute an instruction that Valgrind
+==31900== did not recognise.  There are two possible reasons for this.
+==31900== 1. Your program has a bug and erroneously jumped to a non-code
+==31900==    location.  If you are running Memcheck and you just saw a
+==31900==    warning about a bad jump, it's probably your program's fault.
+==31900== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==31900==    i.e. it's Valgrind's fault.  If you think this is the case or
+==31900==    you are not sure, please let us know and we'll try to fix it.
+==31900== Either way, Valgrind will now raise a SIGILL signal which will
+==31900== probably kill your program.
+==31900== 
+==31900== Process terminating with default action of signal 4 (SIGILL)
+==31900==  Illegal opcode at address 0x402743D
+==31900==    at 0x402743D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==31900==    by 0x402721A: gf256to2_mult_vectorized_avx2 (fields_avx2.h:754)
+==31900==    by 0x402675E: gf256to2_constant_vect_mult_avx2 (fields_avx2.h:784)
+==31900==    by 0x40225C0: field_ext_constant_vect_mult (fields.h:163)
+==31900==    by 0x40219BB: BLC_Commit_default (blc/blc_default.c:194)
+==31900==    by 0x40406E9: Sign (sign.c:139)
+==31900==    by 0x4040C2F: crypto_sign_signature (sign.c:206)
+==31900==    by 0x4040CC8: crypto_sign (sign.c:225)
+==31900==    by 0x40014A1: main (ct_tests/taint_sign.c:38)
+==31900== 
+==31900== HEAP SUMMARY:
+==31900==     in use at exit: 2,934 bytes in 2 blocks
+==31900==   total heap usage: 7 allocs, 5 frees, 1,379,798 bytes allocated
+==31900== 
+==31900== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==31900==    at 0x49A63D6: calloc (vg_replace_malloc.c:1616)
+==31900==    by 0x40013C6: main (ct_tests/taint_sign.c:30)
+==31900== 
+==31900== 2,901 bytes in 1 blocks are still reachable in loss record 2 of 2
+==31900==    at 0x49A63D6: calloc (vg_replace_malloc.c:1616)
+==31900==    by 0x40013DF: main (ct_tests/taint_sign.c:31)
+==31900== 
+==31900== LEAK SUMMARY:
+==31900==    definitely lost: 0 bytes in 0 blocks
+==31900==    indirectly lost: 0 bytes in 0 blocks
+==31900==      possibly lost: 0 bytes in 0 blocks
+==31900==    still reachable: 2,934 bytes in 2 blocks
+==31900==         suppressed: 0 bytes in 0 blocks
+==31900== 
+==31900== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

@@ -1,0 +1,72 @@
+==63760== Memcheck, a memory error detector
+==63760== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==63760== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==63760== Command: ./timecop_sign
+==63760== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0xD 0xCF 0xE7 0xC4 0x41 0x15 0xEF 0xEC
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0xE ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==63760== valgrind: Unrecognised instruction at address 0x4011334.
+==63760==    at 0x4011334: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==63760==    by 0x4011334: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==63760==    by 0x4011334: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==63760==    by 0x4011334: field_ext_base_mat_mult (fields.h:202)
+==63760==    by 0x4011334: KeyGen (???:61)
+==63760==    by 0x4011774: crypto_sign_keypair (keygen.c:158)
+==63760==    by 0x40013B7: main (ct_tests/taint_sign.c:35)
+==63760== Your program just tried to execute an instruction that Valgrind
+==63760== did not recognise.  There are two possible reasons for this.
+==63760== 1. Your program has a bug and erroneously jumped to a non-code
+==63760==    location.  If you are running Memcheck and you just saw a
+==63760==    warning about a bad jump, it's probably your program's fault.
+==63760== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==63760==    i.e. it's Valgrind's fault.  If you think this is the case or
+==63760==    you are not sure, please let us know and we'll try to fix it.
+==63760== Either way, Valgrind will now raise a SIGILL signal which will
+==63760== probably kill your program.
+==63760== 
+==63760== Process terminating with default action of signal 4 (SIGILL)
+==63760==  Illegal opcode at address 0x4011334
+==63760==    at 0x4011334: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==63760==    by 0x4011334: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==63760==    by 0x4011334: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==63760==    by 0x4011334: field_ext_base_mat_mult (fields.h:202)
+==63760==    by 0x4011334: KeyGen (???:61)
+==63760==    by 0x4011774: crypto_sign_keypair (keygen.c:158)
+==63760==    by 0x40013B7: main (ct_tests/taint_sign.c:35)
+==63760== 
+==63760== HEAP SUMMARY:
+==63760==     in use at exit: 911,462 bytes in 4 blocks
+==63760==   total heap usage: 6 allocs, 2 frees, 992,502 bytes allocated
+==63760== 
+==63760== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==63760==    at 0x488D3D6: calloc (vg_replace_malloc.c:1616)
+==63760==    by 0x4001366: main (ct_tests/taint_sign.c:30)
+==63760== 
+==63760== 9,216 bytes in 1 blocks are still reachable in loss record 2 of 4
+==63760==    at 0x48857EF: malloc (vg_replace_malloc.c:447)
+==63760==    by 0x4010E7B: mqom_malloc (common.h:43)
+==63760==    by 0x4010E7B: KeyGen (???:29)
+==63760==    by 0x4011774: crypto_sign_keypair (keygen.c:158)
+==63760==    by 0x40013B7: main (ct_tests/taint_sign.c:35)
+==63760== 
+==63760== 17,477 bytes in 1 blocks are still reachable in loss record 3 of 4
+==63760==    at 0x488D3D6: calloc (vg_replace_malloc.c:1616)
+==63760==    by 0x4001378: main (ct_tests/taint_sign.c:31)
+==63760== 
+==63760== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==63760==    at 0x48857EF: malloc (vg_replace_malloc.c:447)
+==63760==    by 0x4010DEF: mqom_malloc (common.h:43)
+==63760==    by 0x4010DEF: KeyGen (???:24)
+==63760==    by 0x4011774: crypto_sign_keypair (keygen.c:158)
+==63760==    by 0x40013B7: main (ct_tests/taint_sign.c:35)
+==63760== 
+==63760== LEAK SUMMARY:
+==63760==    definitely lost: 0 bytes in 0 blocks
+==63760==    indirectly lost: 0 bytes in 0 blocks
+==63760==      possibly lost: 0 bytes in 0 blocks
+==63760==    still reachable: 911,462 bytes in 4 blocks
+==63760==         suppressed: 0 bytes in 0 blocks
+==63760== 
+==63760== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

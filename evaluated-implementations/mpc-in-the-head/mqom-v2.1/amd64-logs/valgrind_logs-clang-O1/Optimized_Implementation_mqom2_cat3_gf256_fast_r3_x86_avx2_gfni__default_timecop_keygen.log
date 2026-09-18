@@ -1,0 +1,72 @@
+==40481== Memcheck, a memory error detector
+==40481== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==40481== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==40481== Command: ./timecop_keygen
+==40481== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x35 0xCF 0xCA 0xC4 0x41 0x3D 0xEF 0xC1
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x9 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==40481== valgrind: Unrecognised instruction at address 0x4017d6b.
+==40481==    at 0x4017D6B: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==40481==    by 0x4017D6B: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==40481==    by 0x4017D6B: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==40481==    by 0x4017D6B: field_ext_base_mat_mult (fields.h:202)
+==40481==    by 0x4017D6B: KeyGen (???:61)
+==40481==    by 0x40182DC: crypto_sign_keypair (keygen.c:158)
+==40481==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==40481== Your program just tried to execute an instruction that Valgrind
+==40481== did not recognise.  There are two possible reasons for this.
+==40481== 1. Your program has a bug and erroneously jumped to a non-code
+==40481==    location.  If you are running Memcheck and you just saw a
+==40481==    warning about a bad jump, it's probably your program's fault.
+==40481== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==40481==    i.e. it's Valgrind's fault.  If you think this is the case or
+==40481==    you are not sure, please let us know and we'll try to fix it.
+==40481== Either way, Valgrind will now raise a SIGILL signal which will
+==40481== probably kill your program.
+==40481== 
+==40481== Process terminating with default action of signal 4 (SIGILL)
+==40481==  Illegal opcode at address 0x4017D6B
+==40481==    at 0x4017D6B: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==40481==    by 0x4017D6B: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==40481==    by 0x4017D6B: gf256_mat_mult_avx2 (fields_avx2.h:438)
+==40481==    by 0x4017D6B: field_ext_base_mat_mult (fields.h:202)
+==40481==    by 0x4017D6B: KeyGen (???:61)
+==40481==    by 0x40182DC: crypto_sign_keypair (keygen.c:158)
+==40481==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==40481== 
+==40481== HEAP SUMMARY:
+==40481==     in use at exit: 378,744 bytes in 4 blocks
+==40481==   total heap usage: 6 allocs, 2 frees, 439,300 bytes allocated
+==40481== 
+==40481== 120 bytes in 1 blocks are still reachable in loss record 1 of 4
+==40481==    at 0x48943D6: calloc (vg_replace_malloc.c:1616)
+==40481==    by 0x4001343: main (ct_tests/taint_keygen.c:17)
+==40481== 
+==40481== 192 bytes in 1 blocks are still reachable in loss record 2 of 4
+==40481==    at 0x48943D6: calloc (vg_replace_malloc.c:1616)
+==40481==    by 0x4001359: main (ct_tests/taint_keygen.c:18)
+==40481== 
+==40481== 5,184 bytes in 1 blocks are still reachable in loss record 3 of 4
+==40481==    at 0x488C7EF: malloc (vg_replace_malloc.c:447)
+==40481==    by 0x4017986: mqom_malloc (common.h:43)
+==40481==    by 0x4017986: KeyGen (???:29)
+==40481==    by 0x40182DC: crypto_sign_keypair (keygen.c:158)
+==40481==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==40481== 
+==40481== 373,248 bytes in 1 blocks are still reachable in loss record 4 of 4
+==40481==    at 0x488C7EF: malloc (vg_replace_malloc.c:447)
+==40481==    by 0x40178B5: mqom_malloc (common.h:43)
+==40481==    by 0x40178B5: KeyGen (???:24)
+==40481==    by 0x40182DC: crypto_sign_keypair (keygen.c:158)
+==40481==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==40481== 
+==40481== LEAK SUMMARY:
+==40481==    definitely lost: 0 bytes in 0 blocks
+==40481==    indirectly lost: 0 bytes in 0 blocks
+==40481==      possibly lost: 0 bytes in 0 blocks
+==40481==    still reachable: 378,744 bytes in 4 blocks
+==40481==         suppressed: 0 bytes in 0 blocks
+==40481== 
+==40481== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

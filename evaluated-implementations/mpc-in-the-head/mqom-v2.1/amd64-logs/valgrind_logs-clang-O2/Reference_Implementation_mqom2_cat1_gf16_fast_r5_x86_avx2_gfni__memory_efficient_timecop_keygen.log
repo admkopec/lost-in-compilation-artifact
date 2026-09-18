@@ -1,0 +1,56 @@
+==22499== Memcheck, a memory error detector
+==22499== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==22499== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==22499== Command: ./timecop_keygen
+==22499== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x44 0x24 0x20 0xC5 0xFD 0x6F
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==22499== valgrind: Unrecognised instruction at address 0x401527d.
+==22499==    at 0x401527D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==22499==    by 0x401527D: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==22499==    by 0x401527D: field_base_ext_vect_mult (fields.h:192)
+==22499==    by 0x40150FA: KeyGen (keygen.c:128)
+==22499==    by 0x40158CC: crypto_sign_keypair (keygen.c:158)
+==22499==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==22499== Your program just tried to execute an instruction that Valgrind
+==22499== did not recognise.  There are two possible reasons for this.
+==22499== 1. Your program has a bug and erroneously jumped to a non-code
+==22499==    location.  If you are running Memcheck and you just saw a
+==22499==    warning about a bad jump, it's probably your program's fault.
+==22499== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==22499==    i.e. it's Valgrind's fault.  If you think this is the case or
+==22499==    you are not sure, please let us know and we'll try to fix it.
+==22499== Either way, Valgrind will now raise a SIGILL signal which will
+==22499== probably kill your program.
+==22499== 
+==22499== Process terminating with default action of signal 4 (SIGILL)
+==22499==  Illegal opcode at address 0x401527D
+==22499==    at 0x401527D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==22499==    by 0x401527D: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==22499==    by 0x401527D: field_base_ext_vect_mult (fields.h:192)
+==22499==    by 0x40150FA: KeyGen (keygen.c:128)
+==22499==    by 0x40158CC: crypto_sign_keypair (keygen.c:158)
+==22499==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==22499== 
+==22499== HEAP SUMMARY:
+==22499==     in use at exit: 148 bytes in 2 blocks
+==22499==   total heap usage: 3 allocs, 1 frees, 53,396 bytes allocated
+==22499== 
+==22499== 60 bytes in 1 blocks are still reachable in loss record 1 of 2
+==22499==    at 0x48933D6: calloc (vg_replace_malloc.c:1616)
+==22499==    by 0x4001333: main (ct_tests/taint_keygen.c:17)
+==22499== 
+==22499== 88 bytes in 1 blocks are still reachable in loss record 2 of 2
+==22499==    at 0x48933D6: calloc (vg_replace_malloc.c:1616)
+==22499==    by 0x4001349: main (ct_tests/taint_keygen.c:18)
+==22499== 
+==22499== LEAK SUMMARY:
+==22499==    definitely lost: 0 bytes in 0 blocks
+==22499==    indirectly lost: 0 bytes in 0 blocks
+==22499==      possibly lost: 0 bytes in 0 blocks
+==22499==    still reachable: 148 bytes in 2 blocks
+==22499==         suppressed: 0 bytes in 0 blocks
+==22499== 
+==22499== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

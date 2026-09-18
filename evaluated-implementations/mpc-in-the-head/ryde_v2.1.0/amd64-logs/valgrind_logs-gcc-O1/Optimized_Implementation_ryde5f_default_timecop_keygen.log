@@ -1,0 +1,38 @@
+==79139== Memcheck, a memory error detector
+==79139== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==79139== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==79139== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde5f/build_valgrind_default_gcc-O1/ct_tests/timecop-keygen-ryde-5f
+==79139== 
+==79139== Conditional jump or move depends on uninitialised value(s)
+==79139==    at 0x4002D21: field_vector_random_full_rank_with_one (field_vector.c:267)
+==79139==    by 0x4002D21: ryde_keygen (keygen.c:63)
+==79139==    by 0x4002E25: crypto_sign_keypair (sign.c:23)
+==79139==    by 0x4002E25: main (taint_crypto_sign_keypair.c:21)
+==79139==  Uninitialised value was created by a client request
+==79139==    at 0x400185B: randombytes (rng.c:125)
+==79139==    by 0x4002144: ryde_keygen (keygen.c:47)
+==79139==    by 0x4002E25: crypto_sign_keypair (sign.c:23)
+==79139==    by 0x4002E25: main (taint_crypto_sign_keypair.c:21)
+==79139== 
+==79139== 
+==79139== HEAP SUMMARY:
+==79139==     in use at exit: 0 bytes in 0 blocks
+==79139==   total heap usage: 6,790 allocs, 6,790 frees, 559,888 bytes allocated
+==79139== 
+==79139== All heap blocks were freed -- no leaks are possible
+==79139== 
+==79139== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==79139== 
+==79139== 1 errors in context 1 of 1:
+==79139== Conditional jump or move depends on uninitialised value(s)
+==79139==    at 0x4002D21: field_vector_random_full_rank_with_one (field_vector.c:267)
+==79139==    by 0x4002D21: ryde_keygen (keygen.c:63)
+==79139==    by 0x4002E25: crypto_sign_keypair (sign.c:23)
+==79139==    by 0x4002E25: main (taint_crypto_sign_keypair.c:21)
+==79139==  Uninitialised value was created by a client request
+==79139==    at 0x400185B: randombytes (rng.c:125)
+==79139==    by 0x4002144: ryde_keygen (keygen.c:47)
+==79139==    by 0x4002E25: crypto_sign_keypair (sign.c:23)
+==79139==    by 0x4002E25: main (taint_crypto_sign_keypair.c:21)
+==79139== 
+==79139== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

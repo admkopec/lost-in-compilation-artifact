@@ -1,0 +1,102 @@
+==52683== Memcheck, a memory error detector
+==52683== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==52683== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==52683== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde5s/build_valgrind_default_clang-O2/ct_tests/timecop-keygen-ryde-5s
+==52683== 
+==52683== Conditional jump or move depends on uninitialised value(s)
+==52683==    at 0x4001699: cmove_u64 (src/field/field_61.h:48)
+==52683==    by 0x4001699: field_cmov (src/field/field_61.c:123)
+==52683==    by 0x4001699: field_vector_gauss (src/field_vector.c:196)
+==52683==    by 0x4001699: field_vector_get_rank (src/field_vector.c:249)
+==52683==    by 0x4001699: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==52683==    by 0x4001699: ryde_keygen (src/keygen.c:63)
+==52683==    by 0x4001699: crypto_sign_keypair (nist/sign.c:23)
+==52683==    by 0x4001699: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==52683==  Uninitialised value was created by a client request
+==52683==    at 0x4007CC0: randombytes (src/library/rng/rng.c:125)
+==52683==    by 0x400138D: ryde_keygen (src/keygen.c:47)
+==52683==    by 0x400138D: crypto_sign_keypair (nist/sign.c:23)
+==52683==    by 0x400138D: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==52683== 
+==52683== Conditional jump or move depends on uninitialised value(s)
+==52683==    at 0x40016FB: cmove_u64 (src/field/field_61.h:48)
+==52683==    by 0x40016FB: field_cmov (src/field/field_61.c:123)
+==52683==    by 0x40016FB: field_vector_gauss (src/field_vector.c:221)
+==52683==    by 0x40016FB: field_vector_get_rank (src/field_vector.c:249)
+==52683==    by 0x40016FB: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==52683==    by 0x40016FB: ryde_keygen (src/keygen.c:63)
+==52683==    by 0x40016FB: crypto_sign_keypair (nist/sign.c:23)
+==52683==    by 0x40016FB: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==52683==  Uninitialised value was created by a client request
+==52683==    at 0x4007CC0: randombytes (src/library/rng/rng.c:125)
+==52683==    by 0x400138D: ryde_keygen (src/keygen.c:47)
+==52683==    by 0x400138D: crypto_sign_keypair (nist/sign.c:23)
+==52683==    by 0x400138D: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==52683== 
+==52683== Conditional jump or move depends on uninitialised value(s)
+==52683==    at 0x400145C: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==52683==    by 0x400145C: ryde_keygen (src/keygen.c:63)
+==52683==    by 0x400145C: crypto_sign_keypair (nist/sign.c:23)
+==52683==    by 0x400145C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==52683==  Uninitialised value was created by a client request
+==52683==    at 0x4007CC0: randombytes (src/library/rng/rng.c:125)
+==52683==    by 0x400138D: ryde_keygen (src/keygen.c:47)
+==52683==    by 0x400138D: crypto_sign_keypair (nist/sign.c:23)
+==52683==    by 0x400138D: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==52683== 
+==52683== 
+==52683== HEAP SUMMARY:
+==52683==     in use at exit: 0 bytes in 0 blocks
+==52683==   total heap usage: 6,790 allocs, 6,790 frees, 559,888 bytes allocated
+==52683== 
+==52683== All heap blocks were freed -- no leaks are possible
+==52683== 
+==52683== ERROR SUMMARY: 37 errors from 3 contexts (suppressed: 0 from 0)
+==52683== 
+==52683== 1 errors in context 1 of 3:
+==52683== Conditional jump or move depends on uninitialised value(s)
+==52683==    at 0x400145C: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==52683==    by 0x400145C: ryde_keygen (src/keygen.c:63)
+==52683==    by 0x400145C: crypto_sign_keypair (nist/sign.c:23)
+==52683==    by 0x400145C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==52683==  Uninitialised value was created by a client request
+==52683==    at 0x4007CC0: randombytes (src/library/rng/rng.c:125)
+==52683==    by 0x400138D: ryde_keygen (src/keygen.c:47)
+==52683==    by 0x400138D: crypto_sign_keypair (nist/sign.c:23)
+==52683==    by 0x400138D: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==52683== 
+==52683== 
+==52683== 15 errors in context 2 of 3:
+==52683== Conditional jump or move depends on uninitialised value(s)
+==52683==    at 0x40016FB: cmove_u64 (src/field/field_61.h:48)
+==52683==    by 0x40016FB: field_cmov (src/field/field_61.c:123)
+==52683==    by 0x40016FB: field_vector_gauss (src/field_vector.c:221)
+==52683==    by 0x40016FB: field_vector_get_rank (src/field_vector.c:249)
+==52683==    by 0x40016FB: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==52683==    by 0x40016FB: ryde_keygen (src/keygen.c:63)
+==52683==    by 0x40016FB: crypto_sign_keypair (nist/sign.c:23)
+==52683==    by 0x40016FB: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==52683==  Uninitialised value was created by a client request
+==52683==    at 0x4007CC0: randombytes (src/library/rng/rng.c:125)
+==52683==    by 0x400138D: ryde_keygen (src/keygen.c:47)
+==52683==    by 0x400138D: crypto_sign_keypair (nist/sign.c:23)
+==52683==    by 0x400138D: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==52683== 
+==52683== 
+==52683== 21 errors in context 3 of 3:
+==52683== Conditional jump or move depends on uninitialised value(s)
+==52683==    at 0x4001699: cmove_u64 (src/field/field_61.h:48)
+==52683==    by 0x4001699: field_cmov (src/field/field_61.c:123)
+==52683==    by 0x4001699: field_vector_gauss (src/field_vector.c:196)
+==52683==    by 0x4001699: field_vector_get_rank (src/field_vector.c:249)
+==52683==    by 0x4001699: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==52683==    by 0x4001699: ryde_keygen (src/keygen.c:63)
+==52683==    by 0x4001699: crypto_sign_keypair (nist/sign.c:23)
+==52683==    by 0x4001699: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==52683==  Uninitialised value was created by a client request
+==52683==    at 0x4007CC0: randombytes (src/library/rng/rng.c:125)
+==52683==    by 0x400138D: ryde_keygen (src/keygen.c:47)
+==52683==    by 0x400138D: crypto_sign_keypair (nist/sign.c:23)
+==52683==    by 0x400138D: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==52683== 
+==52683== ERROR SUMMARY: 37 errors from 3 contexts (suppressed: 0 from 0)

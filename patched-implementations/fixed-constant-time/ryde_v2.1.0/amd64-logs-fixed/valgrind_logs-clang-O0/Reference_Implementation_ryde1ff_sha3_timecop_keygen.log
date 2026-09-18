@@ -1,0 +1,38 @@
+==64547== Memcheck, a memory error detector
+==64547== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==64547== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==64547== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde1ff/build_valgrind_sha3_clang-O0/ct_tests/timecop-keygen-ryde-1ff
+==64547== 
+==64547== Conditional jump or move depends on uninitialised value(s)
+==64547==    at 0x40240D8: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==64547==    by 0x4023282: ryde_keygen (src/keygen.c:63)
+==64547==    by 0x400133C: crypto_sign_keypair (nist/sign.c:23)
+==64547==    by 0x4001291: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==64547==  Uninitialised value was created by a client request
+==64547==    at 0x40236B3: randombytes (src/library/rng/rng.c:125)
+==64547==    by 0x402315B: ryde_keygen (src/keygen.c:47)
+==64547==    by 0x400133C: crypto_sign_keypair (nist/sign.c:23)
+==64547==    by 0x4001291: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==64547== 
+==64547== 
+==64547== HEAP SUMMARY:
+==64547==     in use at exit: 0 bytes in 0 blocks
+==64547==   total heap usage: 6,784 allocs, 6,784 frees, 558,505 bytes allocated
+==64547== 
+==64547== All heap blocks were freed -- no leaks are possible
+==64547== 
+==64547== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==64547== 
+==64547== 1 errors in context 1 of 1:
+==64547== Conditional jump or move depends on uninitialised value(s)
+==64547==    at 0x40240D8: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==64547==    by 0x4023282: ryde_keygen (src/keygen.c:63)
+==64547==    by 0x400133C: crypto_sign_keypair (nist/sign.c:23)
+==64547==    by 0x4001291: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==64547==  Uninitialised value was created by a client request
+==64547==    at 0x40236B3: randombytes (src/library/rng/rng.c:125)
+==64547==    by 0x402315B: ryde_keygen (src/keygen.c:47)
+==64547==    by 0x400133C: crypto_sign_keypair (nist/sign.c:23)
+==64547==    by 0x4001291: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==64547== 
+==64547== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

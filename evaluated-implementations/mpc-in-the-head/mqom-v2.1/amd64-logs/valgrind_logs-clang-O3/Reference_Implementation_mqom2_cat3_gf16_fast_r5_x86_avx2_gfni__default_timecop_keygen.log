@@ -1,0 +1,74 @@
+==90050== Memcheck, a memory error detector
+==90050== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==90050== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==90050== Command: ./timecop_keygen
+==90050== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x44 0x24 0x20 0xC5 0xFD 0x6F
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==90050== valgrind: Unrecognised instruction at address 0x401ee0d.
+==90050==    at 0x401EE0D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==90050==    by 0x401EE0D: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==90050==    by 0x401EA53: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==90050==    by 0x401EA53: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==90050==    by 0x401EA53: field_ext_base_mat_mult (fields.h:202)
+==90050==    by 0x401EA53: KeyGen (???:61)
+==90050==    by 0x401ED4C: crypto_sign_keypair (keygen.c:158)
+==90050==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==90050== Your program just tried to execute an instruction that Valgrind
+==90050== did not recognise.  There are two possible reasons for this.
+==90050== 1. Your program has a bug and erroneously jumped to a non-code
+==90050==    location.  If you are running Memcheck and you just saw a
+==90050==    warning about a bad jump, it's probably your program's fault.
+==90050== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==90050==    i.e. it's Valgrind's fault.  If you think this is the case or
+==90050==    you are not sure, please let us know and we'll try to fix it.
+==90050== Either way, Valgrind will now raise a SIGILL signal which will
+==90050== probably kill your program.
+==90050== 
+==90050== Process terminating with default action of signal 4 (SIGILL)
+==90050==  Illegal opcode at address 0x401EE0D
+==90050==    at 0x401EE0D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==90050==    by 0x401EE0D: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==90050==    by 0x401EA53: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==90050==    by 0x401EA53: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==90050==    by 0x401EA53: field_ext_base_mat_mult (fields.h:202)
+==90050==    by 0x401EA53: KeyGen (???:61)
+==90050==    by 0x401ED4C: crypto_sign_keypair (keygen.c:158)
+==90050==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==90050== 
+==90050== HEAP SUMMARY:
+==90050==     in use at exit: 300,102 bytes in 4 blocks
+==90050==   total heap usage: 6 allocs, 2 frees, 382,092 bytes allocated
+==90050== 
+==90050== 90 bytes in 1 blocks are still reachable in loss record 1 of 4
+==90050==    at 0x489D3D6: calloc (vg_replace_malloc.c:1616)
+==90050==    by 0x4001333: main (ct_tests/taint_keygen.c:17)
+==90050== 
+==90050== 132 bytes in 1 blocks are still reachable in loss record 2 of 4
+==90050==    at 0x489D3D6: calloc (vg_replace_malloc.c:1616)
+==90050==    by 0x4001349: main (ct_tests/taint_keygen.c:18)
+==90050== 
+==90050== 3,528 bytes in 1 blocks are still reachable in loss record 3 of 4
+==90050==    at 0x48957EF: malloc (vg_replace_malloc.c:447)
+==90050==    by 0x401E866: mqom_malloc (common.h:43)
+==90050==    by 0x401E866: KeyGen (???:29)
+==90050==    by 0x401ED4C: crypto_sign_keypair (keygen.c:158)
+==90050==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==90050== 
+==90050== 296,352 bytes in 1 blocks are still reachable in loss record 4 of 4
+==90050==    at 0x48957EF: malloc (vg_replace_malloc.c:447)
+==90050==    by 0x401E783: mqom_malloc (common.h:43)
+==90050==    by 0x401E783: KeyGen (???:24)
+==90050==    by 0x401ED4C: crypto_sign_keypair (keygen.c:158)
+==90050==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==90050== 
+==90050== LEAK SUMMARY:
+==90050==    definitely lost: 0 bytes in 0 blocks
+==90050==    indirectly lost: 0 bytes in 0 blocks
+==90050==      possibly lost: 0 bytes in 0 blocks
+==90050==    still reachable: 300,102 bytes in 4 blocks
+==90050==         suppressed: 0 bytes in 0 blocks
+==90050== 
+==90050== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

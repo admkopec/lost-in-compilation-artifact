@@ -1,0 +1,76 @@
+==83665== Memcheck, a memory error detector
+==83665== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==83665== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==83665== Command: ./timecop_keygen
+==83665== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==83665== valgrind: Unrecognised instruction at address 0x404237e.
+==83665==    at 0x404237E: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==83665==    by 0x404237E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==83665==    by 0x4042815: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==83665==    by 0x4042880: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==83665==    by 0x40429B2: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==83665==    by 0x4042A2B: field_ext_base_mat_mult (fields.h:202)
+==83665==    by 0x4042C4F: KeyGen (keygen.c:61)
+==83665==    by 0x4042E24: crypto_sign_keypair (keygen.c:158)
+==83665==    by 0x4001738: main (taint_keygen.c:22)
+==83665== Your program just tried to execute an instruction that Valgrind
+==83665== did not recognise.  There are two possible reasons for this.
+==83665== 1. Your program has a bug and erroneously jumped to a non-code
+==83665==    location.  If you are running Memcheck and you just saw a
+==83665==    warning about a bad jump, it's probably your program's fault.
+==83665== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==83665==    i.e. it's Valgrind's fault.  If you think this is the case or
+==83665==    you are not sure, please let us know and we'll try to fix it.
+==83665== Either way, Valgrind will now raise a SIGILL signal which will
+==83665== probably kill your program.
+==83665== 
+==83665== Process terminating with default action of signal 4 (SIGILL)
+==83665==  Illegal opcode at address 0x404237E
+==83665==    at 0x404237E: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==83665==    by 0x404237E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==83665==    by 0x4042815: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==83665==    by 0x4042880: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==83665==    by 0x40429B2: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==83665==    by 0x4042A2B: field_ext_base_mat_mult (fields.h:202)
+==83665==    by 0x4042C4F: KeyGen (keygen.c:61)
+==83665==    by 0x4042E24: crypto_sign_keypair (keygen.c:158)
+==83665==    by 0x4001738: main (taint_keygen.c:22)
+==83665== 
+==83665== HEAP SUMMARY:
+==83665==     in use at exit: 378,744 bytes in 4 blocks
+==83665==   total heap usage: 6 allocs, 2 frees, 499,344 bytes allocated
+==83665== 
+==83665== 120 bytes in 1 blocks are still reachable in loss record 1 of 4
+==83665==    at 0x49A73D6: calloc (vg_replace_malloc.c:1616)
+==83665==    by 0x400169C: main (taint_keygen.c:17)
+==83665== 
+==83665== 192 bytes in 1 blocks are still reachable in loss record 2 of 4
+==83665==    at 0x49A73D6: calloc (vg_replace_malloc.c:1616)
+==83665==    by 0x40016B2: main (taint_keygen.c:18)
+==83665== 
+==83665== 5,184 bytes in 1 blocks are still reachable in loss record 3 of 4
+==83665==    at 0x499F7EF: malloc (vg_replace_malloc.c:447)
+==83665==    by 0x4040F6C: mqom_malloc (common.h:43)
+==83665==    by 0x4042AA8: KeyGen (keygen.c:29)
+==83665==    by 0x4042E24: crypto_sign_keypair (keygen.c:158)
+==83665==    by 0x4001738: main (taint_keygen.c:22)
+==83665== 
+==83665== 373,248 bytes in 1 blocks are still reachable in loss record 4 of 4
+==83665==    at 0x499F7EF: malloc (vg_replace_malloc.c:447)
+==83665==    by 0x4040F6C: mqom_malloc (common.h:43)
+==83665==    by 0x4042A84: KeyGen (keygen.c:24)
+==83665==    by 0x4042E24: crypto_sign_keypair (keygen.c:158)
+==83665==    by 0x4001738: main (taint_keygen.c:22)
+==83665== 
+==83665== LEAK SUMMARY:
+==83665==    definitely lost: 0 bytes in 0 blocks
+==83665==    indirectly lost: 0 bytes in 0 blocks
+==83665==      possibly lost: 0 bytes in 0 blocks
+==83665==    still reachable: 378,744 bytes in 4 blocks
+==83665==         suppressed: 0 bytes in 0 blocks
+==83665== 
+==83665== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

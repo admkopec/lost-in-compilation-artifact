@@ -1,0 +1,102 @@
+==42525== Memcheck, a memory error detector
+==42525== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==42525== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==42525== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde3s/build_valgrind_default_clang-O2/ct_tests/timecop-keygen-ryde-3s
+==42525== 
+==42525== Conditional jump or move depends on uninitialised value(s)
+==42525==    at 0x40016FA: cmove_u64 (src/field/field_61.h:48)
+==42525==    by 0x40016FA: field_cmov (src/field/field_61.c:123)
+==42525==    by 0x40016FA: field_vector_gauss (src/field_vector.c:196)
+==42525==    by 0x40016FA: field_vector_get_rank (src/field_vector.c:249)
+==42525==    by 0x40016FA: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==42525==    by 0x40016FA: ryde_keygen (src/keygen.c:63)
+==42525==    by 0x40016FA: crypto_sign_keypair (nist/sign.c:23)
+==42525==    by 0x40016FA: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==42525==  Uninitialised value was created by a client request
+==42525==    at 0x400244C: randombytes (src/library/rng/rng.c:125)
+==42525==    by 0x40014C0: ryde_keygen (src/keygen.c:47)
+==42525==    by 0x40014C0: crypto_sign_keypair (nist/sign.c:23)
+==42525==    by 0x40014C0: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==42525== 
+==42525== Conditional jump or move depends on uninitialised value(s)
+==42525==    at 0x400175B: cmove_u64 (src/field/field_61.h:48)
+==42525==    by 0x400175B: field_cmov (src/field/field_61.c:123)
+==42525==    by 0x400175B: field_vector_gauss (src/field_vector.c:221)
+==42525==    by 0x400175B: field_vector_get_rank (src/field_vector.c:249)
+==42525==    by 0x400175B: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==42525==    by 0x400175B: ryde_keygen (src/keygen.c:63)
+==42525==    by 0x400175B: crypto_sign_keypair (nist/sign.c:23)
+==42525==    by 0x400175B: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==42525==  Uninitialised value was created by a client request
+==42525==    at 0x400244C: randombytes (src/library/rng/rng.c:125)
+==42525==    by 0x40014C0: ryde_keygen (src/keygen.c:47)
+==42525==    by 0x40014C0: crypto_sign_keypair (nist/sign.c:23)
+==42525==    by 0x40014C0: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==42525== 
+==42525== Conditional jump or move depends on uninitialised value(s)
+==42525==    at 0x400159C: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==42525==    by 0x400159C: ryde_keygen (src/keygen.c:63)
+==42525==    by 0x400159C: crypto_sign_keypair (nist/sign.c:23)
+==42525==    by 0x400159C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==42525==  Uninitialised value was created by a client request
+==42525==    at 0x400244C: randombytes (src/library/rng/rng.c:125)
+==42525==    by 0x40014C0: ryde_keygen (src/keygen.c:47)
+==42525==    by 0x40014C0: crypto_sign_keypair (nist/sign.c:23)
+==42525==    by 0x40014C0: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==42525== 
+==42525== 
+==42525== HEAP SUMMARY:
+==42525==     in use at exit: 0 bytes in 0 blocks
+==42525==   total heap usage: 6,790 allocs, 6,790 frees, 559,841 bytes allocated
+==42525== 
+==42525== All heap blocks were freed -- no leaks are possible
+==42525== 
+==42525== ERROR SUMMARY: 17 errors from 3 contexts (suppressed: 0 from 0)
+==42525== 
+==42525== 1 errors in context 1 of 3:
+==42525== Conditional jump or move depends on uninitialised value(s)
+==42525==    at 0x400159C: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==42525==    by 0x400159C: ryde_keygen (src/keygen.c:63)
+==42525==    by 0x400159C: crypto_sign_keypair (nist/sign.c:23)
+==42525==    by 0x400159C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==42525==  Uninitialised value was created by a client request
+==42525==    at 0x400244C: randombytes (src/library/rng/rng.c:125)
+==42525==    by 0x40014C0: ryde_keygen (src/keygen.c:47)
+==42525==    by 0x40014C0: crypto_sign_keypair (nist/sign.c:23)
+==42525==    by 0x40014C0: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==42525== 
+==42525== 
+==42525== 6 errors in context 2 of 3:
+==42525== Conditional jump or move depends on uninitialised value(s)
+==42525==    at 0x400175B: cmove_u64 (src/field/field_61.h:48)
+==42525==    by 0x400175B: field_cmov (src/field/field_61.c:123)
+==42525==    by 0x400175B: field_vector_gauss (src/field_vector.c:221)
+==42525==    by 0x400175B: field_vector_get_rank (src/field_vector.c:249)
+==42525==    by 0x400175B: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==42525==    by 0x400175B: ryde_keygen (src/keygen.c:63)
+==42525==    by 0x400175B: crypto_sign_keypair (nist/sign.c:23)
+==42525==    by 0x400175B: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==42525==  Uninitialised value was created by a client request
+==42525==    at 0x400244C: randombytes (src/library/rng/rng.c:125)
+==42525==    by 0x40014C0: ryde_keygen (src/keygen.c:47)
+==42525==    by 0x40014C0: crypto_sign_keypair (nist/sign.c:23)
+==42525==    by 0x40014C0: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==42525== 
+==42525== 
+==42525== 10 errors in context 3 of 3:
+==42525== Conditional jump or move depends on uninitialised value(s)
+==42525==    at 0x40016FA: cmove_u64 (src/field/field_61.h:48)
+==42525==    by 0x40016FA: field_cmov (src/field/field_61.c:123)
+==42525==    by 0x40016FA: field_vector_gauss (src/field_vector.c:196)
+==42525==    by 0x40016FA: field_vector_get_rank (src/field_vector.c:249)
+==42525==    by 0x40016FA: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==42525==    by 0x40016FA: ryde_keygen (src/keygen.c:63)
+==42525==    by 0x40016FA: crypto_sign_keypair (nist/sign.c:23)
+==42525==    by 0x40016FA: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==42525==  Uninitialised value was created by a client request
+==42525==    at 0x400244C: randombytes (src/library/rng/rng.c:125)
+==42525==    by 0x40014C0: ryde_keygen (src/keygen.c:47)
+==42525==    by 0x40014C0: crypto_sign_keypair (nist/sign.c:23)
+==42525==    by 0x40014C0: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==42525== 
+==42525== ERROR SUMMARY: 17 errors from 3 contexts (suppressed: 0 from 0)

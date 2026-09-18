@@ -1,0 +1,74 @@
+==94748== Memcheck, a memory error detector
+==94748== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==94748== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==94748== Command: ./timecop_keygen
+==94748== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x65 0xCF 0xD2 0xC5 0xD 0xEF 0xF2 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x3 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==94748== valgrind: Unrecognised instruction at address 0x4019645.
+==94748==    at 0x4019645: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==94748==    by 0x4019645: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==94748==    by 0x4019645: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==94748==    by 0x4019645: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==94748==    by 0x4019645: field_ext_base_mat_mult (fields.h:202)
+==94748==    by 0x4019645: KeyGen (???:61)
+==94748==    by 0x401997C: crypto_sign_keypair (keygen.c:158)
+==94748==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==94748== Your program just tried to execute an instruction that Valgrind
+==94748== did not recognise.  There are two possible reasons for this.
+==94748== 1. Your program has a bug and erroneously jumped to a non-code
+==94748==    location.  If you are running Memcheck and you just saw a
+==94748==    warning about a bad jump, it's probably your program's fault.
+==94748== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==94748==    i.e. it's Valgrind's fault.  If you think this is the case or
+==94748==    you are not sure, please let us know and we'll try to fix it.
+==94748== Either way, Valgrind will now raise a SIGILL signal which will
+==94748== probably kill your program.
+==94748== 
+==94748== Process terminating with default action of signal 4 (SIGILL)
+==94748==  Illegal opcode at address 0x4019645
+==94748==    at 0x4019645: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==94748==    by 0x4019645: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==94748==    by 0x4019645: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==94748==    by 0x4019645: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==94748==    by 0x4019645: field_ext_base_mat_mult (fields.h:202)
+==94748==    by 0x4019645: KeyGen (???:61)
+==94748==    by 0x401997C: crypto_sign_keypair (keygen.c:158)
+==94748==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==94748== 
+==94748== HEAP SUMMARY:
+==94748==     in use at exit: 378,744 bytes in 4 blocks
+==94748==   total heap usage: 6 allocs, 2 frees, 499,344 bytes allocated
+==94748== 
+==94748== 120 bytes in 1 blocks are still reachable in loss record 1 of 4
+==94748==    at 0x48973D6: calloc (vg_replace_malloc.c:1616)
+==94748==    by 0x4001333: main (ct_tests/taint_keygen.c:17)
+==94748== 
+==94748== 192 bytes in 1 blocks are still reachable in loss record 2 of 4
+==94748==    at 0x48973D6: calloc (vg_replace_malloc.c:1616)
+==94748==    by 0x4001349: main (ct_tests/taint_keygen.c:18)
+==94748== 
+==94748== 5,184 bytes in 1 blocks are still reachable in loss record 3 of 4
+==94748==    at 0x488F7EF: malloc (vg_replace_malloc.c:447)
+==94748==    by 0x4018F76: mqom_malloc (common.h:43)
+==94748==    by 0x4018F76: KeyGen (???:29)
+==94748==    by 0x401997C: crypto_sign_keypair (keygen.c:158)
+==94748==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==94748== 
+==94748== 373,248 bytes in 1 blocks are still reachable in loss record 4 of 4
+==94748==    at 0x488F7EF: malloc (vg_replace_malloc.c:447)
+==94748==    by 0x4018E93: mqom_malloc (common.h:43)
+==94748==    by 0x4018E93: KeyGen (???:24)
+==94748==    by 0x401997C: crypto_sign_keypair (keygen.c:158)
+==94748==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==94748== 
+==94748== LEAK SUMMARY:
+==94748==    definitely lost: 0 bytes in 0 blocks
+==94748==    indirectly lost: 0 bytes in 0 blocks
+==94748==      possibly lost: 0 bytes in 0 blocks
+==94748==    still reachable: 378,744 bytes in 4 blocks
+==94748==         suppressed: 0 bytes in 0 blocks
+==94748== 
+==94748== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

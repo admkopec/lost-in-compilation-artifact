@@ -1,0 +1,118 @@
+==4886== Memcheck, a memory error detector
+==4886== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==4886== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==4886== Command: ./build/bin/timecop_keygen_perk-1-short-keccak_keccak
+==4886== 
+==4886== Use of uninitialised value of size 8
+==4886==    at 0x4010109: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==4886==    by 0x40030EE: sig_perk_sample_kernel_element (src/keygen.c:101)
+==4886==    by 0x400321F: sig_perk_generate_keypair (src/keygen.c:122)
+==4886==    by 0x4009A5C: crypto_sign_keypair (src/sign.c:32)
+==4886==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4886==  Uninitialised value was created by a client request
+==4886==    at 0x4011217: randombytes (lib/randombytes/rng.c:187)
+==4886==    by 0x40031D5: sig_perk_generate_keypair (src/keygen.c:115)
+==4886==    by 0x4009A5C: crypto_sign_keypair (src/sign.c:32)
+==4886==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4886== 
+==4886== Conditional jump or move depends on uninitialised value(s)
+==4886==    at 0x400E00C: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==4886==    by 0x400E00C: sig_perk_perm_set_random (???:41)
+==4886==    by 0x400322E: sig_perk_generate_keypair (src/keygen.c:126)
+==4886==    by 0x4009A5C: crypto_sign_keypair (src/sign.c:32)
+==4886==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4886==  Uninitialised value was created by a client request
+==4886==    at 0x4011217: randombytes (lib/randombytes/rng.c:187)
+==4886==    by 0x40031C0: sig_perk_generate_keypair (src/keygen.c:114)
+==4886==    by 0x4009A5C: crypto_sign_keypair (src/sign.c:32)
+==4886==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4886== 
+==4886== Conditional jump or move depends on uninitialised value(s)
+==4886==    at 0x400E01E: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==4886==    by 0x400E01E: sig_perk_perm_set_random (???:41)
+==4886==    by 0x400322E: sig_perk_generate_keypair (src/keygen.c:126)
+==4886==    by 0x4009A5C: crypto_sign_keypair (src/sign.c:32)
+==4886==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4886==  Uninitialised value was created by a client request
+==4886==    at 0x4011217: randombytes (lib/randombytes/rng.c:187)
+==4886==    by 0x40031C0: sig_perk_generate_keypair (src/keygen.c:114)
+==4886==    by 0x4009A5C: crypto_sign_keypair (src/sign.c:32)
+==4886==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4886== 
+==4886== Conditional jump or move depends on uninitialised value(s)
+==4886==    at 0x400E02F: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==4886==    by 0x400E02F: sig_perk_perm_set_random (???:41)
+==4886==    by 0x400322E: sig_perk_generate_keypair (src/keygen.c:126)
+==4886==    by 0x4009A5C: crypto_sign_keypair (src/sign.c:32)
+==4886==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4886==  Uninitialised value was created by a client request
+==4886==    at 0x4011217: randombytes (lib/randombytes/rng.c:187)
+==4886==    by 0x40031C0: sig_perk_generate_keypair (src/keygen.c:114)
+==4886==    by 0x4009A5C: crypto_sign_keypair (src/sign.c:32)
+==4886==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4886== 
+==4886== 
+==4886== HEAP SUMMARY:
+==4886==     in use at exit: 0 bytes in 0 blocks
+==4886==   total heap usage: 6,796 allocs, 6,796 frees, 561,204 bytes allocated
+==4886== 
+==4886== All heap blocks were freed -- no leaks are possible
+==4886== 
+==4886== ERROR SUMMARY: 2431 errors from 4 contexts (suppressed: 0 from 0)
+==4886== 
+==4886== 21 errors in context 1 of 4:
+==4886== Conditional jump or move depends on uninitialised value(s)
+==4886==    at 0x400E02F: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==4886==    by 0x400E02F: sig_perk_perm_set_random (???:41)
+==4886==    by 0x400322E: sig_perk_generate_keypair (src/keygen.c:126)
+==4886==    by 0x4009A5C: crypto_sign_keypair (src/sign.c:32)
+==4886==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4886==  Uninitialised value was created by a client request
+==4886==    at 0x4011217: randombytes (lib/randombytes/rng.c:187)
+==4886==    by 0x40031C0: sig_perk_generate_keypair (src/keygen.c:114)
+==4886==    by 0x4009A5C: crypto_sign_keypair (src/sign.c:32)
+==4886==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4886== 
+==4886== 
+==4886== 21 errors in context 2 of 4:
+==4886== Conditional jump or move depends on uninitialised value(s)
+==4886==    at 0x400E01E: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==4886==    by 0x400E01E: sig_perk_perm_set_random (???:41)
+==4886==    by 0x400322E: sig_perk_generate_keypair (src/keygen.c:126)
+==4886==    by 0x4009A5C: crypto_sign_keypair (src/sign.c:32)
+==4886==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4886==  Uninitialised value was created by a client request
+==4886==    at 0x4011217: randombytes (lib/randombytes/rng.c:187)
+==4886==    by 0x40031C0: sig_perk_generate_keypair (src/keygen.c:114)
+==4886==    by 0x4009A5C: crypto_sign_keypair (src/sign.c:32)
+==4886==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4886== 
+==4886== 
+==4886== 21 errors in context 3 of 4:
+==4886== Conditional jump or move depends on uninitialised value(s)
+==4886==    at 0x400E00C: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==4886==    by 0x400E00C: sig_perk_perm_set_random (???:41)
+==4886==    by 0x400322E: sig_perk_generate_keypair (src/keygen.c:126)
+==4886==    by 0x4009A5C: crypto_sign_keypair (src/sign.c:32)
+==4886==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4886==  Uninitialised value was created by a client request
+==4886==    at 0x4011217: randombytes (lib/randombytes/rng.c:187)
+==4886==    by 0x40031C0: sig_perk_generate_keypair (src/keygen.c:114)
+==4886==    by 0x4009A5C: crypto_sign_keypair (src/sign.c:32)
+==4886==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4886== 
+==4886== 
+==4886== 2368 errors in context 4 of 4:
+==4886== Use of uninitialised value of size 8
+==4886==    at 0x4010109: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==4886==    by 0x40030EE: sig_perk_sample_kernel_element (src/keygen.c:101)
+==4886==    by 0x400321F: sig_perk_generate_keypair (src/keygen.c:122)
+==4886==    by 0x4009A5C: crypto_sign_keypair (src/sign.c:32)
+==4886==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4886==  Uninitialised value was created by a client request
+==4886==    at 0x4011217: randombytes (lib/randombytes/rng.c:187)
+==4886==    by 0x40031D5: sig_perk_generate_keypair (src/keygen.c:115)
+==4886==    by 0x4009A5C: crypto_sign_keypair (src/sign.c:32)
+==4886==    by 0x40012B9: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==4886== 
+==4886== ERROR SUMMARY: 2431 errors from 4 contexts (suppressed: 0 from 0)

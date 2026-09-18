@@ -1,0 +1,88 @@
+==9974== Memcheck, a memory error detector
+==9974== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==9974== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==9974== Command: ./build/bin/timecop_sign_perk-5-short-keccak_keccak
+==9974== 
+==9974== Conditional jump or move depends on uninitialised value(s)
+==9974==    at 0x400EA85: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==9974==    by 0x400EB95: sig_perk_perm_set_random (src/permutation.c:41)
+==9974==    by 0x40039D0: sig_perk_generate_keypair (src/keygen.c:126)
+==9974==    by 0x400B16B: crypto_sign_keypair (src/sign.c:32)
+==9974==    by 0x4001455: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==9974==  Uninitialised value was created by a client request
+==9974==    at 0x4011F52: randombytes (lib/randombytes/rng.c:187)
+==9974==    by 0x4003975: sig_perk_generate_keypair (src/keygen.c:114)
+==9974==    by 0x400B16B: crypto_sign_keypair (src/sign.c:32)
+==9974==    by 0x4001455: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==9974== 
+==9974== Conditional jump or move depends on uninitialised value(s)
+==9974==    at 0x400EA85: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==9974==    by 0x400EB95: sig_perk_perm_set_random (src/permutation.c:41)
+==9974==    by 0x40019F6: sig_perk_private_key_from_bytes (src/parsing.c:126)
+==9974==    by 0x400B28A: crypto_sign (src/sign.c:57)
+==9974==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==9974==  Uninitialised value was created by a client request
+==9974==    at 0x40014B9: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==9974== 
+==9974== Conditional jump or move depends on uninitialised value(s)
+==9974==    at 0x4006BAE: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==9974==    by 0x4006A3D: sig_perk_compute_x_prime (src/prove_pkp.c:174)
+==9974==    by 0x4007D88: sig_perk_check_pkp (src/prove_pkp.c:330)
+==9974==    by 0x400C656: sig_perk_sign (src/signature.c:148)
+==9974==    by 0x400B3B6: crypto_sign (src/sign.c:72)
+==9974==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==9974==  Uninitialised value was created by a client request
+==9974==    at 0x4011F52: randombytes (lib/randombytes/rng.c:187)
+==9974==    by 0x400BF28: sig_perk_sign (src/signature.c:89)
+==9974==    by 0x400B3B6: crypto_sign (src/sign.c:72)
+==9974==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==9974== 
+==9974== 
+==9974== HEAP SUMMARY:
+==9974==     in use at exit: 0 bytes in 0 blocks
+==9974==   total heap usage: 6,826 allocs, 6,826 frees, 582,316 bytes allocated
+==9974== 
+==9974== All heap blocks were freed -- no leaks are possible
+==9974== 
+==9974== ERROR SUMMARY: 14158 errors from 3 contexts (suppressed: 0 from 0)
+==9974== 
+==9974== 117 errors in context 1 of 3:
+==9974== Conditional jump or move depends on uninitialised value(s)
+==9974==    at 0x400EA85: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==9974==    by 0x400EB95: sig_perk_perm_set_random (src/permutation.c:41)
+==9974==    by 0x40019F6: sig_perk_private_key_from_bytes (src/parsing.c:126)
+==9974==    by 0x400B28A: crypto_sign (src/sign.c:57)
+==9974==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==9974==  Uninitialised value was created by a client request
+==9974==    at 0x40014B9: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==9974== 
+==9974== 
+==9974== 117 errors in context 2 of 3:
+==9974== Conditional jump or move depends on uninitialised value(s)
+==9974==    at 0x400EA85: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==9974==    by 0x400EB95: sig_perk_perm_set_random (src/permutation.c:41)
+==9974==    by 0x40039D0: sig_perk_generate_keypair (src/keygen.c:126)
+==9974==    by 0x400B16B: crypto_sign_keypair (src/sign.c:32)
+==9974==    by 0x4001455: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==9974==  Uninitialised value was created by a client request
+==9974==    at 0x4011F52: randombytes (lib/randombytes/rng.c:187)
+==9974==    by 0x4003975: sig_perk_generate_keypair (src/keygen.c:114)
+==9974==    by 0x400B16B: crypto_sign_keypair (src/sign.c:32)
+==9974==    by 0x4001455: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==9974== 
+==9974== 
+==9974== 13924 errors in context 3 of 3:
+==9974== Conditional jump or move depends on uninitialised value(s)
+==9974==    at 0x4006BAE: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==9974==    by 0x4006A3D: sig_perk_compute_x_prime (src/prove_pkp.c:174)
+==9974==    by 0x4007D88: sig_perk_check_pkp (src/prove_pkp.c:330)
+==9974==    by 0x400C656: sig_perk_sign (src/signature.c:148)
+==9974==    by 0x400B3B6: crypto_sign (src/sign.c:72)
+==9974==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==9974==  Uninitialised value was created by a client request
+==9974==    at 0x4011F52: randombytes (lib/randombytes/rng.c:187)
+==9974==    by 0x400BF28: sig_perk_sign (src/signature.c:89)
+==9974==    by 0x400B3B6: crypto_sign (src/sign.c:72)
+==9974==    by 0x40014E9: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==9974== 
+==9974== ERROR SUMMARY: 14158 errors from 3 contexts (suppressed: 0 from 0)

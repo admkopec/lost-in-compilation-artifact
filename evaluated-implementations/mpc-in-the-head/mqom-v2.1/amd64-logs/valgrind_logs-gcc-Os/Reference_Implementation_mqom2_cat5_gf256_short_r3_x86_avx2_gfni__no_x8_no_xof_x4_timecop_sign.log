@@ -1,0 +1,76 @@
+==55131== Memcheck, a memory error detector
+==55131== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==55131== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==55131== Command: ./timecop_sign
+==55131== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x6D 0xCF 0xD0 0xC5 0xE5 0xEF 0xDA 0xEB
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x2 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==55131== valgrind: Unrecognised instruction at address 0x400d147.
+==55131==    at 0x400D147: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==55131==    by 0x400D147: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==55131==    by 0x400D147: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==55131==    by 0x400D325: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==55131==    by 0x400D325: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==55131==    by 0x400D325: field_ext_base_mat_mult (fields.h:202)
+==55131==    by 0x400D325: KeyGen (keygen.c:61)
+==55131==    by 0x400D48A: crypto_sign_keypair (keygen.c:158)
+==55131==    by 0x4001196: main (taint_sign.c:35)
+==55131== Your program just tried to execute an instruction that Valgrind
+==55131== did not recognise.  There are two possible reasons for this.
+==55131== 1. Your program has a bug and erroneously jumped to a non-code
+==55131==    location.  If you are running Memcheck and you just saw a
+==55131==    warning about a bad jump, it's probably your program's fault.
+==55131== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==55131==    i.e. it's Valgrind's fault.  If you think this is the case or
+==55131==    you are not sure, please let us know and we'll try to fix it.
+==55131== Either way, Valgrind will now raise a SIGILL signal which will
+==55131== probably kill your program.
+==55131== 
+==55131== Process terminating with default action of signal 4 (SIGILL)
+==55131==  Illegal opcode at address 0x400D147
+==55131==    at 0x400D147: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==55131==    by 0x400D147: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==55131==    by 0x400D147: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==55131==    by 0x400D325: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==55131==    by 0x400D325: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==55131==    by 0x400D325: field_ext_base_mat_mult (fields.h:202)
+==55131==    by 0x400D325: KeyGen (keygen.c:61)
+==55131==    by 0x400D48A: crypto_sign_keypair (keygen.c:158)
+==55131==    by 0x4001196: main (taint_sign.c:35)
+==55131== 
+==55131== HEAP SUMMARY:
+==55131==     in use at exit: 908,582 bytes in 4 blocks
+==55131==   total heap usage: 6 allocs, 2 frees, 1,070,150 bytes allocated
+==55131== 
+==55131== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==55131==    at 0x48893D6: calloc (vg_replace_malloc.c:1616)
+==55131==    by 0x4001153: main (taint_sign.c:30)
+==55131== 
+==55131== 9,216 bytes in 1 blocks are still reachable in loss record 2 of 4
+==55131==    at 0x48817EF: malloc (vg_replace_malloc.c:447)
+==55131==    by 0x400CEBA: mqom_malloc (common.h:43)
+==55131==    by 0x400D1F9: KeyGen (keygen.c:29)
+==55131==    by 0x400D48A: crypto_sign_keypair (keygen.c:158)
+==55131==    by 0x4001196: main (taint_sign.c:35)
+==55131== 
+==55131== 14,597 bytes in 1 blocks are still reachable in loss record 3 of 4
+==55131==    at 0x48893D6: calloc (vg_replace_malloc.c:1616)
+==55131==    by 0x4001165: main (taint_sign.c:31)
+==55131== 
+==55131== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==55131==    at 0x48817EF: malloc (vg_replace_malloc.c:447)
+==55131==    by 0x400CEBA: mqom_malloc (common.h:43)
+==55131==    by 0x400D1E1: KeyGen (keygen.c:24)
+==55131==    by 0x400D48A: crypto_sign_keypair (keygen.c:158)
+==55131==    by 0x4001196: main (taint_sign.c:35)
+==55131== 
+==55131== LEAK SUMMARY:
+==55131==    definitely lost: 0 bytes in 0 blocks
+==55131==    indirectly lost: 0 bytes in 0 blocks
+==55131==      possibly lost: 0 bytes in 0 blocks
+==55131==    still reachable: 908,582 bytes in 4 blocks
+==55131==         suppressed: 0 bytes in 0 blocks
+==55131== 
+==55131== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

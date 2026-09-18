@@ -1,0 +1,58 @@
+==98000== Memcheck, a memory error detector
+==98000== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==98000== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==98000== Command: ./timecop_keygen
+==98000== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x44 0x24 0x60 0x45 0x8D 0x69
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==98000== valgrind: Unrecognised instruction at address 0x401cbd7.
+==98000==    at 0x401CBD7: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==98000==    by 0x401CBD7: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==98000==    by 0x401CBD7: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==98000==    by 0x401D214: field_base_ext_vect_mult (fields.h:192)
+==98000==    by 0x401D214: KeyGen (keygen.c:128)
+==98000==    by 0x401D34F: crypto_sign_keypair (keygen.c:158)
+==98000==    by 0x4001201: main (taint_keygen.c:22)
+==98000== Your program just tried to execute an instruction that Valgrind
+==98000== did not recognise.  There are two possible reasons for this.
+==98000== 1. Your program has a bug and erroneously jumped to a non-code
+==98000==    location.  If you are running Memcheck and you just saw a
+==98000==    warning about a bad jump, it's probably your program's fault.
+==98000== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==98000==    i.e. it's Valgrind's fault.  If you think this is the case or
+==98000==    you are not sure, please let us know and we'll try to fix it.
+==98000== Either way, Valgrind will now raise a SIGILL signal which will
+==98000== probably kill your program.
+==98000== 
+==98000== Process terminating with default action of signal 4 (SIGILL)
+==98000==  Illegal opcode at address 0x401CBD7
+==98000==    at 0x401CBD7: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==98000==    by 0x401CBD7: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==98000==    by 0x401CBD7: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==98000==    by 0x401D214: field_base_ext_vect_mult (fields.h:192)
+==98000==    by 0x401D214: KeyGen (keygen.c:128)
+==98000==    by 0x401D34F: crypto_sign_keypair (keygen.c:158)
+==98000==    by 0x4001201: main (taint_keygen.c:22)
+==98000== 
+==98000== HEAP SUMMARY:
+==98000==     in use at exit: 148 bytes in 2 blocks
+==98000==   total heap usage: 3 allocs, 1 frees, 53,396 bytes allocated
+==98000== 
+==98000== 60 bytes in 1 blocks are still reachable in loss record 1 of 2
+==98000==    at 0x489A3D6: calloc (vg_replace_malloc.c:1616)
+==98000==    by 0x400117D: main (taint_keygen.c:17)
+==98000== 
+==98000== 88 bytes in 1 blocks are still reachable in loss record 2 of 2
+==98000==    at 0x489A3D6: calloc (vg_replace_malloc.c:1616)
+==98000==    by 0x4001193: main (taint_keygen.c:18)
+==98000== 
+==98000== LEAK SUMMARY:
+==98000==    definitely lost: 0 bytes in 0 blocks
+==98000==    indirectly lost: 0 bytes in 0 blocks
+==98000==      possibly lost: 0 bytes in 0 blocks
+==98000==    still reachable: 148 bytes in 2 blocks
+==98000==         suppressed: 0 bytes in 0 blocks
+==98000== 
+==98000== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

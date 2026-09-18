@@ -1,0 +1,74 @@
+==26293== Memcheck, a memory error detector
+==26293== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==26293== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==26293== Command: ./timecop_keygen
+==26293== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0x42 0x1D 0xCF 0xE5 0xC4 0x41 0x25 0xEF 0xDC
+vex amd64->IR:   REX=0 REX.W=0 REX.R=1 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0xC ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==26293== valgrind: Unrecognised instruction at address 0x4017566.
+==26293==    at 0x4017566: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==26293==    by 0x4017566: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==26293==    by 0x4017566: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==26293==    by 0x4017566: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==26293==    by 0x4017566: field_ext_base_mat_mult (fields.h:202)
+==26293==    by 0x4017566: KeyGen (???:61)
+==26293==    by 0x40178EC: crypto_sign_keypair (keygen.c:158)
+==26293==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==26293== Your program just tried to execute an instruction that Valgrind
+==26293== did not recognise.  There are two possible reasons for this.
+==26293== 1. Your program has a bug and erroneously jumped to a non-code
+==26293==    location.  If you are running Memcheck and you just saw a
+==26293==    warning about a bad jump, it's probably your program's fault.
+==26293== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==26293==    i.e. it's Valgrind's fault.  If you think this is the case or
+==26293==    you are not sure, please let us know and we'll try to fix it.
+==26293== Either way, Valgrind will now raise a SIGILL signal which will
+==26293== probably kill your program.
+==26293== 
+==26293== Process terminating with default action of signal 4 (SIGILL)
+==26293==  Illegal opcode at address 0x4017566
+==26293==    at 0x4017566: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==26293==    by 0x4017566: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==26293==    by 0x4017566: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==26293==    by 0x4017566: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==26293==    by 0x4017566: field_ext_base_mat_mult (fields.h:202)
+==26293==    by 0x4017566: KeyGen (???:61)
+==26293==    by 0x40178EC: crypto_sign_keypair (keygen.c:158)
+==26293==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==26293== 
+==26293== HEAP SUMMARY:
+==26293==     in use at exit: 113,104 bytes in 4 blocks
+==26293==   total heap usage: 6 allocs, 2 frees, 193,888 bytes allocated
+==26293== 
+==26293== 80 bytes in 1 blocks are still reachable in loss record 1 of 4
+==26293==    at 0x48963D6: calloc (vg_replace_malloc.c:1616)
+==26293==    by 0x4001333: main (ct_tests/taint_keygen.c:17)
+==26293== 
+==26293== 128 bytes in 1 blocks are still reachable in loss record 2 of 4
+==26293==    at 0x48963D6: calloc (vg_replace_malloc.c:1616)
+==26293==    by 0x4001349: main (ct_tests/taint_keygen.c:18)
+==26293== 
+==26293== 2,304 bytes in 1 blocks are still reachable in loss record 3 of 4
+==26293==    at 0x488E7EF: malloc (vg_replace_malloc.c:447)
+==26293==    by 0x4016FA6: mqom_malloc (common.h:43)
+==26293==    by 0x4016FA6: KeyGen (???:29)
+==26293==    by 0x40178EC: crypto_sign_keypair (keygen.c:158)
+==26293==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==26293== 
+==26293== 110,592 bytes in 1 blocks are still reachable in loss record 4 of 4
+==26293==    at 0x488E7EF: malloc (vg_replace_malloc.c:447)
+==26293==    by 0x4016EC3: mqom_malloc (common.h:43)
+==26293==    by 0x4016EC3: KeyGen (???:24)
+==26293==    by 0x40178EC: crypto_sign_keypair (keygen.c:158)
+==26293==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==26293== 
+==26293== LEAK SUMMARY:
+==26293==    definitely lost: 0 bytes in 0 blocks
+==26293==    indirectly lost: 0 bytes in 0 blocks
+==26293==      possibly lost: 0 bytes in 0 blocks
+==26293==    still reachable: 113,104 bytes in 4 blocks
+==26293==         suppressed: 0 bytes in 0 blocks
+==26293== 
+==26293== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

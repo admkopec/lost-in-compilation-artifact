@@ -1,0 +1,76 @@
+==6805== Memcheck, a memory error detector
+==6805== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==6805== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==6805== Command: ./timecop_sign
+==6805== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC5 0xED 0xEF 0xD0 0x41
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==6805== valgrind: Unrecognised instruction at address 0x401e8b2.
+==6805==    at 0x401E8B2: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==6805==    by 0x401E8B2: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==6805==    by 0x401E8B2: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==6805==    by 0x401EB6A: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==6805==    by 0x401EB6A: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==6805==    by 0x401EB6A: field_ext_base_mat_mult (fields.h:202)
+==6805==    by 0x401EB6A: KeyGen (keygen.c:61)
+==6805==    by 0x401EE7F: crypto_sign_keypair (keygen.c:158)
+==6805==    by 0x4001470: main (taint_sign.c:35)
+==6805== Your program just tried to execute an instruction that Valgrind
+==6805== did not recognise.  There are two possible reasons for this.
+==6805== 1. Your program has a bug and erroneously jumped to a non-code
+==6805==    location.  If you are running Memcheck and you just saw a
+==6805==    warning about a bad jump, it's probably your program's fault.
+==6805== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==6805==    i.e. it's Valgrind's fault.  If you think this is the case or
+==6805==    you are not sure, please let us know and we'll try to fix it.
+==6805== Either way, Valgrind will now raise a SIGILL signal which will
+==6805== probably kill your program.
+==6805== 
+==6805== Process terminating with default action of signal 4 (SIGILL)
+==6805==  Illegal opcode at address 0x401E8B2
+==6805==    at 0x401E8B2: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==6805==    by 0x401E8B2: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==6805==    by 0x401E8B2: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==6805==    by 0x401EB6A: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==6805==    by 0x401EB6A: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==6805==    by 0x401EB6A: field_ext_base_mat_mult (fields.h:202)
+==6805==    by 0x401EB6A: KeyGen (keygen.c:61)
+==6805==    by 0x401EE7F: crypto_sign_keypair (keygen.c:158)
+==6805==    by 0x4001470: main (taint_sign.c:35)
+==6805== 
+==6805== HEAP SUMMARY:
+==6805==     in use at exit: 906,982 bytes in 4 blocks
+==6805==   total heap usage: 6 allocs, 2 frees, 1,068,550 bytes allocated
+==6805== 
+==6805== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==6805==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==6805==    by 0x40013F5: main (taint_sign.c:30)
+==6805== 
+==6805== 9,216 bytes in 1 blocks are still reachable in loss record 2 of 4
+==6805==    at 0x48937EF: malloc (vg_replace_malloc.c:447)
+==6805==    by 0x401EE01: mqom_malloc (common.h:43)
+==6805==    by 0x401EE01: KeyGen (keygen.c:29)
+==6805==    by 0x401EE7F: crypto_sign_keypair (keygen.c:158)
+==6805==    by 0x4001470: main (taint_sign.c:35)
+==6805== 
+==6805== 12,997 bytes in 1 blocks are still reachable in loss record 3 of 4
+==6805==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==6805==    by 0x4001407: main (taint_sign.c:31)
+==6805== 
+==6805== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==6805==    at 0x48937EF: malloc (vg_replace_malloc.c:447)
+==6805==    by 0x401E9A3: mqom_malloc (common.h:43)
+==6805==    by 0x401E9A3: KeyGen (keygen.c:24)
+==6805==    by 0x401EE7F: crypto_sign_keypair (keygen.c:158)
+==6805==    by 0x4001470: main (taint_sign.c:35)
+==6805== 
+==6805== LEAK SUMMARY:
+==6805==    definitely lost: 0 bytes in 0 blocks
+==6805==    indirectly lost: 0 bytes in 0 blocks
+==6805==      possibly lost: 0 bytes in 0 blocks
+==6805==    still reachable: 906,982 bytes in 4 blocks
+==6805==         suppressed: 0 bytes in 0 blocks
+==6805== 
+==6805== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

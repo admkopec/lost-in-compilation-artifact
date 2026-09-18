@@ -1,0 +1,76 @@
+==157== Memcheck, a memory error detector
+==157== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==157== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==157== Command: ./build/bin/timecop_sign_perk-1-fast-aes_aes
+==157== 
+==157== Conditional jump or move depends on uninitialised value(s)
+==157==    at 0x4009A95: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==157==    by 0x4009B85: sig_perk_perm_set_random (src/permutation.c:41)
+==157==    by 0x40026F0: sig_perk_generate_keypair (src/keygen.c:126)
+==157==    by 0x4006FDA: crypto_sign_keypair (src/sign.c:31)
+==157==    by 0x40013D5: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==157==  Uninitialised value was created by a client request
+==157==    at 0x400B926: randombytes (lib/randombytes/rng.c:186)
+==157==    by 0x4002693: sig_perk_generate_keypair (src/keygen.c:114)
+==157==    by 0x4006FDA: crypto_sign_keypair (src/sign.c:31)
+==157==    by 0x40013D5: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==157== 
+==157== Conditional jump or move depends on uninitialised value(s)
+==157==    at 0x4009A95: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==157==    by 0x4009B85: sig_perk_perm_set_random (src/permutation.c:41)
+==157==    by 0x40070CD: crypto_sign (src/sign.c:56)
+==157==    by 0x4001431: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==157==  Uninitialised value was created by a client request
+==157==    at 0x4001414: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==157== 
+==157== Conditional jump or move depends on uninitialised value(s)
+==157==    at 0x4003E75: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==157==    by 0x4003E75: sig_perk_compute_x_prime (???:174)
+==157==    by 0x4004C63: sig_perk_check_pkp (src/prove_pkp.c:330)
+==157==    by 0x4007F18: sig_perk_sign (src/signature.c:148)
+==157==    by 0x40071C5: crypto_sign (src/sign.c:71)
+==157==    by 0x4001431: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==157== 
+==157== 
+==157== HEAP SUMMARY:
+==157==     in use at exit: 0 bytes in 0 blocks
+==157==   total heap usage: 6,811 allocs, 6,811 frees, 568,578 bytes allocated
+==157== 
+==157== All heap blocks were freed -- no leaks are possible
+==157== 
+==157== ERROR SUMMARY: 4222 errors from 3 contexts (suppressed: 0 from 0)
+==157== 
+==157== 63 errors in context 1 of 3:
+==157== Conditional jump or move depends on uninitialised value(s)
+==157==    at 0x4009A95: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==157==    by 0x4009B85: sig_perk_perm_set_random (src/permutation.c:41)
+==157==    by 0x40070CD: crypto_sign (src/sign.c:56)
+==157==    by 0x4001431: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==157==  Uninitialised value was created by a client request
+==157==    at 0x4001414: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==157== 
+==157== 
+==157== 63 errors in context 2 of 3:
+==157== Conditional jump or move depends on uninitialised value(s)
+==157==    at 0x4009A95: sig_perk_perm_gen_given_random_input (src/permutation.c:0)
+==157==    by 0x4009B85: sig_perk_perm_set_random (src/permutation.c:41)
+==157==    by 0x40026F0: sig_perk_generate_keypair (src/keygen.c:126)
+==157==    by 0x4006FDA: crypto_sign_keypair (src/sign.c:31)
+==157==    by 0x40013D5: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==157==  Uninitialised value was created by a client request
+==157==    at 0x400B926: randombytes (lib/randombytes/rng.c:186)
+==157==    by 0x4002693: sig_perk_generate_keypair (src/keygen.c:114)
+==157==    by 0x4006FDA: crypto_sign_keypair (src/sign.c:31)
+==157==    by 0x40013D5: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==157== 
+==157== 
+==157== 4096 errors in context 3 of 3:
+==157== Conditional jump or move depends on uninitialised value(s)
+==157==    at 0x4003E75: sig_perk_scal_mul_share1 (src/prove_pkp.c:146)
+==157==    by 0x4003E75: sig_perk_compute_x_prime (???:174)
+==157==    by 0x4004C63: sig_perk_check_pkp (src/prove_pkp.c:330)
+==157==    by 0x4007F18: sig_perk_sign (src/signature.c:148)
+==157==    by 0x40071C5: crypto_sign (src/sign.c:71)
+==157==    by 0x4001431: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==157== 
+==157== ERROR SUMMARY: 4222 errors from 3 contexts (suppressed: 0 from 0)

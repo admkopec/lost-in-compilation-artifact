@@ -1,0 +1,74 @@
+==9619== Memcheck, a memory error detector
+==9619== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==9619== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==9619== Command: ./timecop_keygen
+==9619== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==9619== valgrind: Unrecognised instruction at address 0x403e2cd.
+==9619==    at 0x403E2CD: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==9619==    by 0x403D3E5: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==9619==    by 0x403D252: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==9619==    by 0x403D1FF: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==9619==    by 0x403CEB2: field_ext_base_mat_mult (fields.h:202)
+==9619==    by 0x403CBD2: KeyGen (keygen.c:61)
+==9619==    by 0x403D09E: crypto_sign_keypair (keygen.c:158)
+==9619==    by 0x4001411: main (ct_tests/taint_keygen.c:22)
+==9619== Your program just tried to execute an instruction that Valgrind
+==9619== did not recognise.  There are two possible reasons for this.
+==9619== 1. Your program has a bug and erroneously jumped to a non-code
+==9619==    location.  If you are running Memcheck and you just saw a
+==9619==    warning about a bad jump, it's probably your program's fault.
+==9619== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==9619==    i.e. it's Valgrind's fault.  If you think this is the case or
+==9619==    you are not sure, please let us know and we'll try to fix it.
+==9619== Either way, Valgrind will now raise a SIGILL signal which will
+==9619== probably kill your program.
+==9619== 
+==9619== Process terminating with default action of signal 4 (SIGILL)
+==9619==  Illegal opcode at address 0x403E2CD
+==9619==    at 0x403E2CD: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==9619==    by 0x403D3E5: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==9619==    by 0x403D252: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==9619==    by 0x403D1FF: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==9619==    by 0x403CEB2: field_ext_base_mat_mult (fields.h:202)
+==9619==    by 0x403CBD2: KeyGen (keygen.c:61)
+==9619==    by 0x403D09E: crypto_sign_keypair (keygen.c:158)
+==9619==    by 0x4001411: main (ct_tests/taint_keygen.c:22)
+==9619== 
+==9619== HEAP SUMMARY:
+==9619==     in use at exit: 787,478 bytes in 4 blocks
+==9619==   total heap usage: 6 allocs, 2 frees, 904,972 bytes allocated
+==9619== 
+==9619== 122 bytes in 1 blocks are still reachable in loss record 1 of 4
+==9619==    at 0x49A63D6: calloc (vg_replace_malloc.c:1616)
+==9619==    by 0x4001380: main (ct_tests/taint_keygen.c:17)
+==9619== 
+==9619== 180 bytes in 1 blocks are still reachable in loss record 2 of 4
+==9619==    at 0x49A63D6: calloc (vg_replace_malloc.c:1616)
+==9619==    by 0x4001396: main (ct_tests/taint_keygen.c:18)
+==9619== 
+==9619== 6,728 bytes in 1 blocks are still reachable in loss record 3 of 4
+==9619==    at 0x499E7EF: malloc (vg_replace_malloc.c:447)
+==9619==    by 0x403CD24: mqom_malloc (common.h:43)
+==9619==    by 0x403CA48: KeyGen (keygen.c:29)
+==9619==    by 0x403D09E: crypto_sign_keypair (keygen.c:158)
+==9619==    by 0x4001411: main (ct_tests/taint_keygen.c:22)
+==9619== 
+==9619== 780,448 bytes in 1 blocks are still reachable in loss record 4 of 4
+==9619==    at 0x499E7EF: malloc (vg_replace_malloc.c:447)
+==9619==    by 0x403CD24: mqom_malloc (common.h:43)
+==9619==    by 0x403CA1D: KeyGen (keygen.c:24)
+==9619==    by 0x403D09E: crypto_sign_keypair (keygen.c:158)
+==9619==    by 0x4001411: main (ct_tests/taint_keygen.c:22)
+==9619== 
+==9619== LEAK SUMMARY:
+==9619==    definitely lost: 0 bytes in 0 blocks
+==9619==    indirectly lost: 0 bytes in 0 blocks
+==9619==      possibly lost: 0 bytes in 0 blocks
+==9619==    still reachable: 787,478 bytes in 4 blocks
+==9619==         suppressed: 0 bytes in 0 blocks
+==9619== 
+==9619== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

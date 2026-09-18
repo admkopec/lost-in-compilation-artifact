@@ -1,0 +1,38 @@
+==97096== Memcheck, a memory error detector
+==97096== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==97096== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==97096== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde3f/build_valgrind_sha3_gcc-O0/ct_tests/timecop-keygen-ryde-3f
+==97096== 
+==97096== Conditional jump or move depends on uninitialised value(s)
+==97096==    at 0x402F1B0: field_vector_random_full_rank_with_one (field_vector.c:267)
+==97096==    by 0x4028A77: ryde_keygen (keygen.c:63)
+==97096==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==97096==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==97096==  Uninitialised value was created by a client request
+==97096==    at 0x402C716: randombytes (rng.c:125)
+==97096==    by 0x4028930: ryde_keygen (keygen.c:47)
+==97096==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==97096==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==97096== 
+==97096== 
+==97096== HEAP SUMMARY:
+==97096==     in use at exit: 0 bytes in 0 blocks
+==97096==   total heap usage: 6,790 allocs, 6,790 frees, 559,841 bytes allocated
+==97096== 
+==97096== All heap blocks were freed -- no leaks are possible
+==97096== 
+==97096== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==97096== 
+==97096== 1 errors in context 1 of 1:
+==97096== Conditional jump or move depends on uninitialised value(s)
+==97096==    at 0x402F1B0: field_vector_random_full_rank_with_one (field_vector.c:267)
+==97096==    by 0x4028A77: ryde_keygen (keygen.c:63)
+==97096==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==97096==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==97096==  Uninitialised value was created by a client request
+==97096==    at 0x402C716: randombytes (rng.c:125)
+==97096==    by 0x4028930: ryde_keygen (keygen.c:47)
+==97096==    by 0x400172E: crypto_sign_keypair (sign.c:23)
+==97096==    by 0x400166B: main (taint_crypto_sign_keypair.c:21)
+==97096== 
+==97096== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

@@ -1,0 +1,56 @@
+==38224== Memcheck, a memory error detector
+==38224== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==38224== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==38224== Command: ./timecop_sign
+==38224== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==38224== valgrind: Unrecognised instruction at address 0x404382d.
+==38224==    at 0x404382D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==38224==    by 0x4042935: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==38224==    by 0x4042302: field_base_ext_vect_mult (fields.h:192)
+==38224==    by 0x4042114: KeyGen (keygen.c:128)
+==38224==    by 0x404244E: crypto_sign_keypair (keygen.c:158)
+==38224==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==38224== Your program just tried to execute an instruction that Valgrind
+==38224== did not recognise.  There are two possible reasons for this.
+==38224== 1. Your program has a bug and erroneously jumped to a non-code
+==38224==    location.  If you are running Memcheck and you just saw a
+==38224==    warning about a bad jump, it's probably your program's fault.
+==38224== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==38224==    i.e. it's Valgrind's fault.  If you think this is the case or
+==38224==    you are not sure, please let us know and we'll try to fix it.
+==38224== Either way, Valgrind will now raise a SIGILL signal which will
+==38224== probably kill your program.
+==38224== 
+==38224== Process terminating with default action of signal 4 (SIGILL)
+==38224==  Illegal opcode at address 0x404382D
+==38224==    at 0x404382D: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==38224==    by 0x4042935: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==38224==    by 0x4042302: field_base_ext_vect_mult (fields.h:192)
+==38224==    by 0x4042114: KeyGen (keygen.c:128)
+==38224==    by 0x404244E: crypto_sign_keypair (keygen.c:158)
+==38224==    by 0x4001425: main (ct_tests/taint_sign.c:35)
+==38224== 
+==38224== HEAP SUMMARY:
+==38224==     in use at exit: 6,886 bytes in 2 blocks
+==38224==   total heap usage: 3 allocs, 1 frees, 163,046 bytes allocated
+==38224== 
+==38224== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==38224==    at 0x49AD3D6: calloc (vg_replace_malloc.c:1616)
+==38224==    by 0x40013D5: main (ct_tests/taint_sign.c:30)
+==38224== 
+==38224== 6,853 bytes in 1 blocks are still reachable in loss record 2 of 2
+==38224==    at 0x49AD3D6: calloc (vg_replace_malloc.c:1616)
+==38224==    by 0x40013EE: main (ct_tests/taint_sign.c:31)
+==38224== 
+==38224== LEAK SUMMARY:
+==38224==    definitely lost: 0 bytes in 0 blocks
+==38224==    indirectly lost: 0 bytes in 0 blocks
+==38224==      possibly lost: 0 bytes in 0 blocks
+==38224==    still reachable: 6,886 bytes in 2 blocks
+==38224==         suppressed: 0 bytes in 0 blocks
+==38224== 
+==38224== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

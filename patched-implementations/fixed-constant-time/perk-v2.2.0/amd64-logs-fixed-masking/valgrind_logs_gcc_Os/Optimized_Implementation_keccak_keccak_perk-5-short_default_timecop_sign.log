@@ -1,0 +1,80 @@
+==33017== Memcheck, a memory error detector
+==33017== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==33017== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==33017== Command: ./build/bin/timecop_sign_perk-5-short-keccak_keccak
+==33017== 
+==33017== Conditional jump or move depends on uninitialised value(s)
+==33017==    at 0x4008986: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==33017==    by 0x4008A49: sig_perk_perm_set_random (permutation.c:41)
+==33017==    by 0x4002720: sig_perk_generate_keypair (keygen.c:126)
+==33017==    by 0x4006349: crypto_sign_keypair (sign.c:32)
+==33017==    by 0x4001218: main (taint_crypto_sign.c:30)
+==33017==  Uninitialised value was created by a client request
+==33017==    at 0x400A577: randombytes (rng.c:187)
+==33017==    by 0x40026C6: sig_perk_generate_keypair (keygen.c:114)
+==33017==    by 0x4006349: crypto_sign_keypair (sign.c:32)
+==33017==    by 0x4001218: main (taint_crypto_sign.c:30)
+==33017== 
+==33017== Conditional jump or move depends on uninitialised value(s)
+==33017==    at 0x4008986: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==33017==    by 0x4008A49: sig_perk_perm_set_random (permutation.c:41)
+==33017==    by 0x400648A: crypto_sign (sign.c:57)
+==33017==    by 0x400127D: main (taint_crypto_sign.c:33)
+==33017==  Uninitialised value was created by a client request
+==33017==    at 0x400125C: main (taint_crypto_sign.c:32)
+==33017== 
+==33017== Conditional jump or move depends on uninitialised value(s)
+==33017==    at 0x4001711: sig_perk_public_key_from_bytes (parsing.c:105)
+==33017==    by 0x400649E: crypto_sign (sign.c:58)
+==33017==    by 0x400127D: main (taint_crypto_sign.c:33)
+==33017==  Uninitialised value was created by a client request
+==33017==    at 0x400A577: randombytes (rng.c:187)
+==33017==    by 0x40026C6: sig_perk_generate_keypair (keygen.c:114)
+==33017==    by 0x4006349: crypto_sign_keypair (sign.c:32)
+==33017==    by 0x4001218: main (taint_crypto_sign.c:30)
+==33017== 
+==33017== 
+==33017== HEAP SUMMARY:
+==33017==     in use at exit: 0 bytes in 0 blocks
+==33017==   total heap usage: 6,826 allocs, 6,826 frees, 582,316 bytes allocated
+==33017== 
+==33017== All heap blocks were freed -- no leaks are possible
+==33017== 
+==33017== ERROR SUMMARY: 235 errors from 3 contexts (suppressed: 0 from 0)
+==33017== 
+==33017== 1 errors in context 1 of 3:
+==33017== Conditional jump or move depends on uninitialised value(s)
+==33017==    at 0x4001711: sig_perk_public_key_from_bytes (parsing.c:105)
+==33017==    by 0x400649E: crypto_sign (sign.c:58)
+==33017==    by 0x400127D: main (taint_crypto_sign.c:33)
+==33017==  Uninitialised value was created by a client request
+==33017==    at 0x400A577: randombytes (rng.c:187)
+==33017==    by 0x40026C6: sig_perk_generate_keypair (keygen.c:114)
+==33017==    by 0x4006349: crypto_sign_keypair (sign.c:32)
+==33017==    by 0x4001218: main (taint_crypto_sign.c:30)
+==33017== 
+==33017== 
+==33017== 117 errors in context 2 of 3:
+==33017== Conditional jump or move depends on uninitialised value(s)
+==33017==    at 0x4008986: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==33017==    by 0x4008A49: sig_perk_perm_set_random (permutation.c:41)
+==33017==    by 0x400648A: crypto_sign (sign.c:57)
+==33017==    by 0x400127D: main (taint_crypto_sign.c:33)
+==33017==  Uninitialised value was created by a client request
+==33017==    at 0x400125C: main (taint_crypto_sign.c:32)
+==33017== 
+==33017== 
+==33017== 117 errors in context 3 of 3:
+==33017== Conditional jump or move depends on uninitialised value(s)
+==33017==    at 0x4008986: sig_perk_perm_gen_given_random_input (permutation.c:23)
+==33017==    by 0x4008A49: sig_perk_perm_set_random (permutation.c:41)
+==33017==    by 0x4002720: sig_perk_generate_keypair (keygen.c:126)
+==33017==    by 0x4006349: crypto_sign_keypair (sign.c:32)
+==33017==    by 0x4001218: main (taint_crypto_sign.c:30)
+==33017==  Uninitialised value was created by a client request
+==33017==    at 0x400A577: randombytes (rng.c:187)
+==33017==    by 0x40026C6: sig_perk_generate_keypair (keygen.c:114)
+==33017==    by 0x4006349: crypto_sign_keypair (sign.c:32)
+==33017==    by 0x4001218: main (taint_crypto_sign.c:30)
+==33017== 
+==33017== ERROR SUMMARY: 235 errors from 3 contexts (suppressed: 0 from 0)

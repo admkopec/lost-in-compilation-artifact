@@ -1,0 +1,62 @@
+==39778== Memcheck, a memory error detector
+==39778== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==39778== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==39778== Command: ./timecop_sign
+==39778== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC5 0xFD 0x6F 0xAD 0x70
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==39778== valgrind: Unrecognised instruction at address 0x4007053.
+==39778==    at 0x4007053: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==39778==    by 0x4007053: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==39778==    by 0x4007053: gf256_constant_vect_mult_avx2 (fields_avx2.h:395)
+==39778==    by 0x4007053: field_ext_constant_vect_mult (fields.h:163)
+==39778==    by 0x4007053: BLC_Commit_default (blc_default.c:194)
+==39778==    by 0x402ABFD: Sign (sign.c:139)
+==39778==    by 0x402AFDE: crypto_sign_signature (sign.c:206)
+==39778==    by 0x402AFDE: crypto_sign (sign.c:225)
+==39778==    by 0x40012A4: main (taint_sign.c:38)
+==39778== Your program just tried to execute an instruction that Valgrind
+==39778== did not recognise.  There are two possible reasons for this.
+==39778== 1. Your program has a bug and erroneously jumped to a non-code
+==39778==    location.  If you are running Memcheck and you just saw a
+==39778==    warning about a bad jump, it's probably your program's fault.
+==39778== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==39778==    i.e. it's Valgrind's fault.  If you think this is the case or
+==39778==    you are not sure, please let us know and we'll try to fix it.
+==39778== Either way, Valgrind will now raise a SIGILL signal which will
+==39778== probably kill your program.
+==39778== 
+==39778== Process terminating with default action of signal 4 (SIGILL)
+==39778==  Illegal opcode at address 0x4007053
+==39778==    at 0x4007053: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==39778==    by 0x4007053: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==39778==    by 0x4007053: gf256_constant_vect_mult_avx2 (fields_avx2.h:395)
+==39778==    by 0x4007053: field_ext_constant_vect_mult (fields.h:163)
+==39778==    by 0x4007053: BLC_Commit_default (blc_default.c:194)
+==39778==    by 0x402ABFD: Sign (sign.c:139)
+==39778==    by 0x402AFDE: crypto_sign_signature (sign.c:206)
+==39778==    by 0x402AFDE: crypto_sign (sign.c:225)
+==39778==    by 0x40012A4: main (taint_sign.c:38)
+==39778== 
+==39778== HEAP SUMMARY:
+==39778==     in use at exit: 13,190 bytes in 2 blocks
+==39778==   total heap usage: 7 allocs, 5 frees, 5,001,574 bytes allocated
+==39778== 
+==39778== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==39778==    at 0x48A83D6: calloc (vg_replace_malloc.c:1616)
+==39778==    by 0x40011D2: main (taint_sign.c:30)
+==39778== 
+==39778== 13,157 bytes in 1 blocks are still reachable in loss record 2 of 2
+==39778==    at 0x48A83D6: calloc (vg_replace_malloc.c:1616)
+==39778==    by 0x40011E4: main (taint_sign.c:31)
+==39778== 
+==39778== LEAK SUMMARY:
+==39778==    definitely lost: 0 bytes in 0 blocks
+==39778==    indirectly lost: 0 bytes in 0 blocks
+==39778==      possibly lost: 0 bytes in 0 blocks
+==39778==    still reachable: 13,190 bytes in 2 blocks
+==39778==         suppressed: 0 bytes in 0 blocks
+==39778== 
+==39778== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

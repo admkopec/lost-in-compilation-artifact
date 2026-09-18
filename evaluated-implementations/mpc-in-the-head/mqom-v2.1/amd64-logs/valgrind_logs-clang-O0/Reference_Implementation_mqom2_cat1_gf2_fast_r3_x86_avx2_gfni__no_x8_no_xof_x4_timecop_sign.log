@@ -1,0 +1,60 @@
+==83639== Memcheck, a memory error detector
+==83639== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==83639== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==83639== Command: ./timecop_sign
+==83639== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x89 0xEC 0x5D 0xC3
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==83639== valgrind: Unrecognised instruction at address 0x40260ed.
+==83639==    at 0x40260ED: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==83639==    by 0x4025FF8: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==83639==    by 0x40220DE: field_ext_constant_vect_mult (fields.h:163)
+==83639==    by 0x4021894: BLC_Commit_default (blc/blc_default.c:194)
+==83639==    by 0x403A3D9: Sign (sign.c:139)
+==83639==    by 0x403A89F: crypto_sign_signature (sign.c:206)
+==83639==    by 0x403A938: crypto_sign (sign.c:225)
+==83639==    by 0x40014A1: main (ct_tests/taint_sign.c:38)
+==83639== Your program just tried to execute an instruction that Valgrind
+==83639== did not recognise.  There are two possible reasons for this.
+==83639== 1. Your program has a bug and erroneously jumped to a non-code
+==83639==    location.  If you are running Memcheck and you just saw a
+==83639==    warning about a bad jump, it's probably your program's fault.
+==83639== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==83639==    i.e. it's Valgrind's fault.  If you think this is the case or
+==83639==    you are not sure, please let us know and we'll try to fix it.
+==83639== Either way, Valgrind will now raise a SIGILL signal which will
+==83639== probably kill your program.
+==83639== 
+==83639== Process terminating with default action of signal 4 (SIGILL)
+==83639==  Illegal opcode at address 0x40260ED
+==83639==    at 0x40260ED: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==83639==    by 0x4025FF8: gf256_constant_vect_mult_avx2 (fields_avx2.h:389)
+==83639==    by 0x40220DE: field_ext_constant_vect_mult (fields.h:163)
+==83639==    by 0x4021894: BLC_Commit_default (blc/blc_default.c:194)
+==83639==    by 0x403A3D9: Sign (sign.c:139)
+==83639==    by 0x403A89F: crypto_sign_signature (sign.c:206)
+==83639==    by 0x403A938: crypto_sign (sign.c:225)
+==83639==    by 0x40014A1: main (ct_tests/taint_sign.c:38)
+==83639== 
+==83639== HEAP SUMMARY:
+==83639==     in use at exit: 3,278 bytes in 2 blocks
+==83639==   total heap usage: 7 allocs, 5 frees, 949,822 bytes allocated
+==83639== 
+==83639== 33 bytes in 1 blocks are still reachable in loss record 1 of 2
+==83639==    at 0x49A03D6: calloc (vg_replace_malloc.c:1616)
+==83639==    by 0x40013C6: main (ct_tests/taint_sign.c:30)
+==83639== 
+==83639== 3,245 bytes in 1 blocks are still reachable in loss record 2 of 2
+==83639==    at 0x49A03D6: calloc (vg_replace_malloc.c:1616)
+==83639==    by 0x40013DF: main (ct_tests/taint_sign.c:31)
+==83639== 
+==83639== LEAK SUMMARY:
+==83639==    definitely lost: 0 bytes in 0 blocks
+==83639==    indirectly lost: 0 bytes in 0 blocks
+==83639==      possibly lost: 0 bytes in 0 blocks
+==83639==    still reachable: 3,278 bytes in 2 blocks
+==83639==         suppressed: 0 bytes in 0 blocks
+==83639== 
+==83639== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

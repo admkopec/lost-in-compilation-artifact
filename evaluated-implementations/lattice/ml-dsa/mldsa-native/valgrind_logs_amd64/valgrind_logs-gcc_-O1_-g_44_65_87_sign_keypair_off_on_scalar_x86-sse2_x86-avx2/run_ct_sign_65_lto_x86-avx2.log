@@ -1,0 +1,67 @@
+make: Entering directory '/home/pqdss_ct_tests/mldsa-native-main'
+  CT_SIGN    ML-DSA-65:   /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_gcc_-O1_-g_lto_x86-avx2_1_44_65_87_sign_keypair/mldsa65/bin/test_ct_sign65
+valgrind --tool=memcheck --vex-guest-max-insns=55 --track-origins=yes --read-var-info=yes --num-callers=50 --keep-stacktraces=alloc-and-free --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=all --error-exitcode=99 -s --variable-latency-errors=yes --max-stackframe=13743760 --main-stacksize=18388608  /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_gcc_-O1_-g_lto_x86-avx2_1_44_65_87_sign_keypair/mldsa65/bin/test_ct_sign65
+==47736== Memcheck, a memory error detector
+==47736== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==47736== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==47736== Command: /home/pqdss_ct_tests/mldsa-native-main/build_valgrind_gcc_-O1_-g_lto_x86-avx2_1_44_65_87_sign_keypair/mldsa65/bin/test_ct_sign65
+==47736== 
+==47736== Conditional jump or move depends on uninitialised value(s)
+==47736==    at 0x40043D2: mld_make_hint (rounding.h:208)
+==47736==    by 0x40043D2: PQCP_MLDSA_NATIVE_MLDSA65_pack_sig_h (packing.c:118)
+==47736==    by 0x40043D2: mld_attempt_signature_generation (sign.c:868)
+==47736==    by 0x40043D2: PQCP_MLDSA_NATIVE_MLDSA65_signature_internal (sign.c:1007)
+==47736==    by 0x40043D2: PQCP_MLDSA_NATIVE_MLDSA65_signature (sign.c:1091)
+==47736==    by 0x40043D2: main (test_ct_sign.c:37)
+==47736==  Uninitialised value was created by a client request
+==47736==    at 0x4003ABA: PQCP_MLDSA_NATIVE_MLDSA65_signature (sign.c:1089)
+==47736==    by 0x4003ABA: main (test_ct_sign.c:37)
+==47736== 
+==47736== Conditional jump or move depends on uninitialised value(s)
+==47736==    at 0x40043DA: mld_make_hint (rounding.h:208)
+==47736==    by 0x40043DA: PQCP_MLDSA_NATIVE_MLDSA65_pack_sig_h (packing.c:118)
+==47736==    by 0x40043DA: mld_attempt_signature_generation (sign.c:868)
+==47736==    by 0x40043DA: PQCP_MLDSA_NATIVE_MLDSA65_signature_internal (sign.c:1007)
+==47736==    by 0x40043DA: PQCP_MLDSA_NATIVE_MLDSA65_signature (sign.c:1091)
+==47736==    by 0x40043DA: main (test_ct_sign.c:37)
+==47736==  Uninitialised value was created by a client request
+==47736==    at 0x4003ABA: PQCP_MLDSA_NATIVE_MLDSA65_signature (sign.c:1089)
+==47736==    by 0x4003ABA: main (test_ct_sign.c:37)
+==47736== 
+==47736== 
+==47736== HEAP SUMMARY:
+==47736==     in use at exit: 0 bytes in 0 blocks
+==47736==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==47736== 
+==47736== All heap blocks were freed -- no leaks are possible
+==47736== 
+==47736== ERROR SUMMARY: 3037 errors from 2 contexts (suppressed: 0 from 0)
+==47736== 
+==47736== 1501 errors in context 1 of 2:
+==47736== Conditional jump or move depends on uninitialised value(s)
+==47736==    at 0x40043DA: mld_make_hint (rounding.h:208)
+==47736==    by 0x40043DA: PQCP_MLDSA_NATIVE_MLDSA65_pack_sig_h (packing.c:118)
+==47736==    by 0x40043DA: mld_attempt_signature_generation (sign.c:868)
+==47736==    by 0x40043DA: PQCP_MLDSA_NATIVE_MLDSA65_signature_internal (sign.c:1007)
+==47736==    by 0x40043DA: PQCP_MLDSA_NATIVE_MLDSA65_signature (sign.c:1091)
+==47736==    by 0x40043DA: main (test_ct_sign.c:37)
+==47736==  Uninitialised value was created by a client request
+==47736==    at 0x4003ABA: PQCP_MLDSA_NATIVE_MLDSA65_signature (sign.c:1089)
+==47736==    by 0x4003ABA: main (test_ct_sign.c:37)
+==47736== 
+==47736== 
+==47736== 1536 errors in context 2 of 2:
+==47736== Conditional jump or move depends on uninitialised value(s)
+==47736==    at 0x40043D2: mld_make_hint (rounding.h:208)
+==47736==    by 0x40043D2: PQCP_MLDSA_NATIVE_MLDSA65_pack_sig_h (packing.c:118)
+==47736==    by 0x40043D2: mld_attempt_signature_generation (sign.c:868)
+==47736==    by 0x40043D2: PQCP_MLDSA_NATIVE_MLDSA65_signature_internal (sign.c:1007)
+==47736==    by 0x40043D2: PQCP_MLDSA_NATIVE_MLDSA65_signature (sign.c:1091)
+==47736==    by 0x40043D2: main (test_ct_sign.c:37)
+==47736==  Uninitialised value was created by a client request
+==47736==    at 0x4003ABA: PQCP_MLDSA_NATIVE_MLDSA65_signature (sign.c:1089)
+==47736==    by 0x4003ABA: main (test_ct_sign.c:37)
+==47736== 
+==47736== ERROR SUMMARY: 3037 errors from 2 contexts (suppressed: 0 from 0)
+make: *** [Makefile:115: run_ct_sign_65] Error 99
+make: Leaving directory '/home/pqdss_ct_tests/mldsa-native-main'

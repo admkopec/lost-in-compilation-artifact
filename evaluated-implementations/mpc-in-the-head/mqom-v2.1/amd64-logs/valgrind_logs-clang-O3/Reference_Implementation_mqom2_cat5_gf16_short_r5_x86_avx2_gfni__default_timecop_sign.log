@@ -1,0 +1,74 @@
+==11604== Memcheck, a memory error detector
+==11604== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==11604== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==11604== Command: ./timecop_sign
+==11604== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xC0 0xC5 0xFD 0x6F 0x8C 0x24
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==11604== valgrind: Unrecognised instruction at address 0x401c45a.
+==11604==    at 0x401C45A: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==11604==    by 0x401C45A: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==11604==    by 0x401C093: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==11604==    by 0x401C093: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==11604==    by 0x401C093: field_ext_base_mat_mult (fields.h:202)
+==11604==    by 0x401C093: KeyGen (???:61)
+==11604==    by 0x401C39C: crypto_sign_keypair (keygen.c:158)
+==11604==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==11604== Your program just tried to execute an instruction that Valgrind
+==11604== did not recognise.  There are two possible reasons for this.
+==11604== 1. Your program has a bug and erroneously jumped to a non-code
+==11604==    location.  If you are running Memcheck and you just saw a
+==11604==    warning about a bad jump, it's probably your program's fault.
+==11604== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==11604==    i.e. it's Valgrind's fault.  If you think this is the case or
+==11604==    you are not sure, please let us know and we'll try to fix it.
+==11604== Either way, Valgrind will now raise a SIGILL signal which will
+==11604== probably kill your program.
+==11604== 
+==11604== Process terminating with default action of signal 4 (SIGILL)
+==11604==  Illegal opcode at address 0x401C45A
+==11604==    at 0x401C45A: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==11604==    by 0x401C45A: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==11604==    by 0x401C093: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==11604==    by 0x401C093: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==11604==    by 0x401C093: field_ext_base_mat_mult (fields.h:202)
+==11604==    by 0x401C093: KeyGen (???:61)
+==11604==    by 0x401C39C: crypto_sign_keypair (keygen.c:158)
+==11604==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==11604== 
+==11604== HEAP SUMMARY:
+==11604==     in use at exit: 799,256 bytes in 4 blocks
+==11604==   total heap usage: 6 allocs, 2 frees, 1,034,244 bytes allocated
+==11604== 
+==11604== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==11604==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==11604==    by 0x4001381: main (ct_tests/taint_sign.c:30)
+==11604== 
+==11604== 6,728 bytes in 1 blocks are still reachable in loss record 2 of 4
+==11604==    at 0x48937EF: malloc (vg_replace_malloc.c:447)
+==11604==    by 0x401BEA6: mqom_malloc (common.h:43)
+==11604==    by 0x401BEA6: KeyGen (???:29)
+==11604==    by 0x401C39C: crypto_sign_keypair (keygen.c:158)
+==11604==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==11604== 
+==11604== 12,047 bytes in 1 blocks are still reachable in loss record 3 of 4
+==11604==    at 0x489B3D6: calloc (vg_replace_malloc.c:1616)
+==11604==    by 0x4001393: main (ct_tests/taint_sign.c:31)
+==11604== 
+==11604== 780,448 bytes in 1 blocks are still reachable in loss record 4 of 4
+==11604==    at 0x48937EF: malloc (vg_replace_malloc.c:447)
+==11604==    by 0x401BDC3: mqom_malloc (common.h:43)
+==11604==    by 0x401BDC3: KeyGen (???:24)
+==11604==    by 0x401C39C: crypto_sign_keypair (keygen.c:158)
+==11604==    by 0x40013DD: main (ct_tests/taint_sign.c:35)
+==11604== 
+==11604== LEAK SUMMARY:
+==11604==    definitely lost: 0 bytes in 0 blocks
+==11604==    indirectly lost: 0 bytes in 0 blocks
+==11604==      possibly lost: 0 bytes in 0 blocks
+==11604==    still reachable: 799,256 bytes in 4 blocks
+==11604==         suppressed: 0 bytes in 0 blocks
+==11604== 
+==11604== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

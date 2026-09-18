@@ -1,0 +1,76 @@
+==29308== Memcheck, a memory error detector
+==29308== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==29308== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==29308== Command: ./timecop_keygen
+==29308== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==29308== valgrind: Unrecognised instruction at address 0x4040f76.
+==29308==    at 0x4040F76: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==29308==    by 0x4040F76: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==29308==    by 0x4042540: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==29308==    by 0x40425BF: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==29308==    by 0x404267F: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==29308==    by 0x40426F8: field_ext_base_mat_mult (fields.h:202)
+==29308==    by 0x4042907: KeyGen (keygen.c:61)
+==29308==    by 0x4042ABE: crypto_sign_keypair (keygen.c:158)
+==29308==    by 0x4001738: main (taint_keygen.c:22)
+==29308== Your program just tried to execute an instruction that Valgrind
+==29308== did not recognise.  There are two possible reasons for this.
+==29308== 1. Your program has a bug and erroneously jumped to a non-code
+==29308==    location.  If you are running Memcheck and you just saw a
+==29308==    warning about a bad jump, it's probably your program's fault.
+==29308== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==29308==    i.e. it's Valgrind's fault.  If you think this is the case or
+==29308==    you are not sure, please let us know and we'll try to fix it.
+==29308== Either way, Valgrind will now raise a SIGILL signal which will
+==29308== probably kill your program.
+==29308== 
+==29308== Process terminating with default action of signal 4 (SIGILL)
+==29308==  Illegal opcode at address 0x4040F76
+==29308==    at 0x4040F76: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==29308==    by 0x4040F76: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==29308==    by 0x4042540: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==29308==    by 0x40425BF: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==29308==    by 0x404267F: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==29308==    by 0x40426F8: field_ext_base_mat_mult (fields.h:202)
+==29308==    by 0x4042907: KeyGen (keygen.c:61)
+==29308==    by 0x4042ABE: crypto_sign_keypair (keygen.c:158)
+==29308==    by 0x4001738: main (taint_keygen.c:22)
+==29308== 
+==29308== HEAP SUMMARY:
+==29308==     in use at exit: 787,478 bytes in 4 blocks
+==29308==   total heap usage: 6 allocs, 2 frees, 1,022,466 bytes allocated
+==29308== 
+==29308== 122 bytes in 1 blocks are still reachable in loss record 1 of 4
+==29308==    at 0x49A73D6: calloc (vg_replace_malloc.c:1616)
+==29308==    by 0x400169C: main (taint_keygen.c:17)
+==29308== 
+==29308== 180 bytes in 1 blocks are still reachable in loss record 2 of 4
+==29308==    at 0x49A73D6: calloc (vg_replace_malloc.c:1616)
+==29308==    by 0x40016B2: main (taint_keygen.c:18)
+==29308== 
+==29308== 6,728 bytes in 1 blocks are still reachable in loss record 3 of 4
+==29308==    at 0x499F7EF: malloc (vg_replace_malloc.c:447)
+==29308==    by 0x403F2F4: mqom_malloc (common.h:43)
+==29308==    by 0x4042775: KeyGen (keygen.c:29)
+==29308==    by 0x4042ABE: crypto_sign_keypair (keygen.c:158)
+==29308==    by 0x4001738: main (taint_keygen.c:22)
+==29308== 
+==29308== 780,448 bytes in 1 blocks are still reachable in loss record 4 of 4
+==29308==    at 0x499F7EF: malloc (vg_replace_malloc.c:447)
+==29308==    by 0x403F2F4: mqom_malloc (common.h:43)
+==29308==    by 0x4042751: KeyGen (keygen.c:24)
+==29308==    by 0x4042ABE: crypto_sign_keypair (keygen.c:158)
+==29308==    by 0x4001738: main (taint_keygen.c:22)
+==29308== 
+==29308== LEAK SUMMARY:
+==29308==    definitely lost: 0 bytes in 0 blocks
+==29308==    indirectly lost: 0 bytes in 0 blocks
+==29308==      possibly lost: 0 bytes in 0 blocks
+==29308==    still reachable: 787,478 bytes in 4 blocks
+==29308==         suppressed: 0 bytes in 0 blocks
+==29308== 
+==29308== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

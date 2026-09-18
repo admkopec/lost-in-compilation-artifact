@@ -1,0 +1,76 @@
+==5544== Memcheck, a memory error detector
+==5544== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==5544== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==5544== Command: ./timecop_keygen
+==5544== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0xC9 0xC3 0x4C 0x8D 0x54
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==5544== valgrind: Unrecognised instruction at address 0x403c140.
+==5544==    at 0x403C140: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==5544==    by 0x403C140: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==5544==    by 0x403C5D7: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==5544==    by 0x403C642: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==5544==    by 0x403C774: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==5544==    by 0x403C7ED: field_ext_base_mat_mult (fields.h:202)
+==5544==    by 0x403CA06: KeyGen (keygen.c:61)
+==5544==    by 0x403CBC9: crypto_sign_keypair (keygen.c:158)
+==5544==    by 0x4001738: main (taint_keygen.c:22)
+==5544== Your program just tried to execute an instruction that Valgrind
+==5544== did not recognise.  There are two possible reasons for this.
+==5544== 1. Your program has a bug and erroneously jumped to a non-code
+==5544==    location.  If you are running Memcheck and you just saw a
+==5544==    warning about a bad jump, it's probably your program's fault.
+==5544== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==5544==    i.e. it's Valgrind's fault.  If you think this is the case or
+==5544==    you are not sure, please let us know and we'll try to fix it.
+==5544== Either way, Valgrind will now raise a SIGILL signal which will
+==5544== probably kill your program.
+==5544== 
+==5544== Process terminating with default action of signal 4 (SIGILL)
+==5544==  Illegal opcode at address 0x403C140
+==5544==    at 0x403C140: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==5544==    by 0x403C140: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==5544==    by 0x403C5D7: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==5544==    by 0x403C642: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==5544==    by 0x403C774: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==5544==    by 0x403C7ED: field_ext_base_mat_mult (fields.h:202)
+==5544==    by 0x403CA06: KeyGen (keygen.c:61)
+==5544==    by 0x403CBC9: crypto_sign_keypair (keygen.c:158)
+==5544==    by 0x4001738: main (taint_keygen.c:22)
+==5544== 
+==5544== HEAP SUMMARY:
+==5544==     in use at exit: 894,368 bytes in 4 blocks
+==5544==   total heap usage: 6 allocs, 2 frees, 1,055,936 bytes allocated
+==5544== 
+==5544== 160 bytes in 1 blocks are still reachable in loss record 1 of 4
+==5544==    at 0x49A13D6: calloc (vg_replace_malloc.c:1616)
+==5544==    by 0x400169C: main (taint_keygen.c:17)
+==5544== 
+==5544== 256 bytes in 1 blocks are still reachable in loss record 2 of 4
+==5544==    at 0x49A13D6: calloc (vg_replace_malloc.c:1616)
+==5544==    by 0x40016B2: main (taint_keygen.c:18)
+==5544== 
+==5544== 9,216 bytes in 1 blocks are still reachable in loss record 3 of 4
+==5544==    at 0x49997EF: malloc (vg_replace_malloc.c:447)
+==5544==    by 0x403AD2E: mqom_malloc (common.h:43)
+==5544==    by 0x403C86A: KeyGen (keygen.c:29)
+==5544==    by 0x403CBC9: crypto_sign_keypair (keygen.c:158)
+==5544==    by 0x4001738: main (taint_keygen.c:22)
+==5544== 
+==5544== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==5544==    at 0x49997EF: malloc (vg_replace_malloc.c:447)
+==5544==    by 0x403AD2E: mqom_malloc (common.h:43)
+==5544==    by 0x403C846: KeyGen (keygen.c:24)
+==5544==    by 0x403CBC9: crypto_sign_keypair (keygen.c:158)
+==5544==    by 0x4001738: main (taint_keygen.c:22)
+==5544== 
+==5544== LEAK SUMMARY:
+==5544==    definitely lost: 0 bytes in 0 blocks
+==5544==    indirectly lost: 0 bytes in 0 blocks
+==5544==      possibly lost: 0 bytes in 0 blocks
+==5544==    still reachable: 894,368 bytes in 4 blocks
+==5544==         suppressed: 0 bytes in 0 blocks
+==5544== 
+==5544== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

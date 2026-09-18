@@ -1,0 +1,76 @@
+==12680== Memcheck, a memory error detector
+==12680== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==12680== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==12680== Command: ./timecop_keygen
+==12680== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xC2 0x6D 0xCF 0xD2 0xC5 0xE5 0xEF 0xDA 0x44
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=1
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x2 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==12680== valgrind: Unrecognised instruction at address 0x402aa61.
+==12680==    at 0x402AA61: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==12680==    by 0x402AA61: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==12680==    by 0x402AA61: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==12680==    by 0x402AA61: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==12680==    by 0x402AA61: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==12680==    by 0x402AA61: field_ext_base_mat_mult (fields.h:202)
+==12680==    by 0x402AA61: KeyGen (keygen.c:61)
+==12680==    by 0x402B5CF: crypto_sign_keypair (keygen.c:158)
+==12680==    by 0x40011F1: main (taint_keygen.c:22)
+==12680== Your program just tried to execute an instruction that Valgrind
+==12680== did not recognise.  There are two possible reasons for this.
+==12680== 1. Your program has a bug and erroneously jumped to a non-code
+==12680==    location.  If you are running Memcheck and you just saw a
+==12680==    warning about a bad jump, it's probably your program's fault.
+==12680== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==12680==    i.e. it's Valgrind's fault.  If you think this is the case or
+==12680==    you are not sure, please let us know and we'll try to fix it.
+==12680== Either way, Valgrind will now raise a SIGILL signal which will
+==12680== probably kill your program.
+==12680== 
+==12680== Process terminating with default action of signal 4 (SIGILL)
+==12680==  Illegal opcode at address 0x402AA61
+==12680==    at 0x402AA61: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==12680==    by 0x402AA61: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==12680==    by 0x402AA61: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==12680==    by 0x402AA61: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==12680==    by 0x402AA61: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==12680==    by 0x402AA61: field_ext_base_mat_mult (fields.h:202)
+==12680==    by 0x402AA61: KeyGen (keygen.c:61)
+==12680==    by 0x402B5CF: crypto_sign_keypair (keygen.c:158)
+==12680==    by 0x40011F1: main (taint_keygen.c:22)
+==12680== 
+==12680== HEAP SUMMARY:
+==12680==     in use at exit: 378,744 bytes in 4 blocks
+==12680==   total heap usage: 6 allocs, 2 frees, 499,344 bytes allocated
+==12680== 
+==12680== 120 bytes in 1 blocks are still reachable in loss record 1 of 4
+==12680==    at 0x48A93D6: calloc (vg_replace_malloc.c:1616)
+==12680==    by 0x400116D: main (taint_keygen.c:17)
+==12680== 
+==12680== 192 bytes in 1 blocks are still reachable in loss record 2 of 4
+==12680==    at 0x48A93D6: calloc (vg_replace_malloc.c:1616)
+==12680==    by 0x4001183: main (taint_keygen.c:18)
+==12680== 
+==12680== 5,184 bytes in 1 blocks are still reachable in loss record 3 of 4
+==12680==    at 0x48A17EF: malloc (vg_replace_malloc.c:447)
+==12680==    by 0x4029D2A: mqom_malloc (common.h:43)
+==12680==    by 0x4029D2A: KeyGen (keygen.c:29)
+==12680==    by 0x402B5CF: crypto_sign_keypair (keygen.c:158)
+==12680==    by 0x40011F1: main (taint_keygen.c:22)
+==12680== 
+==12680== 373,248 bytes in 1 blocks are still reachable in loss record 4 of 4
+==12680==    at 0x48A17EF: malloc (vg_replace_malloc.c:447)
+==12680==    by 0x40297F5: mqom_malloc (common.h:43)
+==12680==    by 0x40297F5: KeyGen (keygen.c:24)
+==12680==    by 0x402B5CF: crypto_sign_keypair (keygen.c:158)
+==12680==    by 0x40011F1: main (taint_keygen.c:22)
+==12680== 
+==12680== LEAK SUMMARY:
+==12680==    definitely lost: 0 bytes in 0 blocks
+==12680==    indirectly lost: 0 bytes in 0 blocks
+==12680==      possibly lost: 0 bytes in 0 blocks
+==12680==    still reachable: 378,744 bytes in 4 blocks
+==12680==         suppressed: 0 bytes in 0 blocks
+==12680== 
+==12680== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

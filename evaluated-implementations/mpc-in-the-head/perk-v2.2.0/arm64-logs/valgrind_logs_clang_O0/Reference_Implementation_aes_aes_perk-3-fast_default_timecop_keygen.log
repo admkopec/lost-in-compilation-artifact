@@ -1,0 +1,92 @@
+==17277== Memcheck, a memory error detector
+==17277== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==17277== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==17277== Command: ./build/bin/timecop_keygen_perk-3-fast-aes_aes
+==17277== 
+==17277== Use of uninitialised value of size 8
+==17277==    at 0x4010D24: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==17277==    by 0x40028C3: sig_perk_sample_kernel_element (src/keygen.c:101)
+==17277==    by 0x4002A2F: sig_perk_generate_keypair (src/keygen.c:122)
+==17277==    by 0x400A80B: crypto_sign_keypair (src/sign.c:32)
+==17277==    by 0x4000D57: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==17277==  Uninitialised value was created by a client request
+==17277==    at 0x40122C0: randombytes (lib/randombytes/rng.c:187)
+==17277==    by 0x40029E7: sig_perk_generate_keypair (src/keygen.c:115)
+==17277==    by 0x400A80B: crypto_sign_keypair (src/sign.c:32)
+==17277==    by 0x4000D57: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==17277== 
+==17277== Use of uninitialised value of size 8
+==17277==    at 0x4010D4C: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:42)
+==17277==    by 0x40028C3: sig_perk_sample_kernel_element (src/keygen.c:101)
+==17277==    by 0x4002A2F: sig_perk_generate_keypair (src/keygen.c:122)
+==17277==    by 0x400A80B: crypto_sign_keypair (src/sign.c:32)
+==17277==    by 0x4000D57: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==17277==  Uninitialised value was created by a client request
+==17277==    at 0x40122C0: randombytes (lib/randombytes/rng.c:187)
+==17277==    by 0x40029E7: sig_perk_generate_keypair (src/keygen.c:115)
+==17277==    by 0x400A80B: crypto_sign_keypair (src/sign.c:32)
+==17277==    by 0x4000D57: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==17277== 
+==17277== Conditional jump or move depends on uninitialised value(s)
+==17277==    at 0x400E980: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==17277==    by 0x400EA8F: sig_perk_perm_set_random (src/permutation.c:41)
+==17277==    by 0x4002A43: sig_perk_generate_keypair (src/keygen.c:126)
+==17277==    by 0x400A80B: crypto_sign_keypair (src/sign.c:32)
+==17277==    by 0x4000D57: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==17277==  Uninitialised value was created by a client request
+==17277==    at 0x40122C0: randombytes (lib/randombytes/rng.c:187)
+==17277==    by 0x40029DB: sig_perk_generate_keypair (src/keygen.c:114)
+==17277==    by 0x400A80B: crypto_sign_keypair (src/sign.c:32)
+==17277==    by 0x4000D57: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==17277== 
+==17277== 
+==17277== HEAP SUMMARY:
+==17277==     in use at exit: 0 bytes in 0 blocks
+==17277==   total heap usage: 6,721 allocs, 6,721 frees, 546,858 bytes allocated
+==17277== 
+==17277== All heap blocks were freed -- no leaks are possible
+==17277== 
+==17277== ERROR SUMMARY: 9107 errors from 3 contexts (suppressed: 0 from 0)
+==17277== 
+==17277== 91 errors in context 1 of 3:
+==17277== Conditional jump or move depends on uninitialised value(s)
+==17277==    at 0x400E980: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==17277==    by 0x400EA8F: sig_perk_perm_set_random (src/permutation.c:41)
+==17277==    by 0x4002A43: sig_perk_generate_keypair (src/keygen.c:126)
+==17277==    by 0x400A80B: crypto_sign_keypair (src/sign.c:32)
+==17277==    by 0x4000D57: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==17277==  Uninitialised value was created by a client request
+==17277==    at 0x40122C0: randombytes (lib/randombytes/rng.c:187)
+==17277==    by 0x40029DB: sig_perk_generate_keypair (src/keygen.c:114)
+==17277==    by 0x400A80B: crypto_sign_keypair (src/sign.c:32)
+==17277==    by 0x4000D57: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==17277== 
+==17277== 
+==17277== 4508 errors in context 2 of 3:
+==17277== Use of uninitialised value of size 8
+==17277==    at 0x4010D4C: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:42)
+==17277==    by 0x40028C3: sig_perk_sample_kernel_element (src/keygen.c:101)
+==17277==    by 0x4002A2F: sig_perk_generate_keypair (src/keygen.c:122)
+==17277==    by 0x400A80B: crypto_sign_keypair (src/sign.c:32)
+==17277==    by 0x4000D57: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==17277==  Uninitialised value was created by a client request
+==17277==    at 0x40122C0: randombytes (lib/randombytes/rng.c:187)
+==17277==    by 0x40029E7: sig_perk_generate_keypair (src/keygen.c:115)
+==17277==    by 0x400A80B: crypto_sign_keypair (src/sign.c:32)
+==17277==    by 0x4000D57: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==17277== 
+==17277== 
+==17277== 4508 errors in context 3 of 3:
+==17277== Use of uninitialised value of size 8
+==17277==    at 0x4010D24: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==17277==    by 0x40028C3: sig_perk_sample_kernel_element (src/keygen.c:101)
+==17277==    by 0x4002A2F: sig_perk_generate_keypair (src/keygen.c:122)
+==17277==    by 0x400A80B: crypto_sign_keypair (src/sign.c:32)
+==17277==    by 0x4000D57: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==17277==  Uninitialised value was created by a client request
+==17277==    at 0x40122C0: randombytes (lib/randombytes/rng.c:187)
+==17277==    by 0x40029E7: sig_perk_generate_keypair (src/keygen.c:115)
+==17277==    by 0x400A80B: crypto_sign_keypair (src/sign.c:32)
+==17277==    by 0x4000D57: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==17277== 
+==17277== ERROR SUMMARY: 9107 errors from 3 contexts (suppressed: 0 from 0)

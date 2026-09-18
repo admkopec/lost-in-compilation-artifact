@@ -1,0 +1,74 @@
+==10738== Memcheck, a memory error detector
+==10738== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==10738== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==10738== Command: ./timecop_sign
+==10738== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x75 0xCF 0xC0 0xC5 0xFD 0x6F 0x8C 0x24
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x1 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==10738== valgrind: Unrecognised instruction at address 0x40150bb.
+==10738==    at 0x40150BB: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==10738==    by 0x40150BB: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==10738==    by 0x4014EB1: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==10738==    by 0x4014EB1: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==10738==    by 0x4014EB1: field_ext_base_mat_mult (fields.h:202)
+==10738==    by 0x4014EB1: KeyGen (???:61)
+==10738==    by 0x4014FDC: crypto_sign_keypair (keygen.c:158)
+==10738==    by 0x40013ED: main (ct_tests/taint_sign.c:35)
+==10738== Your program just tried to execute an instruction that Valgrind
+==10738== did not recognise.  There are two possible reasons for this.
+==10738== 1. Your program has a bug and erroneously jumped to a non-code
+==10738==    location.  If you are running Memcheck and you just saw a
+==10738==    warning about a bad jump, it's probably your program's fault.
+==10738== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==10738==    i.e. it's Valgrind's fault.  If you think this is the case or
+==10738==    you are not sure, please let us know and we'll try to fix it.
+==10738== Either way, Valgrind will now raise a SIGILL signal which will
+==10738== probably kill your program.
+==10738== 
+==10738== Process terminating with default action of signal 4 (SIGILL)
+==10738==  Illegal opcode at address 0x40150BB
+==10738==    at 0x40150BB: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==10738==    by 0x40150BB: gf16_gf256to2_vect_mult_avx2 (fields_avx2.h:1152)
+==10738==    by 0x4014EB1: gf256to2_gf16_vect_mult_avx2 (fields_avx2.h:1163)
+==10738==    by 0x4014EB1: gf256to2_gf16_mat_mult_avx2 (fields_avx2.h:1172)
+==10738==    by 0x4014EB1: field_ext_base_mat_mult (fields.h:202)
+==10738==    by 0x4014EB1: KeyGen (???:61)
+==10738==    by 0x4014FDC: crypto_sign_keypair (keygen.c:158)
+==10738==    by 0x40013ED: main (ct_tests/taint_sign.c:35)
+==10738== 
+==10738== HEAP SUMMARY:
+==10738==     in use at exit: 799,906 bytes in 4 blocks
+==10738==   total heap usage: 6 allocs, 2 frees, 1,034,894 bytes allocated
+==10738== 
+==10738== 33 bytes in 1 blocks are still reachable in loss record 1 of 4
+==10738==    at 0x48913D6: calloc (vg_replace_malloc.c:1616)
+==10738==    by 0x4001391: main (ct_tests/taint_sign.c:30)
+==10738== 
+==10738== 6,728 bytes in 1 blocks are still reachable in loss record 2 of 4
+==10738==    at 0x48897EF: malloc (vg_replace_malloc.c:447)
+==10738==    by 0x4014B61: mqom_malloc (common.h:43)
+==10738==    by 0x4014B61: KeyGen (???:29)
+==10738==    by 0x4014FDC: crypto_sign_keypair (keygen.c:158)
+==10738==    by 0x40013ED: main (ct_tests/taint_sign.c:35)
+==10738== 
+==10738== 12,697 bytes in 1 blocks are still reachable in loss record 3 of 4
+==10738==    at 0x48913D6: calloc (vg_replace_malloc.c:1616)
+==10738==    by 0x40013A3: main (ct_tests/taint_sign.c:31)
+==10738== 
+==10738== 780,448 bytes in 1 blocks are still reachable in loss record 4 of 4
+==10738==    at 0x48897EF: malloc (vg_replace_malloc.c:447)
+==10738==    by 0x4014A93: mqom_malloc (common.h:43)
+==10738==    by 0x4014A93: KeyGen (???:24)
+==10738==    by 0x4014FDC: crypto_sign_keypair (keygen.c:158)
+==10738==    by 0x40013ED: main (ct_tests/taint_sign.c:35)
+==10738== 
+==10738== LEAK SUMMARY:
+==10738==    definitely lost: 0 bytes in 0 blocks
+==10738==    indirectly lost: 0 bytes in 0 blocks
+==10738==      possibly lost: 0 bytes in 0 blocks
+==10738==    still reachable: 799,906 bytes in 4 blocks
+==10738==         suppressed: 0 bytes in 0 blocks
+==10738== 
+==10738== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

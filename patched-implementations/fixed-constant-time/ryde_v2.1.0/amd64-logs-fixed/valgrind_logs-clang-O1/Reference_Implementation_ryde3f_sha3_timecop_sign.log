@@ -1,0 +1,574 @@
+==83933== Memcheck, a memory error detector
+==83933== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==83933== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==83933== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Reference_Implementation/ryde3f/build_valgrind_sha3_clang-O1/ct_tests/timecop-sign-ryde-3f
+==83933== 
+==83933== Use of uninitialised value of size 8
+==83933==    at 0x4015446: cmove_u64 (src/field/field_61.h:48)
+==83933==    by 0x4015446: field_cmov (src/field/field_61.c:123)
+==83933==    by 0x4010A54: field_vector_gauss (src/field_vector.c:196)
+==83933==    by 0x4010D08: field_vector_get_rank (src/field_vector.c:249)
+==83933==    by 0x4010D6F: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==83933==    by 0x400CBE1: ryde_keygen (src/keygen.c:63)
+==83933==    by 0x4001468: crypto_sign_keypair (nist/sign.c:23)
+==83933==    by 0x4001338: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400CAC5: ryde_keygen (src/keygen.c:47)
+==83933==    by 0x4001468: crypto_sign_keypair (nist/sign.c:23)
+==83933==    by 0x4001338: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==83933== 
+==83933== Use of uninitialised value of size 8
+==83933==    at 0x4015446: cmove_u64 (src/field/field_61.h:48)
+==83933==    by 0x4015446: field_cmov (src/field/field_61.c:123)
+==83933==    by 0x4010C03: field_vector_gauss (src/field_vector.c:221)
+==83933==    by 0x4010D08: field_vector_get_rank (src/field_vector.c:249)
+==83933==    by 0x4010D6F: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==83933==    by 0x400CBE1: ryde_keygen (src/keygen.c:63)
+==83933==    by 0x4001468: crypto_sign_keypair (nist/sign.c:23)
+==83933==    by 0x4001338: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400CAC5: ryde_keygen (src/keygen.c:47)
+==83933==    by 0x4001468: crypto_sign_keypair (nist/sign.c:23)
+==83933==    by 0x4001338: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==83933== 
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x4015378: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x4015378: field_mul (src/field/field_61.c:53)
+==83933==    by 0x4010FDD: field_matrix_mul_by_vector_right (src/field_matrix.c:86)
+==83933==    by 0x40129CA: ryde_secret_key_from_string (src/parsing.c:132)
+==83933==    by 0x400D430: ryde_sign (src/tcith_sign.c:113)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x4001385: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==83933== 
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x40153A8: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x40153A8: field_mul (src/field/field_61.c:53)
+==83933==    by 0x4010FDD: field_matrix_mul_by_vector_right (src/field_matrix.c:86)
+==83933==    by 0x40129CA: ryde_secret_key_from_string (src/parsing.c:132)
+==83933==    by 0x400D430: ryde_sign (src/tcith_sign.c:113)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x4001385: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==83933== 
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x4015378: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x4015378: field_mul (src/field/field_61.c:53)
+==83933==    by 0x401027D: field_vector_mul_by_constant (src/field_vector.c:40)
+==83933==    by 0x400D8FE: ryde_sign (src/tcith_sign.c:184)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400D4C2: ryde_sign (src/tcith_sign.c:131)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933== 
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x40153A8: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x40153A8: field_mul (src/field/field_61.c:53)
+==83933==    by 0x401027D: field_vector_mul_by_constant (src/field_vector.c:40)
+==83933==    by 0x400D8FE: ryde_sign (src/tcith_sign.c:184)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400D4C2: ryde_sign (src/tcith_sign.c:131)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933== 
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x4015378: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x4015378: field_mul (src/field/field_61.c:53)
+==83933==    by 0x401027D: field_vector_mul_by_constant (src/field_vector.c:40)
+==83933==    by 0x400D937: ryde_sign (src/tcith_sign.c:186)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400D4C2: ryde_sign (src/tcith_sign.c:131)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933== 
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x40153A8: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x40153A8: field_mul (src/field/field_61.c:53)
+==83933==    by 0x401027D: field_vector_mul_by_constant (src/field_vector.c:40)
+==83933==    by 0x400D937: ryde_sign (src/tcith_sign.c:186)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400D4C2: ryde_sign (src/tcith_sign.c:131)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933== 
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x4015378: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x4015378: field_mul (src/field/field_61.c:53)
+==83933==    by 0x40110BD: field_matrix_mul_by_vector_left (src/field_matrix.c:110)
+==83933==    by 0x4014A6E: ryde_tcith_compute_polynomial_proof (src/tcith.c:361)
+==83933==    by 0x400DBD5: ryde_sign (src/tcith_sign.c:253)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400D4C2: ryde_sign (src/tcith_sign.c:131)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933== 
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x40153A8: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x40153A8: field_mul (src/field/field_61.c:53)
+==83933==    by 0x40110BD: field_matrix_mul_by_vector_left (src/field_matrix.c:110)
+==83933==    by 0x4014A6E: ryde_tcith_compute_polynomial_proof (src/tcith.c:361)
+==83933==    by 0x400DBD5: ryde_sign (src/tcith_sign.c:253)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400D4C2: ryde_sign (src/tcith_sign.c:131)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933== 
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x4015378: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x4015378: field_mul (src/field/field_61.c:53)
+==83933==    by 0x401119D: field_matrix_mul_by_vector_left_transpose (src/field_matrix.c:134)
+==83933==    by 0x4014AB8: ryde_tcith_compute_polynomial_proof (src/tcith.c:373)
+==83933==    by 0x400DBD5: ryde_sign (src/tcith_sign.c:253)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x4001385: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==83933== 
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x40153A8: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x40153A8: field_mul (src/field/field_61.c:53)
+==83933==    by 0x401119D: field_matrix_mul_by_vector_left_transpose (src/field_matrix.c:134)
+==83933==    by 0x4014AB8: ryde_tcith_compute_polynomial_proof (src/tcith.c:373)
+==83933==    by 0x400DBD5: ryde_sign (src/tcith_sign.c:253)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x4001385: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==83933== 
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x4015378: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x4015378: field_mul (src/field/field_61.c:53)
+==83933==    by 0x40110BD: field_matrix_mul_by_vector_left (src/field_matrix.c:110)
+==83933==    by 0x4014AF0: ryde_tcith_compute_polynomial_proof (src/tcith.c:378)
+==83933==    by 0x400DBD5: ryde_sign (src/tcith_sign.c:253)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400D4C2: ryde_sign (src/tcith_sign.c:131)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933== 
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x40153A8: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x40153A8: field_mul (src/field/field_61.c:53)
+==83933==    by 0x40110BD: field_matrix_mul_by_vector_left (src/field_matrix.c:110)
+==83933==    by 0x4014AF0: ryde_tcith_compute_polynomial_proof (src/tcith.c:378)
+==83933==    by 0x400DBD5: ryde_sign (src/tcith_sign.c:253)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400D4C2: ryde_sign (src/tcith_sign.c:131)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933== 
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x4015378: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x4015378: field_mul (src/field/field_61.c:53)
+==83933==    by 0x40110BD: field_matrix_mul_by_vector_left (src/field_matrix.c:110)
+==83933==    by 0x4014B59: ryde_tcith_compute_polynomial_proof (src/tcith.c:387)
+==83933==    by 0x400DBD5: ryde_sign (src/tcith_sign.c:253)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400D4C2: ryde_sign (src/tcith_sign.c:131)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933== 
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x40153A8: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x40153A8: field_mul (src/field/field_61.c:53)
+==83933==    by 0x40110BD: field_matrix_mul_by_vector_left (src/field_matrix.c:110)
+==83933==    by 0x4014B59: ryde_tcith_compute_polynomial_proof (src/tcith.c:387)
+==83933==    by 0x400DBD5: ryde_sign (src/tcith_sign.c:253)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400D4C2: ryde_sign (src/tcith_sign.c:131)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933== 
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x4015378: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x4015378: field_mul (src/field/field_61.c:53)
+==83933==    by 0x401119D: field_matrix_mul_by_vector_left_transpose (src/field_matrix.c:134)
+==83933==    by 0x4014C05: ryde_tcith_compute_polynomial_proof (src/tcith.c:402)
+==83933==    by 0x400DBD5: ryde_sign (src/tcith_sign.c:253)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x4001385: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==83933== 
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x40153A8: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x40153A8: field_mul (src/field/field_61.c:53)
+==83933==    by 0x401119D: field_matrix_mul_by_vector_left_transpose (src/field_matrix.c:134)
+==83933==    by 0x4014C05: ryde_tcith_compute_polynomial_proof (src/tcith.c:402)
+==83933==    by 0x400DBD5: ryde_sign (src/tcith_sign.c:253)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x4001385: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==83933== 
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x4015378: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x4015378: field_mul (src/field/field_61.c:53)
+==83933==    by 0x40110BD: field_matrix_mul_by_vector_left (src/field_matrix.c:110)
+==83933==    by 0x4014C53: ryde_tcith_compute_polynomial_proof (src/tcith.c:405)
+==83933==    by 0x400DBD5: ryde_sign (src/tcith_sign.c:253)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400D4C2: ryde_sign (src/tcith_sign.c:131)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933== 
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x40153A8: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x40153A8: field_mul (src/field/field_61.c:53)
+==83933==    by 0x40110BD: field_matrix_mul_by_vector_left (src/field_matrix.c:110)
+==83933==    by 0x4014C53: ryde_tcith_compute_polynomial_proof (src/tcith.c:405)
+==83933==    by 0x400DBD5: ryde_sign (src/tcith_sign.c:253)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400D4C2: ryde_sign (src/tcith_sign.c:131)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933== 
+==83933== 
+==83933== HEAP SUMMARY:
+==83933==     in use at exit: 0 bytes in 0 blocks
+==83933==   total heap usage: 6,814 allocs, 6,814 frees, 573,174 bytes allocated
+==83933== 
+==83933== All heap blocks were freed -- no leaks are possible
+==83933== 
+==83933== ERROR SUMMARY: 5324762 errors from 20 contexts (suppressed: 0 from 0)
+==83933== 
+==83933== 12 errors in context 1 of 20:
+==83933== Use of uninitialised value of size 8
+==83933==    at 0x4015446: cmove_u64 (src/field/field_61.h:48)
+==83933==    by 0x4015446: field_cmov (src/field/field_61.c:123)
+==83933==    by 0x4010C03: field_vector_gauss (src/field_vector.c:221)
+==83933==    by 0x4010D08: field_vector_get_rank (src/field_vector.c:249)
+==83933==    by 0x4010D6F: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==83933==    by 0x400CBE1: ryde_keygen (src/keygen.c:63)
+==83933==    by 0x4001468: crypto_sign_keypair (nist/sign.c:23)
+==83933==    by 0x4001338: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400CAC5: ryde_keygen (src/keygen.c:47)
+==83933==    by 0x4001468: crypto_sign_keypair (nist/sign.c:23)
+==83933==    by 0x4001338: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==83933== 
+==83933== 
+==83933== 20 errors in context 2 of 20:
+==83933== Use of uninitialised value of size 8
+==83933==    at 0x4015446: cmove_u64 (src/field/field_61.h:48)
+==83933==    by 0x4015446: field_cmov (src/field/field_61.c:123)
+==83933==    by 0x4010A54: field_vector_gauss (src/field_vector.c:196)
+==83933==    by 0x4010D08: field_vector_get_rank (src/field_vector.c:249)
+==83933==    by 0x4010D6F: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==83933==    by 0x400CBE1: ryde_keygen (src/keygen.c:63)
+==83933==    by 0x4001468: crypto_sign_keypair (nist/sign.c:23)
+==83933==    by 0x4001338: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400CAC5: ryde_keygen (src/keygen.c:47)
+==83933==    by 0x4001468: crypto_sign_keypair (nist/sign.c:23)
+==83933==    by 0x4001338: main (ct_tests/timecop/taint_crypto_sign.c:30)
+==83933== 
+==83933== 
+==83933== 15300 errors in context 3 of 20:
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x40153A8: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x40153A8: field_mul (src/field/field_61.c:53)
+==83933==    by 0x4010FDD: field_matrix_mul_by_vector_right (src/field_matrix.c:86)
+==83933==    by 0x40129CA: ryde_secret_key_from_string (src/parsing.c:132)
+==83933==    by 0x400D430: ryde_sign (src/tcith_sign.c:113)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x4001385: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==83933== 
+==83933== 
+==83933== 15810 errors in context 4 of 20:
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x4015378: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x4015378: field_mul (src/field/field_61.c:53)
+==83933==    by 0x4010FDD: field_matrix_mul_by_vector_right (src/field_matrix.c:86)
+==83933==    by 0x40129CA: ryde_secret_key_from_string (src/parsing.c:132)
+==83933==    by 0x400D430: ryde_sign (src/tcith_sign.c:113)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x4001385: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==83933== 
+==83933== 
+==83933== 24192 errors in context 5 of 20:
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x40153A8: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x40153A8: field_mul (src/field/field_61.c:53)
+==83933==    by 0x40110BD: field_matrix_mul_by_vector_left (src/field_matrix.c:110)
+==83933==    by 0x4014B59: ryde_tcith_compute_polynomial_proof (src/tcith.c:387)
+==83933==    by 0x400DBD5: ryde_sign (src/tcith_sign.c:253)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400D4C2: ryde_sign (src/tcith_sign.c:131)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933== 
+==83933== 
+==83933== 24192 errors in context 6 of 20:
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x40153A8: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x40153A8: field_mul (src/field/field_61.c:53)
+==83933==    by 0x40110BD: field_matrix_mul_by_vector_left (src/field_matrix.c:110)
+==83933==    by 0x4014A6E: ryde_tcith_compute_polynomial_proof (src/tcith.c:361)
+==83933==    by 0x400DBD5: ryde_sign (src/tcith_sign.c:253)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400D4C2: ryde_sign (src/tcith_sign.c:131)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933== 
+==83933== 
+==83933== 30240 errors in context 7 of 20:
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x4015378: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x4015378: field_mul (src/field/field_61.c:53)
+==83933==    by 0x40110BD: field_matrix_mul_by_vector_left (src/field_matrix.c:110)
+==83933==    by 0x4014B59: ryde_tcith_compute_polynomial_proof (src/tcith.c:387)
+==83933==    by 0x400DBD5: ryde_sign (src/tcith_sign.c:253)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400D4C2: ryde_sign (src/tcith_sign.c:131)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933== 
+==83933== 
+==83933== 30240 errors in context 8 of 20:
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x4015378: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x4015378: field_mul (src/field/field_61.c:53)
+==83933==    by 0x40110BD: field_matrix_mul_by_vector_left (src/field_matrix.c:110)
+==83933==    by 0x4014A6E: ryde_tcith_compute_polynomial_proof (src/tcith.c:361)
+==83933==    by 0x400DBD5: ryde_sign (src/tcith_sign.c:253)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400D4C2: ryde_sign (src/tcith_sign.c:131)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933== 
+==83933== 
+==83933== 32400 errors in context 9 of 20:
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x40153A8: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x40153A8: field_mul (src/field/field_61.c:53)
+==83933==    by 0x40110BD: field_matrix_mul_by_vector_left (src/field_matrix.c:110)
+==83933==    by 0x4014C53: ryde_tcith_compute_polynomial_proof (src/tcith.c:405)
+==83933==    by 0x400DBD5: ryde_sign (src/tcith_sign.c:253)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400D4C2: ryde_sign (src/tcith_sign.c:131)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933== 
+==83933== 
+==83933== 32400 errors in context 10 of 20:
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x40153A8: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x40153A8: field_mul (src/field/field_61.c:53)
+==83933==    by 0x40110BD: field_matrix_mul_by_vector_left (src/field_matrix.c:110)
+==83933==    by 0x4014AF0: ryde_tcith_compute_polynomial_proof (src/tcith.c:378)
+==83933==    by 0x400DBD5: ryde_sign (src/tcith_sign.c:253)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400D4C2: ryde_sign (src/tcith_sign.c:131)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933== 
+==83933== 
+==83933== 33480 errors in context 11 of 20:
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x4015378: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x4015378: field_mul (src/field/field_61.c:53)
+==83933==    by 0x40110BD: field_matrix_mul_by_vector_left (src/field_matrix.c:110)
+==83933==    by 0x4014C53: ryde_tcith_compute_polynomial_proof (src/tcith.c:405)
+==83933==    by 0x400DBD5: ryde_sign (src/tcith_sign.c:253)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400D4C2: ryde_sign (src/tcith_sign.c:131)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933== 
+==83933== 
+==83933== 33480 errors in context 12 of 20:
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x4015378: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x4015378: field_mul (src/field/field_61.c:53)
+==83933==    by 0x40110BD: field_matrix_mul_by_vector_left (src/field_matrix.c:110)
+==83933==    by 0x4014AF0: ryde_tcith_compute_polynomial_proof (src/tcith.c:378)
+==83933==    by 0x400DBD5: ryde_sign (src/tcith_sign.c:253)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400D4C2: ryde_sign (src/tcith_sign.c:131)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933== 
+==83933== 
+==83933== 413100 errors in context 13 of 20:
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x40153A8: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x40153A8: field_mul (src/field/field_61.c:53)
+==83933==    by 0x401119D: field_matrix_mul_by_vector_left_transpose (src/field_matrix.c:134)
+==83933==    by 0x4014C05: ryde_tcith_compute_polynomial_proof (src/tcith.c:402)
+==83933==    by 0x400DBD5: ryde_sign (src/tcith_sign.c:253)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x4001385: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==83933== 
+==83933== 
+==83933== 413100 errors in context 14 of 20:
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x40153A8: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x40153A8: field_mul (src/field/field_61.c:53)
+==83933==    by 0x401119D: field_matrix_mul_by_vector_left_transpose (src/field_matrix.c:134)
+==83933==    by 0x4014AB8: ryde_tcith_compute_polynomial_proof (src/tcith.c:373)
+==83933==    by 0x400DBD5: ryde_sign (src/tcith_sign.c:253)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x4001385: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==83933== 
+==83933== 
+==83933== 426870 errors in context 15 of 20:
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x4015378: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x4015378: field_mul (src/field/field_61.c:53)
+==83933==    by 0x401119D: field_matrix_mul_by_vector_left_transpose (src/field_matrix.c:134)
+==83933==    by 0x4014C05: ryde_tcith_compute_polynomial_proof (src/tcith.c:402)
+==83933==    by 0x400DBD5: ryde_sign (src/tcith_sign.c:253)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x4001385: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==83933== 
+==83933== 
+==83933== 426870 errors in context 16 of 20:
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x4015378: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x4015378: field_mul (src/field/field_61.c:53)
+==83933==    by 0x401119D: field_matrix_mul_by_vector_left_transpose (src/field_matrix.c:134)
+==83933==    by 0x4014AB8: ryde_tcith_compute_polynomial_proof (src/tcith.c:373)
+==83933==    by 0x400DBD5: ryde_sign (src/tcith_sign.c:253)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x4001385: main (ct_tests/timecop/taint_crypto_sign.c:32)
+==83933== 
+==83933== 
+==83933== 829440 errors in context 17 of 20:
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x40153A8: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x40153A8: field_mul (src/field/field_61.c:53)
+==83933==    by 0x401027D: field_vector_mul_by_constant (src/field_vector.c:40)
+==83933==    by 0x400D937: ryde_sign (src/tcith_sign.c:186)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400D4C2: ryde_sign (src/tcith_sign.c:131)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933== 
+==83933== 
+==83933== 829440 errors in context 18 of 20:
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x40153A8: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x40153A8: field_mul (src/field/field_61.c:53)
+==83933==    by 0x401027D: field_vector_mul_by_constant (src/field_vector.c:40)
+==83933==    by 0x400D8FE: ryde_sign (src/tcith_sign.c:184)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400D4C2: ryde_sign (src/tcith_sign.c:131)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933== 
+==83933== 
+==83933== 857088 errors in context 19 of 20:
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x4015378: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x4015378: field_mul (src/field/field_61.c:53)
+==83933==    by 0x401027D: field_vector_mul_by_constant (src/field_vector.c:40)
+==83933==    by 0x400D937: ryde_sign (src/tcith_sign.c:186)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400D4C2: ryde_sign (src/tcith_sign.c:131)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933== 
+==83933== 
+==83933== 857088 errors in context 20 of 20:
+==83933== Conditional jump or move depends on uninitialised value(s)
+==83933==    at 0x4015378: field_ur_mul (src/field/../reference/field_ur_61.h:46)
+==83933==    by 0x4015378: field_mul (src/field/field_61.c:53)
+==83933==    by 0x401027D: field_vector_mul_by_constant (src/field_vector.c:40)
+==83933==    by 0x400D8FE: ryde_sign (src/tcith_sign.c:184)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933==  Uninitialised value was created by a client request
+==83933==    at 0x400E297: randombytes (src/library/rng/rng.c:125)
+==83933==    by 0x400D4C2: ryde_sign (src/tcith_sign.c:131)
+==83933==    by 0x400157E: crypto_sign (nist/sign.c:45)
+==83933==    by 0x40013A6: main (ct_tests/timecop/taint_crypto_sign.c:33)
+==83933== 
+==83933== ERROR SUMMARY: 5324762 errors from 20 contexts (suppressed: 0 from 0)

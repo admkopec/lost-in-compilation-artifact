@@ -1,0 +1,58 @@
+==759== Memcheck, a memory error detector
+==759== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==759== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==759== Command: ./timecop_keygen
+==759== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0xC1 0x48 0x83 0xC2 0x20 0x83
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==759== valgrind: Unrecognised instruction at address 0x4027530.
+==759==    at 0x4027530: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==759==    by 0x4027530: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==759==    by 0x4027530: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==759==    by 0x4027530: field_base_ext_vect_mult (fields.h:192)
+==759==    by 0x4027530: KeyGen (keygen.c:128)
+==759==    by 0x4027B8F: crypto_sign_keypair (keygen.c:158)
+==759==    by 0x4001201: main (taint_keygen.c:22)
+==759== Your program just tried to execute an instruction that Valgrind
+==759== did not recognise.  There are two possible reasons for this.
+==759== 1. Your program has a bug and erroneously jumped to a non-code
+==759==    location.  If you are running Memcheck and you just saw a
+==759==    warning about a bad jump, it's probably your program's fault.
+==759== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==759==    i.e. it's Valgrind's fault.  If you think this is the case or
+==759==    you are not sure, please let us know and we'll try to fix it.
+==759== Either way, Valgrind will now raise a SIGILL signal which will
+==759== probably kill your program.
+==759== 
+==759== Process terminating with default action of signal 4 (SIGILL)
+==759==  Illegal opcode at address 0x4027530
+==759==    at 0x4027530: _mm256_gf2p8mul_epi8 (gfniintrin.h:86)
+==759==    by 0x4027530: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==759==    by 0x4027530: gf256_vect_mult_avx2 (fields_avx2.h:424)
+==759==    by 0x4027530: field_base_ext_vect_mult (fields.h:192)
+==759==    by 0x4027530: KeyGen (keygen.c:128)
+==759==    by 0x4027B8F: crypto_sign_keypair (keygen.c:158)
+==759==    by 0x4001201: main (taint_keygen.c:22)
+==759== 
+==759== HEAP SUMMARY:
+==759==     in use at exit: 416 bytes in 2 blocks
+==759==   total heap usage: 3 allocs, 1 frees, 76,704 bytes allocated
+==759== 
+==759== 160 bytes in 1 blocks are still reachable in loss record 1 of 2
+==759==    at 0x48A63D6: calloc (vg_replace_malloc.c:1616)
+==759==    by 0x400117D: main (taint_keygen.c:17)
+==759== 
+==759== 256 bytes in 1 blocks are still reachable in loss record 2 of 2
+==759==    at 0x48A63D6: calloc (vg_replace_malloc.c:1616)
+==759==    by 0x4001193: main (taint_keygen.c:18)
+==759== 
+==759== LEAK SUMMARY:
+==759==    definitely lost: 0 bytes in 0 blocks
+==759==    indirectly lost: 0 bytes in 0 blocks
+==759==      possibly lost: 0 bytes in 0 blocks
+==759==    still reachable: 416 bytes in 2 blocks
+==759==         suppressed: 0 bytes in 0 blocks
+==759== 
+==759== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

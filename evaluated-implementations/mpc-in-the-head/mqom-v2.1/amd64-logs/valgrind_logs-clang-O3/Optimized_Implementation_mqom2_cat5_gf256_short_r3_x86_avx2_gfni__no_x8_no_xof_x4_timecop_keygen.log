@@ -1,0 +1,74 @@
+==61333== Memcheck, a memory error detector
+==61333== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==61333== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==61333== Command: ./timecop_keygen
+==61333== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x6D 0xCF 0xC9 0xC5 0xD 0xEF 0xF1 0x49
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x2 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==61333== valgrind: Unrecognised instruction at address 0x4018025.
+==61333==    at 0x4018025: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==61333==    by 0x4018025: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==61333==    by 0x4018025: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==61333==    by 0x4018025: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==61333==    by 0x4018025: field_ext_base_mat_mult (fields.h:202)
+==61333==    by 0x4018025: KeyGen (???:61)
+==61333==    by 0x40183FC: crypto_sign_keypair (keygen.c:158)
+==61333==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==61333== Your program just tried to execute an instruction that Valgrind
+==61333== did not recognise.  There are two possible reasons for this.
+==61333== 1. Your program has a bug and erroneously jumped to a non-code
+==61333==    location.  If you are running Memcheck and you just saw a
+==61333==    warning about a bad jump, it's probably your program's fault.
+==61333== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==61333==    i.e. it's Valgrind's fault.  If you think this is the case or
+==61333==    you are not sure, please let us know and we'll try to fix it.
+==61333== Either way, Valgrind will now raise a SIGILL signal which will
+==61333== probably kill your program.
+==61333== 
+==61333== Process terminating with default action of signal 4 (SIGILL)
+==61333==  Illegal opcode at address 0x4018025
+==61333==    at 0x4018025: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==61333==    by 0x4018025: gf256_gf256to2_vect_mult_avx2 (fields_avx2.h:1000)
+==61333==    by 0x4018025: gf256to2_gf256_vect_mult_avx2 (fields_avx2.h:1011)
+==61333==    by 0x4018025: gf256to2_gf256_mat_mult_avx2 (fields_avx2.h:1047)
+==61333==    by 0x4018025: field_ext_base_mat_mult (fields.h:202)
+==61333==    by 0x4018025: KeyGen (???:61)
+==61333==    by 0x40183FC: crypto_sign_keypair (keygen.c:158)
+==61333==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==61333== 
+==61333== HEAP SUMMARY:
+==61333==     in use at exit: 894,368 bytes in 4 blocks
+==61333==   total heap usage: 6 allocs, 2 frees, 1,055,936 bytes allocated
+==61333== 
+==61333== 160 bytes in 1 blocks are still reachable in loss record 1 of 4
+==61333==    at 0x48963D6: calloc (vg_replace_malloc.c:1616)
+==61333==    by 0x4001333: main (ct_tests/taint_keygen.c:17)
+==61333== 
+==61333== 256 bytes in 1 blocks are still reachable in loss record 2 of 4
+==61333==    at 0x48963D6: calloc (vg_replace_malloc.c:1616)
+==61333==    by 0x4001349: main (ct_tests/taint_keygen.c:18)
+==61333== 
+==61333== 9,216 bytes in 1 blocks are still reachable in loss record 3 of 4
+==61333==    at 0x488E7EF: malloc (vg_replace_malloc.c:447)
+==61333==    by 0x4017936: mqom_malloc (common.h:43)
+==61333==    by 0x4017936: KeyGen (???:29)
+==61333==    by 0x40183FC: crypto_sign_keypair (keygen.c:158)
+==61333==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==61333== 
+==61333== 884,736 bytes in 1 blocks are still reachable in loss record 4 of 4
+==61333==    at 0x488E7EF: malloc (vg_replace_malloc.c:447)
+==61333==    by 0x4017853: mqom_malloc (common.h:43)
+==61333==    by 0x4017853: KeyGen (???:24)
+==61333==    by 0x40183FC: crypto_sign_keypair (keygen.c:158)
+==61333==    by 0x40013B9: main (ct_tests/taint_keygen.c:22)
+==61333== 
+==61333== LEAK SUMMARY:
+==61333==    definitely lost: 0 bytes in 0 blocks
+==61333==    indirectly lost: 0 bytes in 0 blocks
+==61333==      possibly lost: 0 bytes in 0 blocks
+==61333==    still reachable: 894,368 bytes in 4 blocks
+==61333==         suppressed: 0 bytes in 0 blocks
+==61333== 
+==61333== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

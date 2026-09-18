@@ -1,0 +1,46 @@
+==74948== Memcheck, a memory error detector
+==74948== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==74948== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==74948== Command: /home/pqdss_ct_tests/masked_dilithium-master/build_ctgrind_arm64/gcc_O3_masked_sign_mode2_order7_randomized_y/test_ct_masked_sign_mode2_order7_randomized_y
+==74948== 
+disInstr(arm64): unhandled instruction 0xCE020400
+disInstr(arm64): 1100'1110 0000'0010 0000'0100 0000'0000
+==74948== valgrind: Unrecognised instruction at address 0x401745c.
+==74948==    at 0x401745C: SecAdd (utils.c:202)
+==74948==    by 0x401E9E7: SecAddModp (convba_2014.c:111)
+==74948==    by 0x401F753: ConvertABModp (convba_2014.c:235)
+==74948==    by 0x401F5D3: ConvertABModp (convba_2014.c:226)
+==74948==    by 0x401A983: decompose2 (dilithium_gadgets.c:321)
+==74948==    by 0x400B2EF: masked_decompose (masking_interface.c:162)
+==74948==    by 0x400A267: masked_crypto_sign_signature (masked_sign.c:120)
+==74948==    by 0x4000AEF: main (test_ct_masked_sign.c:44)
+==74948== Your program just tried to execute an instruction that Valgrind
+==74948== did not recognise.  There are two possible reasons for this.
+==74948== 1. Your program has a bug and erroneously jumped to a non-code
+==74948==    location.  If you are running Memcheck and you just saw a
+==74948==    warning about a bad jump, it's probably your program's fault.
+==74948== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==74948==    i.e. it's Valgrind's fault.  If you think this is the case or
+==74948==    you are not sure, please let us know and we'll try to fix it.
+==74948== Either way, Valgrind will now raise a SIGILL signal which will
+==74948== probably kill your program.
+==74948== 
+==74948== Process terminating with default action of signal 4 (SIGILL)
+==74948==  Illegal opcode at address 0x401745C
+==74948==    at 0x401745C: SecAdd (utils.c:202)
+==74948==    by 0x401E9E7: SecAddModp (convba_2014.c:111)
+==74948==    by 0x401F753: ConvertABModp (convba_2014.c:235)
+==74948==    by 0x401F5D3: ConvertABModp (convba_2014.c:226)
+==74948==    by 0x401A983: decompose2 (dilithium_gadgets.c:321)
+==74948==    by 0x400B2EF: masked_decompose (masking_interface.c:162)
+==74948==    by 0x400A267: masked_crypto_sign_signature (masked_sign.c:120)
+==74948==    by 0x4000AEF: main (test_ct_masked_sign.c:44)
+==74948== 
+==74948== HEAP SUMMARY:
+==74948==     in use at exit: 0 bytes in 0 blocks
+==74948==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==74948== 
+==74948== For a detailed leak analysis, rerun with: --leak-check=full
+==74948== 
+==74948== For lists of detected and suppressed errors, rerun with: -s
+==74948== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

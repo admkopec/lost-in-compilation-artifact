@@ -1,0 +1,90 @@
+==12543== Memcheck, a memory error detector
+==12543== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==12543== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==12543== Command: ./build/bin/timecop_keygen_perk-5-fast-aes_keccak
+==12543== 
+==12543== Use of uninitialised value of size 8
+==12543==    at 0x4016D68: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==12543==    by 0x4002B3F: sig_perk_sample_kernel_element (src/keygen.c:101)
+==12543==    by 0x4002C83: sig_perk_generate_keypair (src/keygen.c:122)
+==12543==    by 0x400B5C7: crypto_sign_keypair (src/sign.c:32)
+==12543==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==12543==  Uninitialised value was created by a client request
+==12543==    at 0x4017CA0: randombytes (lib/randombytes/rng.c:187)
+==12543==    by 0x4002C3F: sig_perk_generate_keypair (src/keygen.c:115)
+==12543==    by 0x400B5C7: crypto_sign_keypair (src/sign.c:32)
+==12543==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==12543== 
+==12543== Conditional jump or move depends on uninitialised value(s)
+==12543==    at 0x400EFB8: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==12543==    by 0x400EFB8: sig_perk_perm_set_random (???:41)
+==12543==    by 0x4002C8F: sig_perk_generate_keypair (src/keygen.c:126)
+==12543==    by 0x400B5C7: crypto_sign_keypair (src/sign.c:32)
+==12543==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==12543==  Uninitialised value was created by a client request
+==12543==    at 0x4017CA0: randombytes (lib/randombytes/rng.c:187)
+==12543==    by 0x4002C33: sig_perk_generate_keypair (src/keygen.c:114)
+==12543==    by 0x400B5C7: crypto_sign_keypair (src/sign.c:32)
+==12543==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==12543== 
+==12543== Conditional jump or move depends on uninitialised value(s)
+==12543==    at 0x400EFE0: sig_perk_perm_set_random (src/permutation.c:41)
+==12543==    by 0x4002C8F: sig_perk_generate_keypair (src/keygen.c:126)
+==12543==    by 0x400B5C7: crypto_sign_keypair (src/sign.c:32)
+==12543==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==12543==  Uninitialised value was created by a client request
+==12543==    at 0x4017CA0: randombytes (lib/randombytes/rng.c:187)
+==12543==    by 0x4002C33: sig_perk_generate_keypair (src/keygen.c:114)
+==12543==    by 0x400B5C7: crypto_sign_keypair (src/sign.c:32)
+==12543==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==12543== 
+==12543== 
+==12543== HEAP SUMMARY:
+==12543==     in use at exit: 0 bytes in 0 blocks
+==12543==   total heap usage: 6,721 allocs, 6,721 frees, 546,954 bytes allocated
+==12543== 
+==12543== All heap blocks were freed -- no leaks are possible
+==12543== 
+==12543== ERROR SUMMARY: 7080 errors from 3 contexts (suppressed: 0 from 0)
+==12543== 
+==12543== 1 errors in context 1 of 3:
+==12543== Conditional jump or move depends on uninitialised value(s)
+==12543==    at 0x400EFE0: sig_perk_perm_set_random (src/permutation.c:41)
+==12543==    by 0x4002C8F: sig_perk_generate_keypair (src/keygen.c:126)
+==12543==    by 0x400B5C7: crypto_sign_keypair (src/sign.c:32)
+==12543==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==12543==  Uninitialised value was created by a client request
+==12543==    at 0x4017CA0: randombytes (lib/randombytes/rng.c:187)
+==12543==    by 0x4002C33: sig_perk_generate_keypair (src/keygen.c:114)
+==12543==    by 0x400B5C7: crypto_sign_keypair (src/sign.c:32)
+==12543==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==12543== 
+==12543== 
+==12543== 117 errors in context 2 of 3:
+==12543== Conditional jump or move depends on uninitialised value(s)
+==12543==    at 0x400EFB8: sig_perk_perm_gen_given_random_input (src/permutation.c:23)
+==12543==    by 0x400EFB8: sig_perk_perm_set_random (???:41)
+==12543==    by 0x4002C8F: sig_perk_generate_keypair (src/keygen.c:126)
+==12543==    by 0x400B5C7: crypto_sign_keypair (src/sign.c:32)
+==12543==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==12543==  Uninitialised value was created by a client request
+==12543==    at 0x4017CA0: randombytes (lib/randombytes/rng.c:187)
+==12543==    by 0x4002C33: sig_perk_generate_keypair (src/keygen.c:114)
+==12543==    by 0x400B5C7: crypto_sign_keypair (src/sign.c:32)
+==12543==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==12543== 
+==12543== 
+==12543== 6962 errors in context 3 of 3:
+==12543== Use of uninitialised value of size 8
+==12543==    at 0x4016D68: sig_perk_gf2_q_mul (src/gf_common_arithmetic.c:41)
+==12543==    by 0x4002B3F: sig_perk_sample_kernel_element (src/keygen.c:101)
+==12543==    by 0x4002C83: sig_perk_generate_keypair (src/keygen.c:122)
+==12543==    by 0x400B5C7: crypto_sign_keypair (src/sign.c:32)
+==12543==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==12543==  Uninitialised value was created by a client request
+==12543==    at 0x4017CA0: randombytes (lib/randombytes/rng.c:187)
+==12543==    by 0x4002C3F: sig_perk_generate_keypair (src/keygen.c:115)
+==12543==    by 0x400B5C7: crypto_sign_keypair (src/sign.c:32)
+==12543==    by 0x4000DF7: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==12543== 
+==12543== ERROR SUMMARY: 7080 errors from 3 contexts (suppressed: 0 from 0)

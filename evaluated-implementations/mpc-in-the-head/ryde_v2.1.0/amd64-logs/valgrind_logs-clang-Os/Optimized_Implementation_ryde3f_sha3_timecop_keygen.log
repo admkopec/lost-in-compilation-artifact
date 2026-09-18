@@ -1,0 +1,92 @@
+==34629== Memcheck, a memory error detector
+==34629== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==34629== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==34629== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde3f/build_valgrind_sha3_clang-Os/ct_tests/timecop-keygen-ryde-3f
+==34629== 
+==34629== Conditional jump or move depends on uninitialised value(s)
+==34629==    at 0x4001502: cmove_u64 (src/field/field_61.h:48)
+==34629==    by 0x4001502: field_cmov (src/field/field_61.c:123)
+==34629==    by 0x4001502: field_vector_gauss (src/field_vector.c:196)
+==34629==    by 0x4001502: field_vector_get_rank (src/field_vector.c:249)
+==34629==    by 0x4001502: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==34629==    by 0x4001502: ryde_keygen (src/keygen.c:63)
+==34629==    by 0x4001502: crypto_sign_keypair (nist/sign.c:23)
+==34629==    by 0x4001502: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==34629==  Uninitialised value was created by a client request
+==34629==    at 0x4001B30: randombytes (src/library/rng/rng.c:125)
+==34629==    by 0x400138C: ryde_keygen (src/keygen.c:47)
+==34629==    by 0x400138C: crypto_sign_keypair (nist/sign.c:23)
+==34629==    by 0x400138C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==34629== 
+==34629== Conditional jump or move depends on uninitialised value(s)
+==34629==    at 0x400153E: cmove_u64 (src/field/field_61.h:48)
+==34629==    by 0x400153E: field_cmov (src/field/field_61.c:123)
+==34629==    by 0x400153E: field_vector_gauss (src/field_vector.c:221)
+==34629==    by 0x400153E: field_vector_get_rank (src/field_vector.c:249)
+==34629==    by 0x400153E: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==34629==    by 0x400153E: ryde_keygen (src/keygen.c:63)
+==34629==    by 0x400153E: crypto_sign_keypair (nist/sign.c:23)
+==34629==    by 0x400153E: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==34629==  Uninitialised value was created by a client request
+==34629==    at 0x4001B30: randombytes (src/library/rng/rng.c:125)
+==34629==    by 0x400138C: ryde_keygen (src/keygen.c:47)
+==34629==    by 0x400138C: crypto_sign_keypair (nist/sign.c:23)
+==34629==    by 0x400138C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==34629== 
+==34629== Conditional jump or move depends on uninitialised value(s)
+==34629==    at 0x400158B: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==34629==    by 0x400158B: ryde_keygen (src/keygen.c:63)
+==34629==    by 0x400158B: crypto_sign_keypair (nist/sign.c:23)
+==34629==    by 0x400158B: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==34629== 
+==34629== 
+==34629== HEAP SUMMARY:
+==34629==     in use at exit: 0 bytes in 0 blocks
+==34629==   total heap usage: 6,790 allocs, 6,790 frees, 559,841 bytes allocated
+==34629== 
+==34629== All heap blocks were freed -- no leaks are possible
+==34629== 
+==34629== ERROR SUMMARY: 17 errors from 3 contexts (suppressed: 0 from 0)
+==34629== 
+==34629== 1 errors in context 1 of 3:
+==34629== Conditional jump or move depends on uninitialised value(s)
+==34629==    at 0x400158B: field_vector_random_full_rank_with_one (src/field_vector.c:267)
+==34629==    by 0x400158B: ryde_keygen (src/keygen.c:63)
+==34629==    by 0x400158B: crypto_sign_keypair (nist/sign.c:23)
+==34629==    by 0x400158B: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==34629== 
+==34629== 
+==34629== 6 errors in context 2 of 3:
+==34629== Conditional jump or move depends on uninitialised value(s)
+==34629==    at 0x400153E: cmove_u64 (src/field/field_61.h:48)
+==34629==    by 0x400153E: field_cmov (src/field/field_61.c:123)
+==34629==    by 0x400153E: field_vector_gauss (src/field_vector.c:221)
+==34629==    by 0x400153E: field_vector_get_rank (src/field_vector.c:249)
+==34629==    by 0x400153E: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==34629==    by 0x400153E: ryde_keygen (src/keygen.c:63)
+==34629==    by 0x400153E: crypto_sign_keypair (nist/sign.c:23)
+==34629==    by 0x400153E: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==34629==  Uninitialised value was created by a client request
+==34629==    at 0x4001B30: randombytes (src/library/rng/rng.c:125)
+==34629==    by 0x400138C: ryde_keygen (src/keygen.c:47)
+==34629==    by 0x400138C: crypto_sign_keypair (nist/sign.c:23)
+==34629==    by 0x400138C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==34629== 
+==34629== 
+==34629== 10 errors in context 3 of 3:
+==34629== Conditional jump or move depends on uninitialised value(s)
+==34629==    at 0x4001502: cmove_u64 (src/field/field_61.h:48)
+==34629==    by 0x4001502: field_cmov (src/field/field_61.c:123)
+==34629==    by 0x4001502: field_vector_gauss (src/field_vector.c:196)
+==34629==    by 0x4001502: field_vector_get_rank (src/field_vector.c:249)
+==34629==    by 0x4001502: field_vector_random_full_rank_with_one (src/field_vector.c:270)
+==34629==    by 0x4001502: ryde_keygen (src/keygen.c:63)
+==34629==    by 0x4001502: crypto_sign_keypair (nist/sign.c:23)
+==34629==    by 0x4001502: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==34629==  Uninitialised value was created by a client request
+==34629==    at 0x4001B30: randombytes (src/library/rng/rng.c:125)
+==34629==    by 0x400138C: ryde_keygen (src/keygen.c:47)
+==34629==    by 0x400138C: crypto_sign_keypair (nist/sign.c:23)
+==34629==    by 0x400138C: main (ct_tests/timecop/taint_crypto_sign_keypair.c:21)
+==34629== 
+==34629== ERROR SUMMARY: 17 errors from 3 contexts (suppressed: 0 from 0)

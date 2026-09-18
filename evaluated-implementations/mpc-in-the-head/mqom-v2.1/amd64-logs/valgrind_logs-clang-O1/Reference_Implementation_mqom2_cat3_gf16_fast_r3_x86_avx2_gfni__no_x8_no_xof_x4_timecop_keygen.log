@@ -1,0 +1,74 @@
+==89184== Memcheck, a memory error detector
+==89184== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==89184== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==89184== Command: ./timecop_keygen
+==89184== 
+vex amd64->IR: unhandled instruction bytes: 0xC4 0xE2 0x7D 0xCF 0x84 0x24 0x80 0x0 0x0 0x0
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=1 VEX.L=1 VEX.nVVVV=0x0 ESC=0F38
+vex amd64->IR:   PFX.66=1 PFX.F2=0 PFX.F3=0
+==89184== valgrind: Unrecognised instruction at address 0x401675e.
+==89184==    at 0x401675E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==89184==    by 0x401675E: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==89184==    by 0x4016551: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==89184==    by 0x4016551: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==89184==    by 0x4016551: field_ext_base_mat_mult (fields.h:202)
+==89184==    by 0x4016551: KeyGen (???:61)
+==89184==    by 0x401667C: crypto_sign_keypair (keygen.c:158)
+==89184==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==89184== Your program just tried to execute an instruction that Valgrind
+==89184== did not recognise.  There are two possible reasons for this.
+==89184== 1. Your program has a bug and erroneously jumped to a non-code
+==89184==    location.  If you are running Memcheck and you just saw a
+==89184==    warning about a bad jump, it's probably your program's fault.
+==89184== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==89184==    i.e. it's Valgrind's fault.  If you think this is the case or
+==89184==    you are not sure, please let us know and we'll try to fix it.
+==89184== Either way, Valgrind will now raise a SIGILL signal which will
+==89184== probably kill your program.
+==89184== 
+==89184== Process terminating with default action of signal 4 (SIGILL)
+==89184==  Illegal opcode at address 0x401675E
+==89184==    at 0x401675E: gf256_mult_vectorized_avx2 (fields_avx2.h:352)
+==89184==    by 0x401675E: gf16_gf256_vect_mult_avx2 (fields_avx2.h:707)
+==89184==    by 0x4016551: gf256_gf16_vect_mult_avx2 (fields_avx2.h:718)
+==89184==    by 0x4016551: gf256_gf16_mat_mult_avx2 (fields_avx2.h:727)
+==89184==    by 0x4016551: field_ext_base_mat_mult (fields.h:202)
+==89184==    by 0x4016551: KeyGen (???:61)
+==89184==    by 0x401667C: crypto_sign_keypair (keygen.c:158)
+==89184==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==89184== 
+==89184== HEAP SUMMARY:
+==89184==     in use at exit: 300,102 bytes in 4 blocks
+==89184==   total heap usage: 6 allocs, 2 frees, 382,092 bytes allocated
+==89184== 
+==89184== 90 bytes in 1 blocks are still reachable in loss record 1 of 4
+==89184==    at 0x48923D6: calloc (vg_replace_malloc.c:1616)
+==89184==    by 0x4001343: main (ct_tests/taint_keygen.c:17)
+==89184== 
+==89184== 132 bytes in 1 blocks are still reachable in loss record 2 of 4
+==89184==    at 0x48923D6: calloc (vg_replace_malloc.c:1616)
+==89184==    by 0x4001359: main (ct_tests/taint_keygen.c:18)
+==89184== 
+==89184== 3,528 bytes in 1 blocks are still reachable in loss record 3 of 4
+==89184==    at 0x488A7EF: malloc (vg_replace_malloc.c:447)
+==89184==    by 0x4016201: mqom_malloc (common.h:43)
+==89184==    by 0x4016201: KeyGen (???:29)
+==89184==    by 0x401667C: crypto_sign_keypair (keygen.c:158)
+==89184==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==89184== 
+==89184== 296,352 bytes in 1 blocks are still reachable in loss record 4 of 4
+==89184==    at 0x488A7EF: malloc (vg_replace_malloc.c:447)
+==89184==    by 0x4016133: mqom_malloc (common.h:43)
+==89184==    by 0x4016133: KeyGen (???:24)
+==89184==    by 0x401667C: crypto_sign_keypair (keygen.c:158)
+==89184==    by 0x40013C9: main (ct_tests/taint_keygen.c:22)
+==89184== 
+==89184== LEAK SUMMARY:
+==89184==    definitely lost: 0 bytes in 0 blocks
+==89184==    indirectly lost: 0 bytes in 0 blocks
+==89184==      possibly lost: 0 bytes in 0 blocks
+==89184==    still reachable: 300,102 bytes in 4 blocks
+==89184==         suppressed: 0 bytes in 0 blocks
+==89184== 
+==89184== ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 0 from 0)

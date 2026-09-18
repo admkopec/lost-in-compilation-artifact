@@ -1,0 +1,38 @@
+==10880== Memcheck, a memory error detector
+==10880== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==10880== Using Valgrind-3.27.0.GIT and LibVEX; rerun with -h for copyright info
+==10880== Command: /home/pqdss_ct_tests/candidates/mpc-in-the-head/ryde_v2.1.0/Optimized_Implementation/ryde1f/build_valgrind_sha3_gcc-Os/ct_tests/timecop-keygen-ryde-1f
+==10880== 
+==10880== Conditional jump or move depends on uninitialised value(s)
+==10880==    at 0x40019A9: field_vector_random_full_rank_with_one (field_vector.c:267)
+==10880==    by 0x40019A9: ryde_keygen (keygen.c:63)
+==10880==    by 0x40011AC: crypto_sign_keypair (sign.c:23)
+==10880==    by 0x40011AC: main (taint_crypto_sign_keypair.c:21)
+==10880==  Uninitialised value was created by a client request
+==10880==    at 0x40015B4: randombytes.constprop.0 (rng.c:124)
+==10880==    by 0x40018EB: ryde_keygen (keygen.c:48)
+==10880==    by 0x40011AC: crypto_sign_keypair (sign.c:23)
+==10880==    by 0x40011AC: main (taint_crypto_sign_keypair.c:21)
+==10880== 
+==10880== 
+==10880== HEAP SUMMARY:
+==10880==     in use at exit: 0 bytes in 0 blocks
+==10880==   total heap usage: 6,784 allocs, 6,784 frees, 558,505 bytes allocated
+==10880== 
+==10880== All heap blocks were freed -- no leaks are possible
+==10880== 
+==10880== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==10880== 
+==10880== 1 errors in context 1 of 1:
+==10880== Conditional jump or move depends on uninitialised value(s)
+==10880==    at 0x40019A9: field_vector_random_full_rank_with_one (field_vector.c:267)
+==10880==    by 0x40019A9: ryde_keygen (keygen.c:63)
+==10880==    by 0x40011AC: crypto_sign_keypair (sign.c:23)
+==10880==    by 0x40011AC: main (taint_crypto_sign_keypair.c:21)
+==10880==  Uninitialised value was created by a client request
+==10880==    at 0x40015B4: randombytes.constprop.0 (rng.c:124)
+==10880==    by 0x40018EB: ryde_keygen (keygen.c:48)
+==10880==    by 0x40011AC: crypto_sign_keypair (sign.c:23)
+==10880==    by 0x40011AC: main (taint_crypto_sign_keypair.c:21)
+==10880== 
+==10880== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
