@@ -17,7 +17,7 @@
 #include "symmetric.h"
 #include "verbose.h"
 #include "voles.h"
-#include "poison.h"
+
 void sig_perk_gen_first_challenge(uint8_t ch1[5 * PERK_SECURITY_BYTES + 8], const digest_t mu, const cmt_t h_com,
                                   const perk_vole_data_t c[PERK_PARAM_TAU - 1], const salt_t salt) {
     sig_perk_prg_state_t state_H21 = {0};
@@ -98,8 +98,6 @@ int sig_perk_sign(sig_perk_signature_t *signature, const digest_t mu, const sig_
     sig_perk_prg(&state_H3, big_tree[0], PERK_SEED_BYTES);
     sig_perk_prg(&state_H3, signature->salt, sizeof(signature->salt));
 
-    unpoison(signature->salt, sizeof(signature->salt));
-
     SIG_PERK_VERBOSE_PRINT_uint8_t_array("tree root seed", big_tree[0], PERK_SEED_BYTES);
     SIG_PERK_VERBOSE_PRINT_uint8_t_array("salt", signature->salt, sizeof(signature->salt));
 
@@ -108,49 +106,38 @@ int sig_perk_sign(sig_perk_signature_t *signature, const digest_t mu, const sig_
     build_ggm_tree_leaf_cmt(cmt_array, signature->salt, (const_ggm_tree_t)big_tree);
     sig_perk_vole_commit(h_com, signature->c, u, v, signature->salt, (const_ggm_tree_t)big_tree,
                          (const_cmt_array_t)cmt_array);
-    unpoison(h_com, sizeof(cmt_t));
-    unpoison(signature->c, sizeof(signature->c));
+
     SIG_PERK_VERBOSE_PRINT_uint8_t_array("h_com", h_com, sizeof(cmt_t));
 
     // Compute challenge 1
     sig_perk_gen_first_challenge(ch1, mu, h_com, (const uint8_t(*)[sizeof(perk_vole_data_t)])signature->c,
                                  signature->salt);
 
-    unpoison(ch1, sizeof(ch1));
-
     SIG_PERK_VERBOSE_PRINT_uint8_t_array("ch1", ch1, sizeof(ch1));
 
     // VOLE consistency check
     sig_perk_vole_hash(signature->u_tilde, ch1, u);
-    unpoison(signature->u_tilde, sizeof(signature->u_tilde));
     SIG_PERK_VERBOSE_PRINT_uint8_t_array("u_tilde", signature->u_tilde, sizeof(signature->u_tilde));
     for (uint16_t i = 0; i < PERK_PARAM_RHO; i++) {
         sig_perk_vole_hash(v_tilde[i], ch1, v[i]);
     }
     sig_perk_compute_h_V(h_V, v_tilde);
-    unpoison(h_V, sizeof(h_V));
 
     SIG_PERK_VERBOSE_PRINT_uint8_t_array("h_V", h_V, sizeof(h_V));
 
     // Committing to witness and PKP proof
     sig_perk_vole_permutation(signature->t, beta_array, z_array, col_check_array, sk, u, (const_vole_data_p_t)v);
-    unpoison(signature->t, sizeof(signature->t));
     SIG_PERK_VERBOSE_PRINT_uint16_t_array("t", signature->t, PERK_PARAM_N);
 
     // Compute challenge 2
     sig_perk_gen_second_challenge(ch2, ch1, signature->u_tilde, h_V, signature->t);
-    unpoison(ch2, sizeof(ch2));
     SIG_PERK_VERBOSE_PRINT_uint8_t_array("ch2", ch2, sizeof(ch2));
     sig_perk_check_pkp(&signature->a, col_check_array, beta_array, z_array, (const sig_perk_public_key_t *)pk, u,
                        (const_vole_data_p_t)v, ch2);
-    unpoison(&signature->a, sizeof(signature->a));
     SIG_PERK_VERBOSE_PRINT_f_poly_t_struct(&signature->a);
 
     int ret = open_vector_commitments(signature->ch3, &signature->ctr, signature->pdecom, i_vect,
                                       (const_ggm_tree_t)big_tree, ch2, &signature->a);
-    unpoison(&signature->ctr, sizeof(signature->ctr));
-    unpoison(signature->pdecom, sizeof(signature->pdecom));
-    unpoison(signature->ch3, sizeof(signature->ch3));
     SIG_PERK_VERBOSE_PRINT_uint8_t_array("ch3", signature->ch3, sizeof(signature->ch3));
     SIG_PERK_VERBOSE_PRINT_counter(signature->ctr);
     SIG_PERK_VERBOSE_PRINT_pdecom_seeds((const node_seed_t *)signature->pdecom);
@@ -163,7 +150,6 @@ int sig_perk_sign(sig_perk_signature_t *signature, const digest_t mu, const sig_
     for (unsigned i = 0; i < PERK_PARAM_TAU; i++) {
         memcpy(signature->com_e_i[i], cmt_array[i_vect[i] - LEAVES_SEEDS_OFFSET], sizeof(cmt_t));
     }
-    unpoison(signature->com_e_i, sizeof(signature->com_e_i));
 
     SIG_PERK_VERBOSE_PRINT_com_e_i((const cmt_t *)signature->com_e_i);
 

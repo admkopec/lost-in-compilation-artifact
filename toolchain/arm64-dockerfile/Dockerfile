@@ -20,14 +20,14 @@ WORKDIR $PQDSSDIR
 
 
 # Install valgrind.
-COPY ../ct-tools/valgrind-git /tmp/valgrind
+COPY ct-tools/valgrind-git /tmp/valgrind
 RUN chmod u+x /tmp/valgrind/build.sh && \
     (cd /tmp/valgrind && /tmp/valgrind/build.sh)  && \
     rm -r /tmp/valgrind
 
 WORKDIR $PQDSSDIR
 # Install timecop.
-COPY ../ct-tools/timecop /tmp/timecop
+COPY ct-tools/timecop /tmp/timecop
 RUN chmod u+x /tmp/timecop/install.sh && \
     /tmp/timecop/install.sh           && \
     rm -r /tmp/timecop

@@ -15,7 +15,6 @@
 #include "stdint.h"
 #include "symmetric.h"
 #include "verbose.h"
-#include "poison.h"
 
 uint16_t read_11bit_in_64bytearray(uint64_t *buffer, uint16_t pos, uint16_t index) {
     uint16_t val = 0;
@@ -110,7 +109,6 @@ uint8_t sig_perk_generate_keypair(sig_perk_public_key_t *pk, sig_perk_private_ke
     seed_t seed_kernel = {0};
 
     randombytes(pk->H_seed, sizeof(seed_t));
-    unpoison(pk->H_seed, sizeof(seed_t));
     randombytes(sk->perm_seed, sizeof(seed_t));
     randombytes(seed_kernel, sizeof(seed_t));
 

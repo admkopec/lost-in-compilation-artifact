@@ -1,0 +1,15 @@
+diff --git a/src/prove_pkp.c b/src/prove_pkp.c
+--- a/src/prove_pkp.c
++++ b/src/prove_pkp.c
+@@ -145,10 +145,7 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ }
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, const sig_perk_share_z_t *b, gf2_q_elt c) {
+-    // a->u = b->u * c;
+-    if (b->u) {
+-        a->u = c;
+-    }
++    a->u = c & (0 - (b.u & 1));
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b->v[i], c);
+     }

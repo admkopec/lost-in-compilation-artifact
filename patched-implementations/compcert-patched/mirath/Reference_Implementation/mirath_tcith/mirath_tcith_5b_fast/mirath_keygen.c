@@ -4,8 +4,6 @@
 #include "random.h"
 #include "mirath_parsing.h"
 
-#include "poison.h"
-
 int mirath_keygen(uint8_t *pk, uint8_t *sk) {
     seed_t seed_sk;
     seed_t seed_pk;
@@ -19,7 +17,6 @@ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
 
     //step 2
     randombytes(seed_pk, MIRATH_SECURITY_BYTES);
-    unpoison(seed_pk, MIRATH_SECURITY_BYTES);
 
     // step 3
     mirath_matrix_expand_seed_secret_matrix(S, C, seed_sk);

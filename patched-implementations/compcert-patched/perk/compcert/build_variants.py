@@ -8,7 +8,6 @@ import hashlib
 import json
 import os
 import platform
-import re
 import shlex
 import shutil
 import subprocess
@@ -40,7 +39,6 @@ class Variant:
     compiler: str
     optimization: str
     fixed_source: bool
-    compcert_ct_select: bool = False
 
 
 VARIANTS = {
@@ -50,11 +48,6 @@ VARIANTS = {
         Variant("ref-clang-fixed", "clang", "-O3", True),
         Variant("ref-compcert-O", "compcert", "-O", False),
         Variant("ref-compcert-Obranchless", "compcert", "-Obranchless", False),
-        # CompCert-ct cannot compile the complete PERK translation units: its
-        # verified transform accepts only loop-free, call-free functions with
-        # no stores.  This variant therefore uses CompCert 3.17 -O for the
-        # regular core and CompCert-ct for a small, out-of-line secret select.
-        Variant("ref-compcert-ct", "compcert", "-O", False, True),
     )
 }
 
@@ -147,15 +140,12 @@ def normalize_parameter(value: str) -> str:
 
 def expand_variants(names: list[str]) -> list[str]:
     groups = {
-        # Keep the optional CompCert-ct compiler out of the historical
-        # default so existing `--variants all` commands need only `--ccomp`.
         "all": [
             "ref-clang-original", "ref-clang-fixed", "ref-compcert-O",
             "ref-compcert-Obranchless",
         ],
         "clang": ["ref-clang-original", "ref-clang-fixed"],
         "compcert": ["ref-compcert-O", "ref-compcert-Obranchless"],
-        "compcert-ct": ["ref-compcert-ct"],
     }
     selected: list[str] = []
     for name in names:
@@ -244,7 +234,7 @@ def compcert_runtime_dir(ccomp: str,
 
 
 def apply_fixed_patch(stage: Path, log: list[str]) -> Path:
-    patch_path = HERE / "patches" / "fixed-multiplication.patch"
+    patch_path = HERE / "patches" / "fixed-constant-time.patch"
     run(["patch", "--batch", "--forward", "-p1", "-i", str(patch_path)],
         cwd=stage, log=log)
     return patch_path
@@ -277,13 +267,6 @@ def apply_compcert_ct_preserv_patch(stage: Path, log: list[str]) -> Path | None:
 def apply_compcert_ct_preserv_bycopy_patch(stage: Path,
                                            log: list[str]) -> Path:
     patch_path = HERE / "patches" / "compcert-ct-preserv-bycopy.patch"
-    run(["patch", "--batch", "--forward", "-p1", "-i", str(patch_path)],
-        cwd=stage, log=log)
-    return patch_path
-
-
-def apply_compcert_ct_patch(stage: Path, log: list[str]) -> Path:
-    patch_path = HERE / "patches" / "compcert-ct-select.patch"
     run(["patch", "--batch", "--forward", "-p1", "-i", str(patch_path)],
         cwd=stage, log=log)
     return patch_path
@@ -389,35 +372,6 @@ def compile_core(variant: Variant, stage: Path, object_root: Path,
     return objects, [*flags, *definitions], prove_pkp_assembly
 
 
-def compile_compcert_ct_select(ccomp_ct: str, variant_root: Path,
-                               log: list[str]) -> tuple[Path, Path, list[str]]:
-    """Compile the only function covered by CompCert-ct's verified pass."""
-    compiler = resolve_tool(ccomp_ct)
-    if compiler is None:
-        raise RuntimeError(
-            f"CompCert-ct executable not found: {ccomp_ct!r}; set "
-            "--ccomp-ct or CCOMP_CT"
-        )
-    source = HERE / "compcert_ct_select.c"
-    object_path = variant_root / "compcert_ct_select.o"
-    assembly_path = variant_root / "compcert_ct_select.s"
-    flags = ["-O"]
-    run([compiler, *flags, "-c", str(source), "-o", str(object_path)], log=log)
-    run([compiler, *flags, "-S", str(source), "-o", str(assembly_path)], log=log)
-    conditional_jumps = [
-        line.strip()
-        for line in assembly_path.read_text(encoding="utf-8").splitlines()
-        if re.match(r"^\s*j(?!mp\b)[a-z]+\b", line, flags=re.IGNORECASE)
-    ]
-    if conditional_jumps:
-        rendered = "; ".join(conditional_jumps)
-        raise RuntimeError(
-            "CompCert-ct select helper still contains conditional jumps: "
-            f"{rendered}"
-        )
-    return object_path, assembly_path, flags
-
-
 def compile_timecop_overrides(
         variant: Variant, stage: Path, performance_objects: list[Path],
         object_root: Path, clang: str, ccomp: str,
@@ -444,7 +398,7 @@ def compile_timecop_overrides(
 
 
 def build_one(variant: Variant, backend: str, parameter: str,
-              build_root: Path, clang: str, ccomp: str, ccomp_ct: str,
+              build_root: Path, clang: str, ccomp: str,
               workload: Path, valgrind_workload: Path,
               timecop_declassify: Path, external_archive: Path,
               openssl_libs: list[str], common_commands: list[str],
@@ -468,9 +422,6 @@ def build_one(variant: Variant, backend: str, parameter: str,
         stage, command_log
     )
     timecop_patch = apply_timecop_patch(stage, command_log)
-    compcert_ct_patch: Path | None = None
-    if variant.compcert_ct_select:
-        compcert_ct_patch = apply_compcert_ct_patch(stage, command_log)
     fixed_patch: Path | None = None
     if variant.fixed_source:
         fixed_patch = apply_fixed_patch(stage, command_log)
@@ -482,14 +433,6 @@ def build_one(variant: Variant, backend: str, parameter: str,
         variant, stage, objects, valgrind_object_root, clang, ccomp,
         command_log
     )
-    compcert_ct_object: Path | None = None
-    compcert_ct_assembly: Path | None = None
-    compcert_ct_flags: list[str] | None = None
-    if variant.compcert_ct_select:
-        (compcert_ct_object, compcert_ct_assembly,
-         compcert_ct_flags) = compile_compcert_ct_select(
-            ccomp_ct, variant_root, command_log
-        )
     runtime_dir: Path | None = None
     if variant.compiler == "compcert":
         runtime_dir = compcert_runtime_dir(ccomp, configured_runtime_dir)
@@ -501,8 +444,6 @@ def build_one(variant: Variant, backend: str, parameter: str,
     link_inputs = [
         *[str(path) for path in objects], str(workload), str(external_archive),
     ]
-    if compcert_ct_object is not None:
-        link_inputs.append(str(compcert_ct_object))
     if runtime_dir is not None:
         link_inputs.append(str(runtime_dir / "libcompcert.a"))
     run([
@@ -513,8 +454,6 @@ def build_one(variant: Variant, backend: str, parameter: str,
         *[str(path) for path in valgrind_objects], str(valgrind_workload),
         str(timecop_declassify), str(external_archive),
     ]
-    if compcert_ct_object is not None:
-        valgrind_link_inputs.append(str(compcert_ct_object))
     if runtime_dir is not None:
         valgrind_link_inputs.append(str(runtime_dir / "libcompcert.a"))
     run([
@@ -533,18 +472,10 @@ def build_one(variant: Variant, backend: str, parameter: str,
         "core_compiler": variant.compiler,
         "optimization_mode": variant.optimization,
         "fixed_source": variant.fixed_source,
-        "compcert_ct_scope": (
-            "perk_compcert_ct_select_u only"
-            if variant.compcert_ct_select else None
-        ),
         "core_flags": core_flags,
-        "compcert_ct_flags": compcert_ct_flags,
         "valgrind_core_flags": valgrind_core_flags,
         "clang_version": tool_version(clang),
         "compcert_version": tool_version(ccomp),
-        "compcert_ct_version": (
-            tool_version(ccomp_ct) if variant.compcert_ct_select else None
-        ),
         "compcert_runtime": (
             {
                 "directory": str(runtime_dir),
@@ -567,20 +498,8 @@ def build_one(variant: Variant, backend: str, parameter: str,
                 ct_preserv_bycopy_patch
             ),
             "timecop_declassify_sha256": sha256(timecop_patch),
-            "compcert_ct_select_sha256": (
-                sha256(compcert_ct_patch) if compcert_ct_patch else None
-            ),
             "fixed_multiplication_sha256": sha256(fixed_patch) if fixed_patch else None,
         },
-        "compcert_ct_helper": (
-            {
-                "source": str((HERE / "compcert_ct_select.c").resolve()),
-                "source_sha256": sha256(HERE / "compcert_ct_select.c"),
-                "object": str(compcert_ct_object.resolve()),
-                "object_sha256": sha256(compcert_ct_object),
-            }
-            if compcert_ct_object is not None else None
-        ),
         "shared_objects": {
             "workload": {"path": str(workload), "sha256": sha256(workload)},
             "valgrind_workload": {
@@ -598,13 +517,6 @@ def build_one(variant: Variant, backend: str, parameter: str,
         },
         "assembly": {
             "prove_pkp": {"path": str(assembly), "sha256": sha256(assembly)},
-            "compcert_ct_select": (
-                {
-                    "path": str(compcert_ct_assembly),
-                    "sha256": sha256(compcert_ct_assembly),
-                }
-                if compcert_ct_assembly is not None else None
-            ),
         },
         "binary": {
             "path": str(output.resolve()),
@@ -631,15 +543,11 @@ def main() -> int:
     parser.add_argument("--backend", default="aes_keccak")
     parser.add_argument("--parameter", default="perk-3-short")
     parser.add_argument("--variants", nargs="+", default=["all"],
-                        help="all, clang, compcert, compcert-ct, or explicit "
+                        help="all, clang, compcert, or explicit "
                              "variant names")
     parser.add_argument("--build-root", type=Path, default=DEFAULT_BUILD_ROOT)
     parser.add_argument("--clang", default=os.environ.get("CLANG", "clang"))
     parser.add_argument("--ccomp", default=os.environ.get("CCOMP", "ccomp"))
-    parser.add_argument(
-        "--ccomp-ct", default=os.environ.get("CCOMP_CT", "ccomp-ct"),
-        help="CompCert-ct ccomp used by ref-compcert-ct for its select helper",
-    )
     parser.add_argument(
         "--compcert-runtime-dir", type=Path,
         default=(Path(os.environ["CCOMP_RUNTIME_DIR"])
@@ -671,13 +579,6 @@ def main() -> int:
             parser.error(
                 f"CompCert executable not found: {args.ccomp!r}; set --ccomp or CCOMP"
             )
-    if any(VARIANTS[name].compcert_ct_select for name in selected):
-        if resolve_tool(args.ccomp_ct) is None:
-            parser.error(
-                f"CompCert-ct executable not found: {args.ccomp_ct!r}; "
-                "set --ccomp-ct or CCOMP_CT"
-            )
-
     source_tree = REFERENCE_ROOT / backend / parameter
     if not source_tree.is_dir():
         parser.error(f"missing source tree: {source_tree}")
@@ -698,7 +599,6 @@ def main() -> int:
     for name in selected:
         build_one(
             VARIANTS[name], backend, parameter, build_root, clang, args.ccomp,
-            args.ccomp_ct,
             workload, valgrind_workload, timecop_declassify, external_archive,
             ssl_libs, common_commands,
             args.compcert_runtime_dir,

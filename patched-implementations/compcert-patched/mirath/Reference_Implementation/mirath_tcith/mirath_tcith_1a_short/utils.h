@@ -30,14 +30,4 @@ static inline int hash_equal(const hash_t hash1, const hash_t hash2, const uint3
     return ret == 0;
 }
 
-#ifdef TIMECOP_CT_CHECK
-#include "poison.h"
-#define POISON(SRC, LEN) poison(SRC, LEN)
-#define UNPOISON(SRC, LEN) unpoison(SRC, LEN)
-#else
-#define POISON(SRC, LEN) (void)0
-#define UNPOISON(SRC, LEN) (void)0
-#endif
-
-
 #endif //MIRATH_UTILS_H

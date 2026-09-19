@@ -146,7 +146,6 @@ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_
     if (b.u) {
         a->u = c;
     }
-
     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
     }

@@ -13,7 +13,6 @@
 #include "signature.h"
 #include "verbose.h"
 #include "verify.h"
-#include "poison.h"
 
 const size_t pk_offset = (PERK_PRIVATE_KEY_BYTES - PERK_PUBLIC_KEY_BYTES);
 
@@ -64,7 +63,6 @@ int crypto_sign(unsigned char *sm, size_t *smlen, const unsigned char *m, size_t
     sig_perk_hash_update(&state_H1, sk + pk_offset, PERK_PUBLIC_KEY_BYTES);
     sig_perk_hash_update(&state_H1, m, mlen);
     sig_perk_hash_final(&state_H1, mu, H1);
-    unpoison(mu, sizeof(digest_t));
 
     SIG_PERK_VERBOSE_PRINT_uint8_t_array("message m", m, mlen);
     SIG_PERK_VERBOSE_PRINT_uint8_t_array("mu", mu, sizeof(digest_t));
@@ -112,7 +110,6 @@ int crypto_sign_open(unsigned char *m, size_t *mlen, const unsigned char *sm, si
     sig_perk_hash_update(&state_H1, pk, PERK_PUBLIC_KEY_BYTES);
     sig_perk_hash_update(&state_H1, (uint8_t *)(sm + CRYPTO_BYTES), smlen - CRYPTO_BYTES);
     sig_perk_hash_final(&state_H1, mu, H1);
-    unpoison(mu, sizeof(digest_t));
 
     *mlen = smlen - CRYPTO_BYTES;
 

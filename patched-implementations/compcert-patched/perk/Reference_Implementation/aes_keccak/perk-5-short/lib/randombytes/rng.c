@@ -11,7 +11,6 @@ You are solely responsible for determining the appropriateness of using and dist
 #include <openssl/conf.h>
 #include <openssl/evp.h>
 #include <openssl/err.h>
-#include "poison.h"
 
 AES256_CTR_DRBG_struct  DRBG_ctx;
 
@@ -157,7 +156,6 @@ randombytes_init(unsigned char *entropy_input,
 int
 randombytes(unsigned char *x, size_t xlen)
 {
-    size_t          xlen_org = xlen;
     unsigned char   block[16] = {0};
     int             i = 0;
 
@@ -184,7 +182,6 @@ randombytes(unsigned char *x, size_t xlen)
     }
     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
     DRBG_ctx.reseed_counter++;
-    poison(x, xlen_org * sizeof(unsigned char));
 
     return RNG_SUCCESS;
 }

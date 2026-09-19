@@ -11,7 +11,6 @@ iterations=${ITERATIONS:-1}
 variants=${VARIANTS:-all}
 clang=${CLANG:-clang}
 ccomp=${CCOMP:-ccomp}
-ccomp_ct=${CCOMP_CT:-ccomp-ct}
 
 # Some PERK parameter sets use large automatic objects during signing.
 if ! ulimit -s unlimited 2>/dev/null; then
@@ -25,8 +24,7 @@ fi
     --parameter "$parameter" \
     --variants $variants \
     --clang "$clang" \
-    --ccomp "$ccomp" \
-    --ccomp-ct "$ccomp_ct"
+    --ccomp "$ccomp"
 
 # shellcheck disable=SC2086
 set -- \

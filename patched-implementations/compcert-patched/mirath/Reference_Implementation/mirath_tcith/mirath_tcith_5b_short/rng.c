@@ -12,8 +12,6 @@ You are solely responsible for determining the appropriateness of using and dist
 #include <openssl/evp.h>
 #include <openssl/err.h>
 
-#include "utils.h"
-
 AES256_CTR_DRBG_struct  DRBG_ctx;
 
 void    AES256_ECB(unsigned char *key, unsigned char *ctr, unsigned char *buffer);
@@ -160,7 +158,6 @@ randombytes_init(unsigned char *entropy_input,
 int
 randombytes(unsigned char *x, unsigned long long xlen)
 {
-    unsigned long long  xlen_org = xlen;
     unsigned char   block[16];
     int             i = 0;
 
@@ -187,8 +184,6 @@ randombytes(unsigned char *x, unsigned long long xlen)
     }
     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
     DRBG_ctx.reseed_counter++;
-
-    POISON(x, xlen_org);
 
     return RNG_SUCCESS;
 }

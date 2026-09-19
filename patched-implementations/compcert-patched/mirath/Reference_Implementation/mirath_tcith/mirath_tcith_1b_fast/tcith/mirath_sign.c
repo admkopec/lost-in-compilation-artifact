@@ -6,7 +6,6 @@
 #include "mirath_parsing.h"
 #include "mirath_ggm_tree.h"
 #include "mirath_tcith.h"
-#include "utils.h"
 
 int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
     uint8_t salt[MIRATH_PARAM_SALT_BYTES] = {0};
@@ -40,7 +39,6 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
     mirath_matrix_decompress_secret_key(S, C, H, pk, (const uint8_t *)sk);
     // step 2
     randombytes(salt, MIRATH_PARAM_SALT_BYTES);
-    UNPOISON(salt, MIRATH_PARAM_SALT_BYTES);
 
     // step 3
     randombytes(rseed, MIRATH_SECURITY_BYTES);
@@ -94,7 +92,6 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
 
     // step 8
     hash_finalize(h_mpc, &hash_mpc_ctx);
-    UNPOISON(h_mpc, sizeof(h_mpc));
 
     /*
      * Phase 3: Sharing Opening.

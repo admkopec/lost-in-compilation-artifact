@@ -14,10 +14,10 @@ The work focuses on timing side-channel leakage in post-quantum digital signatur
 │   │   │   ├── itzmeanjan-ml-dsa/
 │   │   │   ├── mldsa-native/
 │   │   │   ├── pqcrystals-dilithium/
-│   │   │   └── masked-dilithium/
+│   │   │   └── masked_dilithium/
 │   │   └── fn-dsa/
 │   │       ├── c-fn-dsa/
-│   │       └── masked-falcon/
+│   │       └── masked_FALCON/
 │   ├── hash-based/
 │   │   └── slh-dsa/
 │   │       ├── slhdsa-c-main/
@@ -28,14 +28,14 @@ The work focuses on timing side-channel leakage in post-quantum digital signatur
 │       ├── mirath-v2.1.0/
 │       ├── mqom-v2.1/
 │       ├── perk-v2.2.0/
-│       └── ryde-v2.1.0/
+│       └── ryde_v2.1.0/
 ├── patched-implementations/
 │   ├── compcert-patched/
 │   │   ├── mirath/
 │   │   └── perk/
 │   └── fixed-constant-time/
 │       ├── perk-v2.2.0/
-│       ├── ryde-v2.1.0/
+│       ├── ryde_v2.1.0/
 │       └── itzmeanjan-ml-dsa/
 └── toolchain/
     ├── ct-tools/
@@ -51,12 +51,12 @@ The work focuses on timing side-channel leakage in post-quantum digital signatur
 Important pieces:
 
 evaluated-implementations/: original minimally modified implementations, candidate-local CT harnesses, run scripts, and generated logs.
-patched-implementations/compcert-patched: modified implementations to support compiling by CompCert 3.17 and CompCert-CT.
+patched-implementations/compcert-patched: modified implementations to support compiling by CompCert 3.17 and CompCert-CT-preserving.
 patched-implementations/fixed-constant-time: modified implementations to produce constant-time binaries when compiling with Clang/GCC.
 toolchain/: Docker build files and bundled CT tooling used to create reproducible Linux analysis environments.
 toolchain/ct-tools/timecop/: Timecop headers and helper files used by the candidate CT harnesses.
 toolchain/ct-tools/compcert/: CompCert 3.17 source tree used by the Docker images.
-toolchain/ct-tools/compcert-ct/: CompCert-CT by Bare et al. source tree used by the Docker images.
+toolchain/ct-tools/compcert-ct/: CompCert-CT-preserving by Barthe et al. source tree used by the Docker images.
 toolchain/ct-tools/valgrind-git/: Valgrind source tree used by the Docker images, with the KyberSlash patch applied manually.
 
 
@@ -64,11 +64,11 @@ toolchain/ct-tools/valgrind-git/: Valgrind source tree used by the Docker images
 
 - Research, toolchain adaptation, candidate integration, analysis scripts, Docker image updates, and repository assembly: Adam Kopeć.
 - C-FN-DSA was taken from [pornin/c-fn-dsa](https://github.com/pornin/c-fn-dsa).
-- `masked-falcon` was taken from [burak231708/masked_FALCON](https://github.com/burak231708/masked_FALCON) and adapted using C-FN-DSA for signing logic, as the original repository provides the masked sampler rather than a complete FN-DSA implementation.
+- `masked_FALCON` was taken from [burak231708/masked_FALCON](https://github.com/burak231708/masked_FALCON) and adapted using C-FN-DSA for signing logic, as the original repository provides the masked sampler rather than a complete FN-DSA implementation.
 - `itzmeanjan-ml-dsa` was taken from [itzmeanjan/ml-dsa](https://github.com/itzmeanjan/ml-dsa).
 - `mldsa-native` was taken from [pq-code-package/mldsa-native](https://github.com/pq-code-package/mldsa-native).
 - `pqcrystals-dilithium` was taken from [pq-crystals/dilithium](https://github.com/pq-crystals/dilithium).
-- `masked-dilithium` was taken from [fragerar/tches24_masked_Dilithium](https://github.com/fragerar/tches24_masked_Dilithium), accompanying the work *Improved High-Order Masked Generation of Masking Vector and Rejection Sampling in Dilithium*.
+- `masked_dilithium` was taken from [fragerar/tches24_masked_Dilithium](https://github.com/fragerar/tches24_masked_Dilithium), accompanying the work *Improved High-Order Masked Generation of Masking Vector and Rejection Sampling in Dilithium*.
 - `slhdsa-c-main` was taken from [pq-code-package/slhdsa-c](https://github.com/pq-code-package/slhdsa-c).
 - `sphincs-plus-master` was taken from [itzmeanjan/sphincs-plus](https://github.com/itzmeanjan/sphincs-plus).
 - `sphincsplus-master` was taken from the official [sphincs/sphincsplus](https://github.com/sphincs/sphincsplus) reference implementation.
@@ -81,34 +81,59 @@ toolchain/ct-tools/valgrind-git/: Valgrind source tree used by the Docker images
 
 Recommended:
 
-- Docker, for reproducible Linux builds on `amd64`, `arm64`, or `armv7`.
+- Docker, for reproducible Linux builds on `amd64` or `arm64`.
 - A shell environment with `bash`, `make`, `python3`, `gcc`, `clang`, `cmake`, and `valgrind` if running natively.
 
 The Valgrind/Timecop scripts assume that `valgrind` is available in `PATH` and that the candidate's build system can find the Timecop headers under this repository.
 
 ## Building the Docker toolchain
 
-From the repository root, build one of the architecture-specific images:
+From the repository root, build one of the architecture-specific images. Use
+the `toolchain/` directory as the Docker build context:
 
 ```bash
-cd pqdss-toolchain
+docker build -t pqdss-ct:amd64 \
+  -f toolchain/amd64-dockerfile/Dockerfile toolchain
+docker build -t pqdss-ct:arm64 \
+  -f toolchain/arm64-dockerfile/Dockerfile toolchain
 
-docker build -t pqdss-ct:amd64 -f toolchain-amd64-dockerfile/Dockerfile .
-docker build -t pqdss-ct:arm64 -f toolchain-arm64-dockerfile/Dockerfile .
-docker build -t pqdss-ct:armv7 -f toolchain-armv7-dockerfile/Dockerfile .
+# ARM64 build host with CompCert 3.17 and CompCert-CT-preserving,
+# both configured to generate AMD64 Linux code.
+docker build --platform linux/arm64 -t pqdss-compcert:arm64-cross-amd64 \
+  -f toolchain/arm64-compcert-dockerfile/Dockerfile toolchain
 ```
 
 Then run a container with the repository mounted:
 
 ```bash
 docker run --rm -it \
-  -v "$PWD/..:/work" \
+  -v "$PWD:/work" \
   -w /work \
   pqdss-ct:amd64 \
   bash
 ```
 
-Use the image matching the architecture you want to analyze. For example, use `pqdss-ct:arm64` when reproducing the arm64 log sets.
+For ARM64-native CompCert cross-compilation, mount the same repository at the
+CompCert image's working directory:
+
+```bash
+docker run --rm -it --platform linux/arm64 \
+  -v "$PWD:/workspace" \
+  -w /workspace \
+  pqdss-compcert:arm64-cross-amd64 \
+  bash
+```
+
+Please use the image matching the architecture you want to analyze. For example, use
+`pqdss-ct:arm64` when analyzing the behavior for ARM64.
+
+The `pqdss-compcert:arm64-cross-amd64` image is a cross-compilation environment:
+CompCert 3.17 and CompCert-CT run natively on ARM64, but both emit AMD64 Linux binaries. 
+Please make sure that the Docker VM has enough RAM/Swap assigned, we recommend at least 96 GB.
+The use that image to build MIRATH and PERK, then use the  same mounted repository on a 
+native AMD64 host with `pqdss-ct:amd64` to run the generated binaries, Timecop/Valgrind 
+checks, and performance measurements. Do not report timing measurements collected through 
+ARM64-to-AMD64 emulation, and do not use ARM64 Valgrind to inspect the generated AMD64 binaries.
 
 ## Running candidate analyses
 
@@ -117,14 +142,14 @@ The candidate-local scripts build the relevant Timecop targets and run them unde
 ### RYDE
 
 ```bash
-cd evaluated-implementations/mpc-in-the-head/ryde-v2.1.0
+cd evaluated-implementations/mpc-in-the-head/ryde_v2.1.0
 ./run_valgrind_all_variants.sh --cc clang --opt -O2
 ```
 
 To sweep compilers and optimization levels:
 
 ```bash
-cd evaluated-implementations/mpc-in-the-head/ryde-v2.1.0
+cd evaluated-implementations/mpc-in-the-head/ryde_v2.1.0
 for cc in clang gcc; do
   for opt in -O0 -O1 -O2 -O3 -Os; do
     ./run_valgrind_all_variants.sh --cc "$cc" --opt "$opt"
@@ -206,7 +231,7 @@ This script builds and checks the `timecop_sign_512`, `timecop_sign_1024`, `time
 Single run script compiling for the current target architecture.
 
 ```bash
-cd evaluated-implementations/lattice/fn-dsa/masked-falcon
+cd evaluated-implementations/lattice/fn-dsa/masked_FALCON
 ./run_valgrind_all_variants.sh
 ```
 
@@ -227,7 +252,16 @@ The fixed implementations follow the same approach for building/running as the e
 
 ### CompCert
 
-CompCert builds follow special Python script for building which incorporates the necessary patches on the fly depending on the selected compiler. More details are provided in separate README.md within `compcert-patched/.../compcert`.
+The MIRATH and PERK CompCert directories retain clean reference sources.
+`compcert/build_variants.py` copies those sources to a temporary staging tree
+and applies the compatibility, instrumentation, declassification, and optional
+fixed-source patches required for the selected compiler and variant. The clean
+source trees are not modified in place. Build and measurement commands are
+documented in each `compcert-patched/.../compcert/README.md`. In the ARM64
+cross-compilation image, select only CompCert variants and use
+`x86_64-linux-gnu-gcc` for their support sources and final link. Build the
+Clang comparison variants separately on native AMD64; otherwise they would be
+ARM64 binaries mixed into an AMD64 experiment.
 
 ## Notice
 

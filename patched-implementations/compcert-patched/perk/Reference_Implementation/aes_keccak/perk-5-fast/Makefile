@@ -1,6 +1,6 @@
 CC = gcc
 CFLAGS:= -std=c99 -pedantic -Wall -Werror -Wextra -Wimplicit-function-declaration -Wredundant-decls -Wmissing-prototypes -Wstrict-prototypes -Wundef -Wshadow
-CFLAGS+= -O3 -g -funroll-loops
+CFLAGS+= -O3 -funroll-loops
 ASMFLAGS:= 
 LDFLAGS:= -lcrypto -lgmp
 ADDITIONAL_CFLAGS:= -Wno-missing-prototypes -Wno-sign-compare -Wno-unused-but-set-variable -Wno-unused-parameter
@@ -14,12 +14,8 @@ SRC_DIR:=src
 # main files and executables
 MAIN_PERK_SRC:=$(SRC_DIR)/main.c
 MAIN_KAT_SRC:=$(SRC_DIR)/PQCgenKAT_sign.c
-MAIN_TIMECOP_SIGN_SRC:=ct_tests/timecop/taint_crypto_sign.c
-MAIN_TIMECOP_KEYGEN_SRC:=ct_tests/timecop/taint_crypto_sign_keypair.c
 MAIN_PERK_EXEC:=$(BIN_DIR)/perk-5-fast-aes_keccak$(EXT)
 MAIN_KAT_EXEC:=$(BIN_DIR)/perk-5-fast-aes_keccak-PQCgenKAT_sign
-MAIN_TIMECOP_SIGN_EXEC:=$(BIN_DIR)/timecop_sign_perk-5-fast-aes_keccak$(EXT)
-MAIN_TIMECOP_KEYGEN_EXEC:=$(BIN_DIR)/timecop_keygen_perk-5-fast-aes_keccak$(EXT)
 
 # exclude sources from "find"
 EXCL_SRC:=! -name $(notdir $(MAIN_PERK_SRC)) \
@@ -79,16 +75,6 @@ $(MAIN_KAT_EXEC): $(MAIN_KAT_SRC)  $(PERK_OBJS) $(LIB_OBJS)
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -Wno-strict-prototypes -Wno-unused-result $^ $(PERK_INCLUDE) -o $@ $(LDFLAGS)
 
-$(MAIN_TIMECOP_SIGN_EXEC): $(MAIN_TIMECOP_SIGN_SRC) $(PERK_OBJS) $(LIB_OBJS)
-	@echo -e "\n### Compiling PERK Timecop sign taint target\n"
-	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) $^ $(PERK_INCLUDE) -o $@ $(LDFLAGS)
-
-$(MAIN_TIMECOP_KEYGEN_EXEC): $(MAIN_TIMECOP_KEYGEN_SRC) $(PERK_OBJS) $(LIB_OBJS)
-	@echo -e "\n### Compiling PERK Timecop keygen taint target\n"
-	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) $^ $(PERK_INCLUDE) -o $@ $(LDFLAGS)
-
 .PHONY: perk-5-fast-aes_keccak
 perk-5-fast-aes_keccak: $(MAIN_PERK_EXEC)
 
@@ -98,12 +84,6 @@ perk-5-fast-aes_keccak-verbose:
 
 .PHONY: perk-5-fast-aes_keccak-kat
 perk-5-fast-aes_keccak-kat: $(MAIN_KAT_EXEC)
-
-.PHONY: timecop-sign
-timecop-sign: $(MAIN_TIMECOP_SIGN_EXEC)
-
-.PHONY: timecop-keygen
-timecop-keygen: $(MAIN_TIMECOP_KEYGEN_EXEC)
 
 clean:
 	rm -f PQCsignKAT_*

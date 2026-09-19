@@ -31,7 +31,6 @@ DEFAULT_VARIANTS = (
     "ref-compcert-O",
     "ref-compcert-Obranchless",
 )
-ALL_VARIANTS = (*DEFAULT_VARIANTS, "ref-compcert-ct")
 
 
 def positive_int(text: str) -> int:
@@ -60,12 +59,11 @@ def resolve_variants(names: list[str]) -> list[str]:
         "all": list(DEFAULT_VARIANTS),
         "clang": list(DEFAULT_VARIANTS[:2]),
         "compcert": list(DEFAULT_VARIANTS[2:]),
-        "compcert-ct": ["ref-compcert-ct"],
     }
     selected: list[str] = []
     for name in names:
         for candidate in groups.get(name, [name]):
-            if candidate not in ALL_VARIANTS:
+            if candidate not in DEFAULT_VARIANTS:
                 raise ValueError(f"unknown variant: {candidate}")
             if candidate not in selected:
                 selected.append(candidate)
@@ -288,10 +286,6 @@ def main() -> int:
             ("ref-clang-fixed", "ref-compcert-O"),
         "fixed_over_compcert_Obranchless":
             ("ref-clang-fixed", "ref-compcert-Obranchless"),
-        "compcert_ct_over_compcert_O":
-            ("ref-compcert-ct", "ref-compcert-O"),
-        "compcert_ct_over_clang_fixed":
-            ("ref-compcert-ct", "ref-clang-fixed"),
     }
     ratios = {
         label: result
