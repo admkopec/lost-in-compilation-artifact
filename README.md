@@ -48,16 +48,16 @@ The work focuses on timing side-channel leakage in post-quantum digital signatur
     └── arm64-compcert-dockerfile/
 ```
 
-Important pieces:
+### Important pieces:
 
-evaluated-implementations/: original minimally modified implementations, candidate-local CT harnesses, run scripts, and generated logs.
-patched-implementations/compcert-patched: modified implementations to support compiling by CompCert 3.17 and CompCert-CT-preserving.
-patched-implementations/fixed-constant-time: modified implementations to produce constant-time binaries when compiling with Clang/GCC.
-toolchain/: Docker build files and bundled CT tooling used to create reproducible Linux analysis environments.
-toolchain/ct-tools/timecop/: Timecop headers and helper files used by the candidate CT harnesses.
-toolchain/ct-tools/compcert/: CompCert 3.17 source tree used by the Docker images.
-toolchain/ct-tools/compcert-ct/: CompCert-CT-preserving by Barthe et al. source tree used by the Docker images.
-toolchain/ct-tools/valgrind-git/: Valgrind source tree used by the Docker images, with the KyberSlash patch applied manually.
+`evaluated-implementations/`: original minimally modified implementations, candidate-local CT harnesses, run scripts, and generated logs. <br/>
+`patched-implementations/compcert-patched`: modified implementations to support compiling by CompCert 3.17 and CompCert-CT-preserving. <br/>
+`patched-implementations/fixed-constant-time`: modified implementations to produce constant-time binaries when compiling with Clang/GCC. <br/>
+`toolchain/`: Docker build files and bundled CT tooling used to create reproducible Linux analysis environments. <br/>
+`toolchain/ct-tools/timecop/`: Timecop headers and helper files used by the candidate CT harnesses. <br/>
+`toolchain/ct-tools/compcert/`: CompCert 3.17 source tree used by the Docker images. <br/>
+`toolchain/ct-tools/compcert-ct/`: CompCert-CT-preserving by Barthe et al. source tree used by the Docker images. <br/>
+`toolchain/ct-tools/valgrind-git/`: Valgrind source tree used by the Docker images, with the KyberSlash patch applied manually. <br/>
 
 
 ## Credits
