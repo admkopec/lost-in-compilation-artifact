@@ -1,6 +1,8 @@
 /**
  * @file binary_matrix.c
  * @brief Implementation of binary_matrix.h
+ * @note Modified on 2026-09-18 by Adam Kopeć for the Lost in Compilation
+ *       artifact: added compiler barriers to preserve constant-time masking.
  */
 
 #include "binary_matrix.h"
