@@ -1,0 +1,72 @@
+diff --git a/build.sh b/build.sh
+new file mode 100644
+index 000000000..9d82afa25
+--- /dev/null
++++ b/build.sh
+@@ -0,0 +1,39 @@
++#!/bin/bash
++#
++# This script installs and configures valgrind.
++
++# Make sure the script is being executed with superuser privileges.
++if [[ "${UID}" -ne 0 ]]
++then
++  echo 'Please, run with sudo or as root.'
++  exit 1
++fi
++
++NUM_PROCESSORS=8
++
++if ! ./autogen.sh
++then
++  echo 'Valgrind could not be prepared for configuration.'
++  exit 1
++fi
++
++# if ! ./configure --prefix=/usr/share/valgrind
++if ! ./configure --prefix=/usr --datadir=/usr/share/doc/valgrind-3.27-GIT
++then
++  echo 'Valgrind could not be configured.'
++  exit 1
++fi
++
++if ! make -j$NUM_PROCESSORS
++then
++  echo 'Valgrind could not be built.'
++  exit 1
++fi
++
++if ! make install
++then
++  echo 'Valgrind could not be installed.'
++  exit 1
++fi
++
++exit 0
+diff --git a/configure.ac b/configure.ac
+index 8ed66042c..fcb78d09e 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -695,19 +695,17 @@ esac
+ 
+ case "$ARCH_MAX-$VGCONF_OS" in
+      amd64-linux|ppc64be-linux|arm64-linux|amd64-solaris|amd64-darwin|amd64-freebsd)
+-        AC_MSG_CHECKING([for 32 bit build and execution support])
++        AC_MSG_CHECKING([for 32 bit build support])
+         safe_CFLAGS=$CFLAGS
+         CFLAGS="-m32"
+-        AC_RUN_IFELSE([AC_LANG_PROGRAM([[]], [[
++        AC_LINK_IFELSE([AC_LANG_PROGRAM([[]], [[
+           return 0;
+         ]])], [
+         AC_MSG_RESULT([yes])
+         ], [
+         vg_cv_only64bit="yes"
+         AC_MSG_RESULT([no])
+-        ] , [
+-        AC_MSG_RESULT([cross compiling, assuming no])
+-        vg_cv_only64bit="yes"])
++        ])
+         CFLAGS=$safe_CFLAGS;;
+     mips64-linux)
+         AC_MSG_CHECKING([for 32 bit build support])

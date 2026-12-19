@@ -1,0 +1,403 @@
+diff --git a/ct-tests/.gitignore b/ct-tests/.gitignore
+new file mode 100644
+index 0000000..34a8606
+--- /dev/null
++++ b/ct-tests/.gitignore
+@@ -0,0 +1,2 @@
++build/
++valgrind_logs/
+diff --git a/ct-tests/README.md b/ct-tests/README.md
+new file mode 100644
+index 0000000..30b35d9
+--- /dev/null
++++ b/ct-tests/README.md
+@@ -0,0 +1,14 @@
++# CT-grind
++
++`../run_valgrind_all_variants.sh` builds `ct_keygen` and hedged `ct_sign` for
++all twelve runtime FIPS-205 parameter objects by default, crossed with both
++`gcc` and `clang` and with `-O0`, `-Os`, `-O1`, `-O2`, and `-O3`. LTO is off.
++Use `--profile smoke` only for an explicit SHAKE-128f quick run;
++`--compilers`, `--opts`, and `--lto` override the other axes.
++
++All measured key-generation and hedging RNG output is poisoned. The
++implementation declassifies only PK.seed, PK.root, R, the Hmsg digest/indices,
++completed FORS/XMSS signature components, and roots reconstructed from those
++components.
++The signing fixture is built from fixed, defined bytes; its complete private
++key is poisoned immediately before the measured signing call.
+diff --git a/ct-tests/ct_annotations.h b/ct-tests/ct_annotations.h
+new file mode 100644
+index 0000000..faf6684
+--- /dev/null
++++ b/ct-tests/ct_annotations.h
+@@ -0,0 +1,17 @@
++#ifndef SLH_CT_ANNOTATIONS_H
++#define SLH_CT_ANNOTATIONS_H
++
++#ifndef __ASSEMBLER__
++
++#if defined(SLH_CT_TESTING) && !defined(SLH_CT_NO_VALGRIND)
++#include "poison.h"
++#define SLH_CT_SECRET(ptr, len) poison((ptr), (len))
++#define SLH_CT_PUBLIC(ptr, len) unpoison((ptr), (len))
++#else
++#define SLH_CT_SECRET(ptr, len) ((void)(ptr), (void)(len))
++#define SLH_CT_PUBLIC(ptr, len) ((void)(ptr), (void)(len))
++#endif
++
++#endif /* !__ASSEMBLER__ */
++
++#endif
+diff --git a/ct-tests/ct_harness.c b/ct-tests/ct_harness.c
+new file mode 100644
+index 0000000..ed75f64
+--- /dev/null
++++ b/ct-tests/ct_harness.c
+@@ -0,0 +1,61 @@
++#include <stddef.h>
++#include <stdint.h>
++#include <stdlib.h>
++
++#include "slh_dsa.h"
++#include "slh_param.h"
++#include "ct_annotations.h"
++#include "ct_random.h"
++
++#ifndef SLH_CT_PARAM
++#define SLH_CT_PARAM slh_dsa_shake_128f
++#endif
++
++#if defined(SLH_CT_SIGN)
++static int fixture_randombytes(uint8_t *out, size_t out_len) {
++    size_t i;
++    for (i = 0; i < out_len; i++) out[i] = (uint8_t)(0xa5u ^ (uint8_t)i);
++    return 1;
++}
++#endif
++
++int main(void) {
++    const slh_param_t *prm = &SLH_CT_PARAM;
++    const size_t sk_sz = slh_sk_sz(prm);
++    const size_t pk_sz = slh_pk_sz(prm);
++    uint8_t *sk = malloc(sk_sz);
++    uint8_t *pk = malloc(pk_sz);
++    int rc = 1;
++
++    if (sk == NULL || pk == NULL) goto out;
++#if defined(SLH_CT_KEYGEN)
++    rc = slh_keygen(sk, pk, slh_ct_randombytes, prm);
++    SLH_CT_PUBLIC(pk, pk_sz);
++#elif defined(SLH_CT_SIGN)
++    {
++        static const uint8_t message[] = "ctgrind SLH-DSA fixture";
++        const size_t sig_sz = slh_sig_sz(prm);
++        uint8_t addrnd[32];
++        uint8_t *sig = malloc(sig_sz);
++        size_t got;
++        if (sig == NULL || sk_sz / 4 > sizeof addrnd) goto out;
++        if (slh_keygen(sk, pk, fixture_randombytes, prm) != 0) {
++            free(sig);
++            goto out;
++        }
++        (void)slh_ct_randombytes(addrnd, sk_sz / 4);
++        SLH_CT_SECRET(sk, sk_sz);
++        got = slh_sign(sig, message, sizeof message - 1, NULL, 0,
++                       sk, addrnd, prm);
++        rc = got != sig_sz;
++        SLH_CT_PUBLIC(sig, got);
++        free(sig);
++    }
++#else
++#error "define SLH_CT_KEYGEN or SLH_CT_SIGN"
++#endif
++out:
++    free(pk);
++    free(sk);
++    return rc;
++}
+diff --git a/ct-tests/ct_random.c b/ct-tests/ct_random.c
+new file mode 100644
+index 0000000..5525b2f
+--- /dev/null
++++ b/ct-tests/ct_random.c
+@@ -0,0 +1,22 @@
++#include "ct_random.h"
++#include "ct_annotations.h"
++
++static uint64_t ct_rng_state = UINT64_C(0x6a09e667f3bcc909);
++
++int slh_ct_randombytes(uint8_t *out, size_t out_len) {
++    size_t i;
++    for (i = 0; i < out_len; i++) {
++        ct_rng_state ^= ct_rng_state << 13;
++        ct_rng_state ^= ct_rng_state >> 7;
++        ct_rng_state ^= ct_rng_state << 17;
++        out[i] = (uint8_t)ct_rng_state;
++    }
++    /* Repeatable test entropy is still secret for information-flow checks. */
++    SLH_CT_SECRET(out, out_len);
++    return 1;
++}
++
++int slh_ct_randombytes_void(void *out, size_t out_len) {
++    return slh_ct_randombytes((uint8_t *)out, out_len);
++}
++
+diff --git a/ct-tests/ct_random.h b/ct-tests/ct_random.h
+new file mode 100644
+index 0000000..6d824aa
+--- /dev/null
++++ b/ct-tests/ct_random.h
+@@ -0,0 +1,11 @@
++#ifndef SLH_CT_RANDOM_H
++#define SLH_CT_RANDOM_H
++
++#include <stddef.h>
++#include <stdint.h>
++
++int slh_ct_randombytes(uint8_t *out, size_t out_len);
++int slh_ct_randombytes_void(void *out, size_t out_len);
++
++#endif
++
+diff --git a/run_valgrind_all_variants.sh b/run_valgrind_all_variants.sh
+new file mode 100755
+index 0000000..a91e48c
+--- /dev/null
++++ b/run_valgrind_all_variants.sh
+@@ -0,0 +1,75 @@
++#!/usr/bin/env bash
++set -uo pipefail
++
++ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
++CT="$ROOT/ct-tests"
++TIMECOP_INCLUDE_DIR="${TIMECOP_INCLUDE_DIR:-$ROOT/../../pqdss-toolchain/ct-tools/timecop/src}"
++CCS="${CCS:-${CC_MATRIX:-gcc clang}}"
++OPTS="${OPTS:-${OPT_MATRIX:--O0 -Os -O1 -O2 -O3}}"
++LTO="${LTO:-${LTO_MATRIX:-off}}"
++HARNESSES="${HARNESSES:-ct_keygen ct_sign}"
++PROFILE="${PROFILE:-full}"
++VALGRIND="${VALGRIND:-valgrind}"
++BUILD_ONLY=0
++DRY_RUN=0
++failures=0
++
++while [[ $# -gt 0 ]]; do
++  case "$1" in
++    --profile) PROFILE="$2"; shift 2 ;;
++    --compilers) CCS="$2"; shift 2 ;;
++    --opts) OPTS="$2"; shift 2 ;;
++    --lto) LTO="$2"; shift 2 ;;
++    --harnesses) HARNESSES="$2"; shift 2 ;;
++    --build-only) BUILD_ONLY=1; shift ;;
++    --dry-run) DRY_RUN=1; shift ;;
++    -h|--help)
++      echo "Usage: $0 [--profile smoke|full] [--compilers 'gcc clang'] [--opts '-O0 -Os -O1 -O2 -O3'] [--lto 'off on'] [--harnesses 'ct_keygen ct_sign'] [--build-only|--dry-run]"
++      exit 0 ;;
++    *) echo "Unknown option: $1" >&2; exit 2 ;;
++  esac
++done
++
++SMOKE_PARAMS="shake_128f"
++FULL_PARAMS="sha2_128s shake_128s sha2_128f shake_128f sha2_192s shake_192s sha2_192f shake_192f sha2_256s shake_256s sha2_256f shake_256f"
++[[ "$PROFILE" == full ]] && PARAMS="$FULL_PARAMS" || PARAMS="$SMOKE_PARAMS"
++EXTRA_CT=""
++if (( BUILD_ONLY )); then EXTRA_CT="-DSLH_CT_NO_VALGRIND"; fi
++if (( ! BUILD_ONLY && ! DRY_RUN )); then
++  command -v "$VALGRIND" >/dev/null || { echo "Valgrind not found" >&2; exit 2; }
++  [[ -f "$TIMECOP_INCLUDE_DIR/poison.h" ]] || { echo "poison.h not found" >&2; exit 2; }
++fi
++
++mkdir -p "$CT/build" "$CT/valgrind_logs"
++VG=(--tool=memcheck --vex-guest-max-insns=55 --track-origins=yes --read-var-info=yes --num-callers=50 --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=all --error-exitcode=99 -s --variable-latency-errors=yes)
++
++for cc in ${CCS//,/ }; do
++  command -v "$cc" >/dev/null 2>&1 || { echo "Skipping compiler $cc: not found"; continue; }
++  for opt in ${OPTS//,/ }; do
++    for lto in ${LTO//,/ }; do
++      [[ "$lto" == on ]] && lf=-flto || lf=-fno-lto
++      for param in $PARAMS; do
++        for harness in ${HARNESSES//,/ }; do
++          [[ "$harness" == ct_sign ]] && mode=SLH_CT_SIGN || mode=SLH_CT_KEYGEN
++          tag="${param}_${cc##*/}_${opt#-}_lto-${lto}_${harness}"
++          exe="$CT/build/$tag"
++          cmd=("$cc" -std=c99 -Wall -Wextra -g "$opt" "$lf" -fno-omit-frame-pointer
++               -DSLH_CT_TESTING)
++          [[ -n "$EXTRA_CT" ]] && cmd+=("$EXTRA_CT")
++          cmd+=(-D"$mode" -D"SLH_CT_PARAM=slh_dsa_${param}"
++                -I"$ROOT" -I"$CT" -I"$TIMECOP_INCLUDE_DIR" -include "$CT/ct_annotations.h")
++          cmd+=("$ROOT"/*.c "$CT/ct_random.c" "$CT/ct_harness.c" -o "$exe")
++          echo "[$tag]"
++          if (( DRY_RUN )); then printf ' %q' "${cmd[@]}"; printf '\n'; continue; fi
++          "${cmd[@]}" || { failures=$((failures + 1)); continue; }
++          (( BUILD_ONLY )) && continue
++          stack=()
++          [[ "$harness" == ct_sign ]] && stack=(--main-stacksize=33554432 --max-stackframe=16777216)
++          "$VALGRIND" "${VG[@]}" "${stack[@]}" "$exe" >"$CT/valgrind_logs/$tag.log" 2>&1 || failures=$((failures + 1))
++        done
++      done
++    done
++  done
++done
++echo "Done: failures=$failures logs=$CT/valgrind_logs"
++(( failures == 0 ))
+diff --git a/slh_dsa.c b/slh_dsa.c
+index 1d48fde..096c9d6 100644
+--- a/slh_dsa.c
++++ b/slh_dsa.c
+@@ -10,6 +10,10 @@
+ #include "slh_var.h"
+ #include "slh_sys.h"
+ 
++#ifndef SLH_CT_PUBLIC
++#define SLH_CT_PUBLIC(ptr, len) ((void)(ptr), (void)(len))
++#endif
++
+ /* === Internal */
+ 
+ /* helper functions to compute "len = len1 + len2" */
+@@ -294,10 +298,12 @@ static size_t ht_sign(slh_var_t *var, uint8_t *sh, uint8_t *m, uint64_t i_tree,
+   adrs_zero(var);
+   adrs_set_tree_address(var, i_tree);
+   sx_sz = xmss_sign(var, sh, m, i_leaf);
++  SLH_CT_PUBLIC(sh, sx_sz);
+ 
+   for (j = 1; j < prm->d; j++)
+   {
+     xmss_pk_from_sig(var, m, i_leaf, sh, m);
++    SLH_CT_PUBLIC(m, prm->n);
+     sh += sx_sz;
+ 
+     i_leaf = i_tree & ((1 << prm->hp) - 1);
+@@ -305,6 +311,7 @@ static size_t ht_sign(slh_var_t *var, uint8_t *sh, uint8_t *m, uint64_t i_tree,
+     adrs_set_layer_address(var, j);
+     adrs_set_tree_address(var, i_tree);
+     xmss_sign(var, sh, m, i_leaf);
++    SLH_CT_PUBLIC(sh, sx_sz);
+   }
+ 
+   return sx_sz * prm->d;
+@@ -480,6 +487,7 @@ int slh_keygen_internal(uint8_t *sk, uint8_t *pk, const uint8_t *sk_seed,
+   memcpy(sk, sk_seed, n);           /* SK_seed */
+   memcpy(sk + n, sk_prf, n);        /* SK.prf */
+   memcpy(sk + 2 * n, pk_seed, n);   /* PK.seed */
++  SLH_CT_PUBLIC(sk + 2 * n, n);     /* copied from a public API input */
+   memset(sk + 3 * n, 0x00, n);      /* PK.root not generated yet */
+   prm->mk_var(&var, NULL, sk, prm); /* fill in partial */
+ 
+@@ -488,6 +496,8 @@ int slh_keygen_internal(uint8_t *sk, uint8_t *pk, const uint8_t *sk_seed,
+   memcpy(pk, pk_seed, n);              /* PK.seed in pk */
+   xmss_node(&var, pk + n, 0, prm->hp); /* PK.root in pk (compute) */
+   memcpy(sk + 3 * n, pk + n, n);       /* PK.root in sk */
++  SLH_CT_PUBLIC(sk + 3 * n, n);
++  SLH_CT_PUBLIC(pk, 2 * n);
+ 
+   return 0;
+ }
+@@ -503,6 +513,7 @@ int slh_keygen(uint8_t *sk, uint8_t *pk, int (*rbg)(uint8_t *x, size_t xlen),
+   size_t n = prm->n;
+ 
+   rbg(sk, 3 * n);                   /* SK.seed || SK.prf || PK.seed */
++  SLH_CT_PUBLIC(sk + 2 * n, n);     /* PK.seed is public by definition */
+   memcpy(pk, sk + 2 * n, n);        /* PK.seed */
+   memset(sk + 3 * n, 0x00, n);      /* PK.root not generated yet */
+   prm->mk_var(&var, NULL, sk, prm); /* fill in partial */
+@@ -514,6 +525,8 @@ int slh_keygen(uint8_t *sk, uint8_t *pk, int (*rbg)(uint8_t *x, size_t xlen),
+   /* fill pk_root */
+   memcpy(sk + 3 * n, pk_root, n);
+   memcpy(pk + n, pk_root, n);
++  SLH_CT_PUBLIC(sk + 3 * n, n);
++  SLH_CT_PUBLIC(pk, 2 * n);
+   return 0;
+ }
+ 
+@@ -553,6 +566,8 @@ static size_t slh_sign_digest(slh_var_t *var, uint8_t *sig,
+   size_t sig_sz;
+ 
+   split_digest(&i_tree, &i_leaf, digest, var->prm);
++  SLH_CT_PUBLIC(&i_tree, sizeof i_tree);
++  SLH_CT_PUBLIC(&i_leaf, sizeof i_leaf);
+ 
+   adrs_zero(var);
+   adrs_set_tree_address(var, i_tree);
+@@ -561,7 +576,9 @@ static size_t slh_sign_digest(slh_var_t *var, uint8_t *sig,
+ 
+   /* SIG_FORS */
+   sig_sz = fors_sign(var, sig, md);
++  SLH_CT_PUBLIC(sig, sig_sz);
+   fors_pk_from_sig(var, pk_fors, sig, md);
++  SLH_CT_PUBLIC(pk_fors, var->prm->n);
+ 
+   /* SIG_HT */
+   sig += sig_sz;
+@@ -581,6 +598,8 @@ size_t slh_sign_internal(uint8_t *sig, const uint8_t *m, size_t m_sz,
+   uint8_t digest[SLH_MAX_M];
+   size_t sig_sz;
+ 
++  SLH_CT_PUBLIC(sk + 2 * prm->n, 2 * prm->n);
++
+   /* set up secret key etc */
+   prm->mk_var(&var, NULL, sk, prm);
+ 
+@@ -596,7 +615,9 @@ size_t slh_sign_internal(uint8_t *sig, const uint8_t *m, size_t m_sz,
+   /* randomized hashing; R (first part of signarure) */
+   sig_sz = prm->n;
+   prm->prf_msg(&var, sig, opt_rand, m, m_sz, NULL, SLH_CTX_SZ_NO_CONTEXT);
++  SLH_CT_PUBLIC(sig, prm->n);
+   prm->h_msg(&var, digest, sig, m, m_sz, NULL, SLH_CTX_SZ_NO_CONTEXT);
++  SLH_CT_PUBLIC(digest, prm->m);
+ 
+   /* create FORS and HT signature parts */
+   sig_sz += slh_sign_digest(&var, sig + sig_sz, digest);
+@@ -615,6 +636,8 @@ size_t slh_sign(uint8_t *sig, const uint8_t *m, size_t m_sz, const uint8_t *ctx,
+   uint8_t digest[SLH_MAX_M] = {0};
+   size_t sig_sz;
+ 
++  SLH_CT_PUBLIC(sk + 2 * prm->n, 2 * prm->n);
++
+   if (ctx_sz > 255)
+   {
+     return 0;
+@@ -635,7 +658,9 @@ size_t slh_sign(uint8_t *sig, const uint8_t *m, size_t m_sz, const uint8_t *ctx,
+   /* randomized hashing; R (first part of signarure) */
+   sig_sz = prm->n;
+   prm->prf_msg(&var, sig, opt_rand, m, m_sz, ctx, ctx_sz);
++  SLH_CT_PUBLIC(sig, prm->n);
+   prm->h_msg(&var, digest, sig, m, m_sz, ctx, ctx_sz);
++  SLH_CT_PUBLIC(digest, prm->m);
+ 
+   /* create FORS and HT signature parts */
+   sig_sz += slh_sign_digest(&var, sig + sig_sz, digest);
+diff --git a/slh_sha2.c b/slh_sha2.c
+index 8e1ab01..bd58315 100644
+--- a/slh_sha2.c
++++ b/slh_sha2.c
+@@ -389,7 +389,10 @@ static void sha2_256_chain(slh_var_t *var, uint8_t *tmp, const uint8_t *x,
+   /* these cases exist */
+   if (s == 0)
+   {
+-    memcpy(tmp, x, n);
++    if (tmp != x)
++    {
++      memcpy(tmp, x, n);
++    }
+     return;
+   }
+ 
+diff --git a/slh_shake.c b/slh_shake.c
+index 3598213..be86f4e 100644
+--- a/slh_shake.c
++++ b/slh_shake.c
+@@ -165,7 +165,10 @@ static void shake_chain(slh_var_t *var, uint8_t *tmp, const uint8_t *x,
+ 
+   if (s == 0)
+   { /* no-op */
+-    memcpy(tmp, x, n);
++    if (tmp != x)
++    {
++      memcpy(tmp, x, n);
++    }
+     return;
+   }
+ 

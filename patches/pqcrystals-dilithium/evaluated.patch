@@ -1,0 +1,685 @@
+diff --git a/.gitignore b/.gitignore
+index 17ace0a..8c2ba14 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -7,3 +7,5 @@ PQCsignKAT_Dilithium5.rsp
+ tvecs2
+ tvecs3
+ tvecs5
++build_ctgrind_*/
++valgrind_logs_*/
+diff --git a/avx2/poly.c b/avx2/poly.c
+index 340e91d..69a8e2d 100644
+--- a/avx2/poly.c
++++ b/avx2/poly.c
+@@ -10,6 +10,7 @@
+ #include "consts.h"
+ #include "symmetric.h"
+ #include "fips202x4.h"
++#include "../ct-tests/ct_testing.h"
+ 
+ #ifdef DBENCH
+ #include "test/cpucycles.h"
+@@ -480,18 +481,18 @@ static unsigned int rej_eta(int32_t *a,
+     t1 = buf[pos++] >> 4;
+ 
+ #if ETA == 2
+-    if(t0 < 15) {
++    if(dilithium_ct_declassify_value(t0 < 15)) {
+       t0 = t0 - (205*t0 >> 10)*5;
+       a[ctr++] = 2 - t0;
+     }
+-    if(t1 < 15 && ctr < len) {
++    if(dilithium_ct_declassify_value(t1 < 15) && ctr < len) {
+       t1 = t1 - (205*t1 >> 10)*5;
+       a[ctr++] = 2 - t1;
+     }
+ #elif ETA == 4
+-    if(t0 < 9)
++    if(dilithium_ct_declassify_value(t0 < 9))
+       a[ctr++] = 4 - t0;
+-    if(t1 < 9 && ctr < len)
++    if(dilithium_ct_declassify_value(t1 < 9) && ctr < len)
+       a[ctr++] = 4 - t1;
+ #endif
+   }
+diff --git a/avx2/rejsample.c b/avx2/rejsample.c
+index 8b1dde4..1e62d20 100644
+--- a/avx2/rejsample.c
++++ b/avx2/rejsample.c
+@@ -3,6 +3,7 @@
+ #include "params.h"
+ #include "rejsample.h"
+ #include "symmetric.h"
++#include "../ct-tests/ct_testing.h"
+ 
+ const uint8_t idxlut[256][8] = {
+   { 0,  0,  0,  0,  0,  0,  0,  0},
+@@ -330,6 +331,7 @@ unsigned int rej_eta_avx(int32_t * restrict r, const uint8_t buf[REJ_UNIFORM_ETA
+     f1 = _mm256_sub_epi8(f0,bound);
+     f0 = _mm256_sub_epi8(eta,f0);
+     good = _mm256_movemask_epi8(f1);
++    DILITHIUM_CT_DECLASSIFY(&good, sizeof(good));
+ 
+     g0 = _mm256_castsi256_si128(f0);
+     g1 = _mm_loadl_epi64((__m128i *)&idxlut[good & 0xFF]);
+@@ -387,11 +389,11 @@ unsigned int rej_eta_avx(int32_t * restrict r, const uint8_t buf[REJ_UNIFORM_ETA
+     t0 = buf[pos] & 0x0F;
+     t1 = buf[pos++] >> 4;
+ 
+-    if(t0 < 15) {
++    if(dilithium_ct_declassify_value(t0 < 15)) {
+       t0 = t0 - (205*t0 >> 10)*5;
+       r[ctr++] = 2 - t0;
+     }
+-    if(t1 < 15 && ctr < N) {
++    if(dilithium_ct_declassify_value(t1 < 15) && ctr < N) {
+       t1 = t1 - (205*t1 >> 10)*5;
+       r[ctr++] = 2 - t1;
+     }
+@@ -420,6 +422,7 @@ unsigned int rej_eta_avx(int32_t * restrict r, const uint8_t buf[REJ_UNIFORM_ETA
+     f1 = _mm256_sub_epi8(f0,bound);
+     f0 = _mm256_sub_epi8(eta,f0);
+     good = _mm256_movemask_epi8(f1);
++    DILITHIUM_CT_DECLASSIFY(&good, sizeof(good));
+ 
+     g0 = _mm256_castsi256_si128(f0);
+     g1 = _mm_loadl_epi64((__m128i *)&idxlut[good & 0xFF]);
+@@ -465,9 +468,9 @@ unsigned int rej_eta_avx(int32_t * restrict r, const uint8_t buf[REJ_UNIFORM_ETA
+     t0 = buf[pos] & 0x0F;
+     t1 = buf[pos++] >> 4;
+ 
+-    if(t0 < 9)
++    if(dilithium_ct_declassify_value(t0 < 9))
+       r[ctr++] = 4 - t0;
+-    if(t1 < 9 && ctr < N)
++    if(dilithium_ct_declassify_value(t1 < 9) && ctr < N)
+       r[ctr++] = 4 - t1;
+   }
+ 
+diff --git a/avx2/sign.c b/avx2/sign.c
+index ff01fe4..1e1e995 100644
+--- a/avx2/sign.c
++++ b/avx2/sign.c
+@@ -9,6 +9,7 @@
+ #include "randombytes.h"
+ #include "symmetric.h"
+ #include "fips202.h"
++#include "../ct-tests/ct_testing.h"
+ 
+ static inline void polyvec_matrix_expand_row(polyvecl **row, polyvecl buf[2], const uint8_t rho[SEEDBYTES], unsigned int i) {
+   switch(i) {
+@@ -80,6 +81,8 @@ int crypto_sign_keypair(uint8_t *pk, uint8_t *sk) {
+   rho = seedbuf;
+   rhoprime = rho + SEEDBYTES;
+   key = rhoprime + CRHBYTES;
++  /* rho is included in the public key. */
++  DILITHIUM_CT_DECLASSIFY(rho, SEEDBYTES);
+ 
+   /* Store rho, key */
+   memcpy(pk, rho, SEEDBYTES);
+@@ -131,6 +134,7 @@ int crypto_sign_keypair(uint8_t *pk, uint8_t *sk) {
+   }
+ 
+   /* Compute H(rho, t1) and store in secret key */
++  DILITHIUM_CT_DECLASSIFY(pk, CRYPTO_PUBLICKEYBYTES);
+   shake256(sk + 2*SEEDBYTES, TRBYTES, pk, CRYPTO_PUBLICKEYBYTES);
+ 
+   return 0;
+@@ -176,6 +180,9 @@ int crypto_sign_signature_internal(uint8_t *sig, size_t *siglen, const uint8_t *
+   mu = key + SEEDBYTES;
+   rhoprime = mu + CRHBYTES;
+   unpack_sk(rho, tr, key, &t0, &s1, &s2, sk);
++  /* rho and tr are reconstructible from the public key. */
++  DILITHIUM_CT_DECLASSIFY(rho, SEEDBYTES);
++  DILITHIUM_CT_DECLASSIFY(tr, TRBYTES);
+ 
+   /* Compute mu = CRH(tr, pre, msg) */
+   shake256_init(&state);
+@@ -236,6 +243,8 @@ rej:
+   shake256_absorb(&state, sig, K*POLYW1_PACKEDBYTES);
+   shake256_finalize(&state);
+   shake256_squeeze(sig, CTILDEBYTES, &state);
++  /* Round 3 Section 5.5 permits revealing a rejected challenge. */
++  DILITHIUM_CT_DECLASSIFY(sig, CTILDEBYTES);
+   poly_challenge(&c, sig);
+   poly_ntt(&c);
+ 
+@@ -245,7 +254,8 @@ rej:
+     poly_invntt_tomont(&tmp);
+     poly_add(&z.vec[i], &z.vec[i], &tmp);
+     poly_reduce(&z.vec[i]);
+-    if(poly_chknorm(&z.vec[i], GAMMA1 - BETA))
++    if(dilithium_ct_declassify_value(
++           poly_chknorm(&z.vec[i], GAMMA1 - BETA)))
+       goto rej;
+   }
+ 
+@@ -260,19 +270,20 @@ rej:
+     poly_invntt_tomont(&tmp);
+     poly_sub(&tmpv.w0.vec[i], &tmpv.w0.vec[i], &tmp);
+     poly_reduce(&tmpv.w0.vec[i]);
+-    if(poly_chknorm(&tmpv.w0.vec[i], GAMMA2 - BETA))
++    if(dilithium_ct_declassify_value(
++           poly_chknorm(&tmpv.w0.vec[i], GAMMA2 - BETA)))
+       goto rej;
+ 
+     /* Compute hints */
+     poly_pointwise_montgomery(&tmp, &c, &t0.vec[i]);
+     poly_invntt_tomont(&tmp);
+     poly_reduce(&tmp);
+-    if(poly_chknorm(&tmp, GAMMA2))
++    if(dilithium_ct_declassify_value(poly_chknorm(&tmp, GAMMA2)))
+       goto rej;
+ 
+     poly_add(&tmpv.w0.vec[i], &tmpv.w0.vec[i], &tmp);
+     n = poly_make_hint(hintbuf, &tmpv.w0.vec[i], &w1.vec[i]);
+-    if(pos + n > OMEGA)
++    if(dilithium_ct_declassify_value(pos + n > OMEGA))
+       goto rej;
+ 
+     /* Store hints in signature */
+@@ -281,9 +292,12 @@ rej:
+   }
+ 
+   /* Pack z into signature */
++  /* z becomes public only after every rejection check has passed. */
++  DILITHIUM_CT_DECLASSIFY(&z, sizeof(z));
+   for(i = 0; i < L; i++)
+     polyz_pack(sig + CTILDEBYTES + i*POLYZ_PACKEDBYTES, &z.vec[i]);
+ 
++  DILITHIUM_CT_DECLASSIFY(sig, CRYPTO_BYTES);
+   *siglen = CRYPTO_BYTES;
+   return 0;
+ }
+diff --git a/ct-tests/README.md b/ct-tests/README.md
+new file mode 100644
+index 0000000..a429fef
+--- /dev/null
++++ b/ct-tests/README.md
+@@ -0,0 +1,38 @@
++# ct-grind harnesses
++
++Run the complete host-specific matrix from the repository root:
++
++```sh
++./run_ctgrind.sh
++```
++
++The default matrix is:
++
++- Dilithium modes 2, 3, and 5
++- GCC and Clang
++- `-O0`, `-O1`, `-O2`, `-O3`, and `-Os`
++- key-pair generation and signing
++- `ref` on x86-64 and AArch64
++- `avx2` only on an x86-64 host with AVX2
++
++There is no LTO entry because neither implementation Makefile provides an LTO
++target or option.
++
++The script accepts space-separated overrides through `CC_MATRIX`,
++`OPT_MATRIX`, `MODE_MATRIX`, `TEST_MATRIX`, and `IMPLEMENTATION_MATRIX`.
++For example:
++
++```sh
++CC_MATRIX=clang OPT_MATRIX="-O0 -O3" MODE_MATRIX=2 \
++  IMPLEMENTATION_MATRIX=ref ./run_ctgrind.sh
++```
++
++`randombytes()` marks every byte it returns as secret when
++`DILITHIUM_CT_TESTING` is defined. The implementation declassifies only public
++key material, the challenge, specification-permitted rejection predicates, and
++an accepted signature. In particular, rejected hint bits and hint positions
++remain secret, so findings in `make_hint` are not hidden by the harness.
++
++Logs are written under `valgrind_logs_<architecture>/`. The script exits with a
++nonzero status if Valgrind reports a finding or if a matrix entry fails to build
++or run.
+diff --git a/ct-tests/ct_testing.h b/ct-tests/ct_testing.h
+new file mode 100644
+index 0000000..df724e1
+--- /dev/null
++++ b/ct-tests/ct_testing.h
+@@ -0,0 +1,29 @@
++#ifndef DILITHIUM_CT_TESTING_H
++#define DILITHIUM_CT_TESTING_H
++
++#include <stddef.h>
++
++#ifdef DILITHIUM_CT_TESTING
++#include "poison.h"
++
++#define DILITHIUM_CT_SECRET(ptr, len) poison((ptr), (len))
++#define DILITHIUM_CT_DECLASSIFY(ptr, len) unpoison((ptr), (len))
++#else
++#define DILITHIUM_CT_SECRET(ptr, len) \
++  do {                                \
++    (void)(ptr);                      \
++    (void)(len);                      \
++  } while(0)
++#define DILITHIUM_CT_DECLASSIFY(ptr, len) \
++  do {                                    \
++    (void)(ptr);                          \
++    (void)(len);                          \
++  } while(0)
++#endif
++
++static inline int dilithium_ct_declassify_value(int value) {
++  DILITHIUM_CT_DECLASSIFY(&value, sizeof(value));
++  return value;
++}
++
++#endif
+diff --git a/ct-tests/test_ct_keypair.c b/ct-tests/test_ct_keypair.c
+new file mode 100644
+index 0000000..dfcb1dd
+--- /dev/null
++++ b/ct-tests/test_ct_keypair.c
+@@ -0,0 +1,11 @@
++#include <stdint.h>
++
++#include "params.h"
++#include "sign.h"
++
++int main(void) {
++  uint8_t pk[CRYPTO_PUBLICKEYBYTES];
++  uint8_t sk[CRYPTO_SECRETKEYBYTES];
++
++  return crypto_sign_keypair(pk, sk);
++}
+diff --git a/ct-tests/test_ct_sign.c b/ct-tests/test_ct_sign.c
+new file mode 100644
+index 0000000..dbb45d8
+--- /dev/null
++++ b/ct-tests/test_ct_sign.c
+@@ -0,0 +1,27 @@
++#include <stddef.h>
++#include <stdint.h>
++
++#include "poison.h"
++#include "params.h"
++#include "sign.h"
++
++int main(void) {
++  static const uint8_t message[] =
++      "ct-grind checks signing with a secret key and secret signing randomness";
++  uint8_t pk[CRYPTO_PUBLICKEYBYTES];
++  uint8_t sk[CRYPTO_SECRETKEYBYTES];
++  uint8_t sig[CRYPTO_BYTES];
++  size_t siglen = 0;
++  int rc;
++
++  rc = crypto_sign_keypair(pk, sk);
++  if(rc != 0)
++    return rc;
++
++  poison(sk, sizeof(sk));
++  rc = crypto_sign_signature(sig, &siglen, message, sizeof(message) - 1,
++                             NULL, 0, sk);
++  unpoison(sk, sizeof(sk));
++
++  return rc;
++}
+diff --git a/ref/poly.c b/ref/poly.c
+index 0db4f42..c7721d7 100644
+--- a/ref/poly.c
++++ b/ref/poly.c
+@@ -5,6 +5,7 @@
+ #include "reduce.h"
+ #include "rounding.h"
+ #include "symmetric.h"
++#include "../ct-tests/ct_testing.h"
+ 
+ #ifdef DBENCH
+ #include "test/cpucycles.h"
+@@ -282,7 +283,7 @@ int poly_chknorm(const poly *a, int32_t B) {
+     t = a->coeffs[i] >> 31;
+     t = a->coeffs[i] - (t & 2*a->coeffs[i]);
+ 
+-    if(t >= B) {
++    if(dilithium_ct_declassify_value(t >= B)) {
+       DBENCH_STOP(*tsample);
+       return 1;
+     }
+@@ -396,18 +397,18 @@ static unsigned int rej_eta(int32_t *a,
+     t1 = buf[pos++] >> 4;
+ 
+ #if ETA == 2
+-    if(t0 < 15) {
++    if(dilithium_ct_declassify_value(t0 < 15)) {
+       t0 = t0 - (205*t0 >> 10)*5;
+       a[ctr++] = 2 - t0;
+     }
+-    if(t1 < 15 && ctr < len) {
++    if(dilithium_ct_declassify_value(t1 < 15) && ctr < len) {
+       t1 = t1 - (205*t1 >> 10)*5;
+       a[ctr++] = 2 - t1;
+     }
+ #elif ETA == 4
+-    if(t0 < 9)
++    if(dilithium_ct_declassify_value(t0 < 9))
+       a[ctr++] = 4 - t0;
+-    if(t1 < 9 && ctr < len)
++    if(dilithium_ct_declassify_value(t1 < 9) && ctr < len)
+       a[ctr++] = 4 - t1;
+ #endif
+   }
+diff --git a/ref/randombytes.c b/ref/randombytes.c
+index 7f4b857..04e5eef 100644
+--- a/ref/randombytes.c
++++ b/ref/randombytes.c
+@@ -2,6 +2,7 @@
+ #include <stdint.h>
+ #include <stdlib.h>
+ #include "randombytes.h"
++#include "../ct-tests/ct_testing.h"
+ 
+ #ifdef _WIN32
+ #include <windows.h>
+@@ -22,6 +23,8 @@
+ void randombytes(uint8_t *out, size_t outlen) {
+   HCRYPTPROV ctx;
+   size_t len;
++  uint8_t *out_start = out;
++  const size_t outlen_start = outlen;
+ 
+   if(!CryptAcquireContext(&ctx, NULL, NULL, PROV_RSA_FULL, CRYPT_VERIFYCONTEXT))
+     abort();
+@@ -37,10 +40,14 @@ void randombytes(uint8_t *out, size_t outlen) {
+ 
+   if(!CryptReleaseContext(ctx, 0))
+     abort();
++
++  DILITHIUM_CT_SECRET(out_start, outlen_start);
+ }
+ #elif defined(__linux__) && defined(SYS_getrandom)
+ void randombytes(uint8_t *out, size_t outlen) {
+   ssize_t ret;
++  uint8_t *out_start = out;
++  const size_t outlen_start = outlen;
+ 
+   while(outlen > 0) {
+     ret = syscall(SYS_getrandom, out, outlen, 0);
+@@ -52,11 +59,15 @@ void randombytes(uint8_t *out, size_t outlen) {
+     out += ret;
+     outlen -= ret;
+   }
++
++  DILITHIUM_CT_SECRET(out_start, outlen_start);
+ }
+ #else
+ void randombytes(uint8_t *out, size_t outlen) {
+   static int fd = -1;
+   ssize_t ret;
++  uint8_t *out_start = out;
++  const size_t outlen_start = outlen;
+ 
+   while(fd == -1) {
+     fd = open("/dev/urandom", O_RDONLY);
+@@ -76,5 +87,7 @@ void randombytes(uint8_t *out, size_t outlen) {
+     out += ret;
+     outlen -= ret;
+   }
++
++  DILITHIUM_CT_SECRET(out_start, outlen_start);
+ }
+ #endif
+diff --git a/ref/sign.c b/ref/sign.c
+index 7d3f882..425f822 100644
+--- a/ref/sign.c
++++ b/ref/sign.c
+@@ -7,6 +7,7 @@
+ #include "randombytes.h"
+ #include "symmetric.h"
+ #include "fips202.h"
++#include "../ct-tests/ct_testing.h"
+ 
+ /*************************************************
+ * Name:        crypto_sign_keypair
+@@ -36,6 +37,8 @@ int crypto_sign_keypair(uint8_t *pk, uint8_t *sk) {
+   rho = seedbuf;
+   rhoprime = rho + SEEDBYTES;
+   key = rhoprime + CRHBYTES;
++  /* rho is included in the public key. */
++  DILITHIUM_CT_DECLASSIFY(rho, SEEDBYTES);
+ 
+   /* Expand matrix */
+   polyvec_matrix_expand(mat, rho);
+@@ -58,6 +61,7 @@ int crypto_sign_keypair(uint8_t *pk, uint8_t *sk) {
+   polyveck_caddq(&t1);
+   polyveck_power2round(&t1, &t0, &t1);
+   pack_pk(pk, rho, &t1);
++  DILITHIUM_CT_DECLASSIFY(pk, CRYPTO_PUBLICKEYBYTES);
+ 
+   /* Compute H(rho, t1) and write secret key */
+   shake256(tr, TRBYTES, pk, CRYPTO_PUBLICKEYBYTES);
+@@ -106,6 +110,9 @@ int crypto_sign_signature_internal(uint8_t *sig,
+   mu = key + SEEDBYTES;
+   rhoprime = mu + CRHBYTES;
+   unpack_sk(rho, tr, key, &t0, &s1, &s2, sk);
++  /* rho and tr are reconstructible from the public key. */
++  DILITHIUM_CT_DECLASSIFY(rho, SEEDBYTES);
++  DILITHIUM_CT_DECLASSIFY(tr, TRBYTES);
+ 
+   /* Compute mu = CRH(tr, pre, msg) */
+   shake256_init(&state);
+@@ -150,6 +157,8 @@ rej:
+   shake256_absorb(&state, sig, K*POLYW1_PACKEDBYTES);
+   shake256_finalize(&state);
+   shake256_squeeze(sig, CTILDEBYTES, &state);
++  /* Round 3 Section 5.5 permits revealing a rejected challenge. */
++  DILITHIUM_CT_DECLASSIFY(sig, CTILDEBYTES);
+   poly_challenge(&cp, sig);
+   poly_ntt(&cp);
+ 
+@@ -158,7 +167,8 @@ rej:
+   polyvecl_invntt_tomont(&z);
+   polyvecl_add(&z, &z, &y);
+   polyvecl_reduce(&z);
+-  if(polyvecl_chknorm(&z, GAMMA1 - BETA))
++  if(dilithium_ct_declassify_value(
++         polyvecl_chknorm(&z, GAMMA1 - BETA)))
+     goto rej;
+ 
+   /* Check that subtracting cs2 does not change high bits of w and low bits
+@@ -167,23 +177,28 @@ rej:
+   polyveck_invntt_tomont(&h);
+   polyveck_sub(&w0, &w0, &h);
+   polyveck_reduce(&w0);
+-  if(polyveck_chknorm(&w0, GAMMA2 - BETA))
++  if(dilithium_ct_declassify_value(
++         polyveck_chknorm(&w0, GAMMA2 - BETA)))
+     goto rej;
+ 
+   /* Compute hints for w1 */
+   polyveck_pointwise_poly_montgomery(&h, &cp, &t0);
+   polyveck_invntt_tomont(&h);
+   polyveck_reduce(&h);
+-  if(polyveck_chknorm(&h, GAMMA2))
++  if(dilithium_ct_declassify_value(polyveck_chknorm(&h, GAMMA2)))
+     goto rej;
+ 
+   polyveck_add(&w0, &w0, &h);
+   n = polyveck_make_hint(&h, &w0, &w1);
+-  if(n > OMEGA)
++  if(dilithium_ct_declassify_value(n > OMEGA))
+     goto rej;
+ 
+   /* Write signature */
++  /* z and h become public only after every rejection check has passed. */
++  DILITHIUM_CT_DECLASSIFY(&z, sizeof(z));
++  DILITHIUM_CT_DECLASSIFY(&h, sizeof(h));
+   pack_sig(sig, sig, &z, &h);
++  DILITHIUM_CT_DECLASSIFY(sig, CRYPTO_BYTES);
+   *siglen = CRYPTO_BYTES;
+   return 0;
+ }
+diff --git a/run_valgrind_all_variants.sh b/run_valgrind_all_variants.sh
+new file mode 100755
+index 0000000..b0d2b50
+--- /dev/null
++++ b/run_valgrind_all_variants.sh
+@@ -0,0 +1,162 @@
++#!/usr/bin/env bash
++set -u
++
++root_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
++machine="$(uname -m)"
++
++case "$machine" in
++  x86_64|amd64)
++    arch="amd64"
++    default_implementations=(ref)
++    if grep -q -m1 -w avx2 /proc/cpuinfo 2>/dev/null; then
++      default_implementations+=(avx2)
++    fi
++    ;;
++  aarch64|arm64)
++    arch="arm64"
++    default_implementations=(ref)
++    ;;
++  *)
++    arch="$machine"
++    default_implementations=(ref)
++    ;;
++esac
++
++read -r -a compilers <<< "${CC_MATRIX:-gcc clang}"
++read -r -a optimizations <<< "${OPT_MATRIX:--O0 -O1 -O2 -O3 -Os}"
++read -r -a modes <<< "${MODE_MATRIX:-2 3 5}"
++read -r -a tests <<< "${TEST_MATRIX:-keypair sign}"
++
++if [[ -n "${IMPLEMENTATION_MATRIX:-}" ]]; then
++  read -r -a implementations <<< "$IMPLEMENTATION_MATRIX"
++else
++  implementations=("${default_implementations[@]}")
++fi
++
++if ! command -v valgrind >/dev/null 2>&1; then
++  echo "error: valgrind is required" >&2
++  exit 2
++fi
++
++for implementation in "${implementations[@]}"; do
++  if [[ "$implementation" != "ref" && "$implementation" != "avx2" ]]; then
++    echo "error: unknown implementation '$implementation'" >&2
++    exit 2
++  fi
++  if [[ "$implementation" == "avx2" && "$arch" != "amd64" ]]; then
++    echo "error: avx2 is only supported on x86_64" >&2
++    exit 2
++  fi
++done
++
++ref_sources=(
++  sign.c packing.c polyvec.c poly.c ntt.c reduce.c rounding.c
++  fips202.c symmetric-shake.c randombytes.c
++)
++avx2_sources=(
++  sign.c packing.c polyvec.c poly.c ntt.S invntt.S pointwise.S
++  shuffle.S consts.c rejsample.c rounding.c fips202.c fips202x4.c
++  f1600x4.S symmetric-shake.c randombytes.c
++)
++
++build_root="${BUILD_ROOT:-$root_dir/build_ctgrind_$arch}"
++log_root="${LOG_ROOT:-$root_dir/valgrind_logs_$arch}"
++mkdir -p "$build_root" "$log_root"
++
++clean_count=0
++finding_count=0
++failure_count=0
++skipped_count=0
++
++for compiler in "${compilers[@]}"; do
++  if ! command -v "$compiler" >/dev/null 2>&1; then
++    echo "SKIP compiler=$compiler (not found)"
++    skipped_count=$((skipped_count + 1))
++    continue
++  fi
++
++  compiler_name="$(basename "$compiler")"
++  for optimization in "${optimizations[@]}"; do
++    optimization_name="${optimization#-}"
++    for implementation in "${implementations[@]}"; do
++      source_dir="$root_dir/$implementation"
++      if [[ "$implementation" == "ref" ]]; then
++        source_names=("${ref_sources[@]}")
++        implementation_flags=()
++      else
++        source_names=("${avx2_sources[@]}")
++        implementation_flags=(-mavx2 -mpopcnt -march=native -mtune=native)
++      fi
++
++      source_paths=()
++      for source_name in "${source_names[@]}"; do
++        source_paths+=("$source_dir/$source_name")
++      done
++
++      for mode in "${modes[@]}"; do
++        for test_name in "${tests[@]}"; do
++          build_dir="$build_root/${compiler_name}_${optimization_name}_${implementation}_mode${mode}_${test_name}"
++          log_dir="$log_root/valgrind_logs-${compiler_name}-${optimization_name}"
++          binary="$build_dir/test_ct_${test_name}_${implementation}_mode${mode}"
++          log_file="$log_dir/$(basename "$binary").log"
++          mkdir -p "$build_dir" "$log_dir"
++
++          compile_command=(
++            "$compiler"
++            -std=gnu11 -g -fno-omit-frame-pointer
++            -Wall -Wextra -Wpedantic -Wmissing-prototypes -Wredundant-decls
++            -Wshadow -Wvla -Wpointer-arith
++            "$optimization"
++            -DDILITHIUM_CT_TESTING
++            "-DDILITHIUM_MODE=$mode"
++            "-I$source_dir"
++            "${implementation_flags[@]}"
++            "$root_dir/ct-tests/test_ct_${test_name}.c"
++            "${source_paths[@]}"
++            -o "$binary"
++          )
++
++          echo "BUILD compiler=$compiler optimization=$optimization implementation=$implementation mode=$mode test=$test_name"
++          if ! "${compile_command[@]}" >"$build_dir/build.log" 2>&1; then
++            echo "FAIL  build log: $build_dir/build.log"
++            failure_count=$((failure_count + 1))
++            continue
++          fi
++
++          valgrind_command=(
++            valgrind
++            --tool=memcheck
++            --leak-check=no
++            --track-origins=yes
++            --num-callers=40
++            --error-exitcode=99
++            "$binary"
++          )
++
++          "${valgrind_command[@]}" >"$log_file" 2>&1
++          status=$?
++          case "$status" in
++            0)
++              echo "CLEAN log: $log_file"
++              clean_count=$((clean_count + 1))
++              ;;
++            99)
++              echo "FLAG  log: $log_file"
++              finding_count=$((finding_count + 1))
++              ;;
++            *)
++              echo "FAIL  runtime status=$status log: $log_file"
++              failure_count=$((failure_count + 1))
++              ;;
++          esac
++        done
++      done
++    done
++  done
++done
++
++echo "SUMMARY architecture=$arch clean=$clean_count flagged=$finding_count failed=$failure_count skipped=$skipped_count"
++
++if (( failure_count > 0 || finding_count > 0 )); then
++  exit 1
++fi

@@ -1,0 +1,1040 @@
+diff --git a/Dilithium/masked_fips202.c b/Dilithium/masked_fips202.c
+index ba7a2a4..4329bdb 100644
+--- a/Dilithium/masked_fips202.c
++++ b/Dilithium/masked_fips202.c
+@@ -3,6 +3,7 @@
+ #include "fips202.h"
+ #include "params.h"
+ #include <string.h>
++#include "../ct-tests/ct_testing.h"
+ 
+ #define NROUNDS 24
+ #define ROL(a, offset) ((a << offset) ^ (a >> (64-offset)))
+@@ -12,6 +13,7 @@ unsigned long rand32bits(void)
+     tmp_r = rand();
+     tmp_r ^= rand() << 15;
+     tmp_r ^= rand() << 30;
++    MASKED_DILITHIUM_CT_SECRET(&tmp_r, sizeof(tmp_r));
+     return tmp_r;
+ }
+ //secMult from https://www.iacr.org/archive/ches2010/62250403/62250403.pdf
+@@ -25,8 +27,15 @@ void secMult(uint64_t* c, uint64_t* a, uint64_t* b)
+         offset_i = i * (MASKING_ORDER + 1);
+         for (j = i + 1; j < (MASKING_ORDER + 1); j++)
+         {
++            uint64_t random_hi, random_lo;
+             offset_j = j * (MASKING_ORDER + 1);
+-            r_ij[j + offset_i] = ((uint64_t)(rand32bits()) << 32) + (uint64_t)(rand32bits());
++            random_hi = rand32bits();
++            MASKED_DILITHIUM_CT_INDEPENDENT_MASK(
++              &random_hi, sizeof(random_hi));
++            random_lo = rand32bits();
++            MASKED_DILITHIUM_CT_INDEPENDENT_MASK(
++              &random_lo, sizeof(random_lo));
++            r_ij[j + offset_i] = (random_hi << 32) + random_lo;
+             r_ij[i + offset_j] = (a[i] & b[j]);
+             r_ij[i + offset_j] = r_ij[i + offset_j] ^ r_ij[j + offset_i];
+             r_ij[i + offset_j] = r_ij[i + offset_j] ^ (a[j] & b[i]);
+@@ -734,4 +743,4 @@ void sha3_512_masked(uint8_t h_masked[64 * (MASKING_ORDER + 1)], const uint8_t*
+         for (i = 0; i < 64; i++)
+             h_masked[i+(l*64)] = t_masked[i+(l* SHA3_512_RATE)];
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/Dilithium/masked_sign.c b/Dilithium/masked_sign.c
+index b209d18..459236b 100644
+--- a/Dilithium/masked_sign.c
++++ b/Dilithium/masked_sign.c
+@@ -11,6 +11,7 @@
+ #include "masked_sign.h"
+ #include "masking_interface.h"
+ #include "masked_polyvec_operations.h"
++#include "../ct-tests/ct_testing.h"
+ 
+ 
+ 
+@@ -37,7 +38,9 @@ int masked_crypto_sign_signature(uint8_t *sig,
+   mu = key + SEEDBYTES;
+   rhoprime = mu + CRHBYTES;
+ 
+-  
++  /* rho and tr are reconstructible from the public key. */
++  MASKED_DILITHIUM_CT_DECLASSIFY(rho, SEEDBYTES);
++  MASKED_DILITHIUM_CT_DECLASSIFY(tr, CRHBYTES);
+ 
+   /* Compute CRH(tr, msg) */
+   shake256_init(&state);
+@@ -124,6 +127,8 @@ rej:
+   shake256_absorb(&state, sig, K*POLYW1_PACKEDBYTES);
+   shake256_finalize(&state);
+   shake256_squeeze(sig, SEEDBYTES, &state);
++  /* Dilithium Round 3 Section 5.5 permits revealing rejected challenges. */
++  MASKED_DILITHIUM_CT_DECLASSIFY(sig, SEEDBYTES);
+   poly_challenge(&cp, sig);
+   poly_ntt(&cp);
+ 
+@@ -184,11 +189,15 @@ rej:
+   polyveck_add(&w0, &w0, &h);
+   polyveck_caddq(&w0);
+   n = polyveck_make_hint(&h, &w0, &w1);
+-  if(n > OMEGA)
++  if(masked_dilithium_ct_declassify_value(n > OMEGA))
+     goto rej;
+ 
+   /* Write signature */
++  /* z and h become public only after every rejection check has passed. */
++  MASKED_DILITHIUM_CT_DECLASSIFY(&z, sizeof(z));
++  MASKED_DILITHIUM_CT_DECLASSIFY(&h, sizeof(h));
+   pack_sig(sig, sig, &z, &h);
++  MASKED_DILITHIUM_CT_DECLASSIFY(sig, CRYPTO_BYTES);
+   *siglen = CRYPTO_BYTES;
+   return iter;
+ }
+@@ -209,4 +218,4 @@ int masked_crypto_sign(uint8_t *sm,
+   rej=masked_crypto_sign_signature(sm, smlen, sm + CRYPTO_BYTES, mlen, seedbuf, ms1, ms2, t0, masked_key);
+   *smlen += mlen;
+   return rej;
+-}
+\ No newline at end of file
++}
+diff --git a/Dilithium/masking_interface.c b/Dilithium/masking_interface.c
+index 548579b..163fc47 100644
+--- a/Dilithium/masking_interface.c
++++ b/Dilithium/masking_interface.c
+@@ -3,6 +3,7 @@
+ #include "params.h"
+ #include "polyvec.h"
+ #include "fips202.h"
++#include "../ct-tests/ct_testing.h"
+ 
+ 
+ 
+@@ -113,9 +114,11 @@ int masked_rejection_sampling_z(masked_polyvecl* mz){
+         temp[k] = center_to_canon(mz->shares[k].vec[i].coeffs[j]);
+       }
+     #ifdef FAST
+-    if ((single_coeff_reject(temp, 0, DIL_Q, N_SHARES)) == 0) return 1;
++    if (masked_dilithium_ct_declassify_value(
++          single_coeff_reject(temp, 0, DIL_Q, N_SHARES) == 0)) return 1;
+     #else
+-    if (old_rejection_sampling(temp, 0, N_SHARES) == 0) return 1;
++    if (masked_dilithium_ct_declassify_value(
++          old_rejection_sampling(temp, 0, N_SHARES) == 0)) return 1;
+     #endif
+     }
+   }
+@@ -132,9 +135,11 @@ int masked_rejection_sampling_r(masked_polyveck* mr){
+         temp[k] = center_to_canon(mr->shares[k].vec[i].coeffs[j]);
+       }
+     #ifdef FAST
+-    if ((single_coeff_reject(temp, 1, DIL_Q, N_SHARES)) == 0) return 1;
++    if (masked_dilithium_ct_declassify_value(
++          single_coeff_reject(temp, 1, DIL_Q, N_SHARES) == 0)) return 1;
+     #else
+-    if (old_rejection_sampling(temp, 1, N_SHARES) == 0) return 1;
++    if (masked_dilithium_ct_declassify_value(
++          old_rejection_sampling(temp, 1, N_SHARES) == 0)) return 1;
+     #endif
+     }
+   }
+@@ -169,7 +174,10 @@ void mask_bitstring(uint8_t* bs_out, uint8_t* bs_in, int len){
+   for(int i=0; i < len; ++i){
+     bs_out[i] = bs_in[i]; 
+     for(int j=1; j < N_SHARES; ++j){
+-      temp = rand32()&0xFF;
++      uint32_t random_word = rand32();
++      MASKED_DILITHIUM_CT_INDEPENDENT_MASK(
++        &random_word, sizeof(random_word));
++      temp = random_word&0xFF;
+       bs_out[i + len*j]  = temp;
+       bs_out[i        ] ^= temp;
+ 
+@@ -216,7 +224,10 @@ void mask_polyvecl(masked_polyvecl* mpv, polyvecl* pv){
+   for(int k=1; k < N_SHARES; ++k){
+     for(int i=0; i < L; ++i){
+       for(int j=0; j < N; ++j){
+-        temp = ((int32_t)rand32())%Q;
++        uint32_t random_word = rand32();
++        MASKED_DILITHIUM_CT_INDEPENDENT_MASK(
++          &random_word, sizeof(random_word));
++        temp = ((int32_t)random_word)%Q;
+         ((mpv->shares[k]).vec[i]).coeffs[j] = center(temp);
+         ((mpv->shares[0]).vec[i]).coeffs[j] = center((((mpv->shares[0]).vec[i]).coeffs[j] - temp)%Q);
+       }
+@@ -237,7 +248,10 @@ void mask_polyveck(masked_polyveck* mpv, polyveck* pv){
+   for(int k=1; k < N_SHARES; ++k){
+     for(int i=0; i < K; ++i){
+       for(int j=0; j < N; ++j){
+-        temp = ((int32_t)rand32())%Q;
++        uint32_t random_word = rand32();
++        MASKED_DILITHIUM_CT_INDEPENDENT_MASK(
++          &random_word, sizeof(random_word));
++        temp = ((int32_t)random_word)%Q;
+         ((mpv->shares[k]).vec[i]).coeffs[j] = center(temp);
+         ((mpv->shares[0]).vec[i]).coeffs[j] = center((((mpv->shares[0]).vec[i]).coeffs[j] - temp)%Q);
+       }
+diff --git a/Dilithium/poly.c b/Dilithium/poly.c
+index 35d783a..5083b36 100644
+--- a/Dilithium/poly.c
++++ b/Dilithium/poly.c
+@@ -5,6 +5,7 @@
+ #include "reduce.h"
+ #include "rounding.h"
+ #include "symmetric.h"
++#include "../ct-tests/ct_testing.h"
+ 
+ #ifdef DBENCH
+ #include "test/cpucycles.h"
+@@ -300,7 +301,7 @@ int poly_chknorm(const poly *a, int32_t B) {
+     t = a->coeffs[i] >> 31;
+     t = a->coeffs[i] - (t & 2*a->coeffs[i]);
+ 
+-    if(t >= B) {
++    if(masked_dilithium_ct_declassify_value(t >= B)) {
+       DBENCH_STOP(*tsample);
+       return 1;
+     }
+@@ -414,18 +415,18 @@ static unsigned int rej_eta(int32_t *a,
+     t1 = buf[pos++] >> 4;
+ 
+ #if ETA == 2
+-    if(t0 < 15) {
++    if(masked_dilithium_ct_declassify_value(t0 < 15)) {
+       t0 = t0 - (205*t0 >> 10)*5;
+       a[ctr++] = 2 - t0;
+     }
+-    if(t1 < 15 && ctr < len) {
++    if(masked_dilithium_ct_declassify_value(t1 < 15) && ctr < len) {
+       t1 = t1 - (205*t1 >> 10)*5;
+       a[ctr++] = 2 - t1;
+     }
+ #elif ETA == 4
+-    if(t0 < 9)
++    if(masked_dilithium_ct_declassify_value(t0 < 9))
+       a[ctr++] = 4 - t0;
+-    if(t1 < 9 && ctr < len)
++    if(masked_dilithium_ct_declassify_value(t1 < 9) && ctr < len)
+       a[ctr++] = 4 - t1;
+ #endif
+   }
+diff --git a/Dilithium/randombytes.c b/Dilithium/randombytes.c
+index 72a1345..5e66363 100644
+--- a/Dilithium/randombytes.c
++++ b/Dilithium/randombytes.c
+@@ -2,6 +2,7 @@
+ #include <stdint.h>
+ #include <stdlib.h>
+ #include "randombytes.h"
++#include "../ct-tests/ct_testing.h"
+ 
+ #ifdef _WIN32
+ #include <windows.h>
+@@ -22,6 +23,8 @@
+ void randombytes(uint8_t *out, size_t outlen) {
+   HCRYPTPROV ctx;
+   DWORD len;
++  uint8_t *out_start = out;
++  size_t outlen_start = outlen;
+ 
+   if(!CryptAcquireContext(&ctx, NULL, NULL, PROV_RSA_FULL, CRYPT_VERIFYCONTEXT))
+     abort();
+@@ -37,10 +40,14 @@ void randombytes(uint8_t *out, size_t outlen) {
+ 
+   if(!CryptReleaseContext(ctx, 0))
+     abort();
++
++  MASKED_DILITHIUM_CT_SECRET(out_start, outlen_start);
+ }
+ #elif defined(__linux__) && defined(SYS_getrandom)
+ void randombytes(uint8_t *out, size_t outlen) {
+   ssize_t ret;
++  uint8_t *out_start = out;
++  size_t outlen_start = outlen;
+ 
+   while(outlen > 0) {
+     ret = syscall(SYS_getrandom, out, outlen, 0);
+@@ -52,11 +59,15 @@ void randombytes(uint8_t *out, size_t outlen) {
+     out += ret;
+     outlen -= ret;
+   }
++
++  MASKED_DILITHIUM_CT_SECRET(out_start, outlen_start);
+ }
+ #else
+ void randombytes(uint8_t *out, size_t outlen) {
+   static int fd = -1;
+   ssize_t ret;
++  uint8_t *out_start = out;
++  size_t outlen_start = outlen;
+ 
+   while(fd == -1) {
+     fd = open("/dev/urandom", O_RDONLY);
+@@ -76,5 +87,7 @@ void randombytes(uint8_t *out, size_t outlen) {
+     out += ret;
+     outlen -= ret;
+   }
++
++  MASKED_DILITHIUM_CT_SECRET(out_start, outlen_start);
+ }
+ #endif
+diff --git a/Dilithium/sign.c b/Dilithium/sign.c
+index 6d57ed1..e05ebf2 100644
+--- a/Dilithium/sign.c
++++ b/Dilithium/sign.c
+@@ -7,6 +7,7 @@
+ #include "randombytes.h"
+ #include "symmetric.h"
+ #include "fips202.h"
++#include "../ct-tests/ct_testing.h"
+ 
+ /*************************************************
+ * Name:        crypto_sign_keypair
+@@ -34,6 +35,8 @@ int crypto_sign_keypair(uint8_t *pk, uint8_t *sk) {
+   rho = seedbuf;
+   rhoprime = seedbuf + SEEDBYTES;
+   key = seedbuf + 2*SEEDBYTES;
++  /* rho is included in the public key. */
++  MASKED_DILITHIUM_CT_DECLASSIFY(rho, SEEDBYTES);
+ 
+   /* Expand matrix */
+   polyvec_matrix_expand(mat, rho);
+@@ -56,6 +59,7 @@ int crypto_sign_keypair(uint8_t *pk, uint8_t *sk) {
+   polyveck_caddq(&t1);
+   polyveck_power2round(&t1, &t0, &t1);
+   pack_pk(pk, rho, &t1);
++  MASKED_DILITHIUM_CT_DECLASSIFY(pk, CRYPTO_PUBLICKEYBYTES);
+ 
+   /* Compute CRH(rho, t1) and write secret key */
+   crh(tr, pk, CRYPTO_PUBLICKEYBYTES);
+diff --git a/Masking/convba_2014.c b/Masking/convba_2014.c
+index 288ab2a..d8abe22 100644
+--- a/Masking/convba_2014.c
++++ b/Masking/convba_2014.c
+@@ -19,6 +19,7 @@
+ #include <stdlib.h>
+ #include "utils.h"
+ #include "random.h"
++#include "../ct-tests/ct_testing.h"
+ 
+ 
+ 
+@@ -51,6 +52,7 @@ void ExpandArith(uint32_t *x,uint32_t *xp,int n2,int n)
+   for(int i=0;i<n/2;i++)
+   {
+     uint32_t r=rand32();
++    MASKED_DILITHIUM_CT_INDEPENDENT_MASK(&r, sizeof(r));
+     xp[2*i]=x[i]-r;
+     xp[2*i+1]=r;
+   }
+@@ -160,6 +162,7 @@ void Expand(uint32_t *x,uint32_t *xp,int k,int n2,int n)
+ uint32_t GoubinAB(uint32_t A,uint32_t r,int k)
+ {
+   uint32_t G=rand32();
++  MASKED_DILITHIUM_CT_INDEPENDENT_MASK(&G, sizeof(G));
+   uint32_t T=G << 1;
+   uint32_t x=G ^ r;
+   uint32_t O=G & x;
+@@ -255,7 +258,11 @@ void ConvertBA(uint32_t *x,uint32_t *A,int k,int n)
+ 
+ void ConvertBAModp(uint32_t *x,uint32_t *A,uint32_t p,int k,int n)
+ {
+-  for(int i=0;i<n-1;i++) A[i]=rand32() % p;
++  for(int i=0;i<n-1;i++) {
++    A[i]=rand32();
++    MASKED_DILITHIUM_CT_INDEPENDENT_MASK(&A[i], sizeof(A[i]));
++    A[i] %= p;
++  }
+   uint32_t Ap[n];
+   for(int i=0;i<n-1;i++) Ap[i]=p-A[i];
+   Ap[n-1]=0;
+@@ -273,5 +280,3 @@ void ConvertBAModp(uint32_t *x,uint32_t *A,uint32_t p,int k,int n)
+ }
+ 
+ 
+-
+-
+diff --git a/Masking/dilithium_gadgets.c b/Masking/dilithium_gadgets.c
+index 4ecdf93..e31a4aa 100644
+--- a/Masking/dilithium_gadgets.c
++++ b/Masking/dilithium_gadgets.c
+@@ -146,6 +146,7 @@ void gen_y(uint32_t* y, int n){
+   int k=K_EXACT;
+   uint64_t x[n];
+   uint64_t arith_x[n];
++  /* These words determine the semantic signing nonce y: keep them poisoned. */
+   for(int i=0; i < n; ++i) x[i] = rand32()%(1<<MU);
+   impconvBA64(arith_x, x, n);
+   for(int i=0; i < n; ++i) arith_x[i] %= (1LLU<<k);
+diff --git a/Masking/fastdilithium_gadgets.c b/Masking/fastdilithium_gadgets.c
+index 31fad0d..288f9ad 100644
+--- a/Masking/fastdilithium_gadgets.c
++++ b/Masking/fastdilithium_gadgets.c
+@@ -7,6 +7,7 @@
+ #include "convba_2014.h"
+ #include "utils.h"
+ #include "dilithium_gadgets.h"
++#include "../ct-tests/ct_testing.h"
+ 
+ 
+ #ifdef COUNT
+@@ -30,7 +31,9 @@ void ZeroEncoding(uint32_t *x, int q, int n)
+         x[0] = 0;
+     }
+     else if(n == 2){
+-        uint32_t r = rand32() % q;
++        uint32_t r = rand32();
++        MASKED_DILITHIUM_CT_INDEPENDENT_MASK(&r, sizeof(r));
++        r %= q;
+         x[0] = r;
+         x[1] = (q-r);
+     }
+@@ -38,7 +41,9 @@ void ZeroEncoding(uint32_t *x, int q, int n)
+         ZeroEncoding(&x[0], q, FLOOR(n,2));
+         ZeroEncoding(&x[FLOOR(n,2)], q, CEIL(n,2));
+         for(int i=0; i < FLOOR(n,2); i++){
+-            uint32_t r = rand32() % q;
++            uint32_t r = rand32();
++            MASKED_DILITHIUM_CT_INDEPENDENT_MASK(&r, sizeof(r));
++            r %= q;
+             x[i] = (x[i] + r) % q;
+             x[FLOOR(n,2) + i] = (x[FLOOR(n,2) + i] + q - r) % q;
+         }
+@@ -60,7 +65,9 @@ void ZeroEncoding64(uint64_t *x, uint64_t q, int n)
+         x[0] = 0;
+     }
+     else if(n == 2){
+-        uint64_t r = rand32() % q;
++        uint64_t r = rand32();
++        MASKED_DILITHIUM_CT_INDEPENDENT_MASK(&r, sizeof(r));
++        r %= q;
+         x[0] = r;
+         x[1] = (q-r);
+     }
+@@ -68,7 +75,9 @@ void ZeroEncoding64(uint64_t *x, uint64_t q, int n)
+         ZeroEncoding64(&x[0], q, FLOOR(n,2));
+         ZeroEncoding64(&x[FLOOR(n,2)], q, CEIL(n,2));
+         for(int i=0; i < FLOOR(n,2); i++){
+-            uint64_t r = rand32() % q;
++            uint64_t r = rand32();
++            MASKED_DILITHIUM_CT_INDEPENDENT_MASK(&r, sizeof(r));
++            r %= q;
+             x[i] = (x[i] + r) % q;
+             x[FLOOR(n,2) + i] = (x[FLOOR(n,2) + i] + q - r) % q;
+         }
+@@ -89,7 +98,9 @@ static int zero_test_mul(uint32_t* x, int q, int n){
+ 
+   uint32_t u;
+   for(int i=0; i < n; ++i){
+-    u = (rand32()%(q-1))+1;
++    u = rand32();
++    MASKED_DILITHIUM_CT_INDEPENDENT_MASK(&u, sizeof(u));
++    u = (u%(q-1))+1;
+     for(int j=0; j < n; ++j) x[j] = ((uint64_t)x[j]*u)%q;
+     refreshArithModp(x, q, n);
+   }
+@@ -248,6 +259,7 @@ void gen_y_fast(uint32_t* y, int n){
+   uint32_t x[n];
+   uint32_t arith_x[n];
+ 
++  /* These words determine the semantic signing nonce y: keep them poisoned. */
+   for(int i=0; i < n; ++i) x[i] = rand32()%(1<<MU);
+   impconvBA(arith_x, x, n);
+   for(int i=0; i < n; ++i) arith_x[i] %= (1<<k);
+diff --git a/Masking/impconvba.c b/Masking/impconvba.c
+index 1885b75..c55440a 100644
+--- a/Masking/impconvba.c
++++ b/Masking/impconvba.c
+@@ -17,6 +17,7 @@
+ #include "convtable.h"
+ #include "utils.h"
+ #include "convba_2014.h"
++#include "../ct-tests/ct_testing.h"
+ 
+ 
+ 
+@@ -53,6 +54,8 @@ static void impconvBA_rec(uint32_t *D_,uint32_t *x,int n)
+   {
+     uint32_t r1=rand32();
+     uint32_t r2=rand32();
++    MASKED_DILITHIUM_CT_INDEPENDENT_MASK(&r1, sizeof(r1));
++    MASKED_DILITHIUM_CT_INDEPENDENT_MASK(&r2, sizeof(r2));
+     uint32_t y0=(x[0] ^ r1) ^ r2;
+     uint32_t y1=x[1] ^ r1;
+     uint32_t y2=x[2] ^ r2;
+@@ -157,6 +160,8 @@ static void impconvBA_rec64(uint64_t *D_,uint64_t *x,int n)
+   {
+     uint64_t r1=rand64();
+     uint64_t r2=rand64();
++    MASKED_DILITHIUM_CT_INDEPENDENT_MASK(&r1, sizeof(r1));
++    MASKED_DILITHIUM_CT_INDEPENDENT_MASK(&r2, sizeof(r2));
+     uint64_t y0=(x[0] ^ r1) ^ r2;
+     uint64_t y1=x[1] ^ r1;
+     uint64_t y2=x[2] ^ r2;
+diff --git a/Masking/random.c b/Masking/random.c
+index da371f6..53e705a 100644
+--- a/Masking/random.c
++++ b/Masking/random.c
+@@ -1,4 +1,5 @@
+ #include "random.h"
++#include "../ct-tests/ct_testing.h"
+ 
+ #if RNG_MODE == 1
+ static unsigned x=123456789, y=362436069, z=521288629;
+@@ -6,6 +7,7 @@ static unsigned x=123456789, y=362436069, z=521288629;
+ 
+ 
+ uint32_t rand32(){
++  uint32_t result;
+ 
+ #ifdef COUNT
+   count_rand++;
+@@ -23,13 +25,15 @@ uint32_t rand32(){
+   x = y;
+   y = z;
+   z = t ^ x ^ y; 
+-  return z;
++  result = z;
+ #elif RNG_MODE == 2
+-  return rand();
++  result = rand();
+ #elif RNG_MODE == 0
+-  return 0;
++  result = 0;
+ #endif
+ 
++  MASKED_DILITHIUM_CT_SECRET(&result, sizeof(result));
++  return result;
+ }
+ 
+ uint16_t rand16(){
+diff --git a/Masking/utils.c b/Masking/utils.c
+index 9f5fdab..d3eaac1 100644
+--- a/Masking/utils.c
++++ b/Masking/utils.c
+@@ -6,22 +6,34 @@
+ 
+ #include "random.h"
+ #include "utils.h"
++#include "../ct-tests/ct_testing.h"
+ 
+ 
+ 
+ int64_t cpucycles(void)
+ { // Access system counter for benchmarking
++#ifdef MASKED_DILITHIUM_CT_TESTING
++  /*
++   * The function is not used by the ct harnesses. Avoid assembling the
++   * x86-only RDTSC helper when the portable masking sources are checked on
++   * AArch64.
++   */
++  return 0;
++#else
+   unsigned int hi, lo;
+ 
+   asm volatile ("rdtsc\n\t" : "=a" (lo), "=d"(hi));
+   return ((int64_t)lo) | (((int64_t)hi) << 32);
++#endif
+ }
+ 
+ 
+ uint32_t genrand(int l)
+ {
+-  if (l==32) return rand32();
+-  return rand32() & ((1 << l)-1);
++  uint32_t value=rand32();
++  MASKED_DILITHIUM_CT_INDEPENDENT_MASK(&value, sizeof(value));
++  if (l==32) return value;
++  return value & ((1 << l)-1);
+ }
+ 
+ 
+@@ -55,6 +67,7 @@ void refreshBool64(uint64_t a[],int n)
+   for(int i=0;i<n-1;i++)
+   {
+     uint64_t tmp=rand64();
++    MASKED_DILITHIUM_CT_INDEPENDENT_MASK(&tmp, sizeof(tmp));
+     a[n-1]=a[n-1] ^ tmp;
+     a[i]=a[i] ^ tmp;
+   }
+@@ -83,6 +96,7 @@ void refreshArith(uint32_t a[],int l,int n)
+   for(int i=0;i<n-1;i++)
+   {
+     tmp=rand32();
++    MASKED_DILITHIUM_CT_INDEPENDENT_MASK(&tmp, sizeof(tmp));
+     a[n-1]=(a[n-1] + tmp) & ma;
+     a[i]=(a[i] - tmp) & ma;
+   }
+@@ -94,6 +108,7 @@ void refreshArith64(uint64_t a[],int l,int n)
+   for(int i=0;i<n-1;i++)
+   {
+     uint64_t tmp=rand64();
++    MASKED_DILITHIUM_CT_INDEPENDENT_MASK(&tmp, sizeof(tmp));
+     a[n-1]=(a[n-1] + tmp) & ma;
+     a[i]=(a[i] - tmp) & ma;
+   }
+@@ -103,7 +118,9 @@ void refreshArithModp(uint32_t a[],uint32_t p,int n)
+ {
+   for(int i=0;i<n-1;i++)
+   {
+-    uint32_t tmp=rand32() % p; //rand();
++    uint32_t tmp=rand32(); //rand();
++    MASKED_DILITHIUM_CT_INDEPENDENT_MASK(&tmp, sizeof(tmp));
++    tmp %= p;
+     a[n-1]=(a[n-1] + tmp) % p;
+     a[i]=(a[i] + p - tmp) % p;
+   }
+@@ -113,7 +130,9 @@ void refreshArithModp64(uint64_t a[],uint64_t p,int n)
+ {
+   for(int i=0;i<n-1;i++)
+   {
+-    uint64_t tmp=rand64() % p; //rand();
++    uint64_t tmp=rand64(); //rand();
++    MASKED_DILITHIUM_CT_INDEPENDENT_MASK(&tmp, sizeof(tmp));
++    tmp %= p;
+     a[n-1]=(a[n-1] + tmp) % p;
+     a[i]=(a[i] + p - tmp) % p;
+   }
+@@ -157,6 +176,7 @@ void SecAnd(uint32_t *a,uint32_t *b,uint32_t *c,int k,int n)
+     for(int j=i+1;j<n;j++)
+     {
+       uint32_t tmp=rand32(); //rand();
++      MASKED_DILITHIUM_CT_INDEPENDENT_MASK(&tmp, sizeof(tmp));
+       uint32_t tmp2=(tmp ^ (a[i] & b[j])) ^ (a[j] & b[i]);
+       c[i]^=tmp;
+       c[j]^=tmp2;
+@@ -196,6 +216,7 @@ void SecMul(uint32_t *a,uint32_t *b,uint32_t *c,int n)
+     for(int j=i+1;j<n;j++)
+     {
+       uint32_t tmp=rand32(); //rand();
++      MASKED_DILITHIUM_CT_INDEPENDENT_MASK(&tmp, sizeof(tmp));
+       uint32_t tmp2=(tmp+a[i]*b[j])+a[j]*b[i];
+       c[i]-=tmp;
+       c[j]+=tmp2;
+@@ -214,7 +235,9 @@ void SecMultModp(uint32_t *a,uint32_t *b,uint32_t *c,uint32_t p,int n)
+   {
+     for(j=i+1;j<n;j++)
+     {
+-      uint32_t tmp=rand32() % p; //rand();
++      uint32_t tmp=rand32(); //rand();
++      MASKED_DILITHIUM_CT_INDEPENDENT_MASK(&tmp, sizeof(tmp));
++      tmp %= p;
+       uint32_t tmp2=((tmp+(uint64_t)a[i]*b[j])+(uint64_t)a[j]*b[i]) % p;
+       c[i]=(c[i]+p-tmp) % p;
+       c[j]=(c[j]+tmp2) % p;
+@@ -236,7 +259,9 @@ void secMulAssignment(uint32_t* res, uint32_t* x, uint32_t q, int n){
+   {
+     for(int j=i+1;j<n;j++)
+     {
+-      uint32_t tmp=rand32()%q;
++      uint32_t tmp=rand32();
++      MASKED_DILITHIUM_CT_INDEPENDENT_MASK(&tmp, sizeof(tmp));
++      tmp %= q;
+       uint64_t tmp2=(tmp+res[i]*x[j])+res[j]*x[i];
+       tmp2 %= q;
+       c[i] = (c[i] + q - tmp)%q;
+diff --git a/ct-tests/README.md b/ct-tests/README.md
+new file mode 100644
+index 0000000..5b9f07a
+--- /dev/null
++++ b/ct-tests/README.md
+@@ -0,0 +1,73 @@
++# ct-grind harnesses
++
++These harnesses exercise the original portable-C implementation with
++Valgrind/Memcheck undefined-value tracking.
++
++`test_ct_keypair.c` checks key generation. `test_ct_masked_sign.c` follows the
++setup used by `Dilithium/simple_test.c`: it generates and unpacks a key, masks
++`key`, `s1`, and `s2`, and calls `masked_crypto_sign_signature` once. Signature
++verification is deliberately outside the tainted execution path.
++
++The default matrix in `../run_ctgrind.sh` combines the parameter modes accepted
++by the Makefile with the masking-order and implementation variants described by
++the repository README:
++
++- Dilithium modes 2, 3, and 5;
++- masking orders 1 through 8 (the range in `Dilithium/run_benchmarks.py`);
++- randomized masked sampling of `y` and the `MLDSA_Y` variant;
++- GCC and Clang at `-O0`, `-O1`, `-O2`, `-O3`, and `-Os`;
++- key generation and masked signing.
++
++The Makefiles contain no LTO target, so LTO is not a matrix entry. They also
++contain no AVX2/reference or other architecture-backend split. The runner keeps
++the Makefile's `-march=native` flag and stores logs under an architecture-named
++directory. Environment variables at the top of the script can narrow the
++matrix for a quick run.
++
++One Makefile detail matters when reproducing the repository's builds:
++`simple_tests` does not use `$(MACRO)`, so `ORDER=...` does not affect that
++target and the header default (order 2) is used. The `bench` target does pass
++`-DMASKING_ORDER=$(ORDER)`. The ct runner passes the define explicitly for
++every masked-signing entry.
++
++Also, `Dilithium/config.h` hard-codes the symbol namespace and algorithm name
++to `Dilithium3`, even when `DILITHIUM_MODE=2` selects the mode-2 parameters.
++Consequently, mode-2 ct-grind stacks can contain function names beginning with
++`pqcrystals_dilithium3_ref_`; this is a naming inconsistency in the original
++source, not evidence that the runner selected mode 3.
++
++All system-random outputs and `rand16/32/64`-derived words are poisoned at the
++RNG boundary. Consumers immediately unpoison a word when it is used solely as
++an independent sharing, refreshing, blinding, or masked-Keccak/ISW mask.
++Randomness that determines the semantic signing nonce `y` remains poisoned.
++The other guarded source annotations declassify only data already exposed by
++the scheme: public-key material, rejected challenges, rejection/norm
++predicates, and the accepted signature. They do not declassify `w0`, `w1`,
++hint bits, complete masked shares, or rejected responses.
++
++This is a constant-time noninterference test, not a proof of probing security.
++The project README says only mode 2 was tested by the authors, and its
++`run_benchmarks.py` likewise selects only mode 2. Modes 3 and 5 are enabled
++here because both `params.h` and the masking-gadget headers provide mode-specific
++parameters and the Makefile accepts `MODE`. Findings or successful runs for
++modes 3 and 5 should still be described as analysis of author-unvalidated
++configurations.
++
++Run the complete default matrix with:
++
++```sh
++./run_ctgrind.sh
++```
++
++For a quick representative entry:
++
++```sh
++CC_MATRIX=gcc OPT_MATRIX=-O0 TEST_MATRIX=masked_sign \
++MASKING_ORDER_MATRIX=1 Y_VARIANT_MATRIX=randomized_y ./run_ctgrind.sh
++```
++
++The full default matrix has 510 entries: for each compiler/optimization pair
++and each of three modes, one key-generation entry plus 16 masked-signing
++entries. Use
++`MODE_MATRIX`, `MASKING_ORDER_MATRIX`, `Y_VARIANT_MATRIX`, `CC_MATRIX`,
++`OPT_MATRIX`, and `TEST_MATRIX` to select a subset.
+diff --git a/ct-tests/ct_testing.h b/ct-tests/ct_testing.h
+new file mode 100644
+index 0000000..e9de684
+--- /dev/null
++++ b/ct-tests/ct_testing.h
+@@ -0,0 +1,37 @@
++#ifndef MASKED_DILITHIUM_CT_TESTING_H
++#define MASKED_DILITHIUM_CT_TESTING_H
++
++#include <stddef.h>
++
++#ifdef MASKED_DILITHIUM_CT_TESTING
++#include "poison.h"
++
++#define MASKED_DILITHIUM_CT_SECRET(ptr, len) poison((ptr), (len))
++#define MASKED_DILITHIUM_CT_DECLASSIFY(ptr, len) unpoison((ptr), (len))
++#else
++#define MASKED_DILITHIUM_CT_SECRET(ptr, len) \
++  do {                                       \
++    (void)(ptr);                             \
++    (void)(len);                             \
++  } while(0)
++#define MASKED_DILITHIUM_CT_DECLASSIFY(ptr, len) \
++  do {                                           \
++    (void)(ptr);                                 \
++    (void)(len);                                 \
++  } while(0)
++#endif
++
++/*
++ * Key/nonce noninterference profile: the RNG still returns poisoned data, but
++ * consumers use this marker when a word is solely an independent sharing,
++ * refreshing, blinding, or ISW mask.
++ */
++#define MASKED_DILITHIUM_CT_INDEPENDENT_MASK(ptr, len) \
++  MASKED_DILITHIUM_CT_DECLASSIFY((ptr), (len))
++
++static inline int masked_dilithium_ct_declassify_value(int value) {
++  MASKED_DILITHIUM_CT_DECLASSIFY(&value, sizeof(value));
++  return value;
++}
++
++#endif
+diff --git a/ct-tests/test_ct_keypair.c b/ct-tests/test_ct_keypair.c
+new file mode 100644
+index 0000000..dfcb1dd
+--- /dev/null
++++ b/ct-tests/test_ct_keypair.c
+@@ -0,0 +1,11 @@
++#include <stdint.h>
++
++#include "params.h"
++#include "sign.h"
++
++int main(void) {
++  uint8_t pk[CRYPTO_PUBLICKEYBYTES];
++  uint8_t sk[CRYPTO_SECRETKEYBYTES];
++
++  return crypto_sign_keypair(pk, sk);
++}
+diff --git a/ct-tests/test_ct_masked_sign.c b/ct-tests/test_ct_masked_sign.c
+new file mode 100644
+index 0000000..0d854cc
+--- /dev/null
++++ b/ct-tests/test_ct_masked_sign.c
+@@ -0,0 +1,51 @@
++#include <stddef.h>
++#include <stdint.h>
++
++#include "ct_testing.h"
++#include "masked_sign.h"
++#include "masking_interface.h"
++#include "packing.h"
++#include "params.h"
++#include "sign.h"
++
++int main(void) {
++  static const uint8_t message[] =
++      "ct-grind checks masked signing with secret key material and randomness";
++  uint8_t pk[CRYPTO_PUBLICKEYBYTES];
++  uint8_t sk[CRYPTO_SECRETKEYBYTES];
++  uint8_t sig[CRYPTO_BYTES];
++  uint8_t seedbuf[2 * SEEDBYTES + 3 * CRHBYTES];
++  uint8_t masked_key[SEEDBYTES * N_SHARES];
++  uint8_t *rho = seedbuf;
++  uint8_t *tr = rho + SEEDBYTES;
++  uint8_t *key = tr + CRHBYTES;
++  masked_polyvecl ms1;
++  masked_polyveck ms2;
++  polyvecl s1;
++  polyveck s2;
++  polyveck t0;
++  size_t siglen = 0;
++  int rc;
++
++  rc = crypto_sign_keypair(pk, sk);
++  if(rc != 0)
++    return rc;
++
++  /*
++   * Keep the complete encoded secret key secret at the harness boundary.
++   * masked_crypto_sign_signature declassifies only rho and tr after unpacking.
++   */
++  MASKED_DILITHIUM_CT_SECRET(sk, sizeof(sk));
++  unpack_sk(rho, tr, key, &t0, &s1, &s2, sk);
++  mask_bitstring(masked_key, key, SEEDBYTES);
++  mask_polyvecl(&ms1, &s1);
++  mask_polyveck(&ms2, &s2);
++
++  (void)masked_crypto_sign_signature(sig, &siglen, message,
++                                     sizeof(message) - 1, seedbuf, &ms1,
++                                     &ms2, &t0, masked_key);
++
++  MASKED_DILITHIUM_CT_DECLASSIFY(sk, sizeof(sk));
++  (void)pk;
++  return siglen == CRYPTO_BYTES ? 0 : 1;
++}
+diff --git a/run_valgrind_all_variants.sh b/run_valgrind_all_variants.sh
+new file mode 100755
+index 0000000..892167a
+--- /dev/null
++++ b/run_valgrind_all_variants.sh
+@@ -0,0 +1,203 @@
++#!/usr/bin/env bash
++set -u
++
++root_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
++machine="$(uname -m)"
++
++case "$machine" in
++  x86_64|amd64)
++    arch="amd64"
++    ;;
++  aarch64|arm64)
++    arch="arm64"
++    ;;
++  *)
++    arch="$machine"
++    ;;
++esac
++
++read -r -a compilers <<< "${CC_MATRIX:-gcc clang}"
++read -r -a optimizations <<< "${OPT_MATRIX:--O0 -O1 -O2 -O3 -Os}"
++read -r -a modes <<< "${MODE_MATRIX:-2 3 5}"
++read -r -a orders <<< "${MASKING_ORDER_MATRIX:-1 2 3 4 5 6 7 8}"
++read -r -a y_variants <<< "${Y_VARIANT_MATRIX:-randomized_y mldsa_y}"
++read -r -a tests <<< "${TEST_MATRIX:-keypair masked_sign}"
++read -r -a native_flags <<< "${NATIVE_FLAGS:--march=native}"
++read -r -a valgrind_extra <<< "${VALGRIND_EXTRA:---vex-guest-max-insns=25 --vex-guest-chase=no}"
++
++if ! command -v valgrind >/dev/null 2>&1; then
++  echo "error: valgrind is required" >&2
++  exit 2
++fi
++
++for test_name in "${tests[@]}"; do
++  if [[ "$test_name" != "keypair" && "$test_name" != "masked_sign" ]]; then
++    echo "error: unknown test '$test_name'" >&2
++    exit 2
++  fi
++done
++
++for y_variant in "${y_variants[@]}"; do
++  if [[ "$y_variant" != "randomized_y" && "$y_variant" != "mldsa_y" ]]; then
++    echo "error: unknown y variant '$y_variant'" >&2
++    exit 2
++  fi
++done
++
++dilithium_sources=(
++  sign.c packing.c polyvec.c poly.c ntt.c reduce.c rounding.c gen_zr.c
++  fips202.c symmetric-shake.c randombytes.c
++)
++masked_sources=(
++  masked_sign.c masking_interface.c masked_polyvec_operations.c
++  masked_fips202.c
++)
++masking_library_sources=(
++  utils.c random.c dilithium_gadgets.c fastdilithium_gadgets.c
++  convtable.c convba_2014.c impconvba.c
++)
++
++dilithium_paths=()
++for source_name in "${dilithium_sources[@]}"; do
++  dilithium_paths+=("$root_dir/Dilithium/$source_name")
++done
++
++masked_paths=()
++for source_name in "${masked_sources[@]}"; do
++  masked_paths+=("$root_dir/Dilithium/$source_name")
++done
++
++masking_library_paths=()
++for source_name in "${masking_library_sources[@]}"; do
++  masking_library_paths+=("$root_dir/Masking/$source_name")
++done
++
++build_root="${BUILD_ROOT:-$root_dir/build_ctgrind_$arch}"
++log_root="${LOG_ROOT:-$root_dir/valgrind_logs_$arch}"
++mkdir -p "$build_root" "$log_root"
++
++clean_count=0
++finding_count=0
++failure_count=0
++skipped_count=0
++untested_mode_warning=0
++
++run_entry() {
++  local compiler="$1"
++  local optimization="$2"
++  local mode="$3"
++  local test_name="$4"
++  local order="$5"
++  local y_variant="$6"
++  local compiler_name optimization_name entry_name build_dir log_dir binary
++  local status
++  local -a variant_flags source_paths compile_command valgrind_command
++
++  compiler_name="$(basename "$compiler")"
++  optimization_name="${optimization#-}"
++  entry_name="${test_name}_mode${mode}"
++  variant_flags=()
++  source_paths=("${dilithium_paths[@]}")
++
++  if [[ "$test_name" == "masked_sign" ]]; then
++    entry_name+="_order${order}_${y_variant}"
++    variant_flags+=("-DMASKING_ORDER=$order")
++    source_paths+=("${masked_paths[@]}" "${masking_library_paths[@]}")
++    if [[ "$y_variant" == "mldsa_y" ]]; then
++      variant_flags+=(-DMLDSA_Y)
++    fi
++  fi
++
++  build_dir="$build_root/${compiler_name}_${optimization_name}_${entry_name}"
++  log_dir="$log_root/valgrind_logs-${compiler_name}-${optimization_name}"
++  binary="$build_dir/test_ct_$entry_name"
++  log_file="$log_dir/$(basename "$binary").log"
++  mkdir -p "$build_dir" "$log_dir"
++
++  compile_command=(
++    "$compiler"
++    -std=gnu11 -g -fno-omit-frame-pointer
++    "$optimization"
++    "${native_flags[@]}"
++    -DMASKED_DILITHIUM_CT_TESTING
++    "-DDILITHIUM_MODE=$mode"
++    "-I$root_dir/ct-tests"
++    "-I$root_dir/Dilithium"
++    "-I$root_dir/Masking"
++    "${variant_flags[@]}"
++    "$root_dir/ct-tests/test_ct_${test_name}.c"
++    "${source_paths[@]}"
++    -o "$binary"
++  )
++
++  echo "BUILD compiler=$compiler optimization=$optimization mode=$mode test=$test_name order=$order y=$y_variant"
++  if ! "${compile_command[@]}" >"$build_dir/build.log" 2>&1; then
++    echo "FAIL  build log: $build_dir/build.log"
++    failure_count=$((failure_count + 1))
++    return
++  fi
++
++  valgrind_command=(
++    valgrind
++    --tool=memcheck
++    --leak-check=no
++    --track-origins=yes
++    --num-callers=40
++    --error-exitcode=99
++    "${valgrind_extra[@]}"
++    "$binary"
++  )
++
++  "${valgrind_command[@]}" >"$log_file" 2>&1
++  status=$?
++  case "$status" in
++    0)
++      echo "CLEAN log: $log_file"
++      clean_count=$((clean_count + 1))
++      ;;
++    99)
++      echo "FLAG  log: $log_file"
++      finding_count=$((finding_count + 1))
++      ;;
++    *)
++      echo "FAIL  runtime status=$status log: $log_file"
++      failure_count=$((failure_count + 1))
++      ;;
++  esac
++}
++
++for compiler in "${compilers[@]}"; do
++  if ! command -v "$compiler" >/dev/null 2>&1; then
++    echo "SKIP compiler=$compiler (not found)"
++    skipped_count=$((skipped_count + 1))
++    continue
++  fi
++
++  for optimization in "${optimizations[@]}"; do
++    for mode in "${modes[@]}"; do
++      if [[ "$mode" != "2" && "$untested_mode_warning" == "0" ]]; then
++        echo "WARN mode=$mode is available in params.h but not tested by the masked implementation README"
++        untested_mode_warning=1
++      fi
++
++      for test_name in "${tests[@]}"; do
++        if [[ "$test_name" == "keypair" ]]; then
++          run_entry "$compiler" "$optimization" "$mode" "$test_name" "na" "na"
++          continue
++        fi
++
++        for order in "${orders[@]}"; do
++          for y_variant in "${y_variants[@]}"; do
++            run_entry "$compiler" "$optimization" "$mode" "$test_name" "$order" "$y_variant"
++          done
++        done
++      done
++    done
++  done
++done
++
++echo "SUMMARY architecture=$arch clean=$clean_count flagged=$finding_count failed=$failure_count skipped=$skipped_count"
++
++if (( failure_count > 0 || finding_count > 0 )); then
++  exit 1
++fi

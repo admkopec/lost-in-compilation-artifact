@@ -1,0 +1,686 @@
+diff --git a/Optimized_Implementation/aes_aes/perk-1-fast/src/prove_pkp.c b/Optimized_Implementation/aes_aes/perk-1-fast/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Optimized_Implementation/aes_aes/perk-1-fast/src/prove_pkp.c
++++ b/Optimized_Implementation/aes_aes/perk-1-fast/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Optimized_Implementation/aes_aes/perk-1-short/src/prove_pkp.c b/Optimized_Implementation/aes_aes/perk-1-short/src/prove_pkp.c
+index 8d75307..f2e4ac5 100644
+--- a/Optimized_Implementation/aes_aes/perk-1-short/src/prove_pkp.c
++++ b/Optimized_Implementation/aes_aes/perk-1-short/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Optimized_Implementation/aes_aes/perk-3-fast/src/prove_pkp.c b/Optimized_Implementation/aes_aes/perk-3-fast/src/prove_pkp.c
+index 7836764..9f358b7 100644
+--- a/Optimized_Implementation/aes_aes/perk-3-fast/src/prove_pkp.c
++++ b/Optimized_Implementation/aes_aes/perk-3-fast/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Optimized_Implementation/aes_aes/perk-3-short/src/prove_pkp.c b/Optimized_Implementation/aes_aes/perk-3-short/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Optimized_Implementation/aes_aes/perk-3-short/src/prove_pkp.c
++++ b/Optimized_Implementation/aes_aes/perk-3-short/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Optimized_Implementation/aes_aes/perk-5-fast/src/prove_pkp.c b/Optimized_Implementation/aes_aes/perk-5-fast/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Optimized_Implementation/aes_aes/perk-5-fast/src/prove_pkp.c
++++ b/Optimized_Implementation/aes_aes/perk-5-fast/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Optimized_Implementation/aes_aes/perk-5-short/src/prove_pkp.c b/Optimized_Implementation/aes_aes/perk-5-short/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Optimized_Implementation/aes_aes/perk-5-short/src/prove_pkp.c
++++ b/Optimized_Implementation/aes_aes/perk-5-short/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Optimized_Implementation/aes_keccak/perk-1-fast/src/prove_pkp.c b/Optimized_Implementation/aes_keccak/perk-1-fast/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Optimized_Implementation/aes_keccak/perk-1-fast/src/prove_pkp.c
++++ b/Optimized_Implementation/aes_keccak/perk-1-fast/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Optimized_Implementation/aes_keccak/perk-1-short/src/prove_pkp.c b/Optimized_Implementation/aes_keccak/perk-1-short/src/prove_pkp.c
+index b8aeec4..da497b8 100644
+--- a/Optimized_Implementation/aes_keccak/perk-1-short/src/prove_pkp.c
++++ b/Optimized_Implementation/aes_keccak/perk-1-short/src/prove_pkp.c
+@@ -142,10 +142,12 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ }
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+-      // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    // a->u = b.u * c;
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Optimized_Implementation/aes_keccak/perk-3-fast/src/prove_pkp.c b/Optimized_Implementation/aes_keccak/perk-3-fast/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Optimized_Implementation/aes_keccak/perk-3-fast/src/prove_pkp.c
++++ b/Optimized_Implementation/aes_keccak/perk-3-fast/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Optimized_Implementation/aes_keccak/perk-3-short/src/prove_pkp.c b/Optimized_Implementation/aes_keccak/perk-3-short/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Optimized_Implementation/aes_keccak/perk-3-short/src/prove_pkp.c
++++ b/Optimized_Implementation/aes_keccak/perk-3-short/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Optimized_Implementation/aes_keccak/perk-5-fast/src/prove_pkp.c b/Optimized_Implementation/aes_keccak/perk-5-fast/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Optimized_Implementation/aes_keccak/perk-5-fast/src/prove_pkp.c
++++ b/Optimized_Implementation/aes_keccak/perk-5-fast/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Optimized_Implementation/aes_keccak/perk-5-short/src/prove_pkp.c b/Optimized_Implementation/aes_keccak/perk-5-short/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Optimized_Implementation/aes_keccak/perk-5-short/src/prove_pkp.c
++++ b/Optimized_Implementation/aes_keccak/perk-5-short/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Optimized_Implementation/keccak_keccak/perk-1-fast/src/prove_pkp.c b/Optimized_Implementation/keccak_keccak/perk-1-fast/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Optimized_Implementation/keccak_keccak/perk-1-fast/src/prove_pkp.c
++++ b/Optimized_Implementation/keccak_keccak/perk-1-fast/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Optimized_Implementation/keccak_keccak/perk-1-short/src/prove_pkp.c b/Optimized_Implementation/keccak_keccak/perk-1-short/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Optimized_Implementation/keccak_keccak/perk-1-short/src/prove_pkp.c
++++ b/Optimized_Implementation/keccak_keccak/perk-1-short/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Optimized_Implementation/keccak_keccak/perk-3-fast/src/prove_pkp.c b/Optimized_Implementation/keccak_keccak/perk-3-fast/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Optimized_Implementation/keccak_keccak/perk-3-fast/src/prove_pkp.c
++++ b/Optimized_Implementation/keccak_keccak/perk-3-fast/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Optimized_Implementation/keccak_keccak/perk-3-short/src/prove_pkp.c b/Optimized_Implementation/keccak_keccak/perk-3-short/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Optimized_Implementation/keccak_keccak/perk-3-short/src/prove_pkp.c
++++ b/Optimized_Implementation/keccak_keccak/perk-3-short/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Optimized_Implementation/keccak_keccak/perk-5-fast/src/prove_pkp.c b/Optimized_Implementation/keccak_keccak/perk-5-fast/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Optimized_Implementation/keccak_keccak/perk-5-fast/src/prove_pkp.c
++++ b/Optimized_Implementation/keccak_keccak/perk-5-fast/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Optimized_Implementation/keccak_keccak/perk-5-short/src/prove_pkp.c b/Optimized_Implementation/keccak_keccak/perk-5-short/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Optimized_Implementation/keccak_keccak/perk-5-short/src/prove_pkp.c
++++ b/Optimized_Implementation/keccak_keccak/perk-5-short/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Reference_Implementation/aes_aes/perk-1-fast/src/prove_pkp.c b/Reference_Implementation/aes_aes/perk-1-fast/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Reference_Implementation/aes_aes/perk-1-fast/src/prove_pkp.c
++++ b/Reference_Implementation/aes_aes/perk-1-fast/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Reference_Implementation/aes_aes/perk-1-short/src/prove_pkp.c b/Reference_Implementation/aes_aes/perk-1-short/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Reference_Implementation/aes_aes/perk-1-short/src/prove_pkp.c
++++ b/Reference_Implementation/aes_aes/perk-1-short/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Reference_Implementation/aes_aes/perk-3-fast/src/prove_pkp.c b/Reference_Implementation/aes_aes/perk-3-fast/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Reference_Implementation/aes_aes/perk-3-fast/src/prove_pkp.c
++++ b/Reference_Implementation/aes_aes/perk-3-fast/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Reference_Implementation/aes_aes/perk-3-short/src/prove_pkp.c b/Reference_Implementation/aes_aes/perk-3-short/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Reference_Implementation/aes_aes/perk-3-short/src/prove_pkp.c
++++ b/Reference_Implementation/aes_aes/perk-3-short/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Reference_Implementation/aes_aes/perk-5-fast/src/prove_pkp.c b/Reference_Implementation/aes_aes/perk-5-fast/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Reference_Implementation/aes_aes/perk-5-fast/src/prove_pkp.c
++++ b/Reference_Implementation/aes_aes/perk-5-fast/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Reference_Implementation/aes_aes/perk-5-short/src/prove_pkp.c b/Reference_Implementation/aes_aes/perk-5-short/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Reference_Implementation/aes_aes/perk-5-short/src/prove_pkp.c
++++ b/Reference_Implementation/aes_aes/perk-5-short/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Reference_Implementation/aes_keccak/perk-1-fast/src/prove_pkp.c b/Reference_Implementation/aes_keccak/perk-1-fast/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Reference_Implementation/aes_keccak/perk-1-fast/src/prove_pkp.c
++++ b/Reference_Implementation/aes_keccak/perk-1-fast/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Reference_Implementation/aes_keccak/perk-1-short/src/prove_pkp.c b/Reference_Implementation/aes_keccak/perk-1-short/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Reference_Implementation/aes_keccak/perk-1-short/src/prove_pkp.c
++++ b/Reference_Implementation/aes_keccak/perk-1-short/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Reference_Implementation/aes_keccak/perk-3-fast/src/prove_pkp.c b/Reference_Implementation/aes_keccak/perk-3-fast/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Reference_Implementation/aes_keccak/perk-3-fast/src/prove_pkp.c
++++ b/Reference_Implementation/aes_keccak/perk-3-fast/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Reference_Implementation/aes_keccak/perk-3-short/src/prove_pkp.c b/Reference_Implementation/aes_keccak/perk-3-short/src/prove_pkp.c
+index 28c904c..bbff7a2 100644
+--- a/Reference_Implementation/aes_keccak/perk-3-short/src/prove_pkp.c
++++ b/Reference_Implementation/aes_keccak/perk-3-short/src/prove_pkp.c
+@@ -144,9 +144,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Reference_Implementation/aes_keccak/perk-5-fast/src/prove_pkp.c b/Reference_Implementation/aes_keccak/perk-5-fast/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Reference_Implementation/aes_keccak/perk-5-fast/src/prove_pkp.c
++++ b/Reference_Implementation/aes_keccak/perk-5-fast/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Reference_Implementation/aes_keccak/perk-5-short/src/prove_pkp.c b/Reference_Implementation/aes_keccak/perk-5-short/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Reference_Implementation/aes_keccak/perk-5-short/src/prove_pkp.c
++++ b/Reference_Implementation/aes_keccak/perk-5-short/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Reference_Implementation/keccak_keccak/perk-1-fast/src/prove_pkp.c b/Reference_Implementation/keccak_keccak/perk-1-fast/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Reference_Implementation/keccak_keccak/perk-1-fast/src/prove_pkp.c
++++ b/Reference_Implementation/keccak_keccak/perk-1-fast/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Reference_Implementation/keccak_keccak/perk-1-short/src/prove_pkp.c b/Reference_Implementation/keccak_keccak/perk-1-short/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Reference_Implementation/keccak_keccak/perk-1-short/src/prove_pkp.c
++++ b/Reference_Implementation/keccak_keccak/perk-1-short/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Reference_Implementation/keccak_keccak/perk-3-fast/src/prove_pkp.c b/Reference_Implementation/keccak_keccak/perk-3-fast/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Reference_Implementation/keccak_keccak/perk-3-fast/src/prove_pkp.c
++++ b/Reference_Implementation/keccak_keccak/perk-3-fast/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Reference_Implementation/keccak_keccak/perk-3-short/src/prove_pkp.c b/Reference_Implementation/keccak_keccak/perk-3-short/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Reference_Implementation/keccak_keccak/perk-3-short/src/prove_pkp.c
++++ b/Reference_Implementation/keccak_keccak/perk-3-short/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Reference_Implementation/keccak_keccak/perk-5-fast/src/prove_pkp.c b/Reference_Implementation/keccak_keccak/perk-5-fast/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Reference_Implementation/keccak_keccak/perk-5-fast/src/prove_pkp.c
++++ b/Reference_Implementation/keccak_keccak/perk-5-fast/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);
+diff --git a/Reference_Implementation/keccak_keccak/perk-5-short/src/prove_pkp.c b/Reference_Implementation/keccak_keccak/perk-5-short/src/prove_pkp.c
+index 8335f09..da497b8 100644
+--- a/Reference_Implementation/keccak_keccak/perk-5-short/src/prove_pkp.c
++++ b/Reference_Implementation/keccak_keccak/perk-5-short/src/prove_pkp.c
+@@ -143,9 +143,11 @@ void sig_perk_vole_permutation(uint16_t t[PERK_PARAM_N],
+ 
+ static inline void sig_perk_scal_mul_share1(sig_perk_share_t *a, sig_perk_share_z_t b, gf2_q_elt c) {
+     // a->u = b.u * c;
+-    if (b.u) {
+-        a->u = c;
+-    }
++    //if (b.u) {
++    //    a->u = c;
++    //}
++    a->u = c & (0 - (b.u & 1));
++
+ 
+     for (unsigned i = 0; i < PERK_PARAM_D; ++i) {
+         gf2_q_poly_scal_mul(a->v[i], b.v[i], c);

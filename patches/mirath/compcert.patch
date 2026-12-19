@@ -1,0 +1,3359 @@
+diff --git a/README b/README
+index df7908c..50d8f92 100644
+--- a/README
++++ b/README
+@@ -1,3 +1,38 @@
++===============================================================================
++ARTIFACT MAINTAINER NOTE (ADDED FOR "LOST IN COMPILATION")
++===============================================================================
++
++This directory is derived from the original MIRATH submission archive. The
++original submission README is preserved verbatim between the markers below;
++its archive-layout description therefore includes upstream material that is
++not part of this artifact subtree.
++
++Retained from the original submission:
++
++- Reference_Implementation: the clean reference source used as staging input
++- Supporting_Documentation: the submission documentation
++
++Added by this artifact:
++
++- compcert: CompCert 3.17 and CompCert-CT build, patch-staging,
++  measurement, and Valgrind scripts
++- timecop: Timecop harness material used by the MIRATH experiments
++
++Not included in this artifact subtree:
++
++- Optimized_Implementation: unused by the CompCert experiment and removed to
++  avoid retaining an already-instrumented duplicate source tree
++- KATs: not required by the CompCert experiment
++
++The retained Reference_Implementation is clean. The artifact does not apply
++poisoning, declassification, compatibility, or fixed-source edits to it in
++place. Instead, compcert/build_variants.py copies it to a temporary staging
++tree and applies the selected patches there.
++
++===============================================================================
++BEGIN ORIGINAL MIRATH SUBMISSION README (PRESERVED VERBATIM)
++===============================================================================
++
+ +=============================================================================+
+ |                                                                             |
+ |               ***********************************************               |
+@@ -54,3 +89,7 @@ This archive is organized as follows:
+ ===============================================================================
+ 
+ The authors did their best to make this archive complete and proper.
++
++===============================================================================
++END ORIGINAL MIRATH SUBMISSION README
++===============================================================================
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_1a_fast/CMakeLists.txt b/Reference_Implementation/mirath_tcith/mirath_tcith_1a_fast/CMakeLists.txt
+index 31ccab2..142482d 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_1a_fast/CMakeLists.txt
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_1a_fast/CMakeLists.txt
+@@ -7,7 +7,7 @@ if(NOT CMAKE_BUILD_TYPE)
+     set(CMAKE_BUILD_TYPE Release CACHE STRING "build type" FORCE)
+ endif()
+ 
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -g -DNDEBUG -Wall -ftree-vectorize -funroll-loops -fomit-frame-pointer -fno-stack-protector -Wextra")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -DNDEBUG -Wall -ftree-vectorize -funroll-loops -fomit-frame-pointer -fno-stack-protector -Wextra")
+ 
+ if(APPLE AND CMAKE_SYSTEM_PROCESSOR STREQUAL x86_64)
+     set(CMAKE_ASM_FLAGS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+@@ -64,21 +64,3 @@ target_link_libraries(PQCgenKAT_sign PRIVATE OpenSSL::Crypto)
+ add_executable(mirath_tcith_1a_fast main.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+ target_include_directories(mirath_tcith_1a_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+ target_link_libraries(mirath_tcith_1a_fast PRIVATE OpenSSL::Crypto)
+-
+-add_executable(binsec_sign_mirath_tcith_1a_fast ct_tests/binsec/test_harness_crypto_sign.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_include_directories(binsec_sign_mirath_tcith_1a_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(binsec_sign_mirath_tcith_1a_fast PRIVATE OpenSSL::Crypto)
+-
+-add_executable(binsec_keygen_mirath_tcith_1a_fast ct_tests/binsec/test_harness_crypto_sign_keypair.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_include_directories(binsec_keygen_mirath_tcith_1a_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(binsec_keygen_mirath_tcith_1a_fast PRIVATE OpenSSL::Crypto)
+-
+-add_executable(timecop_sign_mirath_tcith_1a_fast ct_tests/timecop/taint_crypto_sign.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_compile_definitions(timecop_sign_mirath_tcith_1a_fast PRIVATE TIMECOP_CT_CHECK)
+-target_include_directories(timecop_sign_mirath_tcith_1a_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(timecop_sign_mirath_tcith_1a_fast PRIVATE OpenSSL::Crypto)
+-
+-add_executable(timecop_keygen_mirath_tcith_1a_fast ct_tests/timecop/taint_crypto_sign_keypair.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_compile_definitions(timecop_keygen_mirath_tcith_1a_fast PRIVATE TIMECOP_CT_CHECK)
+-target_include_directories(timecop_keygen_mirath_tcith_1a_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(timecop_keygen_mirath_tcith_1a_fast PRIVATE OpenSSL::Crypto)
+\ No newline at end of file
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_1a_fast/mirath_keygen.c b/Reference_Implementation/mirath_tcith/mirath_tcith_1a_fast/mirath_keygen.c
+index 925f201..7a62a1c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_1a_fast/mirath_keygen.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_1a_fast/mirath_keygen.c
+@@ -3,7 +3,6 @@
+ #include "mirath_matrix_ff.h"
+ #include "random.h"
+ #include "mirath_parsing.h"
+-#include "poison.h"
+ 
+ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+     seed_t seed_sk;
+@@ -18,7 +17,6 @@ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+ 
+     //step 2
+     randombytes(seed_pk, MIRATH_SECURITY_BYTES);
+-    unpoison(seed_pk, MIRATH_SECURITY_BYTES);
+ 
+     // step 3
+     mirath_matrix_expand_seed_secret_matrix(S, C, seed_sk);
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_1a_fast/rng.c b/Reference_Implementation/mirath_tcith/mirath_tcith_1a_fast/rng.c
+index 5c8399d..ad138ca 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_1a_fast/rng.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_1a_fast/rng.c
+@@ -12,8 +12,6 @@ You are solely responsible for determining the appropriateness of using and dist
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
+ 
+-#include "utils.h"
+-
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+ 
+ void    AES256_ECB(unsigned char *key, unsigned char *ctr, unsigned char *buffer);
+@@ -160,7 +158,6 @@ randombytes_init(unsigned char *entropy_input,
+ int
+ randombytes(unsigned char *x, unsigned long long xlen)
+ {
+-    unsigned long long  xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+ 
+@@ -188,8 +185,6 @@ randombytes(unsigned char *x, unsigned long long xlen)
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
+ 
+-    POISON(x, xlen_org);
+-
+     return RNG_SUCCESS;
+ }
+ 
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_1a_fast/tcith/mirath_sign.c b/Reference_Implementation/mirath_tcith/mirath_tcith_1a_fast/tcith/mirath_sign.c
+index fd4ffe4..25199a8 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_1a_fast/tcith/mirath_sign.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_1a_fast/tcith/mirath_sign.c
+@@ -6,7 +6,6 @@
+ #include "mirath_parsing.h"
+ #include "mirath_ggm_tree.h"
+ #include "mirath_tcith.h"
+-#include "../../../../Optimized_Implementation/mirath_tcith/avx/mirath_tcith_5b_short/utils.h"
+ 
+ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     uint8_t salt[MIRATH_PARAM_SALT_BYTES] = {0};
+@@ -40,7 +39,7 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     mirath_matrix_decompress_secret_key(S, C, H, pk, (const uint8_t *)sk);
+     // step 2
+     randombytes(salt, MIRATH_PARAM_SALT_BYTES);
+-    UNPOISON(salt, MIRATH_PARAM_SALT_BYTES);
++
+     // step 3
+     randombytes(rseed, MIRATH_SECURITY_BYTES);
+ 
+@@ -93,7 +92,6 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+ 
+     // step 8
+     hash_finalize(h_mpc, &hash_mpc_ctx);
+-    UNPOISON(h_mpc, sizeof(h_mpc));
+ 
+     /*
+      * Phase 3: Sharing Opening.
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_1a_fast/utils.h b/Reference_Implementation/mirath_tcith/mirath_tcith_1a_fast/utils.h
+index 9e81c58..e776b2c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_1a_fast/utils.h
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_1a_fast/utils.h
+@@ -30,13 +30,4 @@ static inline int hash_equal(const hash_t hash1, const hash_t hash2, const uint3
+     return ret == 0;
+ }
+ 
+-#ifdef TIMECOP_CT_CHECK
+-#include "poison.h"
+-#define POISON(SRC, LEN) poison(SRC, LEN)
+-#define UNPOISON(SRC, LEN) unpoison(SRC, LEN)
+-#else
+-#define POISON(SRC, LEN) (void)0
+-#define UNPOISON(SRC, LEN) (void)0
+-#endif
+-
+ #endif //MIRATH_UTILS_H
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_1a_short/CMakeLists.txt b/Reference_Implementation/mirath_tcith/mirath_tcith_1a_short/CMakeLists.txt
+index 36c1440..e555524 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_1a_short/CMakeLists.txt
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_1a_short/CMakeLists.txt
+@@ -7,7 +7,7 @@ if(NOT CMAKE_BUILD_TYPE)
+     set(CMAKE_BUILD_TYPE Release CACHE STRING "build type" FORCE)
+ endif()
+ 
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -g -DNDEBUG -Wall -ftree-vectorize -funroll-loops -fomit-frame-pointer -fno-stack-protector -Wextra")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -DNDEBUG -Wall -ftree-vectorize -funroll-loops -fomit-frame-pointer -fno-stack-protector -Wextra")
+ 
+ if(APPLE AND CMAKE_SYSTEM_PROCESSOR STREQUAL x86_64)
+     set(CMAKE_ASM_FLAGS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+@@ -64,21 +64,3 @@ target_link_libraries(PQCgenKAT_sign PRIVATE OpenSSL::Crypto)
+ add_executable(mirath_tcith_1a_short main.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+ target_include_directories(mirath_tcith_1a_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+ target_link_libraries(mirath_tcith_1a_short PRIVATE OpenSSL::Crypto)
+-
+-add_executable(binsec_sign_mirath_tcith_1a_short ct_tests/binsec/test_harness_crypto_sign.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_include_directories(binsec_sign_mirath_tcith_1a_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(binsec_sign_mirath_tcith_1a_short PRIVATE OpenSSL::Crypto)
+-
+-add_executable(binsec_keygen_mirath_tcith_1a_short ct_tests/binsec/test_harness_crypto_sign_keypair.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_include_directories(binsec_keygen_mirath_tcith_1a_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(binsec_keygen_mirath_tcith_1a_short PRIVATE OpenSSL::Crypto)
+-
+-add_executable(timecop_sign_mirath_tcith_1a_short ct_tests/timecop/taint_crypto_sign.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_compile_definitions(timecop_sign_mirath_tcith_1a_short PRIVATE TIMECOP_CT_CHECK)
+-target_include_directories(timecop_sign_mirath_tcith_1a_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(timecop_sign_mirath_tcith_1a_short PRIVATE OpenSSL::Crypto)
+-
+-add_executable(timecop_keygen_mirath_tcith_1a_short ct_tests/timecop/taint_crypto_sign_keypair.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_compile_definitions(timecop_keygen_mirath_tcith_1a_short PRIVATE TIMECOP_CT_CHECK)
+-target_include_directories(timecop_keygen_mirath_tcith_1a_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(timecop_keygen_mirath_tcith_1a_short PRIVATE OpenSSL::Crypto)
+\ No newline at end of file
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_1a_short/mirath_keygen.c b/Reference_Implementation/mirath_tcith/mirath_tcith_1a_short/mirath_keygen.c
+index 925f201..7a62a1c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_1a_short/mirath_keygen.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_1a_short/mirath_keygen.c
+@@ -3,7 +3,6 @@
+ #include "mirath_matrix_ff.h"
+ #include "random.h"
+ #include "mirath_parsing.h"
+-#include "poison.h"
+ 
+ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+     seed_t seed_sk;
+@@ -18,7 +17,6 @@ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+ 
+     //step 2
+     randombytes(seed_pk, MIRATH_SECURITY_BYTES);
+-    unpoison(seed_pk, MIRATH_SECURITY_BYTES);
+ 
+     // step 3
+     mirath_matrix_expand_seed_secret_matrix(S, C, seed_sk);
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_1a_short/rng.c b/Reference_Implementation/mirath_tcith/mirath_tcith_1a_short/rng.c
+index 5c8399d..ad138ca 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_1a_short/rng.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_1a_short/rng.c
+@@ -12,8 +12,6 @@ You are solely responsible for determining the appropriateness of using and dist
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
+ 
+-#include "utils.h"
+-
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+ 
+ void    AES256_ECB(unsigned char *key, unsigned char *ctr, unsigned char *buffer);
+@@ -160,7 +158,6 @@ randombytes_init(unsigned char *entropy_input,
+ int
+ randombytes(unsigned char *x, unsigned long long xlen)
+ {
+-    unsigned long long  xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+ 
+@@ -188,8 +185,6 @@ randombytes(unsigned char *x, unsigned long long xlen)
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
+ 
+-    POISON(x, xlen_org);
+-
+     return RNG_SUCCESS;
+ }
+ 
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_1a_short/tcith/mirath_sign.c b/Reference_Implementation/mirath_tcith/mirath_tcith_1a_short/tcith/mirath_sign.c
+index 47680b3..25199a8 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_1a_short/tcith/mirath_sign.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_1a_short/tcith/mirath_sign.c
+@@ -6,7 +6,6 @@
+ #include "mirath_parsing.h"
+ #include "mirath_ggm_tree.h"
+ #include "mirath_tcith.h"
+-#include "utils.h"
+ 
+ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     uint8_t salt[MIRATH_PARAM_SALT_BYTES] = {0};
+@@ -40,7 +39,7 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     mirath_matrix_decompress_secret_key(S, C, H, pk, (const uint8_t *)sk);
+     // step 2
+     randombytes(salt, MIRATH_PARAM_SALT_BYTES);
+-    UNPOISON(salt, MIRATH_PARAM_SALT_BYTES);
++
+     // step 3
+     randombytes(rseed, MIRATH_SECURITY_BYTES);
+ 
+@@ -93,7 +92,6 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+ 
+     // step 8
+     hash_finalize(h_mpc, &hash_mpc_ctx);
+-    UNPOISON(h_mpc, sizeof(h_mpc));
+ 
+     /*
+      * Phase 3: Sharing Opening.
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_1a_short/utils.h b/Reference_Implementation/mirath_tcith/mirath_tcith_1a_short/utils.h
+index 7098819..e776b2c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_1a_short/utils.h
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_1a_short/utils.h
+@@ -30,14 +30,4 @@ static inline int hash_equal(const hash_t hash1, const hash_t hash2, const uint3
+     return ret == 0;
+ }
+ 
+-#ifdef TIMECOP_CT_CHECK
+-#include "poison.h"
+-#define POISON(SRC, LEN) poison(SRC, LEN)
+-#define UNPOISON(SRC, LEN) unpoison(SRC, LEN)
+-#else
+-#define POISON(SRC, LEN) (void)0
+-#define UNPOISON(SRC, LEN) (void)0
+-#endif
+-
+-
+ #endif //MIRATH_UTILS_H
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_1b_fast/CMakeLists.txt b/Reference_Implementation/mirath_tcith/mirath_tcith_1b_fast/CMakeLists.txt
+index 63377d5..57df828 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_1b_fast/CMakeLists.txt
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_1b_fast/CMakeLists.txt
+@@ -7,7 +7,7 @@ if(NOT CMAKE_BUILD_TYPE)
+     set(CMAKE_BUILD_TYPE Release CACHE STRING "build type" FORCE)
+ endif()
+ 
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -g -DNDEBUG -Wall -ftree-vectorize -funroll-loops -fomit-frame-pointer -fno-stack-protector -Wextra")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -DNDEBUG -Wall -ftree-vectorize -funroll-loops -fomit-frame-pointer -fno-stack-protector -Wextra")
+ 
+ if(APPLE AND CMAKE_SYSTEM_PROCESSOR STREQUAL x86_64)
+     set(CMAKE_ASM_FLAGS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+@@ -64,21 +64,3 @@ target_link_libraries(PQCgenKAT_sign PRIVATE OpenSSL::Crypto)
+ add_executable(mirath_tcith_1b_fast main.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+ target_include_directories(mirath_tcith_1b_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+ target_link_libraries(mirath_tcith_1b_fast PRIVATE OpenSSL::Crypto)
+-
+-add_executable(binsec_sign_mirath_tcith_1b_fast ct_tests/binsec/test_harness_crypto_sign.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_include_directories(binsec_sign_mirath_tcith_1b_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(binsec_sign_mirath_tcith_1b_fast PRIVATE OpenSSL::Crypto)
+-
+-add_executable(binsec_keygen_mirath_tcith_1b_fast ct_tests/binsec/test_harness_crypto_sign_keypair.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_include_directories(binsec_keygen_mirath_tcith_1b_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(binsec_keygen_mirath_tcith_1b_fast PRIVATE OpenSSL::Crypto)
+-
+-add_executable(timecop_sign_mirath_tcith_1b_fast ct_tests/timecop/taint_crypto_sign.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_compile_definitions(timecop_sign_mirath_tcith_1b_fast PRIVATE TIMECOP_CT_CHECK)
+-target_include_directories(timecop_sign_mirath_tcith_1b_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(timecop_sign_mirath_tcith_1b_fast PRIVATE OpenSSL::Crypto)
+-
+-add_executable(timecop_keygen_mirath_tcith_1b_fast ct_tests/timecop/taint_crypto_sign_keypair.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_compile_definitions(timecop_keygen_mirath_tcith_1b_fast PRIVATE TIMECOP_CT_CHECK)
+-target_include_directories(timecop_keygen_mirath_tcith_1b_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(timecop_keygen_mirath_tcith_1b_fast PRIVATE OpenSSL::Crypto)
+\ No newline at end of file
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_1b_fast/mirath_keygen.c b/Reference_Implementation/mirath_tcith/mirath_tcith_1b_fast/mirath_keygen.c
+index 925f201..7a62a1c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_1b_fast/mirath_keygen.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_1b_fast/mirath_keygen.c
+@@ -3,7 +3,6 @@
+ #include "mirath_matrix_ff.h"
+ #include "random.h"
+ #include "mirath_parsing.h"
+-#include "poison.h"
+ 
+ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+     seed_t seed_sk;
+@@ -18,7 +17,6 @@ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+ 
+     //step 2
+     randombytes(seed_pk, MIRATH_SECURITY_BYTES);
+-    unpoison(seed_pk, MIRATH_SECURITY_BYTES);
+ 
+     // step 3
+     mirath_matrix_expand_seed_secret_matrix(S, C, seed_sk);
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_1b_fast/rng.c b/Reference_Implementation/mirath_tcith/mirath_tcith_1b_fast/rng.c
+index 5c8399d..ad138ca 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_1b_fast/rng.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_1b_fast/rng.c
+@@ -12,8 +12,6 @@ You are solely responsible for determining the appropriateness of using and dist
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
+ 
+-#include "utils.h"
+-
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+ 
+ void    AES256_ECB(unsigned char *key, unsigned char *ctr, unsigned char *buffer);
+@@ -160,7 +158,6 @@ randombytes_init(unsigned char *entropy_input,
+ int
+ randombytes(unsigned char *x, unsigned long long xlen)
+ {
+-    unsigned long long  xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+ 
+@@ -188,8 +185,6 @@ randombytes(unsigned char *x, unsigned long long xlen)
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
+ 
+-    POISON(x, xlen_org);
+-
+     return RNG_SUCCESS;
+ }
+ 
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_1b_fast/tcith/mirath_sign.c b/Reference_Implementation/mirath_tcith/mirath_tcith_1b_fast/tcith/mirath_sign.c
+index 1698ef7..25199a8 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_1b_fast/tcith/mirath_sign.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_1b_fast/tcith/mirath_sign.c
+@@ -6,7 +6,6 @@
+ #include "mirath_parsing.h"
+ #include "mirath_ggm_tree.h"
+ #include "mirath_tcith.h"
+-#include "utils.h"
+ 
+ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     uint8_t salt[MIRATH_PARAM_SALT_BYTES] = {0};
+@@ -40,7 +39,6 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     mirath_matrix_decompress_secret_key(S, C, H, pk, (const uint8_t *)sk);
+     // step 2
+     randombytes(salt, MIRATH_PARAM_SALT_BYTES);
+-    UNPOISON(salt, MIRATH_PARAM_SALT_BYTES);
+ 
+     // step 3
+     randombytes(rseed, MIRATH_SECURITY_BYTES);
+@@ -94,7 +92,6 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+ 
+     // step 8
+     hash_finalize(h_mpc, &hash_mpc_ctx);
+-    UNPOISON(h_mpc, sizeof(h_mpc));
+ 
+     /*
+      * Phase 3: Sharing Opening.
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_1b_fast/utils.h b/Reference_Implementation/mirath_tcith/mirath_tcith_1b_fast/utils.h
+index 9e81c58..e776b2c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_1b_fast/utils.h
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_1b_fast/utils.h
+@@ -30,13 +30,4 @@ static inline int hash_equal(const hash_t hash1, const hash_t hash2, const uint3
+     return ret == 0;
+ }
+ 
+-#ifdef TIMECOP_CT_CHECK
+-#include "poison.h"
+-#define POISON(SRC, LEN) poison(SRC, LEN)
+-#define UNPOISON(SRC, LEN) unpoison(SRC, LEN)
+-#else
+-#define POISON(SRC, LEN) (void)0
+-#define UNPOISON(SRC, LEN) (void)0
+-#endif
+-
+ #endif //MIRATH_UTILS_H
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_1b_short/CMakeLists.txt b/Reference_Implementation/mirath_tcith/mirath_tcith_1b_short/CMakeLists.txt
+index c11bd3b..20c2710 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_1b_short/CMakeLists.txt
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_1b_short/CMakeLists.txt
+@@ -7,7 +7,7 @@ if(NOT CMAKE_BUILD_TYPE)
+     set(CMAKE_BUILD_TYPE Release CACHE STRING "build type" FORCE)
+ endif()
+ 
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -g -DNDEBUG -Wall -ftree-vectorize -funroll-loops -fomit-frame-pointer -fno-stack-protector -Wextra")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -DNDEBUG -Wall -ftree-vectorize -funroll-loops -fomit-frame-pointer -fno-stack-protector -Wextra")
+ 
+ if(APPLE AND CMAKE_SYSTEM_PROCESSOR STREQUAL x86_64)
+     set(CMAKE_ASM_FLAGS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+@@ -64,21 +64,3 @@ target_link_libraries(PQCgenKAT_sign PRIVATE OpenSSL::Crypto)
+ add_executable(mirath_tcith_1b_short main.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+ target_include_directories(mirath_tcith_1b_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+ target_link_libraries(mirath_tcith_1b_short PRIVATE OpenSSL::Crypto)
+-
+-add_executable(binsec_sign_mirath_tcith_1b_short ct_tests/binsec/test_harness_crypto_sign.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_include_directories(binsec_sign_mirath_tcith_1b_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(binsec_sign_mirath_tcith_1b_short PRIVATE OpenSSL::Crypto)
+-
+-add_executable(binsec_keygen_mirath_tcith_1b_short ct_tests/binsec/test_harness_crypto_sign_keypair.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_include_directories(binsec_keygen_mirath_tcith_1b_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(binsec_keygen_mirath_tcith_1b_short PRIVATE OpenSSL::Crypto)
+-
+-add_executable(timecop_sign_mirath_tcith_1b_short ct_tests/timecop/taint_crypto_sign.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_compile_definitions(timecop_sign_mirath_tcith_1b_short PRIVATE TIMECOP_CT_CHECK)
+-target_include_directories(timecop_sign_mirath_tcith_1b_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(timecop_sign_mirath_tcith_1b_short PRIVATE OpenSSL::Crypto)
+-
+-add_executable(timecop_keygen_mirath_tcith_1b_short ct_tests/timecop/taint_crypto_sign_keypair.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_compile_definitions(timecop_keygen_mirath_tcith_1b_short PRIVATE TIMECOP_CT_CHECK)
+-target_include_directories(timecop_keygen_mirath_tcith_1b_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(timecop_keygen_mirath_tcith_1b_short PRIVATE OpenSSL::Crypto)
+\ No newline at end of file
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_1b_short/mirath_keygen.c b/Reference_Implementation/mirath_tcith/mirath_tcith_1b_short/mirath_keygen.c
+index 925f201..7a62a1c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_1b_short/mirath_keygen.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_1b_short/mirath_keygen.c
+@@ -3,7 +3,6 @@
+ #include "mirath_matrix_ff.h"
+ #include "random.h"
+ #include "mirath_parsing.h"
+-#include "poison.h"
+ 
+ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+     seed_t seed_sk;
+@@ -18,7 +17,6 @@ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+ 
+     //step 2
+     randombytes(seed_pk, MIRATH_SECURITY_BYTES);
+-    unpoison(seed_pk, MIRATH_SECURITY_BYTES);
+ 
+     // step 3
+     mirath_matrix_expand_seed_secret_matrix(S, C, seed_sk);
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_1b_short/rng.c b/Reference_Implementation/mirath_tcith/mirath_tcith_1b_short/rng.c
+index 5c8399d..ad138ca 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_1b_short/rng.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_1b_short/rng.c
+@@ -12,8 +12,6 @@ You are solely responsible for determining the appropriateness of using and dist
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
+ 
+-#include "utils.h"
+-
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+ 
+ void    AES256_ECB(unsigned char *key, unsigned char *ctr, unsigned char *buffer);
+@@ -160,7 +158,6 @@ randombytes_init(unsigned char *entropy_input,
+ int
+ randombytes(unsigned char *x, unsigned long long xlen)
+ {
+-    unsigned long long  xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+ 
+@@ -188,8 +185,6 @@ randombytes(unsigned char *x, unsigned long long xlen)
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
+ 
+-    POISON(x, xlen_org);
+-
+     return RNG_SUCCESS;
+ }
+ 
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_1b_short/tcith/mirath_sign.c b/Reference_Implementation/mirath_tcith/mirath_tcith_1b_short/tcith/mirath_sign.c
+index 47680b3..25199a8 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_1b_short/tcith/mirath_sign.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_1b_short/tcith/mirath_sign.c
+@@ -6,7 +6,6 @@
+ #include "mirath_parsing.h"
+ #include "mirath_ggm_tree.h"
+ #include "mirath_tcith.h"
+-#include "utils.h"
+ 
+ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     uint8_t salt[MIRATH_PARAM_SALT_BYTES] = {0};
+@@ -40,7 +39,7 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     mirath_matrix_decompress_secret_key(S, C, H, pk, (const uint8_t *)sk);
+     // step 2
+     randombytes(salt, MIRATH_PARAM_SALT_BYTES);
+-    UNPOISON(salt, MIRATH_PARAM_SALT_BYTES);
++
+     // step 3
+     randombytes(rseed, MIRATH_SECURITY_BYTES);
+ 
+@@ -93,7 +92,6 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+ 
+     // step 8
+     hash_finalize(h_mpc, &hash_mpc_ctx);
+-    UNPOISON(h_mpc, sizeof(h_mpc));
+ 
+     /*
+      * Phase 3: Sharing Opening.
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_1b_short/utils.h b/Reference_Implementation/mirath_tcith/mirath_tcith_1b_short/utils.h
+index 9e81c58..e776b2c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_1b_short/utils.h
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_1b_short/utils.h
+@@ -30,13 +30,4 @@ static inline int hash_equal(const hash_t hash1, const hash_t hash2, const uint3
+     return ret == 0;
+ }
+ 
+-#ifdef TIMECOP_CT_CHECK
+-#include "poison.h"
+-#define POISON(SRC, LEN) poison(SRC, LEN)
+-#define UNPOISON(SRC, LEN) unpoison(SRC, LEN)
+-#else
+-#define POISON(SRC, LEN) (void)0
+-#define UNPOISON(SRC, LEN) (void)0
+-#endif
+-
+ #endif //MIRATH_UTILS_H
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_3a_fast/CMakeLists.txt b/Reference_Implementation/mirath_tcith/mirath_tcith_3a_fast/CMakeLists.txt
+index 40fc50b..e71ab55 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_3a_fast/CMakeLists.txt
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_3a_fast/CMakeLists.txt
+@@ -7,7 +7,7 @@ if(NOT CMAKE_BUILD_TYPE)
+     set(CMAKE_BUILD_TYPE Release CACHE STRING "build type" FORCE)
+ endif()
+ 
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -g -DNDEBUG -Wall -ftree-vectorize -funroll-loops -fomit-frame-pointer -fno-stack-protector -Wextra")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -DNDEBUG -Wall -ftree-vectorize -funroll-loops -fomit-frame-pointer -fno-stack-protector -Wextra")
+ 
+ if(APPLE AND CMAKE_SYSTEM_PROCESSOR STREQUAL x86_64)
+     set(CMAKE_ASM_FLAGS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+@@ -64,21 +64,3 @@ target_link_libraries(PQCgenKAT_sign PRIVATE OpenSSL::Crypto)
+ add_executable(mirath_tcith_3a_fast main.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+ target_include_directories(mirath_tcith_3a_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+ target_link_libraries(mirath_tcith_3a_fast PRIVATE OpenSSL::Crypto)
+-
+-add_executable(binsec_sign_mirath_tcith_3a_fast ct_tests/binsec/test_harness_crypto_sign.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_include_directories(binsec_sign_mirath_tcith_3a_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(binsec_sign_mirath_tcith_3a_fast PRIVATE OpenSSL::Crypto)
+-
+-add_executable(binsec_keygen_mirath_tcith_3a_fast ct_tests/binsec/test_harness_crypto_sign_keypair.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_include_directories(binsec_keygen_mirath_tcith_3a_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(binsec_keygen_mirath_tcith_3a_fast PRIVATE OpenSSL::Crypto)
+-
+-add_executable(timecop_sign_mirath_tcith_3a_fast ct_tests/timecop/taint_crypto_sign.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_compile_definitions(timecop_sign_mirath_tcith_3a_fast PRIVATE TIMECOP_CT_CHECK)
+-target_include_directories(timecop_sign_mirath_tcith_3a_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(timecop_sign_mirath_tcith_3a_fast PRIVATE OpenSSL::Crypto)
+-
+-add_executable(timecop_keygen_mirath_tcith_3a_fast ct_tests/timecop/taint_crypto_sign_keypair.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_compile_definitions(timecop_keygen_mirath_tcith_3a_fast PRIVATE TIMECOP_CT_CHECK)
+-target_include_directories(timecop_keygen_mirath_tcith_3a_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(timecop_keygen_mirath_tcith_3a_fast PRIVATE OpenSSL::Crypto)
+\ No newline at end of file
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_3a_fast/mirath_keygen.c b/Reference_Implementation/mirath_tcith/mirath_tcith_3a_fast/mirath_keygen.c
+index 925f201..7a62a1c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_3a_fast/mirath_keygen.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_3a_fast/mirath_keygen.c
+@@ -3,7 +3,6 @@
+ #include "mirath_matrix_ff.h"
+ #include "random.h"
+ #include "mirath_parsing.h"
+-#include "poison.h"
+ 
+ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+     seed_t seed_sk;
+@@ -18,7 +17,6 @@ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+ 
+     //step 2
+     randombytes(seed_pk, MIRATH_SECURITY_BYTES);
+-    unpoison(seed_pk, MIRATH_SECURITY_BYTES);
+ 
+     // step 3
+     mirath_matrix_expand_seed_secret_matrix(S, C, seed_sk);
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_3a_fast/rng.c b/Reference_Implementation/mirath_tcith/mirath_tcith_3a_fast/rng.c
+index 5c8399d..ad138ca 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_3a_fast/rng.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_3a_fast/rng.c
+@@ -12,8 +12,6 @@ You are solely responsible for determining the appropriateness of using and dist
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
+ 
+-#include "utils.h"
+-
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+ 
+ void    AES256_ECB(unsigned char *key, unsigned char *ctr, unsigned char *buffer);
+@@ -160,7 +158,6 @@ randombytes_init(unsigned char *entropy_input,
+ int
+ randombytes(unsigned char *x, unsigned long long xlen)
+ {
+-    unsigned long long  xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+ 
+@@ -188,8 +185,6 @@ randombytes(unsigned char *x, unsigned long long xlen)
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
+ 
+-    POISON(x, xlen_org);
+-
+     return RNG_SUCCESS;
+ }
+ 
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_3a_fast/tcith/mirath_sign.c b/Reference_Implementation/mirath_tcith/mirath_tcith_3a_fast/tcith/mirath_sign.c
+index 47680b3..25199a8 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_3a_fast/tcith/mirath_sign.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_3a_fast/tcith/mirath_sign.c
+@@ -6,7 +6,6 @@
+ #include "mirath_parsing.h"
+ #include "mirath_ggm_tree.h"
+ #include "mirath_tcith.h"
+-#include "utils.h"
+ 
+ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     uint8_t salt[MIRATH_PARAM_SALT_BYTES] = {0};
+@@ -40,7 +39,7 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     mirath_matrix_decompress_secret_key(S, C, H, pk, (const uint8_t *)sk);
+     // step 2
+     randombytes(salt, MIRATH_PARAM_SALT_BYTES);
+-    UNPOISON(salt, MIRATH_PARAM_SALT_BYTES);
++
+     // step 3
+     randombytes(rseed, MIRATH_SECURITY_BYTES);
+ 
+@@ -93,7 +92,6 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+ 
+     // step 8
+     hash_finalize(h_mpc, &hash_mpc_ctx);
+-    UNPOISON(h_mpc, sizeof(h_mpc));
+ 
+     /*
+      * Phase 3: Sharing Opening.
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_3a_fast/utils.h b/Reference_Implementation/mirath_tcith/mirath_tcith_3a_fast/utils.h
+index 9e81c58..e776b2c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_3a_fast/utils.h
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_3a_fast/utils.h
+@@ -30,13 +30,4 @@ static inline int hash_equal(const hash_t hash1, const hash_t hash2, const uint3
+     return ret == 0;
+ }
+ 
+-#ifdef TIMECOP_CT_CHECK
+-#include "poison.h"
+-#define POISON(SRC, LEN) poison(SRC, LEN)
+-#define UNPOISON(SRC, LEN) unpoison(SRC, LEN)
+-#else
+-#define POISON(SRC, LEN) (void)0
+-#define UNPOISON(SRC, LEN) (void)0
+-#endif
+-
+ #endif //MIRATH_UTILS_H
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_3a_short/CMakeLists.txt b/Reference_Implementation/mirath_tcith/mirath_tcith_3a_short/CMakeLists.txt
+index ce66d3d..12a053c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_3a_short/CMakeLists.txt
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_3a_short/CMakeLists.txt
+@@ -7,7 +7,7 @@ if(NOT CMAKE_BUILD_TYPE)
+     set(CMAKE_BUILD_TYPE Release CACHE STRING "build type" FORCE)
+ endif()
+ 
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -g -DNDEBUG -Wall -ftree-vectorize -funroll-loops -fomit-frame-pointer -fno-stack-protector -Wextra")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -DNDEBUG -Wall -ftree-vectorize -funroll-loops -fomit-frame-pointer -fno-stack-protector -Wextra")
+ 
+ if(APPLE AND CMAKE_SYSTEM_PROCESSOR STREQUAL x86_64)
+     set(CMAKE_ASM_FLAGS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+@@ -64,21 +64,3 @@ target_link_libraries(PQCgenKAT_sign PRIVATE OpenSSL::Crypto)
+ add_executable(mirath_tcith_3a_short main.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+ target_include_directories(mirath_tcith_3a_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+ target_link_libraries(mirath_tcith_3a_short PRIVATE OpenSSL::Crypto)
+-
+-add_executable(binsec_sign_mirath_tcith_3a_short ct_tests/binsec/test_harness_crypto_sign.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_include_directories(binsec_sign_mirath_tcith_3a_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(binsec_sign_mirath_tcith_3a_short PRIVATE OpenSSL::Crypto)
+-
+-add_executable(binsec_keygen_mirath_tcith_3a_short ct_tests/binsec/test_harness_crypto_sign_keypair.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_include_directories(binsec_keygen_mirath_tcith_3a_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(binsec_keygen_mirath_tcith_3a_short PRIVATE OpenSSL::Crypto)
+-
+-add_executable(timecop_sign_mirath_tcith_3a_short ct_tests/timecop/taint_crypto_sign.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_compile_definitions(timecop_sign_mirath_tcith_3a_short PRIVATE TIMECOP_CT_CHECK)
+-target_include_directories(timecop_sign_mirath_tcith_3a_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(timecop_sign_mirath_tcith_3a_short PRIVATE OpenSSL::Crypto)
+-
+-add_executable(timecop_keygen_mirath_tcith_3a_short ct_tests/timecop/taint_crypto_sign_keypair.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_compile_definitions(timecop_keygen_mirath_tcith_3a_short PRIVATE TIMECOP_CT_CHECK)
+-target_include_directories(timecop_keygen_mirath_tcith_3a_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(timecop_keygen_mirath_tcith_3a_short PRIVATE OpenSSL::Crypto)
+\ No newline at end of file
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_3a_short/mirath_keygen.c b/Reference_Implementation/mirath_tcith/mirath_tcith_3a_short/mirath_keygen.c
+index 925f201..7a62a1c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_3a_short/mirath_keygen.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_3a_short/mirath_keygen.c
+@@ -3,7 +3,6 @@
+ #include "mirath_matrix_ff.h"
+ #include "random.h"
+ #include "mirath_parsing.h"
+-#include "poison.h"
+ 
+ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+     seed_t seed_sk;
+@@ -18,7 +17,6 @@ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+ 
+     //step 2
+     randombytes(seed_pk, MIRATH_SECURITY_BYTES);
+-    unpoison(seed_pk, MIRATH_SECURITY_BYTES);
+ 
+     // step 3
+     mirath_matrix_expand_seed_secret_matrix(S, C, seed_sk);
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_3a_short/rng.c b/Reference_Implementation/mirath_tcith/mirath_tcith_3a_short/rng.c
+index 5c8399d..ad138ca 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_3a_short/rng.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_3a_short/rng.c
+@@ -12,8 +12,6 @@ You are solely responsible for determining the appropriateness of using and dist
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
+ 
+-#include "utils.h"
+-
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+ 
+ void    AES256_ECB(unsigned char *key, unsigned char *ctr, unsigned char *buffer);
+@@ -160,7 +158,6 @@ randombytes_init(unsigned char *entropy_input,
+ int
+ randombytes(unsigned char *x, unsigned long long xlen)
+ {
+-    unsigned long long  xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+ 
+@@ -188,8 +185,6 @@ randombytes(unsigned char *x, unsigned long long xlen)
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
+ 
+-    POISON(x, xlen_org);
+-
+     return RNG_SUCCESS;
+ }
+ 
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_3a_short/tcith/mirath_sign.c b/Reference_Implementation/mirath_tcith/mirath_tcith_3a_short/tcith/mirath_sign.c
+index 47680b3..25199a8 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_3a_short/tcith/mirath_sign.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_3a_short/tcith/mirath_sign.c
+@@ -6,7 +6,6 @@
+ #include "mirath_parsing.h"
+ #include "mirath_ggm_tree.h"
+ #include "mirath_tcith.h"
+-#include "utils.h"
+ 
+ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     uint8_t salt[MIRATH_PARAM_SALT_BYTES] = {0};
+@@ -40,7 +39,7 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     mirath_matrix_decompress_secret_key(S, C, H, pk, (const uint8_t *)sk);
+     // step 2
+     randombytes(salt, MIRATH_PARAM_SALT_BYTES);
+-    UNPOISON(salt, MIRATH_PARAM_SALT_BYTES);
++
+     // step 3
+     randombytes(rseed, MIRATH_SECURITY_BYTES);
+ 
+@@ -93,7 +92,6 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+ 
+     // step 8
+     hash_finalize(h_mpc, &hash_mpc_ctx);
+-    UNPOISON(h_mpc, sizeof(h_mpc));
+ 
+     /*
+      * Phase 3: Sharing Opening.
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_3a_short/utils.h b/Reference_Implementation/mirath_tcith/mirath_tcith_3a_short/utils.h
+index 9e81c58..e776b2c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_3a_short/utils.h
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_3a_short/utils.h
+@@ -30,13 +30,4 @@ static inline int hash_equal(const hash_t hash1, const hash_t hash2, const uint3
+     return ret == 0;
+ }
+ 
+-#ifdef TIMECOP_CT_CHECK
+-#include "poison.h"
+-#define POISON(SRC, LEN) poison(SRC, LEN)
+-#define UNPOISON(SRC, LEN) unpoison(SRC, LEN)
+-#else
+-#define POISON(SRC, LEN) (void)0
+-#define UNPOISON(SRC, LEN) (void)0
+-#endif
+-
+ #endif //MIRATH_UTILS_H
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_3b_fast/CMakeLists.txt b/Reference_Implementation/mirath_tcith/mirath_tcith_3b_fast/CMakeLists.txt
+index 4f855ea..6354d07 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_3b_fast/CMakeLists.txt
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_3b_fast/CMakeLists.txt
+@@ -7,7 +7,7 @@ if(NOT CMAKE_BUILD_TYPE)
+     set(CMAKE_BUILD_TYPE Release CACHE STRING "build type" FORCE)
+ endif()
+ 
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -g -DNDEBUG -Wall -ftree-vectorize -funroll-loops -fomit-frame-pointer -fno-stack-protector -Wextra")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -DNDEBUG -Wall -ftree-vectorize -funroll-loops -fomit-frame-pointer -fno-stack-protector -Wextra")
+ 
+ if(APPLE AND CMAKE_SYSTEM_PROCESSOR STREQUAL x86_64)
+     set(CMAKE_ASM_FLAGS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+@@ -64,21 +64,3 @@ target_link_libraries(PQCgenKAT_sign PRIVATE OpenSSL::Crypto)
+ add_executable(mirath_tcith_3b_fast main.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+ target_include_directories(mirath_tcith_3b_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+ target_link_libraries(mirath_tcith_3b_fast PRIVATE OpenSSL::Crypto)
+-
+-add_executable(binsec_sign_mirath_tcith_3b_fast ct_tests/binsec/test_harness_crypto_sign.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_include_directories(binsec_sign_mirath_tcith_3b_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(binsec_sign_mirath_tcith_3b_fast PRIVATE OpenSSL::Crypto)
+-
+-add_executable(binsec_keygen_mirath_tcith_3b_fast ct_tests/binsec/test_harness_crypto_sign_keypair.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_include_directories(binsec_keygen_mirath_tcith_3b_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(binsec_keygen_mirath_tcith_3b_fast PRIVATE OpenSSL::Crypto)
+-
+-add_executable(timecop_sign_mirath_tcith_3b_fast ct_tests/timecop/taint_crypto_sign.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_compile_definitions(timecop_sign_mirath_tcith_3b_fast PRIVATE TIMECOP_CT_CHECK)
+-target_include_directories(timecop_sign_mirath_tcith_3b_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(timecop_sign_mirath_tcith_3b_fast PRIVATE OpenSSL::Crypto)
+-
+-add_executable(timecop_keygen_mirath_tcith_3b_fast ct_tests/timecop/taint_crypto_sign_keypair.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_compile_definitions(timecop_keygen_mirath_tcith_3b_fast PRIVATE TIMECOP_CT_CHECK)
+-target_include_directories(timecop_keygen_mirath_tcith_3b_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(timecop_keygen_mirath_tcith_3b_fast PRIVATE OpenSSL::Crypto)
+\ No newline at end of file
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_3b_fast/mirath_keygen.c b/Reference_Implementation/mirath_tcith/mirath_tcith_3b_fast/mirath_keygen.c
+index 925f201..7a62a1c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_3b_fast/mirath_keygen.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_3b_fast/mirath_keygen.c
+@@ -3,7 +3,6 @@
+ #include "mirath_matrix_ff.h"
+ #include "random.h"
+ #include "mirath_parsing.h"
+-#include "poison.h"
+ 
+ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+     seed_t seed_sk;
+@@ -18,7 +17,6 @@ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+ 
+     //step 2
+     randombytes(seed_pk, MIRATH_SECURITY_BYTES);
+-    unpoison(seed_pk, MIRATH_SECURITY_BYTES);
+ 
+     // step 3
+     mirath_matrix_expand_seed_secret_matrix(S, C, seed_sk);
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_3b_fast/rng.c b/Reference_Implementation/mirath_tcith/mirath_tcith_3b_fast/rng.c
+index 5c8399d..ad138ca 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_3b_fast/rng.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_3b_fast/rng.c
+@@ -12,8 +12,6 @@ You are solely responsible for determining the appropriateness of using and dist
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
+ 
+-#include "utils.h"
+-
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+ 
+ void    AES256_ECB(unsigned char *key, unsigned char *ctr, unsigned char *buffer);
+@@ -160,7 +158,6 @@ randombytes_init(unsigned char *entropy_input,
+ int
+ randombytes(unsigned char *x, unsigned long long xlen)
+ {
+-    unsigned long long  xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+ 
+@@ -188,8 +185,6 @@ randombytes(unsigned char *x, unsigned long long xlen)
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
+ 
+-    POISON(x, xlen_org);
+-
+     return RNG_SUCCESS;
+ }
+ 
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_3b_fast/tcith/mirath_sign.c b/Reference_Implementation/mirath_tcith/mirath_tcith_3b_fast/tcith/mirath_sign.c
+index 47680b3..25199a8 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_3b_fast/tcith/mirath_sign.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_3b_fast/tcith/mirath_sign.c
+@@ -6,7 +6,6 @@
+ #include "mirath_parsing.h"
+ #include "mirath_ggm_tree.h"
+ #include "mirath_tcith.h"
+-#include "utils.h"
+ 
+ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     uint8_t salt[MIRATH_PARAM_SALT_BYTES] = {0};
+@@ -40,7 +39,7 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     mirath_matrix_decompress_secret_key(S, C, H, pk, (const uint8_t *)sk);
+     // step 2
+     randombytes(salt, MIRATH_PARAM_SALT_BYTES);
+-    UNPOISON(salt, MIRATH_PARAM_SALT_BYTES);
++
+     // step 3
+     randombytes(rseed, MIRATH_SECURITY_BYTES);
+ 
+@@ -93,7 +92,6 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+ 
+     // step 8
+     hash_finalize(h_mpc, &hash_mpc_ctx);
+-    UNPOISON(h_mpc, sizeof(h_mpc));
+ 
+     /*
+      * Phase 3: Sharing Opening.
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_3b_fast/utils.h b/Reference_Implementation/mirath_tcith/mirath_tcith_3b_fast/utils.h
+index 9e81c58..e776b2c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_3b_fast/utils.h
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_3b_fast/utils.h
+@@ -30,13 +30,4 @@ static inline int hash_equal(const hash_t hash1, const hash_t hash2, const uint3
+     return ret == 0;
+ }
+ 
+-#ifdef TIMECOP_CT_CHECK
+-#include "poison.h"
+-#define POISON(SRC, LEN) poison(SRC, LEN)
+-#define UNPOISON(SRC, LEN) unpoison(SRC, LEN)
+-#else
+-#define POISON(SRC, LEN) (void)0
+-#define UNPOISON(SRC, LEN) (void)0
+-#endif
+-
+ #endif //MIRATH_UTILS_H
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_3b_short/CMakeLists.txt b/Reference_Implementation/mirath_tcith/mirath_tcith_3b_short/CMakeLists.txt
+index b4ee8b6..f5da867 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_3b_short/CMakeLists.txt
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_3b_short/CMakeLists.txt
+@@ -7,7 +7,7 @@ if(NOT CMAKE_BUILD_TYPE)
+     set(CMAKE_BUILD_TYPE Release CACHE STRING "build type" FORCE)
+ endif()
+ 
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -g -DNDEBUG -Wall -ftree-vectorize -funroll-loops -fomit-frame-pointer -fno-stack-protector -Wextra")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -DNDEBUG -Wall -ftree-vectorize -funroll-loops -fomit-frame-pointer -fno-stack-protector -Wextra")
+ 
+ if(APPLE AND CMAKE_SYSTEM_PROCESSOR STREQUAL x86_64)
+     set(CMAKE_ASM_FLAGS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+@@ -64,21 +64,3 @@ target_link_libraries(PQCgenKAT_sign PRIVATE OpenSSL::Crypto)
+ add_executable(mirath_tcith_3b_short main.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+ target_include_directories(mirath_tcith_3b_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+ target_link_libraries(mirath_tcith_3b_short PRIVATE OpenSSL::Crypto)
+-
+-add_executable(binsec_sign_mirath_tcith_3b_short ct_tests/binsec/test_harness_crypto_sign.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_include_directories(binsec_sign_mirath_tcith_3b_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(binsec_sign_mirath_tcith_3b_short PRIVATE OpenSSL::Crypto)
+-
+-add_executable(binsec_keygen_mirath_tcith_3b_short ct_tests/binsec/test_harness_crypto_sign_keypair.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_include_directories(binsec_keygen_mirath_tcith_3b_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(binsec_keygen_mirath_tcith_3b_short PRIVATE OpenSSL::Crypto)
+-
+-add_executable(timecop_sign_mirath_tcith_3b_short ct_tests/timecop/taint_crypto_sign.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_compile_definitions(timecop_sign_mirath_tcith_3b_short PRIVATE TIMECOP_CT_CHECK)
+-target_include_directories(timecop_sign_mirath_tcith_3b_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(timecop_sign_mirath_tcith_3b_short PRIVATE OpenSSL::Crypto)
+-
+-add_executable(timecop_keygen_mirath_tcith_3b_short ct_tests/timecop/taint_crypto_sign_keypair.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_compile_definitions(timecop_keygen_mirath_tcith_3b_short PRIVATE TIMECOP_CT_CHECK)
+-target_include_directories(timecop_keygen_mirath_tcith_3b_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(timecop_keygen_mirath_tcith_3b_short PRIVATE OpenSSL::Crypto)
+\ No newline at end of file
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_3b_short/mirath_keygen.c b/Reference_Implementation/mirath_tcith/mirath_tcith_3b_short/mirath_keygen.c
+index 925f201..7a62a1c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_3b_short/mirath_keygen.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_3b_short/mirath_keygen.c
+@@ -3,7 +3,6 @@
+ #include "mirath_matrix_ff.h"
+ #include "random.h"
+ #include "mirath_parsing.h"
+-#include "poison.h"
+ 
+ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+     seed_t seed_sk;
+@@ -18,7 +17,6 @@ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+ 
+     //step 2
+     randombytes(seed_pk, MIRATH_SECURITY_BYTES);
+-    unpoison(seed_pk, MIRATH_SECURITY_BYTES);
+ 
+     // step 3
+     mirath_matrix_expand_seed_secret_matrix(S, C, seed_sk);
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_3b_short/rng.c b/Reference_Implementation/mirath_tcith/mirath_tcith_3b_short/rng.c
+index 5c8399d..ad138ca 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_3b_short/rng.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_3b_short/rng.c
+@@ -12,8 +12,6 @@ You are solely responsible for determining the appropriateness of using and dist
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
+ 
+-#include "utils.h"
+-
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+ 
+ void    AES256_ECB(unsigned char *key, unsigned char *ctr, unsigned char *buffer);
+@@ -160,7 +158,6 @@ randombytes_init(unsigned char *entropy_input,
+ int
+ randombytes(unsigned char *x, unsigned long long xlen)
+ {
+-    unsigned long long  xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+ 
+@@ -188,8 +185,6 @@ randombytes(unsigned char *x, unsigned long long xlen)
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
+ 
+-    POISON(x, xlen_org);
+-
+     return RNG_SUCCESS;
+ }
+ 
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_3b_short/tcith/mirath_sign.c b/Reference_Implementation/mirath_tcith/mirath_tcith_3b_short/tcith/mirath_sign.c
+index 47680b3..25199a8 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_3b_short/tcith/mirath_sign.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_3b_short/tcith/mirath_sign.c
+@@ -6,7 +6,6 @@
+ #include "mirath_parsing.h"
+ #include "mirath_ggm_tree.h"
+ #include "mirath_tcith.h"
+-#include "utils.h"
+ 
+ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     uint8_t salt[MIRATH_PARAM_SALT_BYTES] = {0};
+@@ -40,7 +39,7 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     mirath_matrix_decompress_secret_key(S, C, H, pk, (const uint8_t *)sk);
+     // step 2
+     randombytes(salt, MIRATH_PARAM_SALT_BYTES);
+-    UNPOISON(salt, MIRATH_PARAM_SALT_BYTES);
++
+     // step 3
+     randombytes(rseed, MIRATH_SECURITY_BYTES);
+ 
+@@ -93,7 +92,6 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+ 
+     // step 8
+     hash_finalize(h_mpc, &hash_mpc_ctx);
+-    UNPOISON(h_mpc, sizeof(h_mpc));
+ 
+     /*
+      * Phase 3: Sharing Opening.
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_3b_short/utils.h b/Reference_Implementation/mirath_tcith/mirath_tcith_3b_short/utils.h
+index 9e81c58..e776b2c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_3b_short/utils.h
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_3b_short/utils.h
+@@ -30,13 +30,4 @@ static inline int hash_equal(const hash_t hash1, const hash_t hash2, const uint3
+     return ret == 0;
+ }
+ 
+-#ifdef TIMECOP_CT_CHECK
+-#include "poison.h"
+-#define POISON(SRC, LEN) poison(SRC, LEN)
+-#define UNPOISON(SRC, LEN) unpoison(SRC, LEN)
+-#else
+-#define POISON(SRC, LEN) (void)0
+-#define UNPOISON(SRC, LEN) (void)0
+-#endif
+-
+ #endif //MIRATH_UTILS_H
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_5a_fast/CMakeLists.txt b/Reference_Implementation/mirath_tcith/mirath_tcith_5a_fast/CMakeLists.txt
+index 169e22c..00e2df4 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_5a_fast/CMakeLists.txt
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_5a_fast/CMakeLists.txt
+@@ -7,7 +7,7 @@ if(NOT CMAKE_BUILD_TYPE)
+     set(CMAKE_BUILD_TYPE Release CACHE STRING "build type" FORCE)
+ endif()
+ 
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -g -DNDEBUG -Wall -ftree-vectorize -funroll-loops -fomit-frame-pointer -fno-stack-protector -Wextra")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -DNDEBUG -Wall -ftree-vectorize -funroll-loops -fomit-frame-pointer -fno-stack-protector -Wextra")
+ 
+ if(APPLE AND CMAKE_SYSTEM_PROCESSOR STREQUAL x86_64)
+     set(CMAKE_ASM_FLAGS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+@@ -64,21 +64,3 @@ target_link_libraries(PQCgenKAT_sign PRIVATE OpenSSL::Crypto)
+ add_executable(mirath_tcith_5a_fast main.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+ target_include_directories(mirath_tcith_5a_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+ target_link_libraries(mirath_tcith_5a_fast PRIVATE OpenSSL::Crypto)
+-
+-add_executable(binsec_sign_mirath_tcith_5a_fast ct_tests/binsec/test_harness_crypto_sign.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_include_directories(binsec_sign_mirath_tcith_5a_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(binsec_sign_mirath_tcith_5a_fast PRIVATE OpenSSL::Crypto)
+-
+-add_executable(binsec_keygen_mirath_tcith_5a_fast ct_tests/binsec/test_harness_crypto_sign_keypair.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_include_directories(binsec_keygen_mirath_tcith_5a_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(binsec_keygen_mirath_tcith_5a_fast PRIVATE OpenSSL::Crypto)
+-
+-add_executable(timecop_sign_mirath_tcith_5a_fast ct_tests/timecop/taint_crypto_sign.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_compile_definitions(timecop_sign_mirath_tcith_5a_fast PRIVATE TIMECOP_CT_CHECK)
+-target_include_directories(timecop_sign_mirath_tcith_5a_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(timecop_sign_mirath_tcith_5a_fast PRIVATE OpenSSL::Crypto)
+-
+-add_executable(timecop_keygen_mirath_tcith_5a_fast ct_tests/timecop/taint_crypto_sign_keypair.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_compile_definitions(timecop_keygen_mirath_tcith_5a_fast PRIVATE TIMECOP_CT_CHECK)
+-target_include_directories(timecop_keygen_mirath_tcith_5a_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(timecop_keygen_mirath_tcith_5a_fast PRIVATE OpenSSL::Crypto)
+\ No newline at end of file
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_5a_fast/mirath_keygen.c b/Reference_Implementation/mirath_tcith/mirath_tcith_5a_fast/mirath_keygen.c
+index 925f201..7a62a1c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_5a_fast/mirath_keygen.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_5a_fast/mirath_keygen.c
+@@ -3,7 +3,6 @@
+ #include "mirath_matrix_ff.h"
+ #include "random.h"
+ #include "mirath_parsing.h"
+-#include "poison.h"
+ 
+ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+     seed_t seed_sk;
+@@ -18,7 +17,6 @@ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+ 
+     //step 2
+     randombytes(seed_pk, MIRATH_SECURITY_BYTES);
+-    unpoison(seed_pk, MIRATH_SECURITY_BYTES);
+ 
+     // step 3
+     mirath_matrix_expand_seed_secret_matrix(S, C, seed_sk);
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_5a_fast/rng.c b/Reference_Implementation/mirath_tcith/mirath_tcith_5a_fast/rng.c
+index 5c8399d..ad138ca 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_5a_fast/rng.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_5a_fast/rng.c
+@@ -12,8 +12,6 @@ You are solely responsible for determining the appropriateness of using and dist
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
+ 
+-#include "utils.h"
+-
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+ 
+ void    AES256_ECB(unsigned char *key, unsigned char *ctr, unsigned char *buffer);
+@@ -160,7 +158,6 @@ randombytes_init(unsigned char *entropy_input,
+ int
+ randombytes(unsigned char *x, unsigned long long xlen)
+ {
+-    unsigned long long  xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+ 
+@@ -188,8 +185,6 @@ randombytes(unsigned char *x, unsigned long long xlen)
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
+ 
+-    POISON(x, xlen_org);
+-
+     return RNG_SUCCESS;
+ }
+ 
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_5a_fast/tcith/mirath_sign.c b/Reference_Implementation/mirath_tcith/mirath_tcith_5a_fast/tcith/mirath_sign.c
+index 47680b3..25199a8 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_5a_fast/tcith/mirath_sign.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_5a_fast/tcith/mirath_sign.c
+@@ -6,7 +6,6 @@
+ #include "mirath_parsing.h"
+ #include "mirath_ggm_tree.h"
+ #include "mirath_tcith.h"
+-#include "utils.h"
+ 
+ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     uint8_t salt[MIRATH_PARAM_SALT_BYTES] = {0};
+@@ -40,7 +39,7 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     mirath_matrix_decompress_secret_key(S, C, H, pk, (const uint8_t *)sk);
+     // step 2
+     randombytes(salt, MIRATH_PARAM_SALT_BYTES);
+-    UNPOISON(salt, MIRATH_PARAM_SALT_BYTES);
++
+     // step 3
+     randombytes(rseed, MIRATH_SECURITY_BYTES);
+ 
+@@ -93,7 +92,6 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+ 
+     // step 8
+     hash_finalize(h_mpc, &hash_mpc_ctx);
+-    UNPOISON(h_mpc, sizeof(h_mpc));
+ 
+     /*
+      * Phase 3: Sharing Opening.
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_5a_fast/utils.h b/Reference_Implementation/mirath_tcith/mirath_tcith_5a_fast/utils.h
+index 9e81c58..e776b2c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_5a_fast/utils.h
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_5a_fast/utils.h
+@@ -30,13 +30,4 @@ static inline int hash_equal(const hash_t hash1, const hash_t hash2, const uint3
+     return ret == 0;
+ }
+ 
+-#ifdef TIMECOP_CT_CHECK
+-#include "poison.h"
+-#define POISON(SRC, LEN) poison(SRC, LEN)
+-#define UNPOISON(SRC, LEN) unpoison(SRC, LEN)
+-#else
+-#define POISON(SRC, LEN) (void)0
+-#define UNPOISON(SRC, LEN) (void)0
+-#endif
+-
+ #endif //MIRATH_UTILS_H
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/CMakeLists.txt b/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/CMakeLists.txt
+index bac73d8..ae7832a 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/CMakeLists.txt
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/CMakeLists.txt
+@@ -7,7 +7,7 @@ if(NOT CMAKE_BUILD_TYPE)
+     set(CMAKE_BUILD_TYPE Release CACHE STRING "build type" FORCE)
+ endif()
+ 
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -g -DNDEBUG -Wall -ftree-vectorize -funroll-loops -fomit-frame-pointer -fno-stack-protector -Wextra")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -DNDEBUG -Wall -ftree-vectorize -funroll-loops -fomit-frame-pointer -fno-stack-protector -Wextra")
+ 
+ if(APPLE AND CMAKE_SYSTEM_PROCESSOR STREQUAL x86_64)
+     set(CMAKE_ASM_FLAGS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+@@ -64,21 +64,3 @@ target_link_libraries(PQCgenKAT_sign PRIVATE OpenSSL::Crypto)
+ add_executable(mirath_tcith_5a_short main.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+ target_include_directories(mirath_tcith_5a_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+ target_link_libraries(mirath_tcith_5a_short PRIVATE OpenSSL::Crypto)
+-
+-add_executable(binsec_sign_mirath_tcith_5a_short ct_tests/binsec/test_harness_crypto_sign.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_include_directories(binsec_sign_mirath_tcith_5a_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(binsec_sign_mirath_tcith_5a_short PRIVATE OpenSSL::Crypto)
+-
+-add_executable(binsec_keygen_mirath_tcith_5a_short ct_tests/binsec/test_harness_crypto_sign_keypair.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_include_directories(binsec_keygen_mirath_tcith_5a_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(binsec_keygen_mirath_tcith_5a_short PRIVATE OpenSSL::Crypto)
+-
+-add_executable(timecop_sign_mirath_tcith_5a_short ct_tests/timecop/taint_crypto_sign.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_compile_definitions(timecop_sign_mirath_tcith_5a_short PRIVATE TIMECOP_CT_CHECK)
+-target_include_directories(timecop_sign_mirath_tcith_5a_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(timecop_sign_mirath_tcith_5a_short PRIVATE OpenSSL::Crypto)
+-
+-add_executable(timecop_keygen_mirath_tcith_5a_short ct_tests/timecop/taint_crypto_sign_keypair.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_compile_definitions(timecop_keygen_mirath_tcith_5a_short PRIVATE TIMECOP_CT_CHECK)
+-target_include_directories(timecop_keygen_mirath_tcith_5a_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(timecop_keygen_mirath_tcith_5a_short PRIVATE OpenSSL::Crypto)
+\ No newline at end of file
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/mirath_keygen.c b/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/mirath_keygen.c
+index 925f201..7a62a1c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/mirath_keygen.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/mirath_keygen.c
+@@ -3,7 +3,6 @@
+ #include "mirath_matrix_ff.h"
+ #include "random.h"
+ #include "mirath_parsing.h"
+-#include "poison.h"
+ 
+ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+     seed_t seed_sk;
+@@ -18,7 +17,6 @@ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+ 
+     //step 2
+     randombytes(seed_pk, MIRATH_SECURITY_BYTES);
+-    unpoison(seed_pk, MIRATH_SECURITY_BYTES);
+ 
+     // step 3
+     mirath_matrix_expand_seed_secret_matrix(S, C, seed_sk);
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/rng.c b/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/rng.c
+index 5c8399d..ad138ca 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/rng.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/rng.c
+@@ -12,8 +12,6 @@ You are solely responsible for determining the appropriateness of using and dist
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
+ 
+-#include "utils.h"
+-
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+ 
+ void    AES256_ECB(unsigned char *key, unsigned char *ctr, unsigned char *buffer);
+@@ -160,7 +158,6 @@ randombytes_init(unsigned char *entropy_input,
+ int
+ randombytes(unsigned char *x, unsigned long long xlen)
+ {
+-    unsigned long long  xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+ 
+@@ -188,8 +185,6 @@ randombytes(unsigned char *x, unsigned long long xlen)
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
+ 
+-    POISON(x, xlen_org);
+-
+     return RNG_SUCCESS;
+ }
+ 
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/tcith/mirath_sign.c b/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/tcith/mirath_sign.c
+index 47680b3..25199a8 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/tcith/mirath_sign.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/tcith/mirath_sign.c
+@@ -6,7 +6,6 @@
+ #include "mirath_parsing.h"
+ #include "mirath_ggm_tree.h"
+ #include "mirath_tcith.h"
+-#include "utils.h"
+ 
+ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     uint8_t salt[MIRATH_PARAM_SALT_BYTES] = {0};
+@@ -40,7 +39,7 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     mirath_matrix_decompress_secret_key(S, C, H, pk, (const uint8_t *)sk);
+     // step 2
+     randombytes(salt, MIRATH_PARAM_SALT_BYTES);
+-    UNPOISON(salt, MIRATH_PARAM_SALT_BYTES);
++
+     // step 3
+     randombytes(rseed, MIRATH_SECURITY_BYTES);
+ 
+@@ -93,7 +92,6 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+ 
+     // step 8
+     hash_finalize(h_mpc, &hash_mpc_ctx);
+-    UNPOISON(h_mpc, sizeof(h_mpc));
+ 
+     /*
+      * Phase 3: Sharing Opening.
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/utils.h b/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/utils.h
+index 9e81c58..e776b2c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/utils.h
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_5a_short/utils.h
+@@ -30,13 +30,4 @@ static inline int hash_equal(const hash_t hash1, const hash_t hash2, const uint3
+     return ret == 0;
+ }
+ 
+-#ifdef TIMECOP_CT_CHECK
+-#include "poison.h"
+-#define POISON(SRC, LEN) poison(SRC, LEN)
+-#define UNPOISON(SRC, LEN) unpoison(SRC, LEN)
+-#else
+-#define POISON(SRC, LEN) (void)0
+-#define UNPOISON(SRC, LEN) (void)0
+-#endif
+-
+ #endif //MIRATH_UTILS_H
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_5b_fast/CMakeLists.txt b/Reference_Implementation/mirath_tcith/mirath_tcith_5b_fast/CMakeLists.txt
+index d1058d4..111960b 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_5b_fast/CMakeLists.txt
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_5b_fast/CMakeLists.txt
+@@ -7,7 +7,7 @@ if(NOT CMAKE_BUILD_TYPE)
+     set(CMAKE_BUILD_TYPE Release CACHE STRING "build type" FORCE)
+ endif()
+ 
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -g -DNDEBUG -Wall -ftree-vectorize -funroll-loops -fomit-frame-pointer -fno-stack-protector -Wextra")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -DNDEBUG -Wall -ftree-vectorize -funroll-loops -fomit-frame-pointer -fno-stack-protector -Wextra")
+ 
+ if(APPLE AND CMAKE_SYSTEM_PROCESSOR STREQUAL x86_64)
+     set(CMAKE_ASM_FLAGS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+@@ -64,21 +64,3 @@ target_link_libraries(PQCgenKAT_sign PRIVATE OpenSSL::Crypto)
+ add_executable(mirath_tcith_5b_fast main.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+ target_include_directories(mirath_tcith_5b_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+ target_link_libraries(mirath_tcith_5b_fast PRIVATE OpenSSL::Crypto)
+-
+-add_executable(binsec_sign_mirath_tcith_5b_fast ct_tests/binsec/test_harness_crypto_sign.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_include_directories(binsec_sign_mirath_tcith_5b_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(binsec_sign_mirath_tcith_5b_fast PRIVATE OpenSSL::Crypto)
+-
+-add_executable(binsec_keygen_mirath_tcith_5b_fast ct_tests/binsec/test_harness_crypto_sign_keypair.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_include_directories(binsec_keygen_mirath_tcith_5b_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(binsec_keygen_mirath_tcith_5b_fast PRIVATE OpenSSL::Crypto)
+-
+-add_executable(timecop_sign_mirath_tcith_5b_fast ct_tests/timecop/taint_crypto_sign.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_compile_definitions(timecop_sign_mirath_tcith_5b_fast PRIVATE TIMECOP_CT_CHECK)
+-target_include_directories(timecop_sign_mirath_tcith_5b_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(timecop_sign_mirath_tcith_5b_fast PRIVATE OpenSSL::Crypto)
+-
+-add_executable(timecop_keygen_mirath_tcith_5b_fast ct_tests/timecop/taint_crypto_sign_keypair.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_compile_definitions(timecop_keygen_mirath_tcith_5b_fast PRIVATE TIMECOP_CT_CHECK)
+-target_include_directories(timecop_keygen_mirath_tcith_5b_fast PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(timecop_keygen_mirath_tcith_5b_fast PRIVATE OpenSSL::Crypto)
+\ No newline at end of file
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_5b_fast/mirath_keygen.c b/Reference_Implementation/mirath_tcith/mirath_tcith_5b_fast/mirath_keygen.c
+index 772d505..7a62a1c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_5b_fast/mirath_keygen.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_5b_fast/mirath_keygen.c
+@@ -4,8 +4,6 @@
+ #include "random.h"
+ #include "mirath_parsing.h"
+ 
+-#include "poison.h"
+-
+ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+     seed_t seed_sk;
+     seed_t seed_pk;
+@@ -19,7 +17,6 @@ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+ 
+     //step 2
+     randombytes(seed_pk, MIRATH_SECURITY_BYTES);
+-    unpoison(seed_pk, MIRATH_SECURITY_BYTES);
+ 
+     // step 3
+     mirath_matrix_expand_seed_secret_matrix(S, C, seed_sk);
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_5b_fast/rng.c b/Reference_Implementation/mirath_tcith/mirath_tcith_5b_fast/rng.c
+index 5c8399d..ad138ca 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_5b_fast/rng.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_5b_fast/rng.c
+@@ -12,8 +12,6 @@ You are solely responsible for determining the appropriateness of using and dist
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
+ 
+-#include "utils.h"
+-
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+ 
+ void    AES256_ECB(unsigned char *key, unsigned char *ctr, unsigned char *buffer);
+@@ -160,7 +158,6 @@ randombytes_init(unsigned char *entropy_input,
+ int
+ randombytes(unsigned char *x, unsigned long long xlen)
+ {
+-    unsigned long long  xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+ 
+@@ -188,8 +185,6 @@ randombytes(unsigned char *x, unsigned long long xlen)
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
+ 
+-    POISON(x, xlen_org);
+-
+     return RNG_SUCCESS;
+ }
+ 
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_5b_fast/tcith/mirath_sign.c b/Reference_Implementation/mirath_tcith/mirath_tcith_5b_fast/tcith/mirath_sign.c
+index 47680b3..25199a8 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_5b_fast/tcith/mirath_sign.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_5b_fast/tcith/mirath_sign.c
+@@ -6,7 +6,6 @@
+ #include "mirath_parsing.h"
+ #include "mirath_ggm_tree.h"
+ #include "mirath_tcith.h"
+-#include "utils.h"
+ 
+ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     uint8_t salt[MIRATH_PARAM_SALT_BYTES] = {0};
+@@ -40,7 +39,7 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     mirath_matrix_decompress_secret_key(S, C, H, pk, (const uint8_t *)sk);
+     // step 2
+     randombytes(salt, MIRATH_PARAM_SALT_BYTES);
+-    UNPOISON(salt, MIRATH_PARAM_SALT_BYTES);
++
+     // step 3
+     randombytes(rseed, MIRATH_SECURITY_BYTES);
+ 
+@@ -93,7 +92,6 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+ 
+     // step 8
+     hash_finalize(h_mpc, &hash_mpc_ctx);
+-    UNPOISON(h_mpc, sizeof(h_mpc));
+ 
+     /*
+      * Phase 3: Sharing Opening.
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_5b_fast/utils.h b/Reference_Implementation/mirath_tcith/mirath_tcith_5b_fast/utils.h
+index 9e81c58..e776b2c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_5b_fast/utils.h
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_5b_fast/utils.h
+@@ -30,13 +30,4 @@ static inline int hash_equal(const hash_t hash1, const hash_t hash2, const uint3
+     return ret == 0;
+ }
+ 
+-#ifdef TIMECOP_CT_CHECK
+-#include "poison.h"
+-#define POISON(SRC, LEN) poison(SRC, LEN)
+-#define UNPOISON(SRC, LEN) unpoison(SRC, LEN)
+-#else
+-#define POISON(SRC, LEN) (void)0
+-#define UNPOISON(SRC, LEN) (void)0
+-#endif
+-
+ #endif //MIRATH_UTILS_H
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_5b_short/CMakeLists.txt b/Reference_Implementation/mirath_tcith/mirath_tcith_5b_short/CMakeLists.txt
+index 152111d..3bad9b8 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_5b_short/CMakeLists.txt
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_5b_short/CMakeLists.txt
+@@ -7,7 +7,7 @@ if(NOT CMAKE_BUILD_TYPE)
+     set(CMAKE_BUILD_TYPE Release CACHE STRING "build type" FORCE)
+ endif()
+ 
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -g -DNDEBUG -Wall -ftree-vectorize -funroll-loops -fomit-frame-pointer -fno-stack-protector -Wextra")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -DNDEBUG -Wall -ftree-vectorize -funroll-loops -fomit-frame-pointer -fno-stack-protector -Wextra")
+ 
+ if(APPLE AND CMAKE_SYSTEM_PROCESSOR STREQUAL x86_64)
+     set(CMAKE_ASM_FLAGS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+@@ -64,21 +64,3 @@ target_link_libraries(PQCgenKAT_sign PRIVATE OpenSSL::Crypto)
+ add_executable(mirath_tcith_5b_short main.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+ target_include_directories(mirath_tcith_5b_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+ target_link_libraries(mirath_tcith_5b_short PRIVATE OpenSSL::Crypto)
+-
+-add_executable(binsec_sign_mirath_tcith_5b_short ct_tests/binsec/test_harness_crypto_sign.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_include_directories(binsec_sign_mirath_tcith_5b_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(binsec_sign_mirath_tcith_5b_short PRIVATE OpenSSL::Crypto)
+-
+-add_executable(binsec_keygen_mirath_tcith_5b_short ct_tests/binsec/test_harness_crypto_sign_keypair.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_include_directories(binsec_keygen_mirath_tcith_5b_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(binsec_keygen_mirath_tcith_5b_short PRIVATE OpenSSL::Crypto)
+-
+-add_executable(timecop_sign_mirath_tcith_5b_short ct_tests/timecop/taint_crypto_sign.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_compile_definitions(timecop_sign_mirath_tcith_5b_short PRIVATE TIMECOP_CT_CHECK)
+-target_include_directories(timecop_sign_mirath_tcith_5b_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(timecop_sign_mirath_tcith_5b_short PRIVATE OpenSSL::Crypto)
+-
+-add_executable(timecop_keygen_mirath_tcith_5b_short ct_tests/timecop/taint_crypto_sign_keypair.c sign.c rng.c ${MIRATH_SOURCES} ${COMMON_SOURCES})
+-target_compile_definitions(timecop_keygen_mirath_tcith_5b_short PRIVATE TIMECOP_CT_CHECK)
+-target_include_directories(timecop_keygen_mirath_tcith_5b_short PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" common common/xkcp reference reference/arith tcith)
+-target_link_libraries(timecop_keygen_mirath_tcith_5b_short PRIVATE OpenSSL::Crypto)
+\ No newline at end of file
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_5b_short/mirath_keygen.c b/Reference_Implementation/mirath_tcith/mirath_tcith_5b_short/mirath_keygen.c
+index 925f201..7a62a1c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_5b_short/mirath_keygen.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_5b_short/mirath_keygen.c
+@@ -3,7 +3,6 @@
+ #include "mirath_matrix_ff.h"
+ #include "random.h"
+ #include "mirath_parsing.h"
+-#include "poison.h"
+ 
+ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+     seed_t seed_sk;
+@@ -18,7 +17,6 @@ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
+ 
+     //step 2
+     randombytes(seed_pk, MIRATH_SECURITY_BYTES);
+-    unpoison(seed_pk, MIRATH_SECURITY_BYTES);
+ 
+     // step 3
+     mirath_matrix_expand_seed_secret_matrix(S, C, seed_sk);
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_5b_short/rng.c b/Reference_Implementation/mirath_tcith/mirath_tcith_5b_short/rng.c
+index 5c8399d..ad138ca 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_5b_short/rng.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_5b_short/rng.c
+@@ -12,8 +12,6 @@ You are solely responsible for determining the appropriateness of using and dist
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
+ 
+-#include "utils.h"
+-
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+ 
+ void    AES256_ECB(unsigned char *key, unsigned char *ctr, unsigned char *buffer);
+@@ -160,7 +158,6 @@ randombytes_init(unsigned char *entropy_input,
+ int
+ randombytes(unsigned char *x, unsigned long long xlen)
+ {
+-    unsigned long long  xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+ 
+@@ -188,8 +185,6 @@ randombytes(unsigned char *x, unsigned long long xlen)
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
+ 
+-    POISON(x, xlen_org);
+-
+     return RNG_SUCCESS;
+ }
+ 
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_5b_short/tcith/mirath_sign.c b/Reference_Implementation/mirath_tcith/mirath_tcith_5b_short/tcith/mirath_sign.c
+index 47680b3..25199a8 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_5b_short/tcith/mirath_sign.c
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_5b_short/tcith/mirath_sign.c
+@@ -6,7 +6,6 @@
+ #include "mirath_parsing.h"
+ #include "mirath_ggm_tree.h"
+ #include "mirath_tcith.h"
+-#include "utils.h"
+ 
+ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     uint8_t salt[MIRATH_PARAM_SALT_BYTES] = {0};
+@@ -40,7 +39,7 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+     mirath_matrix_decompress_secret_key(S, C, H, pk, (const uint8_t *)sk);
+     // step 2
+     randombytes(salt, MIRATH_PARAM_SALT_BYTES);
+-    UNPOISON(salt, MIRATH_PARAM_SALT_BYTES);
++
+     // step 3
+     randombytes(rseed, MIRATH_SECURITY_BYTES);
+ 
+@@ -93,7 +92,6 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
+ 
+     // step 8
+     hash_finalize(h_mpc, &hash_mpc_ctx);
+-    UNPOISON(h_mpc, sizeof(h_mpc));
+ 
+     /*
+      * Phase 3: Sharing Opening.
+diff --git a/Reference_Implementation/mirath_tcith/mirath_tcith_5b_short/utils.h b/Reference_Implementation/mirath_tcith/mirath_tcith_5b_short/utils.h
+index 9e81c58..e776b2c 100644
+--- a/Reference_Implementation/mirath_tcith/mirath_tcith_5b_short/utils.h
++++ b/Reference_Implementation/mirath_tcith/mirath_tcith_5b_short/utils.h
+@@ -30,13 +30,4 @@ static inline int hash_equal(const hash_t hash1, const hash_t hash2, const uint3
+     return ret == 0;
+ }
+ 
+-#ifdef TIMECOP_CT_CHECK
+-#include "poison.h"
+-#define POISON(SRC, LEN) poison(SRC, LEN)
+-#define UNPOISON(SRC, LEN) unpoison(SRC, LEN)
+-#else
+-#define POISON(SRC, LEN) (void)0
+-#define UNPOISON(SRC, LEN) (void)0
+-#endif
+-
+ #endif //MIRATH_UTILS_H
+diff --git a/compcert/.gitignore b/compcert/.gitignore
+new file mode 100644
+index 0000000..27c37b8
+--- /dev/null
++++ b/compcert/.gitignore
+@@ -0,0 +1,3 @@
++build/
++results/
++__pycache__/
+diff --git a/compcert/README.md b/compcert/README.md
+new file mode 100644
+index 0000000..9d77066
+--- /dev/null
++++ b/compcert/README.md
+@@ -0,0 +1,105 @@
++# MIRATH reference CompCert benchmark
++
++This harness compares the two MIRATH reference parameter sets whose signing
++code becomes non-constant-time specifically under Clang `-O3` on AMD64:
++
++- `mirath_tcith_1b_fast`
++- `mirath_tcith_3b_fast`
++
++The AVX implementation and the other MIRATH parameter sets are intentionally
++outside this experiment. The AVX versions of these targets are already clean
++in the stored Clang `-O3` Timecop runs, while the `a` targets contain
++source-level secret-dependent table accesses rather than only a
++compiler-introduced transformation.
++
++## Compared binaries
++
++| Variant | MIRATH core | Compiler flags | Empty mask barrier |
++|---|---|---|---|
++| `ref-clang-original` | original | Clang `-O3` plus the submission's release flags | no |
++| `ref-clang-fixed` | fixed | same Clang flags | yes |
++| `ref-compcert` | original | CompCert `-O` | no |
++| `ref-compcert-Obranchless` | original | CompCert `-Obranchless` | no |
++| `ref-compcert-O0` | original | CompCert `-O0` resource fallback | no |
++
++The fixed patch materializes the masks derived from `a` in
++`mirath_ff_mu_mult` before they are ANDed with field elements. It is applied
++only to a copied staging tree; the submitted MIRATH trees are never modified.
++
++Every variant also receives `patches/compcert-memory.patch`. It converts the
++large automatic `{0}` initializers in signing, verification, and partial GGM
++tree expansion into equivalent `memset` calls, preventing CompCert's front end
++from constructing hundreds of thousands of scalar assignments.
++
++The reference implementation's scalar Keccak configuration does not enable
++its optional `shld` inline assembly, so CompCert does not need the
++`-finline-asm` flag.
++
++The compiler-transformation result being studied was observed on AMD64. The
++cross-compilation image runs the two CompCert compilers on ARM64 but generates
++AMD64 Linux binaries. Build in that image, then run the generated binaries,
++Timecop/Valgrind checks, and performance measurements on a native AMD64 host.
++Do not use ARM64 Valgrind for the generated binaries or report measurements
++collected under QEMU user-mode emulation.
++
++## Run
++
++You can build and run separately for parameters, commitment modes, and
++variants. In the ARM64 cross-compilation image, select a CompCert variant and
++use the AMD64 cross compiler for the harness and link steps:
++
++```sh
++./build_variants.py --parameter 3b_fast --commit sha3 \
++  --variants ref-compcert-Obranchless \
++  --clang x86_64-linux-gnu-gcc \
++  --ccomp /opt/compcert/bin/ccomp
++./run_matrix.py --parameter 3b_fast --commit sha3 \
++  --variants ref-compcert-Obranchless \
++  --rounds 30 --warmups 1 --iterations 1 --cpu 2
++```
++
++The commit argument is `default`, `sha3`, or `all`. The parameter is
++`1b_fast`, `3b_fast`, or `all`.
++
++Build `ref-clang-original` and `ref-clang-fixed` separately on a native AMD64
++host when those comparison binaries are required. They may use the same build
++root as the cross-compiled CompCert variants.
++
++To build with CompCert-CT-preserving, use the `ref-compcert` variant
++(branchless mode is unsupported there) and run the following command in the
++ARM64 cross-compilation image. The image already supplies the AMD64 OpenSSL
++include and library settings through `OPENSSL_CFLAGS` and `OPENSSL_LIBS`.
++
++```sh
++./build_variants.py \
++  --parameter 3b_fast \
++  --commit default \
++  --variants ref-compcert \
++  --build-root build-ct-preserv \
++  --clang x86_64-linux-gnu-gcc \
++  --ccomp /opt/compcert-ct/bin/ccomp \
++  --compcert-runtime-dir /opt/compcert-ct/lib/compcert
++```
++
++On a native AMD64 host, run the binaries from that build tree and keep their
++measurements separate from the CompCert 3.17 results:
++
++```sh
++./run_matrix.py \
++  --parameter 3b_fast \
++  --commit default \
++  --variants ref-compcert \
++  --build-root build-ct-preserv \
++  --output-dir results-ct-preserv \
++  --rounds 30 --warmups 1 --iterations 1 --cpu 2
++```
++
++Every variant also produces `mirath-sign-valgrind`. It performs one untimed
++signing operation with the secret seed (the first half of `sk`) marked
++undefined. The embedded public seed and deterministic signing randomness
++remain defined. Run, for example:
++
++```sh
++./run_valgrind.sh 1b_fast default ref-compcert
++./run_valgrind.sh 1b_fast default ref-compcert-Obranchless
++```
+diff --git a/compcert/build_variants.py b/compcert/build_variants.py
+new file mode 100755
+index 0000000..be129d3
+--- /dev/null
++++ b/compcert/build_variants.py
+@@ -0,0 +1,578 @@
++#!/usr/bin/env python3
++"""Build controlled MIRATH reference signing variants."""
++
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import os
++import platform
++import shlex
++import shutil
++import subprocess
++import sys
++from dataclasses import dataclass
++from datetime import datetime, timezone
++from pathlib import Path
++from typing import Sequence
++
++
++HERE = Path(__file__).resolve().parent
++MIRATH_ROOT = HERE.parent
++REFERENCE_ROOT = MIRATH_ROOT / "Reference_Implementation" / "mirath_tcith"
++DEFAULT_BUILD_ROOT = HERE / "build"
++
++BASE_CORE_SOURCES = (
++    "sign.c",
++    "mirath_matrix_ff.c",
++    "mirath_ggm_tree.c",
++    "mirath_keygen.c",
++    "tcith/mirath_tcith.c",
++    "tcith/mirath_sign.c",
++    "tcith/mirath_verify.c",
++    "tcith/mirath_parsing.c",
++    "common/xkcp/KeccakHash.c",
++    "common/xkcp/KeccakP-1600-opt64.c",
++)
++
++TIMECOP_OVERRIDE_SOURCES = {
++    "mirath_keygen.c",
++    "tcith/mirath_sign.c",
++}
++
++
++@dataclass(frozen=True)
++class Variant:
++    name: str
++    compiler: str
++    barrier: bool
++
++
++VARIANTS = {
++    item.name: item
++    for item in (
++        Variant("ref-clang-original", "clang", False),
++        Variant("ref-clang-fixed", "clang", True),
++        Variant("ref-compcert", "compcert", False),
++        Variant("ref-compcert-Obranchless", "compcert", False),
++        Variant("ref-compcert-O0", "compcert", False),
++    )
++}
++
++
++def command_text(command: Sequence[str]) -> str:
++    return shlex.join(str(part) for part in command)
++
++
++def run(command: Sequence[str], *, cwd: Path | None = None,
++        log: list[str] | None = None, capture: bool = False) -> str:
++    rendered = command_text(command)
++    print(f"+ {rendered}", flush=True)
++    if log is not None:
++        log.append(rendered)
++    completed = subprocess.run(
++        [str(part) for part in command], cwd=cwd, check=True, text=True,
++        stdout=subprocess.PIPE if capture else None,
++        stderr=subprocess.STDOUT if capture else None,
++    )
++    return completed.stdout.strip() if capture else ""
++
++
++def resolve_tool(command: str) -> str | None:
++    candidate = Path(command).expanduser()
++    if candidate.parent != Path(".") and candidate.is_file():
++        return str(candidate.resolve())
++    return shutil.which(command)
++
++
++def tool_version(command: str) -> str:
++    path = resolve_tool(command)
++    if path is None:
++        return "missing"
++    for flag in ("--version", "-version"):
++        try:
++            output = subprocess.run(
++                [path, flag], check=True, text=True, stdout=subprocess.PIPE,
++                stderr=subprocess.STDOUT,
++            ).stdout.strip()
++        except subprocess.CalledProcessError:
++            continue
++        if output:
++            return output.splitlines()[0]
++    return path
++
++
++def sha256(path: Path) -> str:
++    digest = hashlib.sha256()
++    with path.open("rb") as source:
++        for chunk in iter(lambda: source.read(1024 * 1024), b""):
++            digest.update(chunk)
++    return digest.hexdigest()
++
++
++def git_revision() -> str | None:
++    try:
++        return subprocess.run(
++            ["git", "rev-parse", "HEAD"], cwd=MIRATH_ROOT, check=True,
++            text=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
++        ).stdout.strip()
++    except (OSError, subprocess.CalledProcessError):
++        return None
++
++
++def remove_generated(path: Path, build_root: Path) -> None:
++    resolved = path.resolve()
++    root = build_root.resolve()
++    if resolved == root or root not in resolved.parents:
++        raise RuntimeError(f"refusing to remove non-generated path: {resolved}")
++    if path.exists():
++        shutil.rmtree(path)
++
++
++def normalize_parameter(value: str) -> str:
++    aliases = {
++        "1b_fast": "mirath_tcith_1b_fast",
++        "3b_fast": "mirath_tcith_3b_fast",
++    }
++    normalized = aliases.get(value, value)
++    allowed = {"mirath_tcith_1b_fast", "mirath_tcith_3b_fast"}
++    if normalized not in allowed:
++        raise ValueError(
++            "parameter must be 1b_fast, 3b_fast, mirath_tcith_1b_fast, "
++            "or mirath_tcith_3b_fast"
++        )
++    return normalized
++
++
++def normalize_commit(value: str) -> str:
++    normalized = value.lower()
++    if normalized not in {"default", "sha3"}:
++        raise ValueError("commit must be default or sha3")
++    return normalized
++
++
++def expand_variants(names: list[str]) -> list[str]:
++    groups = {
++        "all": [
++            "ref-clang-original", "ref-clang-fixed", "ref-compcert",
++            "ref-compcert-Obranchless",
++        ],
++        "clang": ["ref-clang-original", "ref-clang-fixed"],
++        "compcert": ["ref-compcert", "ref-compcert-Obranchless"],
++        "compcert-o0": ["ref-compcert-O0"],
++        "fallback": [
++            "ref-clang-original", "ref-clang-fixed", "ref-compcert-O0"
++        ],
++    }
++    selected: list[str] = []
++    for name in names:
++        for candidate in groups.get(name, [name]):
++            if candidate not in VARIANTS:
++                raise ValueError(f"unknown variant: {candidate}")
++            if candidate not in selected:
++                selected.append(candidate)
++    return selected
++
++
++def include_flags(stage: Path) -> list[str]:
++    return [
++        "-I", str(stage),
++        "-I", str(stage / "common"),
++        "-I", str(stage / "common" / "xkcp"),
++        "-I", str(stage / "reference"),
++        "-I", str(stage / "reference" / "arith"),
++        "-I", str(stage / "tcith"),
++    ]
++
++
++def core_sources(stage: Path) -> tuple[str, ...]:
++    hash_sources = sorted((stage / "common").glob("hash_sha3_*.c"))
++    if len(hash_sources) != 1:
++        raise RuntimeError(
++            f"expected one parameter-specific hash_sha3 source in {stage / 'common'}, "
++            f"found {len(hash_sources)}"
++        )
++    hash_relative = hash_sources[0].relative_to(stage).as_posix()
++    return (*BASE_CORE_SOURCES[:8], hash_relative, *BASE_CORE_SOURCES[8:])
++
++
++def pkg_config_flags(kind: str) -> list[str]:
++    if shutil.which("pkg-config") is None:
++        return []
++    try:
++        output = subprocess.run(
++            ["pkg-config", kind, "openssl"], check=True, text=True,
++            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
++        ).stdout.strip()
++    except subprocess.CalledProcessError:
++        return []
++    return shlex.split(output)
++
++
++def openssl_flags(cflags_text: str | None,
++                  libs_text: str | None) -> tuple[list[str], list[str]]:
++    cflags = shlex.split(cflags_text) if cflags_text else pkg_config_flags("--cflags")
++    libs = shlex.split(libs_text) if libs_text else pkg_config_flags("--libs")
++    if not libs:
++        libs = ["-lcrypto"]
++    return cflags, libs
++
++
++def compcert_runtime_dir(ccomp: str,
++                         configured: Path | None) -> Path | None:
++    if configured is not None:
++        candidate = configured.expanduser().resolve()
++        if candidate.is_file() and candidate.name == "libcompcert.a":
++            candidate = candidate.parent
++        archive = candidate / "libcompcert.a"
++        if not archive.is_file():
++            raise RuntimeError(
++                f"CompCert runtime archive not found: {archive}"
++            )
++        return candidate
++
++    resolved = resolve_tool(ccomp)
++    if resolved is None:
++        return None
++    executable = Path(resolved).resolve()
++    for candidate in (
++        executable.parent / "runtime",
++        executable.parent.parent / "lib" / "compcert",
++    ):
++        if (candidate / "libcompcert.a").is_file():
++            return candidate
++    return None
++
++
++def apply_fixed_patch(stage: Path, log: list[str]) -> Path:
++    patch_path = HERE / "patches" / "fixed-barrier.patch"
++    run(["patch", "--batch", "--forward", "-p1", "-i", str(patch_path)],
++        cwd=stage, log=log)
++    return patch_path
++
++
++def apply_memory_patch(stage: Path, log: list[str]) -> Path:
++    patch_path = HERE / "patches" / "compcert-memory.patch"
++    run(["patch", "--batch", "--forward", "-p1", "-i", str(patch_path)],
++        cwd=stage, log=log)
++    return patch_path
++
++
++def apply_compcert_ct_preserv_patch(stage: Path, log: list[str]) -> Path:
++    patch_path = HERE / "patches" / "compcert-ct-preserv.patch"
++    run(["patch", "--batch", "--forward", "-p1", "-i", str(patch_path)],
++        cwd=stage, log=log)
++    return patch_path
++
++
++def apply_timecop_patch(stage: Path, log: list[str]) -> Path:
++    patch_path = HERE / "patches" / "timecop-declassify.patch"
++    run(["patch", "--batch", "--forward", "-p1", "-i", str(patch_path)],
++        cwd=stage, log=log)
++    return patch_path
++
++
++def compile_shared(clang: str, source_tree: Path, common_root: Path,
++                   openssl_cflags: list[str],
++                   log: list[str]) -> tuple[Path, Path, Path, Path]:
++    common_root.mkdir(parents=True, exist_ok=True)
++    workload = common_root / "sign_workload.o"
++    valgrind_workload = common_root / "valgrind_sign_workload.o"
++    timecop_declassify = common_root / "timecop_declassify.o"
++    rng = common_root / "rng.o"
++    run([
++        clang, "-O2", "-std=c11", "-fno-lto", "-c",
++        str(HERE / "sign_workload.c"), "-o", str(workload),
++        "-I", str(source_tree),
++    ], log=log)
++    run([
++        clang, "-O2", "-std=c11", "-fno-lto", "-c",
++        str(HERE / "valgrind_sign_workload.c"),
++        "-o", str(valgrind_workload),
++        "-I", str(source_tree),
++    ], log=log)
++    run([
++        clang, "-O2", "-std=c11", "-fno-lto", "-c",
++        str(HERE / "timecop_declassify.c"),
++        "-o", str(timecop_declassify),
++    ], log=log)
++    run([
++        clang, "-O3", "-DNDEBUG", "-std=c11", "-fno-lto", "-c",
++        str(source_tree / "rng.c"), "-o", str(rng),
++        "-I", str(source_tree), *openssl_cflags,
++    ], log=log)
++    return workload, valgrind_workload, timecop_declassify, rng
++
++
++def core_configuration(variant: Variant, clang: str,
++                       ccomp: str) -> tuple[str, list[str]]:
++    if variant.compiler == "clang":
++        compiler = clang
++        flags = [
++            "-O3", "-std=c11", "-fno-lto", "-ftree-vectorize",
++            "-funroll-loops", "-fomit-frame-pointer", "-fno-stack-protector",
++        ]
++    else:
++        resolved = resolve_tool(ccomp)
++        if resolved is None:
++            raise RuntimeError(
++                f"CompCert executable not found: {ccomp!r}; set --ccomp or CCOMP"
++            )
++        compiler = resolved
++        if variant.name == "ref-compcert-O0":
++            flags = ["-O0"]
++        elif variant.name == "ref-compcert-Obranchless":
++            flags = ["-Obranchless"]
++        else:
++            flags = ["-O"]
++    return compiler, flags
++
++
++def core_definitions(variant: Variant, commit: str,
++                     *, timecop: bool = False) -> list[str]:
++    definitions = ["-DNDEBUG"]
++    if commit == "sha3":
++        definitions.append("-D_SHA3_")
++    if variant.barrier:
++        definitions.append("-DMIRATH_FIXED_BARRIER")
++    if timecop:
++        definitions.append("-DMIRATH_TIMECOP_CT_CHECK")
++    return definitions
++
++
++def compile_core(variant: Variant, stage: Path, object_root: Path,
++                 clang: str, ccomp: str, commit: str,
++                 log: list[str]) -> tuple[list[Path], list[str]]:
++    object_root.mkdir(parents=True, exist_ok=True)
++    compiler, flags = core_configuration(variant, clang, ccomp)
++    definitions = core_definitions(variant, commit)
++
++    objects: list[Path] = []
++    includes = include_flags(stage)
++    for index, relative in enumerate(core_sources(stage)):
++        source = stage / relative
++        if not source.is_file():
++            raise RuntimeError(f"missing MIRATH source: {source}")
++        object_path = object_root / f"{index:02d}-{source.stem}.o"
++        run([compiler, *flags, *definitions, *includes,
++             "-c", str(source), "-o", str(object_path)], log=log)
++        objects.append(object_path)
++    return objects, [*flags, *definitions]
++
++
++def compile_timecop_overrides(
++        variant: Variant, stage: Path, performance_objects: list[Path],
++        object_root: Path, clang: str, ccomp: str, commit: str,
++        log: list[str]) -> tuple[list[Path], list[str]]:
++    """Recompile only sources containing internal declassification points."""
++    object_root.mkdir(parents=True, exist_ok=True)
++    compiler, flags = core_configuration(variant, clang, ccomp)
++    definitions = core_definitions(variant, commit, timecop=True)
++    includes = include_flags(stage)
++    sources = core_sources(stage)
++    if len(sources) != len(performance_objects):
++        raise RuntimeError("core source/object count mismatch")
++
++    valgrind_objects: list[Path] = []
++    for index, (relative, performance_object) in enumerate(
++            zip(sources, performance_objects)):
++        if relative not in TIMECOP_OVERRIDE_SOURCES:
++            valgrind_objects.append(performance_object)
++            continue
++        source = stage / relative
++        object_path = object_root / f"{index:02d}-{source.stem}.o"
++        run([compiler, *flags, *definitions, *includes,
++             "-c", str(source), "-o", str(object_path)], log=log)
++        valgrind_objects.append(object_path)
++    return valgrind_objects, [*flags, *definitions]
++
++
++def build_one(variant: Variant, parameter: str, commit: str,
++              build_root: Path, clang: str, ccomp: str,
++              workload: Path, valgrind_workload: Path,
++              timecop_declassify: Path, rng: Path,
++              openssl_libs: list[str],
++              common_commands: list[str],
++              configured_runtime_dir: Path | None) -> Path:
++    source_tree = REFERENCE_ROOT / parameter
++    variant_root = build_root / parameter / commit / variant.name
++    remove_generated(variant_root, build_root)
++    stage = variant_root / "stage"
++    object_root = variant_root / "objects"
++    valgrind_object_root = variant_root / "valgrind-objects"
++    output = variant_root / "mirath-sign-workload"
++    valgrind_output = variant_root / "mirath-sign-valgrind"
++    variant_root.mkdir(parents=True)
++    shutil.copytree(source_tree, stage)
++    command_log: list[str] = []
++
++    memory_patch = apply_memory_patch(stage, command_log)
++    ct_preserv_patch = apply_compcert_ct_preserv_patch(stage, command_log)
++    timecop_patch = apply_timecop_patch(stage, command_log)
++    fixed_patch: Path | None = None
++    if variant.barrier:
++        fixed_patch = apply_fixed_patch(stage, command_log)
++
++    objects, core_flags = compile_core(
++        variant, stage, object_root, clang, ccomp, commit, command_log
++    )
++    valgrind_objects, valgrind_core_flags = compile_timecop_overrides(
++        variant, stage, objects, valgrind_object_root, clang, ccomp, commit,
++        command_log
++    )
++    runtime_dir: Path | None = None
++    if variant.compiler == "compcert":
++        runtime_dir = compcert_runtime_dir(ccomp, configured_runtime_dir)
++        if runtime_dir is None:
++            raise RuntimeError(
++                "CompCert runtime libcompcert.a was not found; pass "
++                "--compcert-runtime-dir"
++            )
++    link_inputs = [
++        *[str(path) for path in objects], str(workload), str(rng),
++    ]
++    if runtime_dir is not None:
++        link_inputs.append(str(runtime_dir / "libcompcert.a"))
++    run([clang, "-fno-lto", "-o", str(output),
++         *link_inputs, *openssl_libs], log=command_log)
++    valgrind_link_inputs = [
++        *[str(path) for path in valgrind_objects], str(valgrind_workload),
++        str(timecop_declassify), str(rng),
++    ]
++    if runtime_dir is not None:
++        valgrind_link_inputs.append(str(runtime_dir / "libcompcert.a"))
++    run([clang, "-fno-lto", "-o", str(valgrind_output),
++         *valgrind_link_inputs, *openssl_libs], log=command_log)
++
++    metadata = {
++        "schema": 1,
++        "built_at_utc": datetime.now(timezone.utc).isoformat(),
++        "parameter": parameter,
++        "commit": commit,
++        "variant": variant.name,
++        "source_tree": str(source_tree.resolve()),
++        "source_revision": git_revision(),
++        "core_compiler": variant.compiler,
++        "compiler_barrier": variant.barrier,
++        "core_flags": core_flags,
++        "valgrind_core_flags": valgrind_core_flags,
++        "clang_version": tool_version(clang),
++        "compcert_version": tool_version(ccomp),
++        "compcert_runtime": (
++            {
++                "directory": str(runtime_dir),
++                "archive_sha256": sha256(runtime_dir / "libcompcert.a"),
++            }
++            if runtime_dir is not None else None
++        ),
++        "build_machine": {
++            "system": platform.system(),
++            "release": platform.release(),
++            "machine": platform.machine(),
++        },
++        "patches": {
++            "compcert_memory_sha256": sha256(memory_patch),
++            "compcert_ct_preserv_sha256": sha256(ct_preserv_patch),
++            "timecop_declassify_sha256": sha256(timecop_patch),
++            "fixed_barrier_sha256": sha256(fixed_patch) if fixed_patch else None,
++        },
++        "shared_objects": {
++            "workload": {"path": str(workload), "sha256": sha256(workload)},
++            "valgrind_workload": {
++                "path": str(valgrind_workload),
++                "sha256": sha256(valgrind_workload),
++            },
++            "timecop_declassify": {
++                "path": str(timecop_declassify),
++                "sha256": sha256(timecop_declassify),
++            },
++            "rng": {"path": str(rng), "sha256": sha256(rng)},
++        },
++        "binary": {
++            "path": str(output.resolve()),
++            "sha256": sha256(output),
++            "size": output.stat().st_size,
++        },
++        "valgrind_binary": {
++            "path": str(valgrind_output.resolve()),
++            "sha256": sha256(valgrind_output),
++            "size": valgrind_output.stat().st_size,
++        },
++        "common_commands": common_commands,
++        "variant_commands": command_log,
++    }
++    (variant_root / "metadata.json").write_text(
++        json.dumps(metadata, indent=2) + "\n", encoding="utf-8"
++    )
++    print(f"built {parameter}/{commit}/{variant.name}: {output}")
++    return output
++
++
++def main() -> int:
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--parameter", default="1b_fast")
++    parser.add_argument("--commit", default="default")
++    parser.add_argument("--variants", nargs="+", default=["all"],
++                        help="all, clang, compcert, compcert-o0, fallback, "
++                             "or explicit names")
++    parser.add_argument("--build-root", type=Path, default=DEFAULT_BUILD_ROOT)
++    parser.add_argument("--clang", default=os.environ.get("CLANG", "clang"))
++    parser.add_argument("--ccomp", default=os.environ.get("CCOMP", "ccomp"))
++    parser.add_argument(
++        "--compcert-runtime-dir", type=Path,
++        default=(Path(os.environ["CCOMP_RUNTIME_DIR"])
++                 if "CCOMP_RUNTIME_DIR" in os.environ else None),
++        help="directory containing libcompcert.a; source builds are auto-detected",
++    )
++    parser.add_argument("--openssl-cflags", default=os.environ.get("OPENSSL_CFLAGS"))
++    parser.add_argument("--openssl-libs", default=os.environ.get("OPENSSL_LIBS"))
++    args = parser.parse_args()
++
++    try:
++        parameter = normalize_parameter(args.parameter)
++        commit = normalize_commit(args.commit)
++        selected = expand_variants(args.variants)
++    except ValueError as error:
++        parser.error(str(error))
++    clang = resolve_tool(args.clang)
++    if clang is None:
++        parser.error(f"Clang executable not found: {args.clang!r}")
++    if shutil.which("patch") is None:
++        parser.error("patch is required")
++    if (any(VARIANTS[name].compiler == "compcert" for name in selected)
++            and resolve_tool(args.ccomp) is None):
++        parser.error(
++            f"CompCert executable not found: {args.ccomp!r}; set --ccomp or CCOMP"
++        )
++
++    source_tree = REFERENCE_ROOT / parameter
++    if not source_tree.is_dir():
++        parser.error(f"missing source tree: {source_tree}")
++    build_root = args.build_root.expanduser().resolve()
++    build_root.mkdir(parents=True, exist_ok=True)
++    ssl_cflags, ssl_libs = openssl_flags(args.openssl_cflags, args.openssl_libs)
++
++    common_commands: list[str] = []
++    common_root = build_root / "_common" / parameter / commit
++    workload, valgrind_workload, timecop_declassify, rng = compile_shared(
++        clang, source_tree, common_root, ssl_cflags, common_commands
++    )
++    (common_root / "commands.txt").write_text(
++        "\n".join(common_commands) + "\n", encoding="utf-8"
++    )
++
++    for name in selected:
++        build_one(VARIANTS[name], parameter, commit, build_root, clang,
++                  args.ccomp, workload, valgrind_workload,
++                  timecop_declassify, rng, ssl_libs, common_commands,
++                  args.compcert_runtime_dir)
++    return 0
++
++
++if __name__ == "__main__":
++    try:
++        raise SystemExit(main())
++    except (OSError, RuntimeError, subprocess.CalledProcessError) as error:
++        print(f"error: {error}", file=sys.stderr)
++        raise SystemExit(1)
+diff --git a/compcert/patches/compcert-ct-preserv.patch b/compcert/patches/compcert-ct-preserv.patch
+new file mode 100644
+index 0000000..696a349
+--- /dev/null
++++ b/compcert/patches/compcert-ct-preserv.patch
+@@ -0,0 +1,41 @@
++--- a/reference/rijndael.h
+++++ b/reference/rijndael.h
++@@ -150,24 +150,20 @@
++ 
++ static void shift_row(aes_block_t state, unsigned int block_words) {
++     aes_block_t new_state;
++-    switch (block_words) {
++-        case 4:
++-        case 6:
++-            for (unsigned int i = 0; i < block_words; ++i) {
++-                new_state[i][0] = state[i][0];
++-                new_state[i][1] = state[(i + 1) % block_words][1];
++-                new_state[i][2] = state[(i + 2) % block_words][2];
++-                new_state[i][3] = state[(i + 3) % block_words][3];
++-            }
++-            break;
++-        case 8:
++-            for (unsigned int i = 0; i < block_words; i++) {
++-                new_state[i][0] = state[i][0];
++-                new_state[i][1] = state[(i + 1) % 8][1];
++-                new_state[i][2] = state[(i + 3) % 8][2];
++-                new_state[i][3] = state[(i + 4) % 8][3];
++-            }
++-            break;
+++    if (block_words == 4 || block_words == 6) {
+++        for (unsigned int i = 0; i < block_words; ++i) {
+++            new_state[i][0] = state[i][0];
+++            new_state[i][1] = state[(i + 1) % block_words][1];
+++            new_state[i][2] = state[(i + 2) % block_words][2];
+++            new_state[i][3] = state[(i + 3) % block_words][3];
+++        }
+++    } else if (block_words == 8) {
+++        for (unsigned int i = 0; i < block_words; i++) {
+++            new_state[i][0] = state[i][0];
+++            new_state[i][1] = state[(i + 1) % 8][1];
+++            new_state[i][2] = state[(i + 3) % 8][2];
+++            new_state[i][3] = state[(i + 4) % 8][3];
+++        }
++     }
++ 
++     for (unsigned int i = 0; i < block_words; ++i) {
+diff --git a/compcert/patches/compcert-memory.patch b/compcert/patches/compcert-memory.patch
+new file mode 100644
+index 0000000..5d08222
+--- /dev/null
++++ b/compcert/patches/compcert-memory.patch
+@@ -0,0 +1,166 @@
++diff -ruN a/mirath_ggm_tree.c b/mirath_ggm_tree.c
++--- a/mirath_ggm_tree.c
+++++ b/mirath_ggm_tree.c
++@@ -225,7 +225,8 @@
++ 
++     size_t k = 0;
++     size_t parent_node = mirath_ggm_tree_parent(path_indexes[k]);
++-    uint8_t valid[MIRATH_PARAM_TREE_LEAVES + 1] = {0};
+++    uint8_t valid[MIRATH_PARAM_TREE_LEAVES + 1];
+++    memset(valid, 0, sizeof(valid));
++ 
++     for (size_t i = 0; i < (MIRATH_PARAM_TREE_LEAVES - 1); i++) {
++         if (i == parent_node) {
++diff -ruN a/tcith/mirath_sign.c b/tcith/mirath_sign.c
++--- a/tcith/mirath_sign.c
+++++ b/tcith/mirath_sign.c
++@@ -8,30 +8,44 @@
++ #include "mirath_tcith.h"
++ 
++ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
++-    uint8_t salt[MIRATH_PARAM_SALT_BYTES] = {0};
++-    seed_t rseed = {0};
++-    mirath_ggm_tree_node_t path[MIRATH_PARAM_MAX_OPEN] = {0};
+++    uint8_t salt[MIRATH_PARAM_SALT_BYTES];
+++    seed_t rseed;
+++    mirath_ggm_tree_node_t path[MIRATH_PARAM_MAX_OPEN];
++     hash_t h_mpc;
++ 
++-    ff_t S[MIRATH_VAR_FF_S_BYTES] = {0};
++-    ff_t C[MIRATH_VAR_FF_C_BYTES] = {0};
++-    ff_t H[MIRATH_VAR_FF_H_BYTES] = {0};
+++    ff_t S[MIRATH_VAR_FF_S_BYTES];
+++    ff_t C[MIRATH_VAR_FF_C_BYTES];
+++    ff_t H[MIRATH_VAR_FF_H_BYTES];
++ 
++-    uint8_t pk[MIRATH_PUBLIC_KEY_BYTES] = {0};
+++    uint8_t pk[MIRATH_PUBLIC_KEY_BYTES];
++ 
++-    ff_mu_t S_base[MIRATH_PARAM_TAU][MIRATH_VAR_S] = {0};
++-    ff_mu_t C_base[MIRATH_PARAM_TAU][MIRATH_VAR_C] = {0};
++-    ff_mu_t v_base[MIRATH_PARAM_TAU][MIRATH_PARAM_RHO] = {0};
++-    ff_mu_t v[MIRATH_PARAM_TAU][MIRATH_PARAM_RHO] = {0};
++-    ff_t aux[MIRATH_PARAM_TAU][MIRATH_VAR_FF_AUX_BYTES] = {0};
+++    ff_mu_t S_base[MIRATH_PARAM_TAU][MIRATH_VAR_S];
+++    ff_mu_t C_base[MIRATH_PARAM_TAU][MIRATH_VAR_C];
+++    ff_mu_t v_base[MIRATH_PARAM_TAU][MIRATH_PARAM_RHO];
+++    ff_mu_t v[MIRATH_PARAM_TAU][MIRATH_PARAM_RHO];
+++    ff_t aux[MIRATH_PARAM_TAU][MIRATH_VAR_FF_AUX_BYTES];
++     hash_t h_sh;
++     mirath_tcith_commit_t commits_i_star[MIRATH_PARAM_TAU];
++-    mirath_ggm_tree_t tree = {0};
+++    mirath_ggm_tree_t tree;
++ 
++     ff_mu_t Gamma[MIRATH_VAR_GAMMA];
++ 
++     ff_mu_t alpha_mid[MIRATH_PARAM_TAU][MIRATH_PARAM_RHO];
++ 
+++    memset(salt, 0, sizeof(salt));
+++    memset(rseed, 0, sizeof(rseed));
+++    memset(path, 0, sizeof(path));
+++    memset(S, 0, sizeof(S));
+++    memset(C, 0, sizeof(C));
+++    memset(H, 0, sizeof(H));
+++    memset(pk, 0, sizeof(pk));
+++    memset(S_base, 0, sizeof(S_base));
+++    memset(C_base, 0, sizeof(C_base));
+++    memset(v_base, 0, sizeof(v_base));
+++    memset(v, 0, sizeof(v));
+++    memset(aux, 0, sizeof(aux));
+++    memset(tree, 0, sizeof(tree));
+++
++     /*
++      * Phase 0: Initialization
++      * step 1
++@@ -43,7 +57,8 @@
++     // step 3
++     randombytes(rseed, MIRATH_SECURITY_BYTES);
++ 
++-    mirath_ggm_tree_leaves_t seeds = {0};
+++    mirath_ggm_tree_leaves_t seeds;
+++    memset(seeds, 0, sizeof(seeds));
++ 
++     memcpy(tree[0], rseed, MIRATH_SECURITY_BYTES);
++     mirath_ggm_tree_expand(tree, salt);
++@@ -100,13 +115,16 @@
++     size_t psi_i_star[MIRATH_PARAM_TAU];
++ 
++     // SHAKE input (fixed prefix)
++-    uint8_t shake_input[SHAKE_STEP * (2 * MIRATH_SECURITY_BYTES + sizeof(uint64_t))] = {0};
+++    uint8_t shake_input[SHAKE_STEP * (2 * MIRATH_SECURITY_BYTES + sizeof(uint64_t))];
+++    memset(shake_input, 0, sizeof(shake_input));
++     for (uint32_t i = 0; i < SHAKE_STEP; i++) {
++         memcpy(&shake_input[(2 * MIRATH_SECURITY_BYTES + sizeof(uint64_t)) * i], h_mpc, 2 * MIRATH_SECURITY_BYTES);
++     }
++ 
++-    mirath_tcith_view_challenge_t i_star[SHAKE_STEP] = {0};
++-    uint8_t v_grinding[MIRATH_PARAM_HASH_2_MASK_BYTES * SHAKE_STEP] = {0};
+++    mirath_tcith_view_challenge_t i_star[SHAKE_STEP];
+++    uint8_t v_grinding[MIRATH_PARAM_HASH_2_MASK_BYTES * SHAKE_STEP];
+++    memset(i_star, 0, sizeof(i_star));
+++    memset(v_grinding, 0, sizeof(v_grinding));
++ 
++     uint64_t ctr = 0;
++     uint32_t valid_step_found = false;
++diff -ruN a/tcith/mirath_verify.c b/tcith/mirath_verify.c
++--- a/tcith/mirath_verify.c
+++++ b/tcith/mirath_verify.c
++@@ -15,14 +15,21 @@
++     ff_t H[MIRATH_VAR_FF_H_BYTES];
++     ff_t y[MIRATH_VAR_FF_Y_BYTES];
++     mirath_tcith_commit_t commits_i_star[MIRATH_PARAM_TAU];
++-    mirath_ggm_tree_node_t path[MIRATH_PARAM_MAX_OPEN] = {0};
++-    ff_mu_t S_share[MIRATH_PARAM_TAU][MIRATH_VAR_S] = {0};
++-    ff_mu_t C_share[MIRATH_PARAM_TAU][MIRATH_VAR_C] = {0};
++-    ff_mu_t v_share[MIRATH_PARAM_TAU][MIRATH_PARAM_RHO] = {0};
+++    mirath_ggm_tree_node_t path[MIRATH_PARAM_MAX_OPEN];
+++    ff_mu_t S_share[MIRATH_PARAM_TAU][MIRATH_VAR_S];
+++    ff_mu_t C_share[MIRATH_PARAM_TAU][MIRATH_VAR_C];
+++    ff_mu_t v_share[MIRATH_PARAM_TAU][MIRATH_PARAM_RHO];
++     ff_mu_t Gamma[MIRATH_VAR_GAMMA];
++-    ff_t aux[MIRATH_PARAM_TAU][MIRATH_VAR_FF_AUX_BYTES] = {0};
++-    ff_mu_t alpha_mid[MIRATH_PARAM_TAU][MIRATH_PARAM_RHO] = {0};
+++    ff_t aux[MIRATH_PARAM_TAU][MIRATH_VAR_FF_AUX_BYTES];
+++    ff_mu_t alpha_mid[MIRATH_PARAM_TAU][MIRATH_PARAM_RHO];
++ 
+++    memset(path, 0, sizeof(path));
+++    memset(S_share, 0, sizeof(S_share));
+++    memset(C_share, 0, sizeof(C_share));
+++    memset(v_share, 0, sizeof(v_share));
+++    memset(aux, 0, sizeof(aux));
+++    memset(alpha_mid, 0, sizeof(alpha_mid));
+++
++     int ret = 0;
++ 
++     /*
++@@ -41,8 +48,10 @@
++      * Phase 1: Computing Opened Evaluations.
++      * step 3
++      */
++-    uint8_t v_grinding[MIRATH_PARAM_HASH_2_MASK_BYTES] = {0};
++-    uint8_t shake_input[2 * MIRATH_SECURITY_BYTES + sizeof(uint64_t)] = {0};
+++    uint8_t v_grinding[MIRATH_PARAM_HASH_2_MASK_BYTES];
+++    uint8_t shake_input[2 * MIRATH_SECURITY_BYTES + sizeof(uint64_t)];
+++    memset(v_grinding, 0, sizeof(v_grinding));
+++    memset(shake_input, 0, sizeof(shake_input));
++     memcpy(&shake_input[0], h_mpc, 2 * MIRATH_SECURITY_BYTES);
++     memcpy(&shake_input[2 * MIRATH_SECURITY_BYTES], (uint8_t *)&ctr, sizeof(uint64_t));
++     mirath_tcith_expand_view_challenge(i_star, v_grinding, shake_input);
++@@ -68,12 +77,14 @@
++     }
++ 
++     // step 5, step 6, and 7
++-    mirath_ggm_tree_t tree = {0};
+++    mirath_ggm_tree_t tree;
+++    memset(tree, 0, sizeof(tree));
++     if (mirath_ggm_tree_partial_expand(tree, salt, path, path_length, psi_i_star)) {
++         return -1;
++     }
++ 
++-    mirath_ggm_tree_leaves_t seeds = {0};
+++    mirath_ggm_tree_leaves_t seeds;
+++    memset(seeds, 0, sizeof(seeds));
++     mirath_ggm_tree_get_leaves(seeds, tree);
++ 
++     hash_t h_sh;
++
+diff --git a/compcert/patches/fixed-barrier.patch b/compcert/patches/fixed-barrier.patch
+new file mode 100644
+index 0000000..aea165e
+--- /dev/null
++++ b/compcert/patches/fixed-barrier.patch
+@@ -0,0 +1,34 @@
++diff --git a/reference/arith/ff_mu.h b/reference/arith/ff_mu.h
++--- a/reference/arith/ff_mu.h
+++++ b/reference/arith/ff_mu.h
++@@ -4,6 +4,12 @@
++ #include <stdint.h>
++ #include "data_type.h"
++ 
+++#if defined(MIRATH_FIXED_BARRIER)
+++#define MIRATH_MASK_BARRIER(value) __asm__ volatile("" : "+r"(value))
+++#else
+++#define MIRATH_MASK_BARRIER(value) ((void)0)
+++#endif
+++
++ /// AES modulus
++ #define MODULUS 0x1B
++ 
++@@ -18,11 +24,15 @@ static inline ff_mu_t mirath_ff_mu_add(const ff_mu_t a, const ff_mu_t b) {
++ 
++ /// \return a*b
++ static inline ff_mu_t mirath_ff_mu_mult(const ff_mu_t a, const ff_mu_t b) {
++-    ff_mu_t result = -(a & 1) & b;
+++    ff_mu_t mask = -(a & 1);
+++    MIRATH_MASK_BARRIER(mask);
+++    ff_mu_t result = mask & b;
++     ff_mu_t tmp = b;
++     for(int i=1 ; i<8 ; i++) {
++         tmp = (tmp << 1) ^ (-(tmp >> 7) & MODULUS);
++-        result = result ^ (-(a >> i & 1) & tmp);
+++        mask = -(a >> i & 1);
+++        MIRATH_MASK_BARRIER(mask);
+++        result = result ^ (mask & tmp);
++     }
++     return result;
++ }
+diff --git a/compcert/patches/timecop-declassify.patch b/compcert/patches/timecop-declassify.patch
+new file mode 100644
+index 0000000..01b3604
+--- /dev/null
++++ b/compcert/patches/timecop-declassify.patch
+@@ -0,0 +1,70 @@
++diff --git a/timecop_declassify.h b/timecop_declassify.h
++new file mode 100644
++--- /dev/null
+++++ b/timecop_declassify.h
++@@ -0,0 +1,19 @@
+++#ifndef MIRATH_TIMECOP_DECLASSIFY_H
+++#define MIRATH_TIMECOP_DECLASSIFY_H
+++
+++#include <stddef.h>
+++
+++/*
+++ * Keep Valgrind client requests out of code parsed by CompCert.  Valgrind-only
+++ * objects call a small helper compiled by the host compiler; performance
+++ * objects preprocess this operation away completely.
+++ */
+++#ifdef MIRATH_TIMECOP_CT_CHECK
+++void mirath_timecop_unpoison(void *address, size_t length);
+++#define MIRATH_TIMECOP_UNPOISON(SRC, LEN) \
+++    mirath_timecop_unpoison((void *)(SRC), (size_t)(LEN))
+++#else
+++#define MIRATH_TIMECOP_UNPOISON(SRC, LEN) ((void)0)
+++#endif
+++
+++#endif /* MIRATH_TIMECOP_DECLASSIFY_H */
++diff --git a/mirath_keygen.c b/mirath_keygen.c
++--- a/mirath_keygen.c
+++++ b/mirath_keygen.c
++@@ -3,6 +3,7 @@
++ #include "mirath_matrix_ff.h"
++ #include "random.h"
++ #include "mirath_parsing.h"
+++#include "timecop_declassify.h"
++ 
++ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
++     seed_t seed_sk;
++@@ -17,6 +18,7 @@ int mirath_keygen(uint8_t *pk, uint8_t *sk) {
++ 
++     //step 2
++     randombytes(seed_pk, MIRATH_SECURITY_BYTES);
+++    MIRATH_TIMECOP_UNPOISON(seed_pk, MIRATH_SECURITY_BYTES);
++ 
++     // step 3
++     mirath_matrix_expand_seed_secret_matrix(S, C, seed_sk);
++diff --git a/tcith/mirath_sign.c b/tcith/mirath_sign.c
++--- a/tcith/mirath_sign.c
+++++ b/tcith/mirath_sign.c
++@@ -6,6 +6,7 @@
++ #include "mirath_parsing.h"
++ #include "mirath_ggm_tree.h"
++ #include "mirath_tcith.h"
+++#include "timecop_declassify.h"
++ 
++ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
++     uint8_t salt[MIRATH_PARAM_SALT_BYTES] = {0};
++@@ -39,6 +40,7 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
++     mirath_matrix_decompress_secret_key(S, C, H, pk, (const uint8_t *)sk);
++     // step 2
++     randombytes(salt, MIRATH_PARAM_SALT_BYTES);
+++    MIRATH_TIMECOP_UNPOISON(salt, MIRATH_PARAM_SALT_BYTES);
++ 
++     // step 3
++     randombytes(rseed, MIRATH_SECURITY_BYTES);
++@@ -92,6 +94,7 @@ int mirath_sign(uint8_t *sig_msg, uint8_t *msg, size_t msg_len, uint8_t *sk) {
++ 
++     // step 8
++     hash_finalize(h_mpc, &hash_mpc_ctx);
+++    MIRATH_TIMECOP_UNPOISON(h_mpc, sizeof(h_mpc));
++ 
++     /*
++      * Phase 3: Sharing Opening.
+diff --git a/compcert/run_all.sh b/compcert/run_all.sh
+new file mode 100755
+index 0000000..4bf8015
+--- /dev/null
++++ b/compcert/run_all.sh
+@@ -0,0 +1,57 @@
++#!/bin/sh
++set -eu
++
++# CompCert's OCaml frontend can exhaust the default container stack while
++# compiling MIRATH's large signing translation unit.
++ulimit -s unlimited 2>/dev/null || true
++
++script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
++parameter_request=${1:-all}
++commit_request=${2:-all}
++
++rounds=${ROUNDS:-15}
++warmups=${WARMUPS:-1}
++iterations=${ITERATIONS:-1}
++clang=${CLANG:-clang}
++ccomp=${CCOMP:-ccomp}
++variants=${VARIANTS:-all}
++
++case "$parameter_request" in
++    all) parameters="1b_fast 3b_fast" ;;
++    1b_fast|mirath_tcith_1b_fast) parameters="1b_fast" ;;
++    3b_fast|mirath_tcith_3b_fast) parameters="3b_fast" ;;
++    *) echo "unknown parameter: $parameter_request" >&2; exit 2 ;;
++esac
++
++case "$commit_request" in
++    all) commits="default sha3" ;;
++    default|sha3) commits="$commit_request" ;;
++    *) echo "unknown commit mode: $commit_request" >&2; exit 2 ;;
++esac
++
++for parameter in $parameters; do
++    for commit in $commits; do
++        # VARIANTS is intentionally split into build variant arguments.
++        # shellcheck disable=SC2086
++        "$script_dir/build_variants.py" \
++            --parameter "$parameter" \
++            --commit "$commit" \
++            --variants $variants \
++            --clang "$clang" \
++            --ccomp "$ccomp"
++
++        set -- \
++            "$script_dir/run_matrix.py" \
++            --parameter "$parameter" \
++            --commit "$commit" \
++            --variants $variants \
++            --rounds "$rounds" \
++            --warmups "$warmups" \
++            --iterations "$iterations"
++
++        if [ -n "${CPU:-}" ]; then
++            set -- "$@" --cpu "$CPU"
++        fi
++        "$@"
++    done
++done
+diff --git a/compcert/run_matrix.py b/compcert/run_matrix.py
+new file mode 100755
+index 0000000..49da12c
+--- /dev/null
++++ b/compcert/run_matrix.py
+@@ -0,0 +1,340 @@
++#!/usr/bin/env python3
++"""Run an interleaved MIRATH signing benchmark matrix and summarize it."""
++
++from __future__ import annotations
++
++import argparse
++import csv
++import hashlib
++import json
++import math
++import os
++import platform
++import statistics
++import subprocess
++import sys
++from datetime import datetime, timezone
++from pathlib import Path
++from typing import Any
++
++
++HERE = Path(__file__).resolve().parent
++ALL_VARIANTS = (
++    "ref-clang-original",
++    "ref-clang-fixed",
++    "ref-compcert",
++    "ref-compcert-Obranchless",
++    "ref-compcert-O0",
++)
++
++
++def positive_int(text: str) -> int:
++    value = int(text)
++    if value <= 0:
++        raise argparse.ArgumentTypeError("value must be positive")
++    return value
++
++
++def normalize_parameter(value: str) -> str:
++    aliases = {
++        "1b_fast": "mirath_tcith_1b_fast",
++        "3b_fast": "mirath_tcith_3b_fast",
++    }
++    normalized = aliases.get(value, value)
++    if normalized not in {"mirath_tcith_1b_fast", "mirath_tcith_3b_fast"}:
++        raise ValueError("parameter must be 1b_fast or 3b_fast")
++    return normalized
++
++
++def normalize_commit(value: str) -> str:
++    normalized = value.lower()
++    if normalized not in {"default", "sha3"}:
++        raise ValueError("commit must be default or sha3")
++    return normalized
++
++
++def resolve_variants(names: list[str]) -> list[str]:
++    groups = {
++        "all": list(ALL_VARIANTS[:4]),
++        "clang": list(ALL_VARIANTS[:2]),
++        "compcert": ["ref-compcert", "ref-compcert-Obranchless"],
++        "compcert-o0": ["ref-compcert-O0"],
++        "fallback": [
++            "ref-clang-original", "ref-clang-fixed", "ref-compcert-O0"
++        ],
++    }
++    selected: list[str] = []
++    for name in names:
++        for candidate in groups.get(name, [name]):
++            if candidate not in ALL_VARIANTS:
++                raise ValueError(f"unknown variant: {candidate}")
++            if candidate not in selected:
++                selected.append(candidate)
++    return selected
++
++
++def sha256(path: Path) -> str:
++    digest = hashlib.sha256()
++    with path.open("rb") as source:
++        for chunk in iter(lambda: source.read(1024 * 1024), b""):
++            digest.update(chunk)
++    return digest.hexdigest()
++
++
++def median_absolute_deviation(values: list[float]) -> float:
++    center = statistics.median(values)
++    return statistics.median(abs(value - center) for value in values)
++
++
++def run_sample(binary: Path, warmups: int, iterations: int, sample: int,
++               timeout: float) -> dict[str, Any]:
++    completed = subprocess.run(
++        [str(binary), str(warmups), str(iterations), str(sample)],
++        check=True, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
++        timeout=timeout,
++    )
++    lines = [line for line in completed.stdout.splitlines() if line.strip()]
++    if not lines:
++        raise RuntimeError(f"{binary} produced no result")
++    try:
++        result = json.loads(lines[-1])
++    except json.JSONDecodeError as error:
++        raise RuntimeError(f"invalid JSON from {binary}: {lines[-1]!r}") from error
++    required = {"sample", "iterations", "elapsed_ns", "ns_per_sign",
++                "signature_hash"}
++    missing = sorted(required - result.keys())
++    if missing:
++        raise RuntimeError(f"missing fields from {binary}: {', '.join(missing)}")
++    return result
++
++
++def execution_environment(cpu: int | None) -> dict[str, Any]:
++    cpu_model = None
++    microcode = None
++    cpuinfo = Path("/proc/cpuinfo")
++    if cpuinfo.is_file():
++        for line in cpuinfo.read_text(encoding="utf-8", errors="replace").splitlines():
++            key, separator, value = line.partition(":")
++            if not separator:
++                continue
++            if key.strip() == "model name" and cpu_model is None:
++                cpu_model = value.strip()
++            if key.strip() == "microcode" and microcode is None:
++                microcode = value.strip()
++    try:
++        affinity = sorted(os.sched_getaffinity(0))
++    except AttributeError:
++        affinity = None
++    governor = None
++    if cpu is not None:
++        path = Path(f"/sys/devices/system/cpu/cpu{cpu}/cpufreq/scaling_governor")
++        if path.is_file():
++            governor = path.read_text(encoding="utf-8").strip()
++    return {
++        "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
++        "system": platform.system(),
++        "kernel": platform.release(),
++        "machine": platform.machine(),
++        "cpu_model": cpu_model or platform.processor() or None,
++        "microcode": microcode,
++        "requested_cpu": cpu,
++        "process_affinity": affinity,
++        "scaling_governor": governor,
++    }
++
++
++def summarize_variant(values: list[float]) -> dict[str, Any]:
++    return {
++        "samples": len(values),
++        "median_ns_per_sign": statistics.median(values),
++        "mad_ns_per_sign": median_absolute_deviation(values),
++        "min_ns_per_sign": min(values),
++        "max_ns_per_sign": max(values),
++    }
++
++
++def paired_ratio(rows: dict[str, dict[int, float]], numerator: str,
++                 denominator: str) -> dict[str, Any] | None:
++    if numerator not in rows or denominator not in rows:
++        return None
++    samples = sorted(set(rows[numerator]) & set(rows[denominator]))
++    ratios = [rows[numerator][sample] / rows[denominator][sample]
++              for sample in samples]
++    ratio = statistics.median(ratios)
++    return {
++        "numerator": numerator,
++        "denominator": denominator,
++        "samples": len(ratios),
++        "median_paired_ratio": ratio,
++        "median_paired_overhead_percent": (ratio - 1.0) * 100.0,
++    }
++
++
++def main() -> int:
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--parameter", default="1b_fast")
++    parser.add_argument("--commit", default="default")
++    parser.add_argument("--variants", nargs="+", default=["all"])
++    parser.add_argument("--build-root", type=Path, default=HERE / "build")
++    parser.add_argument("--output-dir", type=Path, default=HERE / "results")
++    parser.add_argument("--rounds", type=positive_int, default=15)
++    parser.add_argument("--warmups", type=int, default=1)
++    parser.add_argument("--iterations", type=positive_int, default=1)
++    parser.add_argument("--sample-base", type=int, default=1)
++    parser.add_argument("--timeout", type=float, default=1800.0)
++    parser.add_argument("--cpu", type=int,
++                        help="pin this process and its children to one Linux CPU")
++    parser.add_argument("--allow-signature-mismatch", action="store_true")
++    args = parser.parse_args()
++    if args.warmups < 0:
++        parser.error("--warmups must not be negative")
++    if args.timeout <= 0:
++        parser.error("--timeout must be positive")
++    try:
++        parameter = normalize_parameter(args.parameter)
++        commit = normalize_commit(args.commit)
++        selected = resolve_variants(args.variants)
++    except ValueError as error:
++        parser.error(str(error))
++
++    if args.cpu is not None:
++        if args.cpu < 0:
++            parser.error("--cpu must not be negative")
++        try:
++            os.sched_setaffinity(0, {args.cpu})
++        except AttributeError:
++            parser.error("--cpu is only supported where sched_setaffinity exists")
++        except OSError as error:
++            parser.error(f"could not pin to CPU {args.cpu}: {error}")
++
++    build_root = args.build_root.expanduser().resolve()
++    output_dir = args.output_dir.expanduser().resolve() / parameter / commit
++    output_dir.mkdir(parents=True, exist_ok=True)
++    binaries: dict[str, Path] = {}
++    build_metadata: dict[str, Any] = {}
++    for name in selected:
++        root = build_root / parameter / commit / name
++        binary = root / "mirath-sign-workload"
++        metadata_path = root / "metadata.json"
++        if not binary.is_file():
++            parser.error(f"missing binary for {name}: {binary}")
++        if not metadata_path.is_file():
++            parser.error(f"missing build metadata for {name}: {metadata_path}")
++        binaries[name] = binary
++        build_metadata[name] = json.loads(metadata_path.read_text(encoding="utf-8"))
++
++    raw_rows: list[dict[str, Any]] = []
++    values: dict[str, list[float]] = {name: [] for name in selected}
++    paired_values: dict[str, dict[int, float]] = {name: {} for name in selected}
++
++    for round_index in range(args.rounds):
++        sample = args.sample_base + round_index
++        shift = round_index % len(selected)
++        order = selected[shift:] + selected[:shift]
++        if (round_index // len(selected)) % 2:
++            order.reverse()
++        signatures: dict[str, str] = {}
++        for position, name in enumerate(order, start=1):
++            print(f"round {round_index + 1}/{args.rounds}, "
++                  f"{position}/{len(order)}: {name}", flush=True)
++            result = run_sample(binaries[name], args.warmups, args.iterations,
++                                sample, args.timeout)
++            if int(result["sample"]) != sample:
++                raise RuntimeError(f"{name} returned the wrong sample id")
++            value = float(result["ns_per_sign"])
++            if not math.isfinite(value) or value <= 0:
++                raise RuntimeError(f"{name} returned invalid timing: {value}")
++            signature = str(result["signature_hash"])
++            signatures[name] = signature
++            values[name].append(value)
++            paired_values[name][sample] = value
++            raw_rows.append({
++                "round": round_index + 1,
++                "sample": sample,
++                "variant": name,
++                "order": position,
++                "elapsed_ns": int(result["elapsed_ns"]),
++                "iterations": int(result["iterations"]),
++                "ns_per_sign": value,
++                "signature_hash": signature,
++            })
++        if len(set(signatures.values())) != 1 and not args.allow_signature_mismatch:
++            details = ", ".join(f"{name}={value}"
++                                for name, value in signatures.items())
++            raise RuntimeError(f"signature mismatch for sample {sample}: {details}")
++
++    raw_path = output_dir / "raw.csv"
++    with raw_path.open("w", newline="", encoding="utf-8") as output:
++        writer = csv.DictWriter(output, fieldnames=raw_rows[0].keys())
++        writer.writeheader()
++        writer.writerows(raw_rows)
++
++    ratio_specs = {
++        "barrier_over_original":
++            ("ref-clang-fixed", "ref-clang-original"),
++        "compcert_over_clang_original":
++            ("ref-compcert", "ref-clang-original"),
++        "fixed_over_compcert":
++            ("ref-clang-fixed", "ref-compcert"),
++        "compcert_Obranchless_over_compcert_O":
++            ("ref-compcert-Obranchless", "ref-compcert"),
++        "compcert_Obranchless_over_clang_original":
++            ("ref-compcert-Obranchless", "ref-clang-original"),
++        "fixed_over_compcert_Obranchless":
++            ("ref-clang-fixed", "ref-compcert-Obranchless"),
++        "compcert_O0_over_clang_original":
++            ("ref-compcert-O0", "ref-clang-original"),
++        "fixed_over_compcert_O0":
++            ("ref-clang-fixed", "ref-compcert-O0"),
++    }
++    ratios = {
++        label: result
++        for label, (numerator, denominator) in ratio_specs.items()
++        if (result := paired_ratio(paired_values, numerator, denominator)) is not None
++    }
++    summary = {
++        "schema": 1,
++        "parameter": parameter,
++        "commit": commit,
++        "rounds": args.rounds,
++        "warmups_per_process": args.warmups,
++        "signatures_per_timed_batch": args.iterations,
++        "variants": {name: summarize_variant(values[name]) for name in selected},
++        "paired_ratios": ratios,
++        "execution_environment": execution_environment(args.cpu),
++        "signature_hashes_matched": all(
++            len({row["signature_hash"] for row in raw_rows
++                 if row["sample"] == sample}) == 1
++            for sample in {row["sample"] for row in raw_rows}
++        ),
++        "artifacts": {
++            "raw_csv": str(raw_path),
++            "binaries": {
++                name: {
++                    "path": str(path),
++                    "sha256": sha256(path),
++                    "size": path.stat().st_size,
++                }
++                for name, path in binaries.items()
++            },
++        },
++    }
++    summary_path = output_dir / "summary.json"
++    manifest_path = output_dir / "build-manifest.json"
++    summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
++    manifest_path.write_text(json.dumps(build_metadata, indent=2) + "\n",
++                             encoding="utf-8")
++    print(json.dumps(summary, indent=2))
++    print(f"wrote {raw_path}")
++    print(f"wrote {summary_path}")
++    print(f"wrote {manifest_path}")
++    return 0
++
++
++if __name__ == "__main__":
++    try:
++        raise SystemExit(main())
++    except (OSError, RuntimeError, subprocess.CalledProcessError,
++            subprocess.TimeoutExpired) as error:
++        print(f"error: {error}", file=sys.stderr)
++        raise SystemExit(1)
+diff --git a/compcert/run_valgrind.sh b/compcert/run_valgrind.sh
+new file mode 100755
+index 0000000..e237e1d
+--- /dev/null
++++ b/compcert/run_valgrind.sh
+@@ -0,0 +1,43 @@
++#!/bin/sh
++set -eu
++
++script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
++case ${1:-1b_fast} in
++    1b_fast) parameter=mirath_tcith_1b_fast ;;
++    3b_fast) parameter=mirath_tcith_3b_fast ;;
++    mirath_tcith_1b_fast|mirath_tcith_3b_fast) parameter=$1 ;;
++    *)
++        echo "invalid parameter: $1" >&2
++        exit 2
++        ;;
++esac
++commit=${2:-default}
++variant=${3:-ref-compcert}
++binary="$script_dir/build/$parameter/$commit/$variant/mirath-sign-valgrind"
++
++ulimit -s unlimited 2>/dev/null || true
++
++if [ ! -x "$binary" ]; then
++    echo "missing binary: $binary" >&2
++    echo "build that variant with build_variants.py first" >&2
++    exit 2
++fi
++
++if command -v nm >/dev/null 2>&1; then
++    if ! nm "$binary" 2>/dev/null | grep -q 'mirath_timecop_unpoison'; then
++        echo "stale Valgrind binary without MIRATH declassification hooks: $binary" >&2
++        echo "rebuild that variant with the current build_variants.py" >&2
++        exit 2
++    fi
++fi
++
++exec valgrind \
++    --tool=memcheck \
++    --track-origins=yes \
++    --read-var-info=yes \
++    --leak-check=no \
++    --num-callers=50 \
++    --max-stackframe=9544720 \
++    --error-exitcode=99 \
++    -s \
++    "$binary"
+diff --git a/compcert/sign_workload.c b/compcert/sign_workload.c
+new file mode 100644
+index 0000000..4fdf231
+--- /dev/null
++++ b/compcert/sign_workload.c
+@@ -0,0 +1,149 @@
++/*
++ * Deterministic MIRATH signing workload shared by every compiler variant.
++ *
++ * Only the crypto_sign calls are timed. Key generation, DRBG setup, warm-up,
++ * verification, and result reporting stay outside the measured interval.
++ */
++#define _POSIX_C_SOURCE 200809L
++
++#include <errno.h>
++#include <inttypes.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <time.h>
++
++#include "api.h"
++#include "rng.h"
++
++#define MESSAGE_LENGTH 64U
++#define SEED_LENGTH 48U
++
++static int parse_count(const char *text, uint64_t *value) {
++    char *end = NULL;
++    unsigned long long parsed;
++
++    errno = 0;
++    parsed = strtoull(text, &end, 10);
++    if (errno != 0 || end == text || *end != '\0') {
++        return -1;
++    }
++    *value = (uint64_t)parsed;
++    return 0;
++}
++
++static void make_seed(unsigned char seed[SEED_LENGTH], uint64_t sample,
++                      unsigned char domain) {
++    size_t i;
++
++    for (i = 0; i < SEED_LENGTH; ++i) {
++        uint64_t shift = (uint64_t)(i & 7U) * 8U;
++        seed[i] = (unsigned char)(domain ^ (unsigned char)(17U * i) ^
++                                  (unsigned char)(sample >> shift));
++    }
++}
++
++static uint64_t monotonic_ns(void) {
++    struct timespec now;
++#ifdef CLOCK_MONOTONIC_RAW
++    const clockid_t clock_id = CLOCK_MONOTONIC_RAW;
++#else
++    const clockid_t clock_id = CLOCK_MONOTONIC;
++#endif
++
++    if (clock_gettime(clock_id, &now) != 0) {
++        perror("clock_gettime");
++        exit(2);
++    }
++    return (uint64_t)now.tv_sec * UINT64_C(1000000000) +
++           (uint64_t)now.tv_nsec;
++}
++
++static uint64_t fnv1a64(const unsigned char *data, size_t length) {
++    uint64_t hash = UINT64_C(14695981039346656037);
++    size_t i;
++
++    for (i = 0; i < length; ++i) {
++        hash ^= data[i];
++        hash *= UINT64_C(1099511628211);
++    }
++    return hash;
++}
++
++int main(int argc, char **argv) {
++    unsigned char message[MESSAGE_LENGTH];
++    unsigned char opened[MESSAGE_LENGTH];
++    unsigned char public_key[CRYPTO_PUBLICKEYBYTES];
++    unsigned char secret_key[CRYPTO_SECRETKEYBYTES];
++    unsigned char signed_message[CRYPTO_BYTES + MESSAGE_LENGTH];
++    unsigned char seed[SEED_LENGTH];
++    unsigned long long opened_length = 0;
++    unsigned long long signed_length = 0;
++    uint64_t warmup_count;
++    uint64_t iteration_count;
++    uint64_t sample;
++    uint64_t start;
++    uint64_t elapsed;
++    uint64_t i;
++    uint64_t signature_hash;
++    int sign_status = 0;
++
++    if (argc != 4 || parse_count(argv[1], &warmup_count) != 0 ||
++        parse_count(argv[2], &iteration_count) != 0 ||
++        parse_count(argv[3], &sample) != 0 || iteration_count == 0) {
++        fprintf(stderr, "usage: %s WARMUPS ITERATIONS SAMPLE_ID\n", argv[0]);
++        return 2;
++    }
++
++    for (i = 0; i < MESSAGE_LENGTH; ++i) {
++        message[i] = (unsigned char)(0xA5U ^ (unsigned char)(29U * i) ^
++                                     (unsigned char)(sample >> ((i & 7U) * 8U)));
++    }
++
++    make_seed(seed, sample, 0x11U);
++    randombytes_init(seed, NULL, 256);
++    if (crypto_sign_keypair(public_key, secret_key) != 0) {
++        fputs("crypto_sign_keypair failed\n", stderr);
++        return 3;
++    }
++
++    make_seed(seed, sample, 0x22U);
++    randombytes_init(seed, NULL, 256);
++    for (i = 0; i < warmup_count; ++i) {
++        if (crypto_sign(signed_message, &signed_length, message, MESSAGE_LENGTH,
++                        secret_key) != 0) {
++            fputs("warm-up crypto_sign failed\n", stderr);
++            return 4;
++        }
++    }
++
++    /* Every implementation times the same DRBG stream after warm-up. */
++    make_seed(seed, sample, 0x33U);
++    randombytes_init(seed, NULL, 256);
++    start = monotonic_ns();
++    for (i = 0; i < iteration_count; ++i) {
++        sign_status |= crypto_sign(signed_message, &signed_length, message,
++                                   MESSAGE_LENGTH, secret_key);
++    }
++    elapsed = monotonic_ns() - start;
++
++    if (sign_status != 0) {
++        fputs("timed crypto_sign failed\n", stderr);
++        return 5;
++    }
++    if (crypto_sign_open(opened, &opened_length, signed_message, signed_length,
++                         public_key) != 0 || opened_length != MESSAGE_LENGTH ||
++        memcmp(opened, message, MESSAGE_LENGTH) != 0) {
++        fputs("post-benchmark verification failed\n", stderr);
++        return 6;
++    }
++
++    signature_hash = fnv1a64(signed_message, (size_t)signed_length);
++    printf("{\"sample\":%" PRIu64 ",\"iterations\":%" PRIu64
++           ",\"elapsed_ns\":%" PRIu64 ",\"ns_per_sign\":%.3f"
++           ",\"signature_hash\":\"%016" PRIx64 "\"}\n",
++           sample, iteration_count, elapsed,
++           (double)elapsed / (double)iteration_count, signature_hash);
++    return 0;
++}
+diff --git a/compcert/timecop_declassify.c b/compcert/timecop_declassify.c
+new file mode 100644
+index 0000000..f46ff62
+--- /dev/null
++++ b/compcert/timecop_declassify.c
+@@ -0,0 +1,9 @@
++/* Valgrind client-request bridge for CompCert-built MIRATH objects. */
++
++#include <stddef.h>
++
++#include <valgrind/memcheck.h>
++
++void mirath_timecop_unpoison(void *address, size_t length) {
++    (void)VALGRIND_MAKE_MEM_DEFINED(address, length);
++}
+diff --git a/compcert/valgrind_sign_workload.c b/compcert/valgrind_sign_workload.c
+new file mode 100644
+index 0000000..7ff4af5
+--- /dev/null
++++ b/compcert/valgrind_sign_workload.c
+@@ -0,0 +1,38 @@
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++#include "toolchain_randombytes.h"
++
++#define TIMECOP_NUMBER_OF_EXECUTION 1
++#define max_message_length 3300
++
++int main() {
++	unsigned char *sm;
++	unsigned long long smlen = 0;
++	//unsigned long long *smlen;
++	unsigned char *m;
++	unsigned long long mlen = 0;
++	unsigned char sk[CRYPTO_SECRETKEYBYTES] = {0};
++	int result = 2;
++	for (int i = 0; i < TIMECOP_NUMBER_OF_EXECUTION; i++) {
++		mlen = 33*(i+1);
++		m = (unsigned char *)calloc(mlen, sizeof(unsigned char));
++		sm = (unsigned char *)calloc(mlen+CRYPTO_BYTES, sizeof(unsigned char));
++
++		ct_randombytes(m, mlen);
++		unsigned char public_key[CRYPTO_PUBLICKEYBYTES] = {0};
++		(void)crypto_sign_keypair(public_key, sk);
++
++		poison(sk, (CRYPTO_SECRETKEYBYTES / 2) * sizeof(unsigned char));
++		result = crypto_sign(sm, &smlen, m, mlen, sk);
++		unpoison(sk, (CRYPTO_SECRETKEYBYTES / 2) * sizeof(unsigned char));
++		free(sm);
++		free(m);
++	}
++	return result;
++}

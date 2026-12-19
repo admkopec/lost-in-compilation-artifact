@@ -1,0 +1,37 @@
+diff --git a/memcheck/tests/Makefile.am b/memcheck/tests/Makefile.am
+index a4844a056..2e6efba39 100644
+--- a/memcheck/tests/Makefile.am
++++ b/memcheck/tests/Makefile.am
+@@ -456,6 +456,14 @@ EXTRA_DIST = \
+ 	varinfo6.vgtest varinfo6.stdout.exp varinfo6.stderr.exp \
+ 		varinfo6.stderr.exp-ppc64 \
+ 	varinforestrict.vgtest varinforestrict.stderr.exp \
++	varlat.vgtest varlat.stderr.exp \
++	varlat-env.vgtest varlat-env.stderr.exp \
++	varlat-no.vgtest varlat-no.stderr.exp \
++	varlat-yes.vgtest varlat-yes.stderr.exp \
++	varlat2.vgtest varlat2.stderr.exp \
++	varlat2-env.vgtest varlat2-env.stderr.exp \
++	varlat2-no.vgtest varlat2-no.stderr.exp \
++	varlat2-yes.vgtest varlat2-yes.stderr.exp \
+ 	vcpu_bz2.stdout.exp vcpu_bz2.vgtest \
+ 	vcpu_fbench.stdout.exp vcpu_fbench.vgtest \
+ 	vcpu_fnfns.stdout.exp vcpu_fnfns.stdout.exp-glibc28-amd64 \
+@@ -574,6 +582,7 @@ check_PROGRAMS = \
+ 	varinfo1 varinfo2 varinfo3 varinfo4 \
+ 	varinfo5 varinfo5so.so varinfo6 \
+ 	varinforestrict \
++	varlat varlat2 \
+ 	vcpu_fbench vcpu_fnfns \
+ 	wcs \
+ 	wcscat \
+@@ -933,6 +942,9 @@ else
+ endif
+ varinforestrict_CFLAGS	= $(AM_CFLAGS) -O0 -g @FLAG_W_NO_MAYBE_UNINITIALIZED@
+ 
++varlat_CFLAGS		= $(AM_CFLAGS) @FLAG_W_NO_UNINITIALIZED@
++varlat2_CFLAGS		= $(AM_CFLAGS) @FLAG_W_NO_UNINITIALIZED@
++
+ # Build shared object for wrap7
+ wrap7_SOURCES           = wrap7.c
+ wrap7_DEPENDENCIES      = wrap7so.so

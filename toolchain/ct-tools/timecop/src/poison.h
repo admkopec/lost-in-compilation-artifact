@@ -1,3 +1,4 @@
+// Inspired by Timecop's poison.h: https://www.post-apocalyptic-crypto.org/timecop/
 #ifndef POISON_H
 #define POISON_H
 

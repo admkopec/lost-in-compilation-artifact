@@ -1,0 +1,239 @@
+{
+  "sources": {
+    "c-fn-dsa": {
+      "kind": "git",
+      "path": "sources/c-fn-dsa"
+    },
+    "compcert-3.17": {
+      "kind": "git",
+      "path": "sources/compcert"
+    },
+    "compcert-ct-preserv": {
+      "kind": "manual-archive",
+      "url": "https://dl.acm.org/do/10.1145/3373097/full/popl20main-p31-p-3371075-artifact-accepted-archive.zip",
+      "sha256": "8b06490c566bd52ab3665830c9229b0786379617df7244b0ef3bed78d619ec14",
+      "filename": "popl20main-p31-p-3371075-artifact-accepted-archive.zip",
+      "strip_prefix": "compcert-ct-preserv"
+    },
+    "itzmeanjan-ml-dsa": {
+      "kind": "git",
+      "path": "sources/itzmeanjan-ml-dsa"
+    },
+    "itzmeanjan-sphincs-plus": {
+      "kind": "git",
+      "path": "sources/itzmeanjan-sphincs-plus"
+    },
+    "masked-dilithium": {
+      "kind": "git",
+      "path": "sources/masked-dilithium"
+    },
+    "masked-falcon": {
+      "kind": "git",
+      "path": "sources/masked-falcon"
+    },
+    "mirath-2.1.0": {
+      "kind": "archive",
+      "url": "https://pqc-mirath.org/assets/downloads/mirath_v2.1.0.zip",
+      "sha256": "a61d043ca512a74a36f41888f8c889afff0b99a765cf3cc51c75b1a6089053d5",
+      "filename": "mirath_v2.1.0.zip",
+      "strip_prefix": "mirath_v2.1.0"
+    },
+    "mldsa-native": {
+      "kind": "git",
+      "path": "sources/mldsa-native"
+    },
+    "mqom-submission-2.1": {
+      "kind": "archive",
+      "url": "https://www.mqom.org/docs/mqom-v2.1.zip",
+      "sha256": "8a23dbe24bb2ebbb8ad30a26a70342c9b055c7e18929b0acc16b8aea3ed64a70",
+      "filename": "mqom-v2.1.zip",
+      "strip_prefix": "submission_package_v2_1"
+    },
+    "perk-2.2.0": {
+      "kind": "archive",
+      "url": "https://pqc-perk.org/assets/downloads/perk-v2.2.0.zip",
+      "sha256": "eec3937f341daf90a0eb9bd09143fdef21f0baa3ebbcbff3e7ad2e9d59327820",
+      "filename": "perk-v2.2.0.zip",
+      "strip_prefix": "perk-v2.2.0"
+    },
+    "pqcrystals-dilithium": {
+      "kind": "git",
+      "path": "sources/pqcrystals-dilithium"
+    },
+    "ryde-2.1.0": {
+      "kind": "archive",
+      "url": "https://pqc-ryde.org/assets/downloads/ryde_v2.1.0.zip",
+      "sha256": "6c1944571c54a1719376b28ebf5963882a8b8bfbadec41cbb6dd2e7cea74bb6a",
+      "filename": "ryde_v2.1.0.zip",
+      "strip_prefix": "ryde_v2.1.0"
+    },
+    "sidechannel-resistent": {
+      "kind": "git",
+      "path": "sources/sidechannel-resistent"
+    },
+    "slhdsa-c": {
+      "kind": "git",
+      "path": "sources/slhdsa-c"
+    },
+    "sphincsplus": {
+      "kind": "git",
+      "path": "sources/sphincsplus"
+    },
+    "valgrind": {
+      "kind": "git",
+      "path": "sources/valgrind"
+    },
+    "valgrind-varlat-patch-20240808": {
+      "kind": "file",
+      "url": "https://kyberslash.cr.yp.to/valgrind-varlat-patch-20240808.txt",
+      "sha256": "b4fe3b9f1badcbec078e2dda08718ccc1571d3cf4f79c4b80ef6adb157d3999e",
+      "filename": "valgrind-varlat-patch-20240808.txt"
+    }
+  },
+  "targets": [
+    {
+      "source": "sidechannel-resistent",
+      "destination": "evaluated-implementations/hash-based/slh-dsa/sidechannel-resistent-main",
+      "patches": ["patches/sidechannel-resistent/evaluated.patch"]
+    },
+    {
+      "source": "slhdsa-c",
+      "destination": "evaluated-implementations/hash-based/slh-dsa/slhdsa-c-main",
+      "patches": ["patches/slhdsa-c/evaluated.patch"]
+    },
+    {
+      "source": "itzmeanjan-sphincs-plus",
+      "destination": "evaluated-implementations/hash-based/slh-dsa/sphincs-plus-master",
+      "patches": ["patches/itzmeanjan-sphincs-plus/evaluated.patch"]
+    },
+    {
+      "source": "sphincsplus",
+      "destination": "evaluated-implementations/hash-based/slh-dsa/sphincsplus-master",
+      "patches": ["patches/sphincsplus/evaluated.patch"]
+    },
+    {
+      "source": "c-fn-dsa",
+      "destination": "evaluated-implementations/lattice/fn-dsa/c-fn-dsa",
+      "patches": ["patches/c-fn-dsa/evaluated.patch"]
+    },
+    {
+      "source": "masked-falcon",
+      "destination": "evaluated-implementations/lattice/fn-dsa/masked_FALCON",
+      "components": [
+        {"source": "c-fn-dsa", "destination": "c-fn-dsa-main"}
+      ],
+      "patches": ["patches/masked-falcon/evaluated.patch"]
+    },
+    {
+      "source": "itzmeanjan-ml-dsa",
+      "destination": "evaluated-implementations/lattice/ml-dsa/itzmeanjan-ml-dsa",
+      "patches": ["patches/itzmeanjan-ml-dsa/evaluated.patch"]
+    },
+    {
+      "source": "itzmeanjan-ml-dsa",
+      "destination": "patched-implementations/fixed-constant-time/itzmeanjan-ml-dsa",
+      "patches": ["patches/itzmeanjan-ml-dsa/fixed-constant-time.patch"]
+    },
+    {
+      "source": "masked-dilithium",
+      "destination": "evaluated-implementations/lattice/ml-dsa/masked_dilithium",
+      "patches": ["patches/masked-dilithium/evaluated.patch"]
+    },
+    {
+      "source": "mldsa-native",
+      "destination": "evaluated-implementations/lattice/ml-dsa/mldsa-native",
+      "patches": ["patches/mldsa-native/evaluated.patch"]
+    },
+    {
+      "source": "pqcrystals-dilithium",
+      "destination": "evaluated-implementations/lattice/ml-dsa/pqcrystals-dilithium",
+      "patches": ["patches/pqcrystals-dilithium/evaluated.patch"]
+    },
+    {
+      "source": "mirath-2.1.0",
+      "destination": "evaluated-implementations/mpc-in-the-head/mirath-v2.1.0",
+      "copies": [
+        {
+          "from": "Optimized_Implementation/mirath_tcith",
+          "to": "Optimized_Implementation/mirath_tcith/avx"
+        }
+      ],
+      "patches": ["patches/mirath/evaluated.patch"]
+    },
+    {
+      "source": "mirath-2.1.0",
+      "destination": "patched-implementations/compcert-patched/mirath",
+      "copies": [
+        {
+          "from": "Optimized_Implementation/mirath_tcith",
+          "to": "Optimized_Implementation/mirath_tcith/avx"
+        }
+      ],
+      "patches": [
+        "patches/mirath/evaluated.patch",
+        "patches/mirath/compcert.patch"
+      ]
+    },
+    {
+      "source": "perk-2.2.0",
+      "destination": "evaluated-implementations/mpc-in-the-head/perk-v2.2.0",
+      "patches": ["patches/perk/evaluated.patch"]
+    },
+    {
+      "source": "perk-2.2.0",
+      "destination": "patched-implementations/fixed-constant-time/perk-v2.2.0",
+      "patches": [
+        "patches/perk/evaluated.patch",
+        "patches/perk/fixed-constant-time.patch"
+      ]
+    },
+    {
+      "source": "perk-2.2.0",
+      "destination": "patched-implementations/compcert-patched/perk",
+      "patches": [
+        "patches/perk/evaluated.patch",
+        "patches/perk/compcert.patch"
+      ]
+    },
+    {
+      "source": "ryde-2.1.0",
+      "destination": "evaluated-implementations/mpc-in-the-head/ryde_v2.1.0",
+      "patches": ["patches/ryde/evaluated.patch"]
+    },
+    {
+      "source": "ryde-2.1.0",
+      "destination": "patched-implementations/fixed-constant-time/ryde_v2.1.0",
+      "patches": [
+        "patches/ryde/evaluated.patch",
+        "patches/ryde/fixed-constant-time.patch"
+      ]
+    },
+    {
+      "source": "mqom-submission-2.1",
+      "destination": "evaluated-implementations/mpc-in-the-head/mqom-v2.1",
+      "patches": ["patches/mqom/evaluated.patch"]
+    },
+    {
+      "source": "compcert-3.17",
+      "destination": "toolchain/ct-tools/compcert"
+    },
+    {
+      "source": "compcert-ct-preserv",
+      "destination": "toolchain/ct-tools/compcert-ct"
+    },
+    {
+      "source": "valgrind",
+      "destination": "toolchain/ct-tools/valgrind-git",
+      "remote_patches": [
+        {
+          "source": "valgrind-varlat-patch-20240808",
+          "exclude": ["memcheck/tests/Makefile.am"]
+        }
+      ],
+      "patches": [
+        "patches/valgrind/20240808-makefile-rebase.patch",
+        "patches/valgrind/artifact-build.patch"
+      ]
+    }
+  ]
+}

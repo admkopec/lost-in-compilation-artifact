@@ -1,0 +1,4419 @@
+diff --git a/Optimized_Implementation/ryde1f/CMakeLists.txt b/Optimized_Implementation/ryde1f/CMakeLists.txt
+index 6cd0855..7c019ba 100644
+--- a/Optimized_Implementation/ryde1f/CMakeLists.txt
++++ b/Optimized_Implementation/ryde1f/CMakeLists.txt
+@@ -20,7 +20,7 @@ endif()
+ set(ALLOWED_WARNINGS " -Wall -Wextra -Wno-unused-function -flto=auto")
+ set(NEEDED_OPT_FLAGS " -mpclmul -msse2 -mavx -mavx2 -maes")
+ set(CMAKE_C_FLAGS_DEBUG "-g -O0 -gdwarf-5 -Wall ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -g -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+ 
+ set(ASM_OPTIONS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+ set(CMAKE_ASM_FLAGS "${CFLAGS} ${ASM_OPTIONS}" )
+@@ -43,3 +43,4 @@ add_subdirectory(src)
+ add_subdirectory(nist)
+ add_subdirectory(bench)
+ add_subdirectory(example)
++add_subdirectory(ct_tests)
+diff --git a/Optimized_Implementation/ryde1f/ct_tests/CMakeLists.txt b/Optimized_Implementation/ryde1f/ct_tests/CMakeLists.txt
+new file mode 100644
+index 0000000..c8cfcdd
+--- /dev/null
++++ b/Optimized_Implementation/ryde1f/ct_tests/CMakeLists.txt
+@@ -0,0 +1,34 @@
++enable_language(C)
++get_property(scheme_targets DIRECTORY ${CMAKE_SOURCE_DIR}/src PROPERTY BUILDSYSTEM_TARGETS)
++
++message(STATUS "${SCHEME} Timecop")
++
++set(TIMECOP_SIGN_SRC timecop/taint_crypto_sign.c ../nist/sign.c)
++set(TIMECOP_KEYGEN_SRC timecop/taint_crypto_sign_keypair.c ../nist/sign.c)
++set(TIMECOP_HDR ../nist/api.h)
++
++set(lib ${PROJECT_NAME}-${PARAMETER})
++set(TIMECOP_SIGN_APP timecop-sign-${lib})
++set(TIMECOP_KEYGEN_APP timecop-keygen-${lib})
++string(REPLACE - "" INSTANCE ${lib})
++string(TOUPPER "${INSTANCE}" PARAMETER_SET)
++
++message(STATUS "Creating test target: ${TIMECOP_SIGN_APP}")
++
++add_executable(${TIMECOP_SIGN_APP} ${TIMECOP_SIGN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_SIGN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_SIGN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_SIGN_APP} ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
++
++message(STATUS "Creating test target: ${TIMECOP_KEYGEN_APP}")
++
++add_executable(${TIMECOP_KEYGEN_APP} ${TIMECOP_KEYGEN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_KEYGEN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_KEYGEN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_KEYGEN_APP} ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
+diff --git a/Optimized_Implementation/ryde1f/ct_tests/timecop/taint_crypto_sign.c b/Optimized_Implementation/ryde1f/ct_tests/timecop/taint_crypto_sign.c
+new file mode 100644
+index 0000000..6965253
+--- /dev/null
++++ b/Optimized_Implementation/ryde1f/ct_tests/timecop/taint_crypto_sign.c
+@@ -0,0 +1,39 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++#include "toolchain_randombytes.h"
++
++#define TIMECOP_NUMBER_OF_EXECUTION 1
++#define max_message_length 3300
++
++int main(void) {
++	unsigned char *sm;
++	unsigned long smlen = 0;
++	//unsigned long *smlen;
++	unsigned char *m;
++	unsigned long long mlen = 0;
++	unsigned char sk[CRYPTO_SECRETKEYBYTES] = {0};
++	int result = 2 ; 
++	for (int i = 0; i < TIMECOP_NUMBER_OF_EXECUTION; i++) {
++		mlen = 33*(i+1);
++		m = (unsigned char *)calloc(mlen, sizeof(unsigned char));
++		sm = (unsigned char *)calloc(mlen+CRYPTO_BYTES, sizeof(unsigned char));
++
++		ct_randombytes(m, mlen);
++		unsigned char public_key[CRYPTO_PUBLICKEYBYTES] = {0};
++		(void)crypto_sign_keypair(public_key, sk);
++
++		poison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		result = crypto_sign(sm, &smlen, m, mlen, sk); 
++		unpoison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		free(sm);
++		free(m);
++	}
++	return result;
++}
+diff --git a/Optimized_Implementation/ryde1f/ct_tests/timecop/taint_crypto_sign_keypair.c b/Optimized_Implementation/ryde1f/ct_tests/timecop/taint_crypto_sign_keypair.c
+new file mode 100644
+index 0000000..c093a6d
+--- /dev/null
++++ b/Optimized_Implementation/ryde1f/ct_tests/timecop/taint_crypto_sign_keypair.c
+@@ -0,0 +1,26 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++
++
++unsigned char *pk;
++unsigned char *sk;
++
++int main(void) {
++	pk = calloc(CRYPTO_PUBLICKEYBYTES, sizeof(unsigned char)); 
++	sk = calloc(CRYPTO_SECRETKEYBYTES, sizeof(unsigned char));
++
++	int result = 2 ;
++	poison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char));
++	result = crypto_sign_keypair(pk,sk); 
++	unpoison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char)); 
++	free(pk);
++	free(sk);
++	return result; 
++}
+diff --git a/Optimized_Implementation/ryde1f/src/keygen.c b/Optimized_Implementation/ryde1f/src/keygen.c
+index ee6b45a..89d6996 100644
+--- a/Optimized_Implementation/ryde1f/src/keygen.c
++++ b/Optimized_Implementation/ryde1f/src/keygen.c
+@@ -10,6 +10,8 @@
+ #include "parsing.h"
+ #include "ryde.h"
+ 
++#include "poison.h"
++
+ 
+ /**
+  * \fn int ryde_keygen(uint8_t* pk, uint8_t* sk)
+@@ -52,7 +54,7 @@ int ryde_keygen(uint8_t* pk, uint8_t* sk) {
+         memset(pk_seed, 0, RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
+-
++    unpoison(pk_seed, RYDE_SECURITY_BYTES);
+     seedexpander_shake_init(&sk_seedexpander, sk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+     seedexpander_shake_init(&pk_seedexpander, pk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+ 
+diff --git a/Optimized_Implementation/ryde1f/src/library/rng/rng.c b/Optimized_Implementation/ryde1f/src/library/rng/rng.c
+index 01f6d66..d39651c 100644
+--- a/Optimized_Implementation/ryde1f/src/library/rng/rng.c
++++ b/Optimized_Implementation/ryde1f/src/library/rng/rng.c
+@@ -10,7 +10,7 @@
+ #include <openssl/conf.h>
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
+-
++#include "poison.h"
+ 
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+ 
+@@ -93,6 +93,7 @@ void randombytes_init(unsigned char *entropy_input, unsigned char *personalizati
+ 
+ 
+ int randombytes(unsigned char *x, unsigned long long xlen) {
++    unsigned long long xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+     
+@@ -119,7 +120,9 @@ int randombytes(unsigned char *x, unsigned long long xlen) {
+     }
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
+-    
++
++    poison(x, xlen_org);
++
+     return RNG_SUCCESS;
+ }
+ 
+diff --git a/Optimized_Implementation/ryde1f/src/tcith_sign.c b/Optimized_Implementation/ryde1f/src/tcith_sign.c
+index 04055fa..7699cf1 100644
+--- a/Optimized_Implementation/ryde1f/src/tcith_sign.c
++++ b/Optimized_Implementation/ryde1f/src/tcith_sign.c
+@@ -14,6 +14,8 @@
+ #include "tcith.h"
+ #include "ggm_tree.h"
+ #include "ryde.h"
++
++#include "poison.h"
+  
+ #ifdef _SHAKE_TIMES4_
+ #include "hash_sha3_x4.h"
+@@ -131,7 +133,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         memset(salt_and_rseed, 0, RYDE_SALT_BYTES + RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
+-
++    unpoison(salt_and_rseed, RYDE_SALT_BYTES);
+     // Initialize tree
+ 
+     memcpy(&salt, salt_and_rseed, RYDE_SALT_BYTES);                           // salt
+@@ -271,6 +273,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         hash_sha3_absorb(&ctx_h2, mid_a_str[e], RYDE_VEC_RHO_BYTES);
+     }
+     hash_sha3_finalize(h2, &ctx_h2);
++    unpoison(h2, RYDE_HASH_BYTES);
+ 
+     // SHAKE input (fixed prefix)
+     uint8_t shake_input[SHAKE_STEP * (RYDE_HASH_BYTES + sizeof(uint64_t))] = {0};
+diff --git a/Optimized_Implementation/ryde1ff/CMakeLists.txt b/Optimized_Implementation/ryde1ff/CMakeLists.txt
+index b6e37b1..cdef0e9 100644
+--- a/Optimized_Implementation/ryde1ff/CMakeLists.txt
++++ b/Optimized_Implementation/ryde1ff/CMakeLists.txt
+@@ -20,7 +20,7 @@ endif()
+ set(ALLOWED_WARNINGS " -Wall -Wextra -Wno-unused-function -flto=auto")
+ set(NEEDED_OPT_FLAGS " -mpclmul -msse2 -mavx -mavx2 -maes")
+ set(CMAKE_C_FLAGS_DEBUG "-g -O0 -gdwarf-5 -Wall ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -g -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+ 
+ set(ASM_OPTIONS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+ set(CMAKE_ASM_FLAGS "${CFLAGS} ${ASM_OPTIONS}" )
+@@ -43,3 +43,4 @@ add_subdirectory(src)
+ add_subdirectory(nist)
+ add_subdirectory(bench)
+ add_subdirectory(example)
++add_subdirectory(ct_tests)
+diff --git a/Optimized_Implementation/ryde1ff/ct_tests/CMakeLists.txt b/Optimized_Implementation/ryde1ff/ct_tests/CMakeLists.txt
+new file mode 100644
+index 0000000..c8cfcdd
+--- /dev/null
++++ b/Optimized_Implementation/ryde1ff/ct_tests/CMakeLists.txt
+@@ -0,0 +1,34 @@
++enable_language(C)
++get_property(scheme_targets DIRECTORY ${CMAKE_SOURCE_DIR}/src PROPERTY BUILDSYSTEM_TARGETS)
++
++message(STATUS "${SCHEME} Timecop")
++
++set(TIMECOP_SIGN_SRC timecop/taint_crypto_sign.c ../nist/sign.c)
++set(TIMECOP_KEYGEN_SRC timecop/taint_crypto_sign_keypair.c ../nist/sign.c)
++set(TIMECOP_HDR ../nist/api.h)
++
++set(lib ${PROJECT_NAME}-${PARAMETER})
++set(TIMECOP_SIGN_APP timecop-sign-${lib})
++set(TIMECOP_KEYGEN_APP timecop-keygen-${lib})
++string(REPLACE - "" INSTANCE ${lib})
++string(TOUPPER "${INSTANCE}" PARAMETER_SET)
++
++message(STATUS "Creating test target: ${TIMECOP_SIGN_APP}")
++
++add_executable(${TIMECOP_SIGN_APP} ${TIMECOP_SIGN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_SIGN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_SIGN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_SIGN_APP} ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
++
++message(STATUS "Creating test target: ${TIMECOP_KEYGEN_APP}")
++
++add_executable(${TIMECOP_KEYGEN_APP} ${TIMECOP_KEYGEN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_KEYGEN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_KEYGEN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_KEYGEN_APP} ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
+diff --git a/Optimized_Implementation/ryde1ff/ct_tests/timecop/taint_crypto_sign.c b/Optimized_Implementation/ryde1ff/ct_tests/timecop/taint_crypto_sign.c
+new file mode 100644
+index 0000000..0b70826
+--- /dev/null
++++ b/Optimized_Implementation/ryde1ff/ct_tests/timecop/taint_crypto_sign.c
+@@ -0,0 +1,39 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++#include "toolchain_randombytes.h"
++
++#define TIMECOP_NUMBER_OF_EXECUTION 1
++#define max_message_length 3300
++
++int main(void) {
++	unsigned char *sm;
++	unsigned long smlen = 0;
++	//unsigned long *smlen;
++	unsigned char *m;
++	unsigned long long mlen = 0;
++	unsigned char sk[CRYPTO_SECRETKEYBYTES] = {0};
++	int result = 2 ; 
++	for (int i = 0; i < TIMECOP_NUMBER_OF_EXECUTION; i++) {
++		mlen = 33*(i+1);
++		m = (unsigned char *)calloc(mlen, sizeof(unsigned char));
++		sm = (unsigned char *)calloc(mlen+CRYPTO_BYTES, sizeof(unsigned char));
++
++		ct_randombytes(m, mlen);
++		unsigned char public_key[CRYPTO_PUBLICKEYBYTES] = {0};
++		(void)crypto_sign_keypair(public_key, sk);
++
++		poison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		result = crypto_sign(sm, &smlen, m, mlen, sk);
++		unpoison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		free(sm);
++		free(m);
++	}
++	return result;
++}
+diff --git a/Optimized_Implementation/ryde1ff/ct_tests/timecop/taint_crypto_sign_keypair.c b/Optimized_Implementation/ryde1ff/ct_tests/timecop/taint_crypto_sign_keypair.c
+new file mode 100644
+index 0000000..c093a6d
+--- /dev/null
++++ b/Optimized_Implementation/ryde1ff/ct_tests/timecop/taint_crypto_sign_keypair.c
+@@ -0,0 +1,26 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++
++
++unsigned char *pk;
++unsigned char *sk;
++
++int main(void) {
++	pk = calloc(CRYPTO_PUBLICKEYBYTES, sizeof(unsigned char)); 
++	sk = calloc(CRYPTO_SECRETKEYBYTES, sizeof(unsigned char));
++
++	int result = 2 ;
++	poison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char));
++	result = crypto_sign_keypair(pk,sk); 
++	unpoison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char)); 
++	free(pk);
++	free(sk);
++	return result; 
++}
+diff --git a/Optimized_Implementation/ryde1ff/src/keygen.c b/Optimized_Implementation/ryde1ff/src/keygen.c
+index ee6b45a..e6b9347 100644
+--- a/Optimized_Implementation/ryde1ff/src/keygen.c
++++ b/Optimized_Implementation/ryde1ff/src/keygen.c
+@@ -9,6 +9,7 @@
+ #include "parameters.h"
+ #include "parsing.h"
+ #include "ryde.h"
++#include "poison.h"
+ 
+ 
+ /**
+@@ -52,6 +53,7 @@ int ryde_keygen(uint8_t* pk, uint8_t* sk) {
+         memset(pk_seed, 0, RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(pk_seed, RYDE_SECURITY_BYTES);
+ 
+     seedexpander_shake_init(&sk_seedexpander, sk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+     seedexpander_shake_init(&pk_seedexpander, pk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+diff --git a/Optimized_Implementation/ryde1ff/src/library/rng/rng.c b/Optimized_Implementation/ryde1ff/src/library/rng/rng.c
+index 01f6d66..0523967 100644
+--- a/Optimized_Implementation/ryde1ff/src/library/rng/rng.c
++++ b/Optimized_Implementation/ryde1ff/src/library/rng/rng.c
+@@ -10,6 +10,7 @@
+ #include <openssl/conf.h>
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
++#include "poison.h"
+ 
+ 
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+@@ -93,6 +94,7 @@ void randombytes_init(unsigned char *entropy_input, unsigned char *personalizati
+ 
+ 
+ int randombytes(unsigned char *x, unsigned long long xlen) {
++    unsigned long long xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+     
+@@ -119,7 +121,8 @@ int randombytes(unsigned char *x, unsigned long long xlen) {
+     }
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
++
++    poison(x, xlen_org);
+     
+     return RNG_SUCCESS;
+ }
+-
+diff --git a/Optimized_Implementation/ryde1ff/src/tcith_sign.c b/Optimized_Implementation/ryde1ff/src/tcith_sign.c
+index 04055fa..42605df 100644
+--- a/Optimized_Implementation/ryde1ff/src/tcith_sign.c
++++ b/Optimized_Implementation/ryde1ff/src/tcith_sign.c
+@@ -14,6 +14,7 @@
+ #include "tcith.h"
+ #include "ggm_tree.h"
+ #include "ryde.h"
++#include "poison.h"
+  
+ #ifdef _SHAKE_TIMES4_
+ #include "hash_sha3_x4.h"
+@@ -131,6 +132,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         memset(salt_and_rseed, 0, RYDE_SALT_BYTES + RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(salt_and_rseed, RYDE_SALT_BYTES);
+ 
+     // Initialize tree
+ 
+@@ -271,6 +273,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         hash_sha3_absorb(&ctx_h2, mid_a_str[e], RYDE_VEC_RHO_BYTES);
+     }
+     hash_sha3_finalize(h2, &ctx_h2);
++    unpoison(h2, RYDE_HASH_BYTES);
+ 
+     // SHAKE input (fixed prefix)
+     uint8_t shake_input[SHAKE_STEP * (RYDE_HASH_BYTES + sizeof(uint64_t))] = {0};
+diff --git a/Optimized_Implementation/ryde1s/CMakeLists.txt b/Optimized_Implementation/ryde1s/CMakeLists.txt
+index eed0211..e957d40 100644
+--- a/Optimized_Implementation/ryde1s/CMakeLists.txt
++++ b/Optimized_Implementation/ryde1s/CMakeLists.txt
+@@ -20,7 +20,7 @@ endif()
+ set(ALLOWED_WARNINGS " -Wall -Wextra -Wno-unused-function -flto=auto")
+ set(NEEDED_OPT_FLAGS " -mpclmul -msse2 -mavx -mavx2 -maes")
+ set(CMAKE_C_FLAGS_DEBUG "-g -O0 -gdwarf-5 -Wall ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -g -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+ 
+ set(ASM_OPTIONS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+ set(CMAKE_ASM_FLAGS "${CFLAGS} ${ASM_OPTIONS}" )
+@@ -43,3 +43,4 @@ add_subdirectory(src)
+ add_subdirectory(nist)
+ add_subdirectory(bench)
+ add_subdirectory(example)
++add_subdirectory(ct_tests)
+diff --git a/Optimized_Implementation/ryde1s/ct_tests/CMakeLists.txt b/Optimized_Implementation/ryde1s/ct_tests/CMakeLists.txt
+new file mode 100644
+index 0000000..c8cfcdd
+--- /dev/null
++++ b/Optimized_Implementation/ryde1s/ct_tests/CMakeLists.txt
+@@ -0,0 +1,34 @@
++enable_language(C)
++get_property(scheme_targets DIRECTORY ${CMAKE_SOURCE_DIR}/src PROPERTY BUILDSYSTEM_TARGETS)
++
++message(STATUS "${SCHEME} Timecop")
++
++set(TIMECOP_SIGN_SRC timecop/taint_crypto_sign.c ../nist/sign.c)
++set(TIMECOP_KEYGEN_SRC timecop/taint_crypto_sign_keypair.c ../nist/sign.c)
++set(TIMECOP_HDR ../nist/api.h)
++
++set(lib ${PROJECT_NAME}-${PARAMETER})
++set(TIMECOP_SIGN_APP timecop-sign-${lib})
++set(TIMECOP_KEYGEN_APP timecop-keygen-${lib})
++string(REPLACE - "" INSTANCE ${lib})
++string(TOUPPER "${INSTANCE}" PARAMETER_SET)
++
++message(STATUS "Creating test target: ${TIMECOP_SIGN_APP}")
++
++add_executable(${TIMECOP_SIGN_APP} ${TIMECOP_SIGN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_SIGN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_SIGN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_SIGN_APP} ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
++
++message(STATUS "Creating test target: ${TIMECOP_KEYGEN_APP}")
++
++add_executable(${TIMECOP_KEYGEN_APP} ${TIMECOP_KEYGEN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_KEYGEN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_KEYGEN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_KEYGEN_APP} ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
+diff --git a/Optimized_Implementation/ryde1s/ct_tests/timecop/taint_crypto_sign.c b/Optimized_Implementation/ryde1s/ct_tests/timecop/taint_crypto_sign.c
+new file mode 100644
+index 0000000..0b70826
+--- /dev/null
++++ b/Optimized_Implementation/ryde1s/ct_tests/timecop/taint_crypto_sign.c
+@@ -0,0 +1,39 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++#include "toolchain_randombytes.h"
++
++#define TIMECOP_NUMBER_OF_EXECUTION 1
++#define max_message_length 3300
++
++int main(void) {
++	unsigned char *sm;
++	unsigned long smlen = 0;
++	//unsigned long *smlen;
++	unsigned char *m;
++	unsigned long long mlen = 0;
++	unsigned char sk[CRYPTO_SECRETKEYBYTES] = {0};
++	int result = 2 ; 
++	for (int i = 0; i < TIMECOP_NUMBER_OF_EXECUTION; i++) {
++		mlen = 33*(i+1);
++		m = (unsigned char *)calloc(mlen, sizeof(unsigned char));
++		sm = (unsigned char *)calloc(mlen+CRYPTO_BYTES, sizeof(unsigned char));
++
++		ct_randombytes(m, mlen);
++		unsigned char public_key[CRYPTO_PUBLICKEYBYTES] = {0};
++		(void)crypto_sign_keypair(public_key, sk);
++
++		poison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		result = crypto_sign(sm, &smlen, m, mlen, sk);
++		unpoison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		free(sm);
++		free(m);
++	}
++	return result;
++}
+diff --git a/Optimized_Implementation/ryde1s/ct_tests/timecop/taint_crypto_sign_keypair.c b/Optimized_Implementation/ryde1s/ct_tests/timecop/taint_crypto_sign_keypair.c
+new file mode 100644
+index 0000000..c093a6d
+--- /dev/null
++++ b/Optimized_Implementation/ryde1s/ct_tests/timecop/taint_crypto_sign_keypair.c
+@@ -0,0 +1,26 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++
++
++unsigned char *pk;
++unsigned char *sk;
++
++int main(void) {
++	pk = calloc(CRYPTO_PUBLICKEYBYTES, sizeof(unsigned char)); 
++	sk = calloc(CRYPTO_SECRETKEYBYTES, sizeof(unsigned char));
++
++	int result = 2 ;
++	poison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char));
++	result = crypto_sign_keypair(pk,sk); 
++	unpoison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char)); 
++	free(pk);
++	free(sk);
++	return result; 
++}
+diff --git a/Optimized_Implementation/ryde1s/src/keygen.c b/Optimized_Implementation/ryde1s/src/keygen.c
+index ee6b45a..e6b9347 100644
+--- a/Optimized_Implementation/ryde1s/src/keygen.c
++++ b/Optimized_Implementation/ryde1s/src/keygen.c
+@@ -9,6 +9,7 @@
+ #include "parameters.h"
+ #include "parsing.h"
+ #include "ryde.h"
++#include "poison.h"
+ 
+ 
+ /**
+@@ -52,6 +53,7 @@ int ryde_keygen(uint8_t* pk, uint8_t* sk) {
+         memset(pk_seed, 0, RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(pk_seed, RYDE_SECURITY_BYTES);
+ 
+     seedexpander_shake_init(&sk_seedexpander, sk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+     seedexpander_shake_init(&pk_seedexpander, pk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+diff --git a/Optimized_Implementation/ryde1s/src/library/rng/rng.c b/Optimized_Implementation/ryde1s/src/library/rng/rng.c
+index 01f6d66..0523967 100644
+--- a/Optimized_Implementation/ryde1s/src/library/rng/rng.c
++++ b/Optimized_Implementation/ryde1s/src/library/rng/rng.c
+@@ -10,6 +10,7 @@
+ #include <openssl/conf.h>
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
++#include "poison.h"
+ 
+ 
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+@@ -93,6 +94,7 @@ void randombytes_init(unsigned char *entropy_input, unsigned char *personalizati
+ 
+ 
+ int randombytes(unsigned char *x, unsigned long long xlen) {
++    unsigned long long xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+     
+@@ -119,7 +121,8 @@ int randombytes(unsigned char *x, unsigned long long xlen) {
+     }
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
++
++    poison(x, xlen_org);
+     
+     return RNG_SUCCESS;
+ }
+-
+diff --git a/Optimized_Implementation/ryde1s/src/tcith_sign.c b/Optimized_Implementation/ryde1s/src/tcith_sign.c
+index 04055fa..42605df 100644
+--- a/Optimized_Implementation/ryde1s/src/tcith_sign.c
++++ b/Optimized_Implementation/ryde1s/src/tcith_sign.c
+@@ -14,6 +14,7 @@
+ #include "tcith.h"
+ #include "ggm_tree.h"
+ #include "ryde.h"
++#include "poison.h"
+  
+ #ifdef _SHAKE_TIMES4_
+ #include "hash_sha3_x4.h"
+@@ -131,6 +132,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         memset(salt_and_rseed, 0, RYDE_SALT_BYTES + RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(salt_and_rseed, RYDE_SALT_BYTES);
+ 
+     // Initialize tree
+ 
+@@ -271,6 +273,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         hash_sha3_absorb(&ctx_h2, mid_a_str[e], RYDE_VEC_RHO_BYTES);
+     }
+     hash_sha3_finalize(h2, &ctx_h2);
++    unpoison(h2, RYDE_HASH_BYTES);
+ 
+     // SHAKE input (fixed prefix)
+     uint8_t shake_input[SHAKE_STEP * (RYDE_HASH_BYTES + sizeof(uint64_t))] = {0};
+diff --git a/Optimized_Implementation/ryde3f/CMakeLists.txt b/Optimized_Implementation/ryde3f/CMakeLists.txt
+index 5d0d451..be5d019 100644
+--- a/Optimized_Implementation/ryde3f/CMakeLists.txt
++++ b/Optimized_Implementation/ryde3f/CMakeLists.txt
+@@ -20,7 +20,7 @@ endif()
+ set(ALLOWED_WARNINGS " -Wall -Wextra -Wno-unused-function -flto=auto")
+ set(NEEDED_OPT_FLAGS " -mpclmul -msse2 -mavx -mavx2 -maes")
+ set(CMAKE_C_FLAGS_DEBUG "-g -O0 -gdwarf-5 -Wall ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -g -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+ 
+ set(ASM_OPTIONS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+ set(CMAKE_ASM_FLAGS "${CFLAGS} ${ASM_OPTIONS}" )
+@@ -43,3 +43,4 @@ add_subdirectory(src)
+ add_subdirectory(nist)
+ add_subdirectory(bench)
+ add_subdirectory(example)
++add_subdirectory(ct_tests)
+diff --git a/Optimized_Implementation/ryde3f/ct_tests/CMakeLists.txt b/Optimized_Implementation/ryde3f/ct_tests/CMakeLists.txt
+new file mode 100644
+index 0000000..c8cfcdd
+--- /dev/null
++++ b/Optimized_Implementation/ryde3f/ct_tests/CMakeLists.txt
+@@ -0,0 +1,34 @@
++enable_language(C)
++get_property(scheme_targets DIRECTORY ${CMAKE_SOURCE_DIR}/src PROPERTY BUILDSYSTEM_TARGETS)
++
++message(STATUS "${SCHEME} Timecop")
++
++set(TIMECOP_SIGN_SRC timecop/taint_crypto_sign.c ../nist/sign.c)
++set(TIMECOP_KEYGEN_SRC timecop/taint_crypto_sign_keypair.c ../nist/sign.c)
++set(TIMECOP_HDR ../nist/api.h)
++
++set(lib ${PROJECT_NAME}-${PARAMETER})
++set(TIMECOP_SIGN_APP timecop-sign-${lib})
++set(TIMECOP_KEYGEN_APP timecop-keygen-${lib})
++string(REPLACE - "" INSTANCE ${lib})
++string(TOUPPER "${INSTANCE}" PARAMETER_SET)
++
++message(STATUS "Creating test target: ${TIMECOP_SIGN_APP}")
++
++add_executable(${TIMECOP_SIGN_APP} ${TIMECOP_SIGN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_SIGN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_SIGN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_SIGN_APP} ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
++
++message(STATUS "Creating test target: ${TIMECOP_KEYGEN_APP}")
++
++add_executable(${TIMECOP_KEYGEN_APP} ${TIMECOP_KEYGEN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_KEYGEN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_KEYGEN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_KEYGEN_APP} ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
+diff --git a/Optimized_Implementation/ryde3f/ct_tests/timecop/taint_crypto_sign.c b/Optimized_Implementation/ryde3f/ct_tests/timecop/taint_crypto_sign.c
+new file mode 100644
+index 0000000..0b70826
+--- /dev/null
++++ b/Optimized_Implementation/ryde3f/ct_tests/timecop/taint_crypto_sign.c
+@@ -0,0 +1,39 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++#include "toolchain_randombytes.h"
++
++#define TIMECOP_NUMBER_OF_EXECUTION 1
++#define max_message_length 3300
++
++int main(void) {
++	unsigned char *sm;
++	unsigned long smlen = 0;
++	//unsigned long *smlen;
++	unsigned char *m;
++	unsigned long long mlen = 0;
++	unsigned char sk[CRYPTO_SECRETKEYBYTES] = {0};
++	int result = 2 ; 
++	for (int i = 0; i < TIMECOP_NUMBER_OF_EXECUTION; i++) {
++		mlen = 33*(i+1);
++		m = (unsigned char *)calloc(mlen, sizeof(unsigned char));
++		sm = (unsigned char *)calloc(mlen+CRYPTO_BYTES, sizeof(unsigned char));
++
++		ct_randombytes(m, mlen);
++		unsigned char public_key[CRYPTO_PUBLICKEYBYTES] = {0};
++		(void)crypto_sign_keypair(public_key, sk);
++
++		poison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		result = crypto_sign(sm, &smlen, m, mlen, sk);
++		unpoison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		free(sm);
++		free(m);
++	}
++	return result;
++}
+diff --git a/Optimized_Implementation/ryde3f/ct_tests/timecop/taint_crypto_sign_keypair.c b/Optimized_Implementation/ryde3f/ct_tests/timecop/taint_crypto_sign_keypair.c
+new file mode 100644
+index 0000000..c093a6d
+--- /dev/null
++++ b/Optimized_Implementation/ryde3f/ct_tests/timecop/taint_crypto_sign_keypair.c
+@@ -0,0 +1,26 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++
++
++unsigned char *pk;
++unsigned char *sk;
++
++int main(void) {
++	pk = calloc(CRYPTO_PUBLICKEYBYTES, sizeof(unsigned char)); 
++	sk = calloc(CRYPTO_SECRETKEYBYTES, sizeof(unsigned char));
++
++	int result = 2 ;
++	poison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char));
++	result = crypto_sign_keypair(pk,sk); 
++	unpoison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char)); 
++	free(pk);
++	free(sk);
++	return result; 
++}
+diff --git a/Optimized_Implementation/ryde3f/src/keygen.c b/Optimized_Implementation/ryde3f/src/keygen.c
+index ee6b45a..e6b9347 100644
+--- a/Optimized_Implementation/ryde3f/src/keygen.c
++++ b/Optimized_Implementation/ryde3f/src/keygen.c
+@@ -9,6 +9,7 @@
+ #include "parameters.h"
+ #include "parsing.h"
+ #include "ryde.h"
++#include "poison.h"
+ 
+ 
+ /**
+@@ -52,6 +53,7 @@ int ryde_keygen(uint8_t* pk, uint8_t* sk) {
+         memset(pk_seed, 0, RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(pk_seed, RYDE_SECURITY_BYTES);
+ 
+     seedexpander_shake_init(&sk_seedexpander, sk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+     seedexpander_shake_init(&pk_seedexpander, pk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+diff --git a/Optimized_Implementation/ryde3f/src/library/rng/rng.c b/Optimized_Implementation/ryde3f/src/library/rng/rng.c
+index 01f6d66..0523967 100644
+--- a/Optimized_Implementation/ryde3f/src/library/rng/rng.c
++++ b/Optimized_Implementation/ryde3f/src/library/rng/rng.c
+@@ -10,6 +10,7 @@
+ #include <openssl/conf.h>
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
++#include "poison.h"
+ 
+ 
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+@@ -93,6 +94,7 @@ void randombytes_init(unsigned char *entropy_input, unsigned char *personalizati
+ 
+ 
+ int randombytes(unsigned char *x, unsigned long long xlen) {
++    unsigned long long xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+     
+@@ -119,7 +121,8 @@ int randombytes(unsigned char *x, unsigned long long xlen) {
+     }
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
++
++    poison(x, xlen_org);
+     
+     return RNG_SUCCESS;
+ }
+-
+diff --git a/Optimized_Implementation/ryde3f/src/tcith_sign.c b/Optimized_Implementation/ryde3f/src/tcith_sign.c
+index 04055fa..42605df 100644
+--- a/Optimized_Implementation/ryde3f/src/tcith_sign.c
++++ b/Optimized_Implementation/ryde3f/src/tcith_sign.c
+@@ -14,6 +14,7 @@
+ #include "tcith.h"
+ #include "ggm_tree.h"
+ #include "ryde.h"
++#include "poison.h"
+  
+ #ifdef _SHAKE_TIMES4_
+ #include "hash_sha3_x4.h"
+@@ -131,6 +132,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         memset(salt_and_rseed, 0, RYDE_SALT_BYTES + RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(salt_and_rseed, RYDE_SALT_BYTES);
+ 
+     // Initialize tree
+ 
+@@ -271,6 +273,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         hash_sha3_absorb(&ctx_h2, mid_a_str[e], RYDE_VEC_RHO_BYTES);
+     }
+     hash_sha3_finalize(h2, &ctx_h2);
++    unpoison(h2, RYDE_HASH_BYTES);
+ 
+     // SHAKE input (fixed prefix)
+     uint8_t shake_input[SHAKE_STEP * (RYDE_HASH_BYTES + sizeof(uint64_t))] = {0};
+diff --git a/Optimized_Implementation/ryde3ff/CMakeLists.txt b/Optimized_Implementation/ryde3ff/CMakeLists.txt
+index 5a4466b..35f08d1 100644
+--- a/Optimized_Implementation/ryde3ff/CMakeLists.txt
++++ b/Optimized_Implementation/ryde3ff/CMakeLists.txt
+@@ -20,7 +20,7 @@ endif()
+ set(ALLOWED_WARNINGS " -Wall -Wextra -Wno-unused-function -flto=auto")
+ set(NEEDED_OPT_FLAGS " -mpclmul -msse2 -mavx -mavx2 -maes")
+ set(CMAKE_C_FLAGS_DEBUG "-g -O0 -gdwarf-5 -Wall ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -g -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+ 
+ set(ASM_OPTIONS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+ set(CMAKE_ASM_FLAGS "${CFLAGS} ${ASM_OPTIONS}" )
+@@ -43,3 +43,4 @@ add_subdirectory(src)
+ add_subdirectory(nist)
+ add_subdirectory(bench)
+ add_subdirectory(example)
++add_subdirectory(ct_tests)
+diff --git a/Optimized_Implementation/ryde3ff/ct_tests/CMakeLists.txt b/Optimized_Implementation/ryde3ff/ct_tests/CMakeLists.txt
+new file mode 100644
+index 0000000..c8cfcdd
+--- /dev/null
++++ b/Optimized_Implementation/ryde3ff/ct_tests/CMakeLists.txt
+@@ -0,0 +1,34 @@
++enable_language(C)
++get_property(scheme_targets DIRECTORY ${CMAKE_SOURCE_DIR}/src PROPERTY BUILDSYSTEM_TARGETS)
++
++message(STATUS "${SCHEME} Timecop")
++
++set(TIMECOP_SIGN_SRC timecop/taint_crypto_sign.c ../nist/sign.c)
++set(TIMECOP_KEYGEN_SRC timecop/taint_crypto_sign_keypair.c ../nist/sign.c)
++set(TIMECOP_HDR ../nist/api.h)
++
++set(lib ${PROJECT_NAME}-${PARAMETER})
++set(TIMECOP_SIGN_APP timecop-sign-${lib})
++set(TIMECOP_KEYGEN_APP timecop-keygen-${lib})
++string(REPLACE - "" INSTANCE ${lib})
++string(TOUPPER "${INSTANCE}" PARAMETER_SET)
++
++message(STATUS "Creating test target: ${TIMECOP_SIGN_APP}")
++
++add_executable(${TIMECOP_SIGN_APP} ${TIMECOP_SIGN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_SIGN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_SIGN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_SIGN_APP} ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
++
++message(STATUS "Creating test target: ${TIMECOP_KEYGEN_APP}")
++
++add_executable(${TIMECOP_KEYGEN_APP} ${TIMECOP_KEYGEN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_KEYGEN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_KEYGEN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_KEYGEN_APP} ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
+diff --git a/Optimized_Implementation/ryde3ff/ct_tests/timecop/taint_crypto_sign.c b/Optimized_Implementation/ryde3ff/ct_tests/timecop/taint_crypto_sign.c
+new file mode 100644
+index 0000000..0b70826
+--- /dev/null
++++ b/Optimized_Implementation/ryde3ff/ct_tests/timecop/taint_crypto_sign.c
+@@ -0,0 +1,39 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++#include "toolchain_randombytes.h"
++
++#define TIMECOP_NUMBER_OF_EXECUTION 1
++#define max_message_length 3300
++
++int main(void) {
++	unsigned char *sm;
++	unsigned long smlen = 0;
++	//unsigned long *smlen;
++	unsigned char *m;
++	unsigned long long mlen = 0;
++	unsigned char sk[CRYPTO_SECRETKEYBYTES] = {0};
++	int result = 2 ; 
++	for (int i = 0; i < TIMECOP_NUMBER_OF_EXECUTION; i++) {
++		mlen = 33*(i+1);
++		m = (unsigned char *)calloc(mlen, sizeof(unsigned char));
++		sm = (unsigned char *)calloc(mlen+CRYPTO_BYTES, sizeof(unsigned char));
++
++		ct_randombytes(m, mlen);
++		unsigned char public_key[CRYPTO_PUBLICKEYBYTES] = {0};
++		(void)crypto_sign_keypair(public_key, sk);
++
++		poison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		result = crypto_sign(sm, &smlen, m, mlen, sk);
++		unpoison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		free(sm);
++		free(m);
++	}
++	return result;
++}
+diff --git a/Optimized_Implementation/ryde3ff/ct_tests/timecop/taint_crypto_sign_keypair.c b/Optimized_Implementation/ryde3ff/ct_tests/timecop/taint_crypto_sign_keypair.c
+new file mode 100644
+index 0000000..c093a6d
+--- /dev/null
++++ b/Optimized_Implementation/ryde3ff/ct_tests/timecop/taint_crypto_sign_keypair.c
+@@ -0,0 +1,26 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++
++
++unsigned char *pk;
++unsigned char *sk;
++
++int main(void) {
++	pk = calloc(CRYPTO_PUBLICKEYBYTES, sizeof(unsigned char)); 
++	sk = calloc(CRYPTO_SECRETKEYBYTES, sizeof(unsigned char));
++
++	int result = 2 ;
++	poison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char));
++	result = crypto_sign_keypair(pk,sk); 
++	unpoison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char)); 
++	free(pk);
++	free(sk);
++	return result; 
++}
+diff --git a/Optimized_Implementation/ryde3ff/src/keygen.c b/Optimized_Implementation/ryde3ff/src/keygen.c
+index ee6b45a..e6b9347 100644
+--- a/Optimized_Implementation/ryde3ff/src/keygen.c
++++ b/Optimized_Implementation/ryde3ff/src/keygen.c
+@@ -9,6 +9,7 @@
+ #include "parameters.h"
+ #include "parsing.h"
+ #include "ryde.h"
++#include "poison.h"
+ 
+ 
+ /**
+@@ -52,6 +53,7 @@ int ryde_keygen(uint8_t* pk, uint8_t* sk) {
+         memset(pk_seed, 0, RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(pk_seed, RYDE_SECURITY_BYTES);
+ 
+     seedexpander_shake_init(&sk_seedexpander, sk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+     seedexpander_shake_init(&pk_seedexpander, pk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+diff --git a/Optimized_Implementation/ryde3ff/src/library/rng/rng.c b/Optimized_Implementation/ryde3ff/src/library/rng/rng.c
+index 01f6d66..0523967 100644
+--- a/Optimized_Implementation/ryde3ff/src/library/rng/rng.c
++++ b/Optimized_Implementation/ryde3ff/src/library/rng/rng.c
+@@ -10,6 +10,7 @@
+ #include <openssl/conf.h>
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
++#include "poison.h"
+ 
+ 
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+@@ -93,6 +94,7 @@ void randombytes_init(unsigned char *entropy_input, unsigned char *personalizati
+ 
+ 
+ int randombytes(unsigned char *x, unsigned long long xlen) {
++    unsigned long long xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+     
+@@ -119,7 +121,8 @@ int randombytes(unsigned char *x, unsigned long long xlen) {
+     }
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
++
++    poison(x, xlen_org);
+     
+     return RNG_SUCCESS;
+ }
+-
+diff --git a/Optimized_Implementation/ryde3ff/src/tcith_sign.c b/Optimized_Implementation/ryde3ff/src/tcith_sign.c
+index 04055fa..42605df 100644
+--- a/Optimized_Implementation/ryde3ff/src/tcith_sign.c
++++ b/Optimized_Implementation/ryde3ff/src/tcith_sign.c
+@@ -14,6 +14,7 @@
+ #include "tcith.h"
+ #include "ggm_tree.h"
+ #include "ryde.h"
++#include "poison.h"
+  
+ #ifdef _SHAKE_TIMES4_
+ #include "hash_sha3_x4.h"
+@@ -131,6 +132,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         memset(salt_and_rseed, 0, RYDE_SALT_BYTES + RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(salt_and_rseed, RYDE_SALT_BYTES);
+ 
+     // Initialize tree
+ 
+@@ -271,6 +273,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         hash_sha3_absorb(&ctx_h2, mid_a_str[e], RYDE_VEC_RHO_BYTES);
+     }
+     hash_sha3_finalize(h2, &ctx_h2);
++    unpoison(h2, RYDE_HASH_BYTES);
+ 
+     // SHAKE input (fixed prefix)
+     uint8_t shake_input[SHAKE_STEP * (RYDE_HASH_BYTES + sizeof(uint64_t))] = {0};
+diff --git a/Optimized_Implementation/ryde3s/CMakeLists.txt b/Optimized_Implementation/ryde3s/CMakeLists.txt
+index 7c338c2..f9bacab 100644
+--- a/Optimized_Implementation/ryde3s/CMakeLists.txt
++++ b/Optimized_Implementation/ryde3s/CMakeLists.txt
+@@ -20,7 +20,7 @@ endif()
+ set(ALLOWED_WARNINGS " -Wall -Wextra -Wno-unused-function -flto=auto")
+ set(NEEDED_OPT_FLAGS " -mpclmul -msse2 -mavx -mavx2 -maes")
+ set(CMAKE_C_FLAGS_DEBUG "-g -O0 -gdwarf-5 -Wall ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -g -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+ 
+ set(ASM_OPTIONS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+ set(CMAKE_ASM_FLAGS "${CFLAGS} ${ASM_OPTIONS}" )
+@@ -43,3 +43,4 @@ add_subdirectory(src)
+ add_subdirectory(nist)
+ add_subdirectory(bench)
+ add_subdirectory(example)
++add_subdirectory(ct_tests)
+diff --git a/Optimized_Implementation/ryde3s/ct_tests/CMakeLists.txt b/Optimized_Implementation/ryde3s/ct_tests/CMakeLists.txt
+new file mode 100644
+index 0000000..c8cfcdd
+--- /dev/null
++++ b/Optimized_Implementation/ryde3s/ct_tests/CMakeLists.txt
+@@ -0,0 +1,34 @@
++enable_language(C)
++get_property(scheme_targets DIRECTORY ${CMAKE_SOURCE_DIR}/src PROPERTY BUILDSYSTEM_TARGETS)
++
++message(STATUS "${SCHEME} Timecop")
++
++set(TIMECOP_SIGN_SRC timecop/taint_crypto_sign.c ../nist/sign.c)
++set(TIMECOP_KEYGEN_SRC timecop/taint_crypto_sign_keypair.c ../nist/sign.c)
++set(TIMECOP_HDR ../nist/api.h)
++
++set(lib ${PROJECT_NAME}-${PARAMETER})
++set(TIMECOP_SIGN_APP timecop-sign-${lib})
++set(TIMECOP_KEYGEN_APP timecop-keygen-${lib})
++string(REPLACE - "" INSTANCE ${lib})
++string(TOUPPER "${INSTANCE}" PARAMETER_SET)
++
++message(STATUS "Creating test target: ${TIMECOP_SIGN_APP}")
++
++add_executable(${TIMECOP_SIGN_APP} ${TIMECOP_SIGN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_SIGN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_SIGN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_SIGN_APP} ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
++
++message(STATUS "Creating test target: ${TIMECOP_KEYGEN_APP}")
++
++add_executable(${TIMECOP_KEYGEN_APP} ${TIMECOP_KEYGEN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_KEYGEN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_KEYGEN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_KEYGEN_APP} ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
+diff --git a/Optimized_Implementation/ryde3s/ct_tests/timecop/taint_crypto_sign.c b/Optimized_Implementation/ryde3s/ct_tests/timecop/taint_crypto_sign.c
+new file mode 100644
+index 0000000..0b70826
+--- /dev/null
++++ b/Optimized_Implementation/ryde3s/ct_tests/timecop/taint_crypto_sign.c
+@@ -0,0 +1,39 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++#include "toolchain_randombytes.h"
++
++#define TIMECOP_NUMBER_OF_EXECUTION 1
++#define max_message_length 3300
++
++int main(void) {
++	unsigned char *sm;
++	unsigned long smlen = 0;
++	//unsigned long *smlen;
++	unsigned char *m;
++	unsigned long long mlen = 0;
++	unsigned char sk[CRYPTO_SECRETKEYBYTES] = {0};
++	int result = 2 ; 
++	for (int i = 0; i < TIMECOP_NUMBER_OF_EXECUTION; i++) {
++		mlen = 33*(i+1);
++		m = (unsigned char *)calloc(mlen, sizeof(unsigned char));
++		sm = (unsigned char *)calloc(mlen+CRYPTO_BYTES, sizeof(unsigned char));
++
++		ct_randombytes(m, mlen);
++		unsigned char public_key[CRYPTO_PUBLICKEYBYTES] = {0};
++		(void)crypto_sign_keypair(public_key, sk);
++
++		poison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		result = crypto_sign(sm, &smlen, m, mlen, sk);
++		unpoison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		free(sm);
++		free(m);
++	}
++	return result;
++}
+diff --git a/Optimized_Implementation/ryde3s/ct_tests/timecop/taint_crypto_sign_keypair.c b/Optimized_Implementation/ryde3s/ct_tests/timecop/taint_crypto_sign_keypair.c
+new file mode 100644
+index 0000000..c093a6d
+--- /dev/null
++++ b/Optimized_Implementation/ryde3s/ct_tests/timecop/taint_crypto_sign_keypair.c
+@@ -0,0 +1,26 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++
++
++unsigned char *pk;
++unsigned char *sk;
++
++int main(void) {
++	pk = calloc(CRYPTO_PUBLICKEYBYTES, sizeof(unsigned char)); 
++	sk = calloc(CRYPTO_SECRETKEYBYTES, sizeof(unsigned char));
++
++	int result = 2 ;
++	poison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char));
++	result = crypto_sign_keypair(pk,sk); 
++	unpoison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char)); 
++	free(pk);
++	free(sk);
++	return result; 
++}
+diff --git a/Optimized_Implementation/ryde3s/src/keygen.c b/Optimized_Implementation/ryde3s/src/keygen.c
+index ee6b45a..e6b9347 100644
+--- a/Optimized_Implementation/ryde3s/src/keygen.c
++++ b/Optimized_Implementation/ryde3s/src/keygen.c
+@@ -9,6 +9,7 @@
+ #include "parameters.h"
+ #include "parsing.h"
+ #include "ryde.h"
++#include "poison.h"
+ 
+ 
+ /**
+@@ -52,6 +53,7 @@ int ryde_keygen(uint8_t* pk, uint8_t* sk) {
+         memset(pk_seed, 0, RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(pk_seed, RYDE_SECURITY_BYTES);
+ 
+     seedexpander_shake_init(&sk_seedexpander, sk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+     seedexpander_shake_init(&pk_seedexpander, pk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+diff --git a/Optimized_Implementation/ryde3s/src/library/rng/rng.c b/Optimized_Implementation/ryde3s/src/library/rng/rng.c
+index 01f6d66..0523967 100644
+--- a/Optimized_Implementation/ryde3s/src/library/rng/rng.c
++++ b/Optimized_Implementation/ryde3s/src/library/rng/rng.c
+@@ -10,6 +10,7 @@
+ #include <openssl/conf.h>
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
++#include "poison.h"
+ 
+ 
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+@@ -93,6 +94,7 @@ void randombytes_init(unsigned char *entropy_input, unsigned char *personalizati
+ 
+ 
+ int randombytes(unsigned char *x, unsigned long long xlen) {
++    unsigned long long xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+     
+@@ -119,7 +121,8 @@ int randombytes(unsigned char *x, unsigned long long xlen) {
+     }
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
++
++    poison(x, xlen_org);
+     
+     return RNG_SUCCESS;
+ }
+-
+diff --git a/Optimized_Implementation/ryde3s/src/tcith_sign.c b/Optimized_Implementation/ryde3s/src/tcith_sign.c
+index 04055fa..42605df 100644
+--- a/Optimized_Implementation/ryde3s/src/tcith_sign.c
++++ b/Optimized_Implementation/ryde3s/src/tcith_sign.c
+@@ -14,6 +14,7 @@
+ #include "tcith.h"
+ #include "ggm_tree.h"
+ #include "ryde.h"
++#include "poison.h"
+  
+ #ifdef _SHAKE_TIMES4_
+ #include "hash_sha3_x4.h"
+@@ -131,6 +132,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         memset(salt_and_rseed, 0, RYDE_SALT_BYTES + RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(salt_and_rseed, RYDE_SALT_BYTES);
+ 
+     // Initialize tree
+ 
+@@ -271,6 +273,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         hash_sha3_absorb(&ctx_h2, mid_a_str[e], RYDE_VEC_RHO_BYTES);
+     }
+     hash_sha3_finalize(h2, &ctx_h2);
++    unpoison(h2, RYDE_HASH_BYTES);
+ 
+     // SHAKE input (fixed prefix)
+     uint8_t shake_input[SHAKE_STEP * (RYDE_HASH_BYTES + sizeof(uint64_t))] = {0};
+diff --git a/Optimized_Implementation/ryde5f/CMakeLists.txt b/Optimized_Implementation/ryde5f/CMakeLists.txt
+index 604290f..5c470ec 100644
+--- a/Optimized_Implementation/ryde5f/CMakeLists.txt
++++ b/Optimized_Implementation/ryde5f/CMakeLists.txt
+@@ -20,7 +20,7 @@ endif()
+ set(ALLOWED_WARNINGS " -Wall -Wextra -Wno-unused-function -flto=auto")
+ set(NEEDED_OPT_FLAGS " -mpclmul -msse2 -mavx -mavx2 -maes")
+ set(CMAKE_C_FLAGS_DEBUG "-g -O0 -gdwarf-5 -Wall ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -g -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+ 
+ set(ASM_OPTIONS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+ set(CMAKE_ASM_FLAGS "${CFLAGS} ${ASM_OPTIONS}" )
+@@ -43,3 +43,4 @@ add_subdirectory(src)
+ add_subdirectory(nist)
+ add_subdirectory(bench)
+ add_subdirectory(example)
++add_subdirectory(ct_tests)
+diff --git a/Optimized_Implementation/ryde5f/ct_tests/CMakeLists.txt b/Optimized_Implementation/ryde5f/ct_tests/CMakeLists.txt
+new file mode 100644
+index 0000000..c8cfcdd
+--- /dev/null
++++ b/Optimized_Implementation/ryde5f/ct_tests/CMakeLists.txt
+@@ -0,0 +1,34 @@
++enable_language(C)
++get_property(scheme_targets DIRECTORY ${CMAKE_SOURCE_DIR}/src PROPERTY BUILDSYSTEM_TARGETS)
++
++message(STATUS "${SCHEME} Timecop")
++
++set(TIMECOP_SIGN_SRC timecop/taint_crypto_sign.c ../nist/sign.c)
++set(TIMECOP_KEYGEN_SRC timecop/taint_crypto_sign_keypair.c ../nist/sign.c)
++set(TIMECOP_HDR ../nist/api.h)
++
++set(lib ${PROJECT_NAME}-${PARAMETER})
++set(TIMECOP_SIGN_APP timecop-sign-${lib})
++set(TIMECOP_KEYGEN_APP timecop-keygen-${lib})
++string(REPLACE - "" INSTANCE ${lib})
++string(TOUPPER "${INSTANCE}" PARAMETER_SET)
++
++message(STATUS "Creating test target: ${TIMECOP_SIGN_APP}")
++
++add_executable(${TIMECOP_SIGN_APP} ${TIMECOP_SIGN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_SIGN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_SIGN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_SIGN_APP} ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
++
++message(STATUS "Creating test target: ${TIMECOP_KEYGEN_APP}")
++
++add_executable(${TIMECOP_KEYGEN_APP} ${TIMECOP_KEYGEN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_KEYGEN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_KEYGEN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_KEYGEN_APP} ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
+diff --git a/Optimized_Implementation/ryde5f/ct_tests/timecop/taint_crypto_sign.c b/Optimized_Implementation/ryde5f/ct_tests/timecop/taint_crypto_sign.c
+new file mode 100644
+index 0000000..0b70826
+--- /dev/null
++++ b/Optimized_Implementation/ryde5f/ct_tests/timecop/taint_crypto_sign.c
+@@ -0,0 +1,39 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++#include "toolchain_randombytes.h"
++
++#define TIMECOP_NUMBER_OF_EXECUTION 1
++#define max_message_length 3300
++
++int main(void) {
++	unsigned char *sm;
++	unsigned long smlen = 0;
++	//unsigned long *smlen;
++	unsigned char *m;
++	unsigned long long mlen = 0;
++	unsigned char sk[CRYPTO_SECRETKEYBYTES] = {0};
++	int result = 2 ; 
++	for (int i = 0; i < TIMECOP_NUMBER_OF_EXECUTION; i++) {
++		mlen = 33*(i+1);
++		m = (unsigned char *)calloc(mlen, sizeof(unsigned char));
++		sm = (unsigned char *)calloc(mlen+CRYPTO_BYTES, sizeof(unsigned char));
++
++		ct_randombytes(m, mlen);
++		unsigned char public_key[CRYPTO_PUBLICKEYBYTES] = {0};
++		(void)crypto_sign_keypair(public_key, sk);
++
++		poison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		result = crypto_sign(sm, &smlen, m, mlen, sk);
++		unpoison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		free(sm);
++		free(m);
++	}
++	return result;
++}
+diff --git a/Optimized_Implementation/ryde5f/ct_tests/timecop/taint_crypto_sign_keypair.c b/Optimized_Implementation/ryde5f/ct_tests/timecop/taint_crypto_sign_keypair.c
+new file mode 100644
+index 0000000..c093a6d
+--- /dev/null
++++ b/Optimized_Implementation/ryde5f/ct_tests/timecop/taint_crypto_sign_keypair.c
+@@ -0,0 +1,26 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++
++
++unsigned char *pk;
++unsigned char *sk;
++
++int main(void) {
++	pk = calloc(CRYPTO_PUBLICKEYBYTES, sizeof(unsigned char)); 
++	sk = calloc(CRYPTO_SECRETKEYBYTES, sizeof(unsigned char));
++
++	int result = 2 ;
++	poison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char));
++	result = crypto_sign_keypair(pk,sk); 
++	unpoison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char)); 
++	free(pk);
++	free(sk);
++	return result; 
++}
+diff --git a/Optimized_Implementation/ryde5f/src/keygen.c b/Optimized_Implementation/ryde5f/src/keygen.c
+index ee6b45a..e6b9347 100644
+--- a/Optimized_Implementation/ryde5f/src/keygen.c
++++ b/Optimized_Implementation/ryde5f/src/keygen.c
+@@ -9,6 +9,7 @@
+ #include "parameters.h"
+ #include "parsing.h"
+ #include "ryde.h"
++#include "poison.h"
+ 
+ 
+ /**
+@@ -52,6 +53,7 @@ int ryde_keygen(uint8_t* pk, uint8_t* sk) {
+         memset(pk_seed, 0, RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(pk_seed, RYDE_SECURITY_BYTES);
+ 
+     seedexpander_shake_init(&sk_seedexpander, sk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+     seedexpander_shake_init(&pk_seedexpander, pk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+diff --git a/Optimized_Implementation/ryde5f/src/library/rng/rng.c b/Optimized_Implementation/ryde5f/src/library/rng/rng.c
+index 01f6d66..0523967 100644
+--- a/Optimized_Implementation/ryde5f/src/library/rng/rng.c
++++ b/Optimized_Implementation/ryde5f/src/library/rng/rng.c
+@@ -10,6 +10,7 @@
+ #include <openssl/conf.h>
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
++#include "poison.h"
+ 
+ 
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+@@ -93,6 +94,7 @@ void randombytes_init(unsigned char *entropy_input, unsigned char *personalizati
+ 
+ 
+ int randombytes(unsigned char *x, unsigned long long xlen) {
++    unsigned long long xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+     
+@@ -119,7 +121,8 @@ int randombytes(unsigned char *x, unsigned long long xlen) {
+     }
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
++
++    poison(x, xlen_org);
+     
+     return RNG_SUCCESS;
+ }
+-
+diff --git a/Optimized_Implementation/ryde5f/src/tcith_sign.c b/Optimized_Implementation/ryde5f/src/tcith_sign.c
+index 04055fa..42605df 100644
+--- a/Optimized_Implementation/ryde5f/src/tcith_sign.c
++++ b/Optimized_Implementation/ryde5f/src/tcith_sign.c
+@@ -14,6 +14,7 @@
+ #include "tcith.h"
+ #include "ggm_tree.h"
+ #include "ryde.h"
++#include "poison.h"
+  
+ #ifdef _SHAKE_TIMES4_
+ #include "hash_sha3_x4.h"
+@@ -131,6 +132,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         memset(salt_and_rseed, 0, RYDE_SALT_BYTES + RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(salt_and_rseed, RYDE_SALT_BYTES);
+ 
+     // Initialize tree
+ 
+@@ -271,6 +273,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         hash_sha3_absorb(&ctx_h2, mid_a_str[e], RYDE_VEC_RHO_BYTES);
+     }
+     hash_sha3_finalize(h2, &ctx_h2);
++    unpoison(h2, RYDE_HASH_BYTES);
+ 
+     // SHAKE input (fixed prefix)
+     uint8_t shake_input[SHAKE_STEP * (RYDE_HASH_BYTES + sizeof(uint64_t))] = {0};
+diff --git a/Optimized_Implementation/ryde5ff/CMakeLists.txt b/Optimized_Implementation/ryde5ff/CMakeLists.txt
+index 02f0030..50f28b7 100644
+--- a/Optimized_Implementation/ryde5ff/CMakeLists.txt
++++ b/Optimized_Implementation/ryde5ff/CMakeLists.txt
+@@ -20,7 +20,7 @@ endif()
+ set(ALLOWED_WARNINGS " -Wall -Wextra -Wno-unused-function -flto=auto")
+ set(NEEDED_OPT_FLAGS " -mpclmul -msse2 -mavx -mavx2 -maes")
+ set(CMAKE_C_FLAGS_DEBUG "-g -O0 -gdwarf-5 -Wall ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -g -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+ 
+ set(ASM_OPTIONS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+ set(CMAKE_ASM_FLAGS "${CFLAGS} ${ASM_OPTIONS}" )
+@@ -43,3 +43,4 @@ add_subdirectory(src)
+ add_subdirectory(nist)
+ add_subdirectory(bench)
+ add_subdirectory(example)
++add_subdirectory(ct_tests)
+diff --git a/Optimized_Implementation/ryde5ff/ct_tests/CMakeLists.txt b/Optimized_Implementation/ryde5ff/ct_tests/CMakeLists.txt
+new file mode 100644
+index 0000000..c8cfcdd
+--- /dev/null
++++ b/Optimized_Implementation/ryde5ff/ct_tests/CMakeLists.txt
+@@ -0,0 +1,34 @@
++enable_language(C)
++get_property(scheme_targets DIRECTORY ${CMAKE_SOURCE_DIR}/src PROPERTY BUILDSYSTEM_TARGETS)
++
++message(STATUS "${SCHEME} Timecop")
++
++set(TIMECOP_SIGN_SRC timecop/taint_crypto_sign.c ../nist/sign.c)
++set(TIMECOP_KEYGEN_SRC timecop/taint_crypto_sign_keypair.c ../nist/sign.c)
++set(TIMECOP_HDR ../nist/api.h)
++
++set(lib ${PROJECT_NAME}-${PARAMETER})
++set(TIMECOP_SIGN_APP timecop-sign-${lib})
++set(TIMECOP_KEYGEN_APP timecop-keygen-${lib})
++string(REPLACE - "" INSTANCE ${lib})
++string(TOUPPER "${INSTANCE}" PARAMETER_SET)
++
++message(STATUS "Creating test target: ${TIMECOP_SIGN_APP}")
++
++add_executable(${TIMECOP_SIGN_APP} ${TIMECOP_SIGN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_SIGN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_SIGN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_SIGN_APP} ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
++
++message(STATUS "Creating test target: ${TIMECOP_KEYGEN_APP}")
++
++add_executable(${TIMECOP_KEYGEN_APP} ${TIMECOP_KEYGEN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_KEYGEN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_KEYGEN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_KEYGEN_APP} ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
+diff --git a/Optimized_Implementation/ryde5ff/ct_tests/timecop/taint_crypto_sign.c b/Optimized_Implementation/ryde5ff/ct_tests/timecop/taint_crypto_sign.c
+new file mode 100644
+index 0000000..0b70826
+--- /dev/null
++++ b/Optimized_Implementation/ryde5ff/ct_tests/timecop/taint_crypto_sign.c
+@@ -0,0 +1,39 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++#include "toolchain_randombytes.h"
++
++#define TIMECOP_NUMBER_OF_EXECUTION 1
++#define max_message_length 3300
++
++int main(void) {
++	unsigned char *sm;
++	unsigned long smlen = 0;
++	//unsigned long *smlen;
++	unsigned char *m;
++	unsigned long long mlen = 0;
++	unsigned char sk[CRYPTO_SECRETKEYBYTES] = {0};
++	int result = 2 ; 
++	for (int i = 0; i < TIMECOP_NUMBER_OF_EXECUTION; i++) {
++		mlen = 33*(i+1);
++		m = (unsigned char *)calloc(mlen, sizeof(unsigned char));
++		sm = (unsigned char *)calloc(mlen+CRYPTO_BYTES, sizeof(unsigned char));
++
++		ct_randombytes(m, mlen);
++		unsigned char public_key[CRYPTO_PUBLICKEYBYTES] = {0};
++		(void)crypto_sign_keypair(public_key, sk);
++
++		poison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		result = crypto_sign(sm, &smlen, m, mlen, sk);
++		unpoison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		free(sm);
++		free(m);
++	}
++	return result;
++}
+diff --git a/Optimized_Implementation/ryde5ff/ct_tests/timecop/taint_crypto_sign_keypair.c b/Optimized_Implementation/ryde5ff/ct_tests/timecop/taint_crypto_sign_keypair.c
+new file mode 100644
+index 0000000..c093a6d
+--- /dev/null
++++ b/Optimized_Implementation/ryde5ff/ct_tests/timecop/taint_crypto_sign_keypair.c
+@@ -0,0 +1,26 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++
++
++unsigned char *pk;
++unsigned char *sk;
++
++int main(void) {
++	pk = calloc(CRYPTO_PUBLICKEYBYTES, sizeof(unsigned char)); 
++	sk = calloc(CRYPTO_SECRETKEYBYTES, sizeof(unsigned char));
++
++	int result = 2 ;
++	poison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char));
++	result = crypto_sign_keypair(pk,sk); 
++	unpoison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char)); 
++	free(pk);
++	free(sk);
++	return result; 
++}
+diff --git a/Optimized_Implementation/ryde5ff/src/keygen.c b/Optimized_Implementation/ryde5ff/src/keygen.c
+index ee6b45a..e6b9347 100644
+--- a/Optimized_Implementation/ryde5ff/src/keygen.c
++++ b/Optimized_Implementation/ryde5ff/src/keygen.c
+@@ -9,6 +9,7 @@
+ #include "parameters.h"
+ #include "parsing.h"
+ #include "ryde.h"
++#include "poison.h"
+ 
+ 
+ /**
+@@ -52,6 +53,7 @@ int ryde_keygen(uint8_t* pk, uint8_t* sk) {
+         memset(pk_seed, 0, RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(pk_seed, RYDE_SECURITY_BYTES);
+ 
+     seedexpander_shake_init(&sk_seedexpander, sk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+     seedexpander_shake_init(&pk_seedexpander, pk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+diff --git a/Optimized_Implementation/ryde5ff/src/library/rng/rng.c b/Optimized_Implementation/ryde5ff/src/library/rng/rng.c
+index 01f6d66..0523967 100644
+--- a/Optimized_Implementation/ryde5ff/src/library/rng/rng.c
++++ b/Optimized_Implementation/ryde5ff/src/library/rng/rng.c
+@@ -10,6 +10,7 @@
+ #include <openssl/conf.h>
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
++#include "poison.h"
+ 
+ 
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+@@ -93,6 +94,7 @@ void randombytes_init(unsigned char *entropy_input, unsigned char *personalizati
+ 
+ 
+ int randombytes(unsigned char *x, unsigned long long xlen) {
++    unsigned long long xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+     
+@@ -119,7 +121,8 @@ int randombytes(unsigned char *x, unsigned long long xlen) {
+     }
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
++
++    poison(x, xlen_org);
+     
+     return RNG_SUCCESS;
+ }
+-
+diff --git a/Optimized_Implementation/ryde5ff/src/tcith_sign.c b/Optimized_Implementation/ryde5ff/src/tcith_sign.c
+index 04055fa..42605df 100644
+--- a/Optimized_Implementation/ryde5ff/src/tcith_sign.c
++++ b/Optimized_Implementation/ryde5ff/src/tcith_sign.c
+@@ -14,6 +14,7 @@
+ #include "tcith.h"
+ #include "ggm_tree.h"
+ #include "ryde.h"
++#include "poison.h"
+  
+ #ifdef _SHAKE_TIMES4_
+ #include "hash_sha3_x4.h"
+@@ -131,6 +132,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         memset(salt_and_rseed, 0, RYDE_SALT_BYTES + RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(salt_and_rseed, RYDE_SALT_BYTES);
+ 
+     // Initialize tree
+ 
+@@ -271,6 +273,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         hash_sha3_absorb(&ctx_h2, mid_a_str[e], RYDE_VEC_RHO_BYTES);
+     }
+     hash_sha3_finalize(h2, &ctx_h2);
++    unpoison(h2, RYDE_HASH_BYTES);
+ 
+     // SHAKE input (fixed prefix)
+     uint8_t shake_input[SHAKE_STEP * (RYDE_HASH_BYTES + sizeof(uint64_t))] = {0};
+diff --git a/Optimized_Implementation/ryde5s/CMakeLists.txt b/Optimized_Implementation/ryde5s/CMakeLists.txt
+index 1e7dfdf..42e4ee4 100644
+--- a/Optimized_Implementation/ryde5s/CMakeLists.txt
++++ b/Optimized_Implementation/ryde5s/CMakeLists.txt
+@@ -20,7 +20,7 @@ endif()
+ set(ALLOWED_WARNINGS " -Wall -Wextra -Wno-unused-function -flto=auto")
+ set(NEEDED_OPT_FLAGS " -mpclmul -msse2 -mavx -mavx2 -maes")
+ set(CMAKE_C_FLAGS_DEBUG "-g -O0 -gdwarf-5 -Wall ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -g -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+ 
+ set(ASM_OPTIONS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+ set(CMAKE_ASM_FLAGS "${CFLAGS} ${ASM_OPTIONS}" )
+@@ -43,3 +43,4 @@ add_subdirectory(src)
+ add_subdirectory(nist)
+ add_subdirectory(bench)
+ add_subdirectory(example)
++add_subdirectory(ct_tests)
+diff --git a/Optimized_Implementation/ryde5s/ct_tests/CMakeLists.txt b/Optimized_Implementation/ryde5s/ct_tests/CMakeLists.txt
+new file mode 100644
+index 0000000..c8cfcdd
+--- /dev/null
++++ b/Optimized_Implementation/ryde5s/ct_tests/CMakeLists.txt
+@@ -0,0 +1,34 @@
++enable_language(C)
++get_property(scheme_targets DIRECTORY ${CMAKE_SOURCE_DIR}/src PROPERTY BUILDSYSTEM_TARGETS)
++
++message(STATUS "${SCHEME} Timecop")
++
++set(TIMECOP_SIGN_SRC timecop/taint_crypto_sign.c ../nist/sign.c)
++set(TIMECOP_KEYGEN_SRC timecop/taint_crypto_sign_keypair.c ../nist/sign.c)
++set(TIMECOP_HDR ../nist/api.h)
++
++set(lib ${PROJECT_NAME}-${PARAMETER})
++set(TIMECOP_SIGN_APP timecop-sign-${lib})
++set(TIMECOP_KEYGEN_APP timecop-keygen-${lib})
++string(REPLACE - "" INSTANCE ${lib})
++string(TOUPPER "${INSTANCE}" PARAMETER_SET)
++
++message(STATUS "Creating test target: ${TIMECOP_SIGN_APP}")
++
++add_executable(${TIMECOP_SIGN_APP} ${TIMECOP_SIGN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_SIGN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_SIGN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_SIGN_APP} ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
++
++message(STATUS "Creating test target: ${TIMECOP_KEYGEN_APP}")
++
++add_executable(${TIMECOP_KEYGEN_APP} ${TIMECOP_KEYGEN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_KEYGEN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_KEYGEN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_KEYGEN_APP} ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
+diff --git a/Optimized_Implementation/ryde5s/ct_tests/timecop/taint_crypto_sign.c b/Optimized_Implementation/ryde5s/ct_tests/timecop/taint_crypto_sign.c
+new file mode 100644
+index 0000000..0b70826
+--- /dev/null
++++ b/Optimized_Implementation/ryde5s/ct_tests/timecop/taint_crypto_sign.c
+@@ -0,0 +1,39 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++#include "toolchain_randombytes.h"
++
++#define TIMECOP_NUMBER_OF_EXECUTION 1
++#define max_message_length 3300
++
++int main(void) {
++	unsigned char *sm;
++	unsigned long smlen = 0;
++	//unsigned long *smlen;
++	unsigned char *m;
++	unsigned long long mlen = 0;
++	unsigned char sk[CRYPTO_SECRETKEYBYTES] = {0};
++	int result = 2 ; 
++	for (int i = 0; i < TIMECOP_NUMBER_OF_EXECUTION; i++) {
++		mlen = 33*(i+1);
++		m = (unsigned char *)calloc(mlen, sizeof(unsigned char));
++		sm = (unsigned char *)calloc(mlen+CRYPTO_BYTES, sizeof(unsigned char));
++
++		ct_randombytes(m, mlen);
++		unsigned char public_key[CRYPTO_PUBLICKEYBYTES] = {0};
++		(void)crypto_sign_keypair(public_key, sk);
++
++		poison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		result = crypto_sign(sm, &smlen, m, mlen, sk);
++		unpoison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		free(sm);
++		free(m);
++	}
++	return result;
++}
+diff --git a/Optimized_Implementation/ryde5s/ct_tests/timecop/taint_crypto_sign_keypair.c b/Optimized_Implementation/ryde5s/ct_tests/timecop/taint_crypto_sign_keypair.c
+new file mode 100644
+index 0000000..c093a6d
+--- /dev/null
++++ b/Optimized_Implementation/ryde5s/ct_tests/timecop/taint_crypto_sign_keypair.c
+@@ -0,0 +1,26 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++
++
++unsigned char *pk;
++unsigned char *sk;
++
++int main(void) {
++	pk = calloc(CRYPTO_PUBLICKEYBYTES, sizeof(unsigned char)); 
++	sk = calloc(CRYPTO_SECRETKEYBYTES, sizeof(unsigned char));
++
++	int result = 2 ;
++	poison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char));
++	result = crypto_sign_keypair(pk,sk); 
++	unpoison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char)); 
++	free(pk);
++	free(sk);
++	return result; 
++}
+diff --git a/Optimized_Implementation/ryde5s/src/keygen.c b/Optimized_Implementation/ryde5s/src/keygen.c
+index ee6b45a..e6b9347 100644
+--- a/Optimized_Implementation/ryde5s/src/keygen.c
++++ b/Optimized_Implementation/ryde5s/src/keygen.c
+@@ -9,6 +9,7 @@
+ #include "parameters.h"
+ #include "parsing.h"
+ #include "ryde.h"
++#include "poison.h"
+ 
+ 
+ /**
+@@ -52,6 +53,7 @@ int ryde_keygen(uint8_t* pk, uint8_t* sk) {
+         memset(pk_seed, 0, RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(pk_seed, RYDE_SECURITY_BYTES);
+ 
+     seedexpander_shake_init(&sk_seedexpander, sk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+     seedexpander_shake_init(&pk_seedexpander, pk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+diff --git a/Optimized_Implementation/ryde5s/src/library/rng/rng.c b/Optimized_Implementation/ryde5s/src/library/rng/rng.c
+index 01f6d66..0523967 100644
+--- a/Optimized_Implementation/ryde5s/src/library/rng/rng.c
++++ b/Optimized_Implementation/ryde5s/src/library/rng/rng.c
+@@ -10,6 +10,7 @@
+ #include <openssl/conf.h>
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
++#include "poison.h"
+ 
+ 
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+@@ -93,6 +94,7 @@ void randombytes_init(unsigned char *entropy_input, unsigned char *personalizati
+ 
+ 
+ int randombytes(unsigned char *x, unsigned long long xlen) {
++    unsigned long long xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+     
+@@ -119,7 +121,8 @@ int randombytes(unsigned char *x, unsigned long long xlen) {
+     }
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
++
++    poison(x, xlen_org);
+     
+     return RNG_SUCCESS;
+ }
+-
+diff --git a/Optimized_Implementation/ryde5s/src/tcith_sign.c b/Optimized_Implementation/ryde5s/src/tcith_sign.c
+index 04055fa..42605df 100644
+--- a/Optimized_Implementation/ryde5s/src/tcith_sign.c
++++ b/Optimized_Implementation/ryde5s/src/tcith_sign.c
+@@ -14,6 +14,7 @@
+ #include "tcith.h"
+ #include "ggm_tree.h"
+ #include "ryde.h"
++#include "poison.h"
+  
+ #ifdef _SHAKE_TIMES4_
+ #include "hash_sha3_x4.h"
+@@ -131,6 +132,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         memset(salt_and_rseed, 0, RYDE_SALT_BYTES + RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(salt_and_rseed, RYDE_SALT_BYTES);
+ 
+     // Initialize tree
+ 
+@@ -271,6 +273,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         hash_sha3_absorb(&ctx_h2, mid_a_str[e], RYDE_VEC_RHO_BYTES);
+     }
+     hash_sha3_finalize(h2, &ctx_h2);
++    unpoison(h2, RYDE_HASH_BYTES);
+ 
+     // SHAKE input (fixed prefix)
+     uint8_t shake_input[SHAKE_STEP * (RYDE_HASH_BYTES + sizeof(uint64_t))] = {0};
+diff --git a/Reference_Implementation/ryde1f/CMakeLists.txt b/Reference_Implementation/ryde1f/CMakeLists.txt
+index 023beb8..221763a 100644
+--- a/Reference_Implementation/ryde1f/CMakeLists.txt
++++ b/Reference_Implementation/ryde1f/CMakeLists.txt
+@@ -20,7 +20,7 @@ endif()
+ set(ALLOWED_WARNINGS " -Wall -Wextra -Wno-unused-function -flto=auto")
+ set(NEEDED_OPT_FLAGS "")
+ set(CMAKE_C_FLAGS_DEBUG "-g -O0 -gdwarf-5 -Wall ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -g -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+ 
+ set(ASM_OPTIONS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+ set(CMAKE_ASM_FLAGS "${CFLAGS} ${ASM_OPTIONS}" )
+@@ -43,3 +43,4 @@ add_subdirectory(src)
+ add_subdirectory(nist)
+ add_subdirectory(bench)
+ add_subdirectory(example)
++add_subdirectory(ct_tests)
+diff --git a/Reference_Implementation/ryde1f/ct_tests/CMakeLists.txt b/Reference_Implementation/ryde1f/ct_tests/CMakeLists.txt
+new file mode 100644
+index 0000000..c8cfcdd
+--- /dev/null
++++ b/Reference_Implementation/ryde1f/ct_tests/CMakeLists.txt
+@@ -0,0 +1,34 @@
++enable_language(C)
++get_property(scheme_targets DIRECTORY ${CMAKE_SOURCE_DIR}/src PROPERTY BUILDSYSTEM_TARGETS)
++
++message(STATUS "${SCHEME} Timecop")
++
++set(TIMECOP_SIGN_SRC timecop/taint_crypto_sign.c ../nist/sign.c)
++set(TIMECOP_KEYGEN_SRC timecop/taint_crypto_sign_keypair.c ../nist/sign.c)
++set(TIMECOP_HDR ../nist/api.h)
++
++set(lib ${PROJECT_NAME}-${PARAMETER})
++set(TIMECOP_SIGN_APP timecop-sign-${lib})
++set(TIMECOP_KEYGEN_APP timecop-keygen-${lib})
++string(REPLACE - "" INSTANCE ${lib})
++string(TOUPPER "${INSTANCE}" PARAMETER_SET)
++
++message(STATUS "Creating test target: ${TIMECOP_SIGN_APP}")
++
++add_executable(${TIMECOP_SIGN_APP} ${TIMECOP_SIGN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_SIGN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_SIGN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_SIGN_APP} ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
++
++message(STATUS "Creating test target: ${TIMECOP_KEYGEN_APP}")
++
++add_executable(${TIMECOP_KEYGEN_APP} ${TIMECOP_KEYGEN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_KEYGEN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_KEYGEN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_KEYGEN_APP} ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
+diff --git a/Reference_Implementation/ryde1f/ct_tests/timecop/taint_crypto_sign.c b/Reference_Implementation/ryde1f/ct_tests/timecop/taint_crypto_sign.c
+new file mode 100644
+index 0000000..0b70826
+--- /dev/null
++++ b/Reference_Implementation/ryde1f/ct_tests/timecop/taint_crypto_sign.c
+@@ -0,0 +1,39 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++#include "toolchain_randombytes.h"
++
++#define TIMECOP_NUMBER_OF_EXECUTION 1
++#define max_message_length 3300
++
++int main(void) {
++	unsigned char *sm;
++	unsigned long smlen = 0;
++	//unsigned long *smlen;
++	unsigned char *m;
++	unsigned long long mlen = 0;
++	unsigned char sk[CRYPTO_SECRETKEYBYTES] = {0};
++	int result = 2 ; 
++	for (int i = 0; i < TIMECOP_NUMBER_OF_EXECUTION; i++) {
++		mlen = 33*(i+1);
++		m = (unsigned char *)calloc(mlen, sizeof(unsigned char));
++		sm = (unsigned char *)calloc(mlen+CRYPTO_BYTES, sizeof(unsigned char));
++
++		ct_randombytes(m, mlen);
++		unsigned char public_key[CRYPTO_PUBLICKEYBYTES] = {0};
++		(void)crypto_sign_keypair(public_key, sk);
++
++		poison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		result = crypto_sign(sm, &smlen, m, mlen, sk);
++		unpoison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		free(sm);
++		free(m);
++	}
++	return result;
++}
+diff --git a/Reference_Implementation/ryde1f/ct_tests/timecop/taint_crypto_sign_keypair.c b/Reference_Implementation/ryde1f/ct_tests/timecop/taint_crypto_sign_keypair.c
+new file mode 100644
+index 0000000..c093a6d
+--- /dev/null
++++ b/Reference_Implementation/ryde1f/ct_tests/timecop/taint_crypto_sign_keypair.c
+@@ -0,0 +1,26 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++
++
++unsigned char *pk;
++unsigned char *sk;
++
++int main(void) {
++	pk = calloc(CRYPTO_PUBLICKEYBYTES, sizeof(unsigned char)); 
++	sk = calloc(CRYPTO_SECRETKEYBYTES, sizeof(unsigned char));
++
++	int result = 2 ;
++	poison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char));
++	result = crypto_sign_keypair(pk,sk); 
++	unpoison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char)); 
++	free(pk);
++	free(sk);
++	return result; 
++}
+diff --git a/Reference_Implementation/ryde1f/src/keygen.c b/Reference_Implementation/ryde1f/src/keygen.c
+index ee6b45a..e6b9347 100644
+--- a/Reference_Implementation/ryde1f/src/keygen.c
++++ b/Reference_Implementation/ryde1f/src/keygen.c
+@@ -9,6 +9,7 @@
+ #include "parameters.h"
+ #include "parsing.h"
+ #include "ryde.h"
++#include "poison.h"
+ 
+ 
+ /**
+@@ -52,6 +53,7 @@ int ryde_keygen(uint8_t* pk, uint8_t* sk) {
+         memset(pk_seed, 0, RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(pk_seed, RYDE_SECURITY_BYTES);
+ 
+     seedexpander_shake_init(&sk_seedexpander, sk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+     seedexpander_shake_init(&pk_seedexpander, pk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+diff --git a/Reference_Implementation/ryde1f/src/library/rng/rng.c b/Reference_Implementation/ryde1f/src/library/rng/rng.c
+index 01f6d66..0523967 100644
+--- a/Reference_Implementation/ryde1f/src/library/rng/rng.c
++++ b/Reference_Implementation/ryde1f/src/library/rng/rng.c
+@@ -10,6 +10,7 @@
+ #include <openssl/conf.h>
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
++#include "poison.h"
+ 
+ 
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+@@ -93,6 +94,7 @@ void randombytes_init(unsigned char *entropy_input, unsigned char *personalizati
+ 
+ 
+ int randombytes(unsigned char *x, unsigned long long xlen) {
++    unsigned long long xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+     
+@@ -119,7 +121,8 @@ int randombytes(unsigned char *x, unsigned long long xlen) {
+     }
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
++
++    poison(x, xlen_org);
+     
+     return RNG_SUCCESS;
+ }
+-
+diff --git a/Reference_Implementation/ryde1f/src/reference/field_ur_53.h b/Reference_Implementation/ryde1f/src/reference/field_ur_53.h
+index c19b33e..91392b7 100644
+--- a/Reference_Implementation/ryde1f/src/reference/field_ur_53.h
++++ b/Reference_Implementation/ryde1f/src/reference/field_ur_53.h
+@@ -42,6 +42,9 @@ static inline void field_ur_mul(uint64_t o[2 * RYDE_FIELD_UR_WORDS], const uint6
+         uint8_t shift = i % 64;
+         uint8_t offset = i / 64;
+         uint64_t multiplier = (e1[offset] >> shift) & 0x1;
++        #if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(multiplier) : /* no inputs */);
++		#endif
+         for(uint8_t j=0 ; j<RYDE_FIELD_UR_WORDS + 1 ; j++) {
+             o[j+offset] ^= multiplier * shifts[shift][j];
+         }
+diff --git a/Reference_Implementation/ryde1f/src/tcith_sign.c b/Reference_Implementation/ryde1f/src/tcith_sign.c
+index 04055fa..42605df 100644
+--- a/Reference_Implementation/ryde1f/src/tcith_sign.c
++++ b/Reference_Implementation/ryde1f/src/tcith_sign.c
+@@ -14,6 +14,7 @@
+ #include "tcith.h"
+ #include "ggm_tree.h"
+ #include "ryde.h"
++#include "poison.h"
+  
+ #ifdef _SHAKE_TIMES4_
+ #include "hash_sha3_x4.h"
+@@ -131,6 +132,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         memset(salt_and_rseed, 0, RYDE_SALT_BYTES + RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(salt_and_rseed, RYDE_SALT_BYTES);
+ 
+     // Initialize tree
+ 
+@@ -271,6 +273,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         hash_sha3_absorb(&ctx_h2, mid_a_str[e], RYDE_VEC_RHO_BYTES);
+     }
+     hash_sha3_finalize(h2, &ctx_h2);
++    unpoison(h2, RYDE_HASH_BYTES);
+ 
+     // SHAKE input (fixed prefix)
+     uint8_t shake_input[SHAKE_STEP * (RYDE_HASH_BYTES + sizeof(uint64_t))] = {0};
+diff --git a/Reference_Implementation/ryde1ff/CMakeLists.txt b/Reference_Implementation/ryde1ff/CMakeLists.txt
+index 0037d5c..94cf522 100644
+--- a/Reference_Implementation/ryde1ff/CMakeLists.txt
++++ b/Reference_Implementation/ryde1ff/CMakeLists.txt
+@@ -20,7 +20,7 @@ endif()
+ set(ALLOWED_WARNINGS " -Wall -Wextra -Wno-unused-function -flto=auto")
+ set(NEEDED_OPT_FLAGS "")
+ set(CMAKE_C_FLAGS_DEBUG "-g -O0 -gdwarf-5 -Wall ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -g -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+ 
+ set(ASM_OPTIONS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+ set(CMAKE_ASM_FLAGS "${CFLAGS} ${ASM_OPTIONS}" )
+@@ -43,3 +43,4 @@ add_subdirectory(src)
+ add_subdirectory(nist)
+ add_subdirectory(bench)
+ add_subdirectory(example)
++add_subdirectory(ct_tests)
+diff --git a/Reference_Implementation/ryde1ff/ct_tests/CMakeLists.txt b/Reference_Implementation/ryde1ff/ct_tests/CMakeLists.txt
+new file mode 100644
+index 0000000..c8cfcdd
+--- /dev/null
++++ b/Reference_Implementation/ryde1ff/ct_tests/CMakeLists.txt
+@@ -0,0 +1,34 @@
++enable_language(C)
++get_property(scheme_targets DIRECTORY ${CMAKE_SOURCE_DIR}/src PROPERTY BUILDSYSTEM_TARGETS)
++
++message(STATUS "${SCHEME} Timecop")
++
++set(TIMECOP_SIGN_SRC timecop/taint_crypto_sign.c ../nist/sign.c)
++set(TIMECOP_KEYGEN_SRC timecop/taint_crypto_sign_keypair.c ../nist/sign.c)
++set(TIMECOP_HDR ../nist/api.h)
++
++set(lib ${PROJECT_NAME}-${PARAMETER})
++set(TIMECOP_SIGN_APP timecop-sign-${lib})
++set(TIMECOP_KEYGEN_APP timecop-keygen-${lib})
++string(REPLACE - "" INSTANCE ${lib})
++string(TOUPPER "${INSTANCE}" PARAMETER_SET)
++
++message(STATUS "Creating test target: ${TIMECOP_SIGN_APP}")
++
++add_executable(${TIMECOP_SIGN_APP} ${TIMECOP_SIGN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_SIGN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_SIGN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_SIGN_APP} ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
++
++message(STATUS "Creating test target: ${TIMECOP_KEYGEN_APP}")
++
++add_executable(${TIMECOP_KEYGEN_APP} ${TIMECOP_KEYGEN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_KEYGEN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_KEYGEN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_KEYGEN_APP} ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
+diff --git a/Reference_Implementation/ryde1ff/ct_tests/timecop/taint_crypto_sign.c b/Reference_Implementation/ryde1ff/ct_tests/timecop/taint_crypto_sign.c
+new file mode 100644
+index 0000000..0b70826
+--- /dev/null
++++ b/Reference_Implementation/ryde1ff/ct_tests/timecop/taint_crypto_sign.c
+@@ -0,0 +1,39 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++#include "toolchain_randombytes.h"
++
++#define TIMECOP_NUMBER_OF_EXECUTION 1
++#define max_message_length 3300
++
++int main(void) {
++	unsigned char *sm;
++	unsigned long smlen = 0;
++	//unsigned long *smlen;
++	unsigned char *m;
++	unsigned long long mlen = 0;
++	unsigned char sk[CRYPTO_SECRETKEYBYTES] = {0};
++	int result = 2 ; 
++	for (int i = 0; i < TIMECOP_NUMBER_OF_EXECUTION; i++) {
++		mlen = 33*(i+1);
++		m = (unsigned char *)calloc(mlen, sizeof(unsigned char));
++		sm = (unsigned char *)calloc(mlen+CRYPTO_BYTES, sizeof(unsigned char));
++
++		ct_randombytes(m, mlen);
++		unsigned char public_key[CRYPTO_PUBLICKEYBYTES] = {0};
++		(void)crypto_sign_keypair(public_key, sk);
++
++		poison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		result = crypto_sign(sm, &smlen, m, mlen, sk);
++		unpoison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		free(sm);
++		free(m);
++	}
++	return result;
++}
+diff --git a/Reference_Implementation/ryde1ff/ct_tests/timecop/taint_crypto_sign_keypair.c b/Reference_Implementation/ryde1ff/ct_tests/timecop/taint_crypto_sign_keypair.c
+new file mode 100644
+index 0000000..c093a6d
+--- /dev/null
++++ b/Reference_Implementation/ryde1ff/ct_tests/timecop/taint_crypto_sign_keypair.c
+@@ -0,0 +1,26 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++
++
++unsigned char *pk;
++unsigned char *sk;
++
++int main(void) {
++	pk = calloc(CRYPTO_PUBLICKEYBYTES, sizeof(unsigned char)); 
++	sk = calloc(CRYPTO_SECRETKEYBYTES, sizeof(unsigned char));
++
++	int result = 2 ;
++	poison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char));
++	result = crypto_sign_keypair(pk,sk); 
++	unpoison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char)); 
++	free(pk);
++	free(sk);
++	return result; 
++}
+diff --git a/Reference_Implementation/ryde1ff/src/keygen.c b/Reference_Implementation/ryde1ff/src/keygen.c
+index ee6b45a..e6b9347 100644
+--- a/Reference_Implementation/ryde1ff/src/keygen.c
++++ b/Reference_Implementation/ryde1ff/src/keygen.c
+@@ -9,6 +9,7 @@
+ #include "parameters.h"
+ #include "parsing.h"
+ #include "ryde.h"
++#include "poison.h"
+ 
+ 
+ /**
+@@ -52,6 +53,7 @@ int ryde_keygen(uint8_t* pk, uint8_t* sk) {
+         memset(pk_seed, 0, RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(pk_seed, RYDE_SECURITY_BYTES);
+ 
+     seedexpander_shake_init(&sk_seedexpander, sk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+     seedexpander_shake_init(&pk_seedexpander, pk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+diff --git a/Reference_Implementation/ryde1ff/src/library/rng/rng.c b/Reference_Implementation/ryde1ff/src/library/rng/rng.c
+index 01f6d66..0523967 100644
+--- a/Reference_Implementation/ryde1ff/src/library/rng/rng.c
++++ b/Reference_Implementation/ryde1ff/src/library/rng/rng.c
+@@ -10,6 +10,7 @@
+ #include <openssl/conf.h>
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
++#include "poison.h"
+ 
+ 
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+@@ -93,6 +94,7 @@ void randombytes_init(unsigned char *entropy_input, unsigned char *personalizati
+ 
+ 
+ int randombytes(unsigned char *x, unsigned long long xlen) {
++    unsigned long long xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+     
+@@ -119,7 +121,8 @@ int randombytes(unsigned char *x, unsigned long long xlen) {
+     }
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
++
++    poison(x, xlen_org);
+     
+     return RNG_SUCCESS;
+ }
+-
+diff --git a/Reference_Implementation/ryde1ff/src/reference/field_ur_53.h b/Reference_Implementation/ryde1ff/src/reference/field_ur_53.h
+index c19b33e..a257fd1 100644
+--- a/Reference_Implementation/ryde1ff/src/reference/field_ur_53.h
++++ b/Reference_Implementation/ryde1ff/src/reference/field_ur_53.h
+@@ -42,6 +42,10 @@ static inline void field_ur_mul(uint64_t o[2 * RYDE_FIELD_UR_WORDS], const uint6
+         uint8_t shift = i % 64;
+         uint8_t offset = i / 64;
+         uint64_t multiplier = (e1[offset] >> shift) & 0x1;
++        #if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(multiplier) : /* no inputs */);
++		#endif
++
+         for(uint8_t j=0 ; j<RYDE_FIELD_UR_WORDS + 1 ; j++) {
+             o[j+offset] ^= multiplier * shifts[shift][j];
+         }
+diff --git a/Reference_Implementation/ryde1ff/src/tcith_sign.c b/Reference_Implementation/ryde1ff/src/tcith_sign.c
+index 04055fa..42605df 100644
+--- a/Reference_Implementation/ryde1ff/src/tcith_sign.c
++++ b/Reference_Implementation/ryde1ff/src/tcith_sign.c
+@@ -14,6 +14,7 @@
+ #include "tcith.h"
+ #include "ggm_tree.h"
+ #include "ryde.h"
++#include "poison.h"
+  
+ #ifdef _SHAKE_TIMES4_
+ #include "hash_sha3_x4.h"
+@@ -131,6 +132,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         memset(salt_and_rseed, 0, RYDE_SALT_BYTES + RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(salt_and_rseed, RYDE_SALT_BYTES);
+ 
+     // Initialize tree
+ 
+@@ -271,6 +273,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         hash_sha3_absorb(&ctx_h2, mid_a_str[e], RYDE_VEC_RHO_BYTES);
+     }
+     hash_sha3_finalize(h2, &ctx_h2);
++    unpoison(h2, RYDE_HASH_BYTES);
+ 
+     // SHAKE input (fixed prefix)
+     uint8_t shake_input[SHAKE_STEP * (RYDE_HASH_BYTES + sizeof(uint64_t))] = {0};
+diff --git a/Reference_Implementation/ryde1s/CMakeLists.txt b/Reference_Implementation/ryde1s/CMakeLists.txt
+index b554cf4..65248d6 100644
+--- a/Reference_Implementation/ryde1s/CMakeLists.txt
++++ b/Reference_Implementation/ryde1s/CMakeLists.txt
+@@ -20,7 +20,7 @@ endif()
+ set(ALLOWED_WARNINGS " -Wall -Wextra -Wno-unused-function -flto=auto")
+ set(NEEDED_OPT_FLAGS "")
+ set(CMAKE_C_FLAGS_DEBUG "-g -O0 -gdwarf-5 -Wall ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -g -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+ 
+ set(ASM_OPTIONS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+ set(CMAKE_ASM_FLAGS "${CFLAGS} ${ASM_OPTIONS}" )
+@@ -43,3 +43,4 @@ add_subdirectory(src)
+ add_subdirectory(nist)
+ add_subdirectory(bench)
+ add_subdirectory(example)
++add_subdirectory(ct_tests)
+diff --git a/Reference_Implementation/ryde1s/ct_tests/CMakeLists.txt b/Reference_Implementation/ryde1s/ct_tests/CMakeLists.txt
+new file mode 100644
+index 0000000..c8cfcdd
+--- /dev/null
++++ b/Reference_Implementation/ryde1s/ct_tests/CMakeLists.txt
+@@ -0,0 +1,34 @@
++enable_language(C)
++get_property(scheme_targets DIRECTORY ${CMAKE_SOURCE_DIR}/src PROPERTY BUILDSYSTEM_TARGETS)
++
++message(STATUS "${SCHEME} Timecop")
++
++set(TIMECOP_SIGN_SRC timecop/taint_crypto_sign.c ../nist/sign.c)
++set(TIMECOP_KEYGEN_SRC timecop/taint_crypto_sign_keypair.c ../nist/sign.c)
++set(TIMECOP_HDR ../nist/api.h)
++
++set(lib ${PROJECT_NAME}-${PARAMETER})
++set(TIMECOP_SIGN_APP timecop-sign-${lib})
++set(TIMECOP_KEYGEN_APP timecop-keygen-${lib})
++string(REPLACE - "" INSTANCE ${lib})
++string(TOUPPER "${INSTANCE}" PARAMETER_SET)
++
++message(STATUS "Creating test target: ${TIMECOP_SIGN_APP}")
++
++add_executable(${TIMECOP_SIGN_APP} ${TIMECOP_SIGN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_SIGN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_SIGN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_SIGN_APP} ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
++
++message(STATUS "Creating test target: ${TIMECOP_KEYGEN_APP}")
++
++add_executable(${TIMECOP_KEYGEN_APP} ${TIMECOP_KEYGEN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_KEYGEN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_KEYGEN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_KEYGEN_APP} ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
+diff --git a/Reference_Implementation/ryde1s/ct_tests/timecop/taint_crypto_sign.c b/Reference_Implementation/ryde1s/ct_tests/timecop/taint_crypto_sign.c
+new file mode 100644
+index 0000000..0b70826
+--- /dev/null
++++ b/Reference_Implementation/ryde1s/ct_tests/timecop/taint_crypto_sign.c
+@@ -0,0 +1,39 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++#include "toolchain_randombytes.h"
++
++#define TIMECOP_NUMBER_OF_EXECUTION 1
++#define max_message_length 3300
++
++int main(void) {
++	unsigned char *sm;
++	unsigned long smlen = 0;
++	//unsigned long *smlen;
++	unsigned char *m;
++	unsigned long long mlen = 0;
++	unsigned char sk[CRYPTO_SECRETKEYBYTES] = {0};
++	int result = 2 ; 
++	for (int i = 0; i < TIMECOP_NUMBER_OF_EXECUTION; i++) {
++		mlen = 33*(i+1);
++		m = (unsigned char *)calloc(mlen, sizeof(unsigned char));
++		sm = (unsigned char *)calloc(mlen+CRYPTO_BYTES, sizeof(unsigned char));
++
++		ct_randombytes(m, mlen);
++		unsigned char public_key[CRYPTO_PUBLICKEYBYTES] = {0};
++		(void)crypto_sign_keypair(public_key, sk);
++
++		poison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		result = crypto_sign(sm, &smlen, m, mlen, sk);
++		unpoison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		free(sm);
++		free(m);
++	}
++	return result;
++}
+diff --git a/Reference_Implementation/ryde1s/ct_tests/timecop/taint_crypto_sign_keypair.c b/Reference_Implementation/ryde1s/ct_tests/timecop/taint_crypto_sign_keypair.c
+new file mode 100644
+index 0000000..c093a6d
+--- /dev/null
++++ b/Reference_Implementation/ryde1s/ct_tests/timecop/taint_crypto_sign_keypair.c
+@@ -0,0 +1,26 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++
++
++unsigned char *pk;
++unsigned char *sk;
++
++int main(void) {
++	pk = calloc(CRYPTO_PUBLICKEYBYTES, sizeof(unsigned char)); 
++	sk = calloc(CRYPTO_SECRETKEYBYTES, sizeof(unsigned char));
++
++	int result = 2 ;
++	poison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char));
++	result = crypto_sign_keypair(pk,sk); 
++	unpoison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char)); 
++	free(pk);
++	free(sk);
++	return result; 
++}
+diff --git a/Reference_Implementation/ryde1s/src/keygen.c b/Reference_Implementation/ryde1s/src/keygen.c
+index ee6b45a..e6b9347 100644
+--- a/Reference_Implementation/ryde1s/src/keygen.c
++++ b/Reference_Implementation/ryde1s/src/keygen.c
+@@ -9,6 +9,7 @@
+ #include "parameters.h"
+ #include "parsing.h"
+ #include "ryde.h"
++#include "poison.h"
+ 
+ 
+ /**
+@@ -52,6 +53,7 @@ int ryde_keygen(uint8_t* pk, uint8_t* sk) {
+         memset(pk_seed, 0, RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(pk_seed, RYDE_SECURITY_BYTES);
+ 
+     seedexpander_shake_init(&sk_seedexpander, sk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+     seedexpander_shake_init(&pk_seedexpander, pk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+diff --git a/Reference_Implementation/ryde1s/src/library/rng/rng.c b/Reference_Implementation/ryde1s/src/library/rng/rng.c
+index 01f6d66..0523967 100644
+--- a/Reference_Implementation/ryde1s/src/library/rng/rng.c
++++ b/Reference_Implementation/ryde1s/src/library/rng/rng.c
+@@ -10,6 +10,7 @@
+ #include <openssl/conf.h>
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
++#include "poison.h"
+ 
+ 
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+@@ -93,6 +94,7 @@ void randombytes_init(unsigned char *entropy_input, unsigned char *personalizati
+ 
+ 
+ int randombytes(unsigned char *x, unsigned long long xlen) {
++    unsigned long long xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+     
+@@ -119,7 +121,8 @@ int randombytes(unsigned char *x, unsigned long long xlen) {
+     }
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
++
++    poison(x, xlen_org);
+     
+     return RNG_SUCCESS;
+ }
+-
+diff --git a/Reference_Implementation/ryde1s/src/reference/field_ur_53.h b/Reference_Implementation/ryde1s/src/reference/field_ur_53.h
+index c19b33e..a257fd1 100644
+--- a/Reference_Implementation/ryde1s/src/reference/field_ur_53.h
++++ b/Reference_Implementation/ryde1s/src/reference/field_ur_53.h
+@@ -42,6 +42,10 @@ static inline void field_ur_mul(uint64_t o[2 * RYDE_FIELD_UR_WORDS], const uint6
+         uint8_t shift = i % 64;
+         uint8_t offset = i / 64;
+         uint64_t multiplier = (e1[offset] >> shift) & 0x1;
++        #if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(multiplier) : /* no inputs */);
++		#endif
++
+         for(uint8_t j=0 ; j<RYDE_FIELD_UR_WORDS + 1 ; j++) {
+             o[j+offset] ^= multiplier * shifts[shift][j];
+         }
+diff --git a/Reference_Implementation/ryde1s/src/tcith_sign.c b/Reference_Implementation/ryde1s/src/tcith_sign.c
+index 04055fa..42605df 100644
+--- a/Reference_Implementation/ryde1s/src/tcith_sign.c
++++ b/Reference_Implementation/ryde1s/src/tcith_sign.c
+@@ -14,6 +14,7 @@
+ #include "tcith.h"
+ #include "ggm_tree.h"
+ #include "ryde.h"
++#include "poison.h"
+  
+ #ifdef _SHAKE_TIMES4_
+ #include "hash_sha3_x4.h"
+@@ -131,6 +132,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         memset(salt_and_rseed, 0, RYDE_SALT_BYTES + RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(salt_and_rseed, RYDE_SALT_BYTES);
+ 
+     // Initialize tree
+ 
+@@ -271,6 +273,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         hash_sha3_absorb(&ctx_h2, mid_a_str[e], RYDE_VEC_RHO_BYTES);
+     }
+     hash_sha3_finalize(h2, &ctx_h2);
++    unpoison(h2, RYDE_HASH_BYTES);
+ 
+     // SHAKE input (fixed prefix)
+     uint8_t shake_input[SHAKE_STEP * (RYDE_HASH_BYTES + sizeof(uint64_t))] = {0};
+diff --git a/Reference_Implementation/ryde3f/CMakeLists.txt b/Reference_Implementation/ryde3f/CMakeLists.txt
+index 4109781..1ac8d58 100644
+--- a/Reference_Implementation/ryde3f/CMakeLists.txt
++++ b/Reference_Implementation/ryde3f/CMakeLists.txt
+@@ -20,7 +20,7 @@ endif()
+ set(ALLOWED_WARNINGS " -Wall -Wextra -Wno-unused-function -flto=auto")
+ set(NEEDED_OPT_FLAGS "")
+ set(CMAKE_C_FLAGS_DEBUG "-g -O0 -gdwarf-5 -Wall ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -g -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+ 
+ set(ASM_OPTIONS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+ set(CMAKE_ASM_FLAGS "${CFLAGS} ${ASM_OPTIONS}" )
+@@ -43,3 +43,4 @@ add_subdirectory(src)
+ add_subdirectory(nist)
+ add_subdirectory(bench)
+ add_subdirectory(example)
++add_subdirectory(ct_tests)
+diff --git a/Reference_Implementation/ryde3f/ct_tests/CMakeLists.txt b/Reference_Implementation/ryde3f/ct_tests/CMakeLists.txt
+new file mode 100644
+index 0000000..c8cfcdd
+--- /dev/null
++++ b/Reference_Implementation/ryde3f/ct_tests/CMakeLists.txt
+@@ -0,0 +1,34 @@
++enable_language(C)
++get_property(scheme_targets DIRECTORY ${CMAKE_SOURCE_DIR}/src PROPERTY BUILDSYSTEM_TARGETS)
++
++message(STATUS "${SCHEME} Timecop")
++
++set(TIMECOP_SIGN_SRC timecop/taint_crypto_sign.c ../nist/sign.c)
++set(TIMECOP_KEYGEN_SRC timecop/taint_crypto_sign_keypair.c ../nist/sign.c)
++set(TIMECOP_HDR ../nist/api.h)
++
++set(lib ${PROJECT_NAME}-${PARAMETER})
++set(TIMECOP_SIGN_APP timecop-sign-${lib})
++set(TIMECOP_KEYGEN_APP timecop-keygen-${lib})
++string(REPLACE - "" INSTANCE ${lib})
++string(TOUPPER "${INSTANCE}" PARAMETER_SET)
++
++message(STATUS "Creating test target: ${TIMECOP_SIGN_APP}")
++
++add_executable(${TIMECOP_SIGN_APP} ${TIMECOP_SIGN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_SIGN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_SIGN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_SIGN_APP} ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
++
++message(STATUS "Creating test target: ${TIMECOP_KEYGEN_APP}")
++
++add_executable(${TIMECOP_KEYGEN_APP} ${TIMECOP_KEYGEN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_KEYGEN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_KEYGEN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_KEYGEN_APP} ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
+diff --git a/Reference_Implementation/ryde3f/ct_tests/timecop/taint_crypto_sign.c b/Reference_Implementation/ryde3f/ct_tests/timecop/taint_crypto_sign.c
+new file mode 100644
+index 0000000..0b70826
+--- /dev/null
++++ b/Reference_Implementation/ryde3f/ct_tests/timecop/taint_crypto_sign.c
+@@ -0,0 +1,39 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++#include "toolchain_randombytes.h"
++
++#define TIMECOP_NUMBER_OF_EXECUTION 1
++#define max_message_length 3300
++
++int main(void) {
++	unsigned char *sm;
++	unsigned long smlen = 0;
++	//unsigned long *smlen;
++	unsigned char *m;
++	unsigned long long mlen = 0;
++	unsigned char sk[CRYPTO_SECRETKEYBYTES] = {0};
++	int result = 2 ; 
++	for (int i = 0; i < TIMECOP_NUMBER_OF_EXECUTION; i++) {
++		mlen = 33*(i+1);
++		m = (unsigned char *)calloc(mlen, sizeof(unsigned char));
++		sm = (unsigned char *)calloc(mlen+CRYPTO_BYTES, sizeof(unsigned char));
++
++		ct_randombytes(m, mlen);
++		unsigned char public_key[CRYPTO_PUBLICKEYBYTES] = {0};
++		(void)crypto_sign_keypair(public_key, sk);
++
++		poison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		result = crypto_sign(sm, &smlen, m, mlen, sk);
++		unpoison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		free(sm);
++		free(m);
++	}
++	return result;
++}
+diff --git a/Reference_Implementation/ryde3f/ct_tests/timecop/taint_crypto_sign_keypair.c b/Reference_Implementation/ryde3f/ct_tests/timecop/taint_crypto_sign_keypair.c
+new file mode 100644
+index 0000000..c093a6d
+--- /dev/null
++++ b/Reference_Implementation/ryde3f/ct_tests/timecop/taint_crypto_sign_keypair.c
+@@ -0,0 +1,26 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++
++
++unsigned char *pk;
++unsigned char *sk;
++
++int main(void) {
++	pk = calloc(CRYPTO_PUBLICKEYBYTES, sizeof(unsigned char)); 
++	sk = calloc(CRYPTO_SECRETKEYBYTES, sizeof(unsigned char));
++
++	int result = 2 ;
++	poison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char));
++	result = crypto_sign_keypair(pk,sk); 
++	unpoison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char)); 
++	free(pk);
++	free(sk);
++	return result; 
++}
+diff --git a/Reference_Implementation/ryde3f/src/keygen.c b/Reference_Implementation/ryde3f/src/keygen.c
+index ee6b45a..e6b9347 100644
+--- a/Reference_Implementation/ryde3f/src/keygen.c
++++ b/Reference_Implementation/ryde3f/src/keygen.c
+@@ -9,6 +9,7 @@
+ #include "parameters.h"
+ #include "parsing.h"
+ #include "ryde.h"
++#include "poison.h"
+ 
+ 
+ /**
+@@ -52,6 +53,7 @@ int ryde_keygen(uint8_t* pk, uint8_t* sk) {
+         memset(pk_seed, 0, RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(pk_seed, RYDE_SECURITY_BYTES);
+ 
+     seedexpander_shake_init(&sk_seedexpander, sk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+     seedexpander_shake_init(&pk_seedexpander, pk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+diff --git a/Reference_Implementation/ryde3f/src/library/rng/rng.c b/Reference_Implementation/ryde3f/src/library/rng/rng.c
+index 01f6d66..0523967 100644
+--- a/Reference_Implementation/ryde3f/src/library/rng/rng.c
++++ b/Reference_Implementation/ryde3f/src/library/rng/rng.c
+@@ -10,6 +10,7 @@
+ #include <openssl/conf.h>
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
++#include "poison.h"
+ 
+ 
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+@@ -93,6 +94,7 @@ void randombytes_init(unsigned char *entropy_input, unsigned char *personalizati
+ 
+ 
+ int randombytes(unsigned char *x, unsigned long long xlen) {
++    unsigned long long xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+     
+@@ -119,7 +121,8 @@ int randombytes(unsigned char *x, unsigned long long xlen) {
+     }
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
++
++    poison(x, xlen_org);
+     
+     return RNG_SUCCESS;
+ }
+-
+diff --git a/Reference_Implementation/ryde3f/src/reference/field_ur_61.h b/Reference_Implementation/ryde3f/src/reference/field_ur_61.h
+index 2e7f68f..99e624a 100644
+--- a/Reference_Implementation/ryde3f/src/reference/field_ur_61.h
++++ b/Reference_Implementation/ryde3f/src/reference/field_ur_61.h
+@@ -42,6 +42,10 @@ static inline void field_ur_mul(uint64_t o[2 * RYDE_FIELD_UR_WORDS], const uint6
+         uint8_t shift = i % 64;
+         uint8_t offset = i / 64;
+         uint64_t multiplier = (e1[offset] >> shift) & 0x1;
++        #if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(multiplier) : /* no inputs */);
++		#endif
++
+         for(uint8_t j=0 ; j<RYDE_FIELD_UR_WORDS + 1 ; j++) {
+             o[j+offset] ^= multiplier * shifts[shift][j];
+         }
+diff --git a/Reference_Implementation/ryde3f/src/tcith_sign.c b/Reference_Implementation/ryde3f/src/tcith_sign.c
+index 04055fa..42605df 100644
+--- a/Reference_Implementation/ryde3f/src/tcith_sign.c
++++ b/Reference_Implementation/ryde3f/src/tcith_sign.c
+@@ -14,6 +14,7 @@
+ #include "tcith.h"
+ #include "ggm_tree.h"
+ #include "ryde.h"
++#include "poison.h"
+  
+ #ifdef _SHAKE_TIMES4_
+ #include "hash_sha3_x4.h"
+@@ -131,6 +132,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         memset(salt_and_rseed, 0, RYDE_SALT_BYTES + RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(salt_and_rseed, RYDE_SALT_BYTES);
+ 
+     // Initialize tree
+ 
+@@ -271,6 +273,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         hash_sha3_absorb(&ctx_h2, mid_a_str[e], RYDE_VEC_RHO_BYTES);
+     }
+     hash_sha3_finalize(h2, &ctx_h2);
++    unpoison(h2, RYDE_HASH_BYTES);
+ 
+     // SHAKE input (fixed prefix)
+     uint8_t shake_input[SHAKE_STEP * (RYDE_HASH_BYTES + sizeof(uint64_t))] = {0};
+diff --git a/Reference_Implementation/ryde3ff/CMakeLists.txt b/Reference_Implementation/ryde3ff/CMakeLists.txt
+index 17a97d4..a0c901e 100644
+--- a/Reference_Implementation/ryde3ff/CMakeLists.txt
++++ b/Reference_Implementation/ryde3ff/CMakeLists.txt
+@@ -20,7 +20,7 @@ endif()
+ set(ALLOWED_WARNINGS " -Wall -Wextra -Wno-unused-function -flto=auto")
+ set(NEEDED_OPT_FLAGS "")
+ set(CMAKE_C_FLAGS_DEBUG "-g -O0 -gdwarf-5 -Wall ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -g -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+ 
+ set(ASM_OPTIONS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+ set(CMAKE_ASM_FLAGS "${CFLAGS} ${ASM_OPTIONS}" )
+@@ -43,3 +43,4 @@ add_subdirectory(src)
+ add_subdirectory(nist)
+ add_subdirectory(bench)
+ add_subdirectory(example)
++add_subdirectory(ct_tests)
+diff --git a/Reference_Implementation/ryde3ff/ct_tests/CMakeLists.txt b/Reference_Implementation/ryde3ff/ct_tests/CMakeLists.txt
+new file mode 100644
+index 0000000..39276dd
+--- /dev/null
++++ b/Reference_Implementation/ryde3ff/ct_tests/CMakeLists.txt
+@@ -0,0 +1,34 @@
++enable_language(C)
++get_property(scheme_targets DIRECTORY ${CMAKE_SOURCE_DIR}/src PROPERTY BUILDSYSTEM_TARGETS)
++
++message(STATUS "${SCHEME} Timecop")
++
++set(TIMECOP_SIGN_SRC timecop/taint_crypto_sign.c ../nist/sign.c)
++set(TIMECOP_KEYGEN_SRC timecop/taint_crypto_sign_keypair.c ../nist/sign.c)
++set(TIMECOP_HDR ../nist/api.h)
++
++set(lib ${PROJECT_NAME}-${PARAMETER})
++set(TIMECOP_SIGN_APP timecop-sign-${lib})
++set(TIMECOP_KEYGEN_APP timecop-keygen-${lib})
++string(REPLACE - "" INSTANCE ${lib})
++string(TOUPPER "${INSTANCE}" PARAMETER_SET)
++
++message(STATUS "Creating test target: ${TIMECOP_SIGN_APP}")
++
++add_executable(${TIMECOP_SIGN_APP} ${TIMECOP_SIGN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_SIGN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_SIGN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_SIGN_APP} ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
++
++message(STATUS "Creating test target: ${TIMECOP_KEYGEN_APP}")
++
++add_executable(${TIMECOP_KEYGEN_APP} ${TIMECOP_KEYGEN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_KEYGEN_APP} LINK_PUBLIC ${lib}-verbose)
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_KEYGEN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_KEYGEN_APP} ${lib}-verbose)
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
+diff --git a/Reference_Implementation/ryde3ff/ct_tests/timecop/taint_crypto_sign.c b/Reference_Implementation/ryde3ff/ct_tests/timecop/taint_crypto_sign.c
+new file mode 100644
+index 0000000..0b70826
+--- /dev/null
++++ b/Reference_Implementation/ryde3ff/ct_tests/timecop/taint_crypto_sign.c
+@@ -0,0 +1,39 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++#include "toolchain_randombytes.h"
++
++#define TIMECOP_NUMBER_OF_EXECUTION 1
++#define max_message_length 3300
++
++int main(void) {
++	unsigned char *sm;
++	unsigned long smlen = 0;
++	//unsigned long *smlen;
++	unsigned char *m;
++	unsigned long long mlen = 0;
++	unsigned char sk[CRYPTO_SECRETKEYBYTES] = {0};
++	int result = 2 ; 
++	for (int i = 0; i < TIMECOP_NUMBER_OF_EXECUTION; i++) {
++		mlen = 33*(i+1);
++		m = (unsigned char *)calloc(mlen, sizeof(unsigned char));
++		sm = (unsigned char *)calloc(mlen+CRYPTO_BYTES, sizeof(unsigned char));
++
++		ct_randombytes(m, mlen);
++		unsigned char public_key[CRYPTO_PUBLICKEYBYTES] = {0};
++		(void)crypto_sign_keypair(public_key, sk);
++
++		poison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		result = crypto_sign(sm, &smlen, m, mlen, sk);
++		unpoison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		free(sm);
++		free(m);
++	}
++	return result;
++}
+diff --git a/Reference_Implementation/ryde3ff/ct_tests/timecop/taint_crypto_sign_keypair.c b/Reference_Implementation/ryde3ff/ct_tests/timecop/taint_crypto_sign_keypair.c
+new file mode 100644
+index 0000000..c093a6d
+--- /dev/null
++++ b/Reference_Implementation/ryde3ff/ct_tests/timecop/taint_crypto_sign_keypair.c
+@@ -0,0 +1,26 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++
++
++unsigned char *pk;
++unsigned char *sk;
++
++int main(void) {
++	pk = calloc(CRYPTO_PUBLICKEYBYTES, sizeof(unsigned char)); 
++	sk = calloc(CRYPTO_SECRETKEYBYTES, sizeof(unsigned char));
++
++	int result = 2 ;
++	poison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char));
++	result = crypto_sign_keypair(pk,sk); 
++	unpoison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char)); 
++	free(pk);
++	free(sk);
++	return result; 
++}
+diff --git a/Reference_Implementation/ryde3ff/src/keygen.c b/Reference_Implementation/ryde3ff/src/keygen.c
+index ee6b45a..e6b9347 100644
+--- a/Reference_Implementation/ryde3ff/src/keygen.c
++++ b/Reference_Implementation/ryde3ff/src/keygen.c
+@@ -9,6 +9,7 @@
+ #include "parameters.h"
+ #include "parsing.h"
+ #include "ryde.h"
++#include "poison.h"
+ 
+ 
+ /**
+@@ -52,6 +53,7 @@ int ryde_keygen(uint8_t* pk, uint8_t* sk) {
+         memset(pk_seed, 0, RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(pk_seed, RYDE_SECURITY_BYTES);
+ 
+     seedexpander_shake_init(&sk_seedexpander, sk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+     seedexpander_shake_init(&pk_seedexpander, pk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+diff --git a/Reference_Implementation/ryde3ff/src/library/rng/rng.c b/Reference_Implementation/ryde3ff/src/library/rng/rng.c
+index 01f6d66..0523967 100644
+--- a/Reference_Implementation/ryde3ff/src/library/rng/rng.c
++++ b/Reference_Implementation/ryde3ff/src/library/rng/rng.c
+@@ -10,6 +10,7 @@
+ #include <openssl/conf.h>
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
++#include "poison.h"
+ 
+ 
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+@@ -93,6 +94,7 @@ void randombytes_init(unsigned char *entropy_input, unsigned char *personalizati
+ 
+ 
+ int randombytes(unsigned char *x, unsigned long long xlen) {
++    unsigned long long xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+     
+@@ -119,7 +121,8 @@ int randombytes(unsigned char *x, unsigned long long xlen) {
+     }
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
++
++    poison(x, xlen_org);
+     
+     return RNG_SUCCESS;
+ }
+-
+diff --git a/Reference_Implementation/ryde3ff/src/reference/field_ur_61.h b/Reference_Implementation/ryde3ff/src/reference/field_ur_61.h
+index 2e7f68f..99e624a 100644
+--- a/Reference_Implementation/ryde3ff/src/reference/field_ur_61.h
++++ b/Reference_Implementation/ryde3ff/src/reference/field_ur_61.h
+@@ -42,6 +42,10 @@ static inline void field_ur_mul(uint64_t o[2 * RYDE_FIELD_UR_WORDS], const uint6
+         uint8_t shift = i % 64;
+         uint8_t offset = i / 64;
+         uint64_t multiplier = (e1[offset] >> shift) & 0x1;
++        #if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(multiplier) : /* no inputs */);
++		#endif
++
+         for(uint8_t j=0 ; j<RYDE_FIELD_UR_WORDS + 1 ; j++) {
+             o[j+offset] ^= multiplier * shifts[shift][j];
+         }
+diff --git a/Reference_Implementation/ryde3ff/src/tcith_sign.c b/Reference_Implementation/ryde3ff/src/tcith_sign.c
+index 04055fa..42605df 100644
+--- a/Reference_Implementation/ryde3ff/src/tcith_sign.c
++++ b/Reference_Implementation/ryde3ff/src/tcith_sign.c
+@@ -14,6 +14,7 @@
+ #include "tcith.h"
+ #include "ggm_tree.h"
+ #include "ryde.h"
++#include "poison.h"
+  
+ #ifdef _SHAKE_TIMES4_
+ #include "hash_sha3_x4.h"
+@@ -131,6 +132,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         memset(salt_and_rseed, 0, RYDE_SALT_BYTES + RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(salt_and_rseed, RYDE_SALT_BYTES);
+ 
+     // Initialize tree
+ 
+@@ -271,6 +273,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         hash_sha3_absorb(&ctx_h2, mid_a_str[e], RYDE_VEC_RHO_BYTES);
+     }
+     hash_sha3_finalize(h2, &ctx_h2);
++    unpoison(h2, RYDE_HASH_BYTES);
+ 
+     // SHAKE input (fixed prefix)
+     uint8_t shake_input[SHAKE_STEP * (RYDE_HASH_BYTES + sizeof(uint64_t))] = {0};
+diff --git a/Reference_Implementation/ryde3s/CMakeLists.txt b/Reference_Implementation/ryde3s/CMakeLists.txt
+index 6b58620..0c65f8d 100644
+--- a/Reference_Implementation/ryde3s/CMakeLists.txt
++++ b/Reference_Implementation/ryde3s/CMakeLists.txt
+@@ -20,7 +20,7 @@ endif()
+ set(ALLOWED_WARNINGS " -Wall -Wextra -Wno-unused-function -flto=auto")
+ set(NEEDED_OPT_FLAGS "")
+ set(CMAKE_C_FLAGS_DEBUG "-g -O0 -gdwarf-5 -Wall ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -g -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+ 
+ set(ASM_OPTIONS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+ set(CMAKE_ASM_FLAGS "${CFLAGS} ${ASM_OPTIONS}" )
+@@ -43,3 +43,4 @@ add_subdirectory(src)
+ add_subdirectory(nist)
+ add_subdirectory(bench)
+ add_subdirectory(example)
++add_subdirectory(ct_tests)
+diff --git a/Reference_Implementation/ryde3s/ct_tests/CMakeLists.txt b/Reference_Implementation/ryde3s/ct_tests/CMakeLists.txt
+new file mode 100644
+index 0000000..c8cfcdd
+--- /dev/null
++++ b/Reference_Implementation/ryde3s/ct_tests/CMakeLists.txt
+@@ -0,0 +1,34 @@
++enable_language(C)
++get_property(scheme_targets DIRECTORY ${CMAKE_SOURCE_DIR}/src PROPERTY BUILDSYSTEM_TARGETS)
++
++message(STATUS "${SCHEME} Timecop")
++
++set(TIMECOP_SIGN_SRC timecop/taint_crypto_sign.c ../nist/sign.c)
++set(TIMECOP_KEYGEN_SRC timecop/taint_crypto_sign_keypair.c ../nist/sign.c)
++set(TIMECOP_HDR ../nist/api.h)
++
++set(lib ${PROJECT_NAME}-${PARAMETER})
++set(TIMECOP_SIGN_APP timecop-sign-${lib})
++set(TIMECOP_KEYGEN_APP timecop-keygen-${lib})
++string(REPLACE - "" INSTANCE ${lib})
++string(TOUPPER "${INSTANCE}" PARAMETER_SET)
++
++message(STATUS "Creating test target: ${TIMECOP_SIGN_APP}")
++
++add_executable(${TIMECOP_SIGN_APP} ${TIMECOP_SIGN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_SIGN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_SIGN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_SIGN_APP} ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
++
++message(STATUS "Creating test target: ${TIMECOP_KEYGEN_APP}")
++
++add_executable(${TIMECOP_KEYGEN_APP} ${TIMECOP_KEYGEN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_KEYGEN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_KEYGEN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_KEYGEN_APP} ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
+diff --git a/Reference_Implementation/ryde3s/ct_tests/timecop/taint_crypto_sign.c b/Reference_Implementation/ryde3s/ct_tests/timecop/taint_crypto_sign.c
+new file mode 100644
+index 0000000..0b70826
+--- /dev/null
++++ b/Reference_Implementation/ryde3s/ct_tests/timecop/taint_crypto_sign.c
+@@ -0,0 +1,39 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++#include "toolchain_randombytes.h"
++
++#define TIMECOP_NUMBER_OF_EXECUTION 1
++#define max_message_length 3300
++
++int main(void) {
++	unsigned char *sm;
++	unsigned long smlen = 0;
++	//unsigned long *smlen;
++	unsigned char *m;
++	unsigned long long mlen = 0;
++	unsigned char sk[CRYPTO_SECRETKEYBYTES] = {0};
++	int result = 2 ; 
++	for (int i = 0; i < TIMECOP_NUMBER_OF_EXECUTION; i++) {
++		mlen = 33*(i+1);
++		m = (unsigned char *)calloc(mlen, sizeof(unsigned char));
++		sm = (unsigned char *)calloc(mlen+CRYPTO_BYTES, sizeof(unsigned char));
++
++		ct_randombytes(m, mlen);
++		unsigned char public_key[CRYPTO_PUBLICKEYBYTES] = {0};
++		(void)crypto_sign_keypair(public_key, sk);
++
++		poison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		result = crypto_sign(sm, &smlen, m, mlen, sk);
++		unpoison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		free(sm);
++		free(m);
++	}
++	return result;
++}
+diff --git a/Reference_Implementation/ryde3s/ct_tests/timecop/taint_crypto_sign_keypair.c b/Reference_Implementation/ryde3s/ct_tests/timecop/taint_crypto_sign_keypair.c
+new file mode 100644
+index 0000000..c093a6d
+--- /dev/null
++++ b/Reference_Implementation/ryde3s/ct_tests/timecop/taint_crypto_sign_keypair.c
+@@ -0,0 +1,26 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++
++
++unsigned char *pk;
++unsigned char *sk;
++
++int main(void) {
++	pk = calloc(CRYPTO_PUBLICKEYBYTES, sizeof(unsigned char)); 
++	sk = calloc(CRYPTO_SECRETKEYBYTES, sizeof(unsigned char));
++
++	int result = 2 ;
++	poison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char));
++	result = crypto_sign_keypair(pk,sk); 
++	unpoison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char)); 
++	free(pk);
++	free(sk);
++	return result; 
++}
+diff --git a/Reference_Implementation/ryde3s/src/keygen.c b/Reference_Implementation/ryde3s/src/keygen.c
+index ee6b45a..e6b9347 100644
+--- a/Reference_Implementation/ryde3s/src/keygen.c
++++ b/Reference_Implementation/ryde3s/src/keygen.c
+@@ -9,6 +9,7 @@
+ #include "parameters.h"
+ #include "parsing.h"
+ #include "ryde.h"
++#include "poison.h"
+ 
+ 
+ /**
+@@ -52,6 +53,7 @@ int ryde_keygen(uint8_t* pk, uint8_t* sk) {
+         memset(pk_seed, 0, RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(pk_seed, RYDE_SECURITY_BYTES);
+ 
+     seedexpander_shake_init(&sk_seedexpander, sk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+     seedexpander_shake_init(&pk_seedexpander, pk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+diff --git a/Reference_Implementation/ryde3s/src/library/rng/rng.c b/Reference_Implementation/ryde3s/src/library/rng/rng.c
+index 01f6d66..0523967 100644
+--- a/Reference_Implementation/ryde3s/src/library/rng/rng.c
++++ b/Reference_Implementation/ryde3s/src/library/rng/rng.c
+@@ -10,6 +10,7 @@
+ #include <openssl/conf.h>
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
++#include "poison.h"
+ 
+ 
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+@@ -93,6 +94,7 @@ void randombytes_init(unsigned char *entropy_input, unsigned char *personalizati
+ 
+ 
+ int randombytes(unsigned char *x, unsigned long long xlen) {
++    unsigned long long xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+     
+@@ -119,7 +121,8 @@ int randombytes(unsigned char *x, unsigned long long xlen) {
+     }
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
++
++    poison(x, xlen_org);
+     
+     return RNG_SUCCESS;
+ }
+-
+diff --git a/Reference_Implementation/ryde3s/src/reference/field_ur_61.h b/Reference_Implementation/ryde3s/src/reference/field_ur_61.h
+index 2e7f68f..99e624a 100644
+--- a/Reference_Implementation/ryde3s/src/reference/field_ur_61.h
++++ b/Reference_Implementation/ryde3s/src/reference/field_ur_61.h
+@@ -42,6 +42,10 @@ static inline void field_ur_mul(uint64_t o[2 * RYDE_FIELD_UR_WORDS], const uint6
+         uint8_t shift = i % 64;
+         uint8_t offset = i / 64;
+         uint64_t multiplier = (e1[offset] >> shift) & 0x1;
++        #if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(multiplier) : /* no inputs */);
++		#endif
++
+         for(uint8_t j=0 ; j<RYDE_FIELD_UR_WORDS + 1 ; j++) {
+             o[j+offset] ^= multiplier * shifts[shift][j];
+         }
+diff --git a/Reference_Implementation/ryde3s/src/tcith_sign.c b/Reference_Implementation/ryde3s/src/tcith_sign.c
+index 04055fa..42605df 100644
+--- a/Reference_Implementation/ryde3s/src/tcith_sign.c
++++ b/Reference_Implementation/ryde3s/src/tcith_sign.c
+@@ -14,6 +14,7 @@
+ #include "tcith.h"
+ #include "ggm_tree.h"
+ #include "ryde.h"
++#include "poison.h"
+  
+ #ifdef _SHAKE_TIMES4_
+ #include "hash_sha3_x4.h"
+@@ -131,6 +132,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         memset(salt_and_rseed, 0, RYDE_SALT_BYTES + RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(salt_and_rseed, RYDE_SALT_BYTES);
+ 
+     // Initialize tree
+ 
+@@ -271,6 +273,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         hash_sha3_absorb(&ctx_h2, mid_a_str[e], RYDE_VEC_RHO_BYTES);
+     }
+     hash_sha3_finalize(h2, &ctx_h2);
++    unpoison(h2, RYDE_HASH_BYTES);
+ 
+     // SHAKE input (fixed prefix)
+     uint8_t shake_input[SHAKE_STEP * (RYDE_HASH_BYTES + sizeof(uint64_t))] = {0};
+diff --git a/Reference_Implementation/ryde5f/CMakeLists.txt b/Reference_Implementation/ryde5f/CMakeLists.txt
+index 1555e2c..385d3f6 100644
+--- a/Reference_Implementation/ryde5f/CMakeLists.txt
++++ b/Reference_Implementation/ryde5f/CMakeLists.txt
+@@ -20,7 +20,7 @@ endif()
+ set(ALLOWED_WARNINGS " -Wall -Wextra -Wno-unused-function -flto=auto")
+ set(NEEDED_OPT_FLAGS "")
+ set(CMAKE_C_FLAGS_DEBUG "-g -O0 -gdwarf-5 -Wall ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -g -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+ 
+ set(ASM_OPTIONS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+ set(CMAKE_ASM_FLAGS "${CFLAGS} ${ASM_OPTIONS}" )
+@@ -43,3 +43,4 @@ add_subdirectory(src)
+ add_subdirectory(nist)
+ add_subdirectory(bench)
+ add_subdirectory(example)
++add_subdirectory(ct_tests)
+diff --git a/Reference_Implementation/ryde5f/ct_tests/CMakeLists.txt b/Reference_Implementation/ryde5f/ct_tests/CMakeLists.txt
+new file mode 100644
+index 0000000..c8cfcdd
+--- /dev/null
++++ b/Reference_Implementation/ryde5f/ct_tests/CMakeLists.txt
+@@ -0,0 +1,34 @@
++enable_language(C)
++get_property(scheme_targets DIRECTORY ${CMAKE_SOURCE_DIR}/src PROPERTY BUILDSYSTEM_TARGETS)
++
++message(STATUS "${SCHEME} Timecop")
++
++set(TIMECOP_SIGN_SRC timecop/taint_crypto_sign.c ../nist/sign.c)
++set(TIMECOP_KEYGEN_SRC timecop/taint_crypto_sign_keypair.c ../nist/sign.c)
++set(TIMECOP_HDR ../nist/api.h)
++
++set(lib ${PROJECT_NAME}-${PARAMETER})
++set(TIMECOP_SIGN_APP timecop-sign-${lib})
++set(TIMECOP_KEYGEN_APP timecop-keygen-${lib})
++string(REPLACE - "" INSTANCE ${lib})
++string(TOUPPER "${INSTANCE}" PARAMETER_SET)
++
++message(STATUS "Creating test target: ${TIMECOP_SIGN_APP}")
++
++add_executable(${TIMECOP_SIGN_APP} ${TIMECOP_SIGN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_SIGN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_SIGN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_SIGN_APP} ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
++
++message(STATUS "Creating test target: ${TIMECOP_KEYGEN_APP}")
++
++add_executable(${TIMECOP_KEYGEN_APP} ${TIMECOP_KEYGEN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_KEYGEN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_KEYGEN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_KEYGEN_APP} ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
+diff --git a/Reference_Implementation/ryde5f/ct_tests/timecop/taint_crypto_sign.c b/Reference_Implementation/ryde5f/ct_tests/timecop/taint_crypto_sign.c
+new file mode 100644
+index 0000000..0b70826
+--- /dev/null
++++ b/Reference_Implementation/ryde5f/ct_tests/timecop/taint_crypto_sign.c
+@@ -0,0 +1,39 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++#include "toolchain_randombytes.h"
++
++#define TIMECOP_NUMBER_OF_EXECUTION 1
++#define max_message_length 3300
++
++int main(void) {
++	unsigned char *sm;
++	unsigned long smlen = 0;
++	//unsigned long *smlen;
++	unsigned char *m;
++	unsigned long long mlen = 0;
++	unsigned char sk[CRYPTO_SECRETKEYBYTES] = {0};
++	int result = 2 ; 
++	for (int i = 0; i < TIMECOP_NUMBER_OF_EXECUTION; i++) {
++		mlen = 33*(i+1);
++		m = (unsigned char *)calloc(mlen, sizeof(unsigned char));
++		sm = (unsigned char *)calloc(mlen+CRYPTO_BYTES, sizeof(unsigned char));
++
++		ct_randombytes(m, mlen);
++		unsigned char public_key[CRYPTO_PUBLICKEYBYTES] = {0};
++		(void)crypto_sign_keypair(public_key, sk);
++
++		poison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		result = crypto_sign(sm, &smlen, m, mlen, sk);
++		unpoison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		free(sm);
++		free(m);
++	}
++	return result;
++}
+diff --git a/Reference_Implementation/ryde5f/ct_tests/timecop/taint_crypto_sign_keypair.c b/Reference_Implementation/ryde5f/ct_tests/timecop/taint_crypto_sign_keypair.c
+new file mode 100644
+index 0000000..c093a6d
+--- /dev/null
++++ b/Reference_Implementation/ryde5f/ct_tests/timecop/taint_crypto_sign_keypair.c
+@@ -0,0 +1,26 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++
++
++unsigned char *pk;
++unsigned char *sk;
++
++int main(void) {
++	pk = calloc(CRYPTO_PUBLICKEYBYTES, sizeof(unsigned char)); 
++	sk = calloc(CRYPTO_SECRETKEYBYTES, sizeof(unsigned char));
++
++	int result = 2 ;
++	poison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char));
++	result = crypto_sign_keypair(pk,sk); 
++	unpoison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char)); 
++	free(pk);
++	free(sk);
++	return result; 
++}
+diff --git a/Reference_Implementation/ryde5f/src/keygen.c b/Reference_Implementation/ryde5f/src/keygen.c
+index ee6b45a..e6b9347 100644
+--- a/Reference_Implementation/ryde5f/src/keygen.c
++++ b/Reference_Implementation/ryde5f/src/keygen.c
+@@ -9,6 +9,7 @@
+ #include "parameters.h"
+ #include "parsing.h"
+ #include "ryde.h"
++#include "poison.h"
+ 
+ 
+ /**
+@@ -52,6 +53,7 @@ int ryde_keygen(uint8_t* pk, uint8_t* sk) {
+         memset(pk_seed, 0, RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(pk_seed, RYDE_SECURITY_BYTES);
+ 
+     seedexpander_shake_init(&sk_seedexpander, sk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+     seedexpander_shake_init(&pk_seedexpander, pk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+diff --git a/Reference_Implementation/ryde5f/src/library/rng/rng.c b/Reference_Implementation/ryde5f/src/library/rng/rng.c
+index 01f6d66..0523967 100644
+--- a/Reference_Implementation/ryde5f/src/library/rng/rng.c
++++ b/Reference_Implementation/ryde5f/src/library/rng/rng.c
+@@ -10,6 +10,7 @@
+ #include <openssl/conf.h>
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
++#include "poison.h"
+ 
+ 
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+@@ -93,6 +94,7 @@ void randombytes_init(unsigned char *entropy_input, unsigned char *personalizati
+ 
+ 
+ int randombytes(unsigned char *x, unsigned long long xlen) {
++    unsigned long long xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+     
+@@ -119,7 +121,8 @@ int randombytes(unsigned char *x, unsigned long long xlen) {
+     }
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
++
++    poison(x, xlen_org);
+     
+     return RNG_SUCCESS;
+ }
+-
+diff --git a/Reference_Implementation/ryde5f/src/reference/field_ur_61.h b/Reference_Implementation/ryde5f/src/reference/field_ur_61.h
+index 2e7f68f..99e624a 100644
+--- a/Reference_Implementation/ryde5f/src/reference/field_ur_61.h
++++ b/Reference_Implementation/ryde5f/src/reference/field_ur_61.h
+@@ -42,6 +42,10 @@ static inline void field_ur_mul(uint64_t o[2 * RYDE_FIELD_UR_WORDS], const uint6
+         uint8_t shift = i % 64;
+         uint8_t offset = i / 64;
+         uint64_t multiplier = (e1[offset] >> shift) & 0x1;
++        #if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(multiplier) : /* no inputs */);
++		#endif
++
+         for(uint8_t j=0 ; j<RYDE_FIELD_UR_WORDS + 1 ; j++) {
+             o[j+offset] ^= multiplier * shifts[shift][j];
+         }
+diff --git a/Reference_Implementation/ryde5f/src/tcith_sign.c b/Reference_Implementation/ryde5f/src/tcith_sign.c
+index 04055fa..42605df 100644
+--- a/Reference_Implementation/ryde5f/src/tcith_sign.c
++++ b/Reference_Implementation/ryde5f/src/tcith_sign.c
+@@ -14,6 +14,7 @@
+ #include "tcith.h"
+ #include "ggm_tree.h"
+ #include "ryde.h"
++#include "poison.h"
+  
+ #ifdef _SHAKE_TIMES4_
+ #include "hash_sha3_x4.h"
+@@ -131,6 +132,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         memset(salt_and_rseed, 0, RYDE_SALT_BYTES + RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(salt_and_rseed, RYDE_SALT_BYTES);
+ 
+     // Initialize tree
+ 
+@@ -271,6 +273,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         hash_sha3_absorb(&ctx_h2, mid_a_str[e], RYDE_VEC_RHO_BYTES);
+     }
+     hash_sha3_finalize(h2, &ctx_h2);
++    unpoison(h2, RYDE_HASH_BYTES);
+ 
+     // SHAKE input (fixed prefix)
+     uint8_t shake_input[SHAKE_STEP * (RYDE_HASH_BYTES + sizeof(uint64_t))] = {0};
+diff --git a/Reference_Implementation/ryde5ff/CMakeLists.txt b/Reference_Implementation/ryde5ff/CMakeLists.txt
+index e207922..aeaaf90 100644
+--- a/Reference_Implementation/ryde5ff/CMakeLists.txt
++++ b/Reference_Implementation/ryde5ff/CMakeLists.txt
+@@ -20,7 +20,7 @@ endif()
+ set(ALLOWED_WARNINGS " -Wall -Wextra -Wno-unused-function -flto=auto")
+ set(NEEDED_OPT_FLAGS "")
+ set(CMAKE_C_FLAGS_DEBUG "-g -O0 -gdwarf-5 -Wall ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -g -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+ 
+ set(ASM_OPTIONS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+ set(CMAKE_ASM_FLAGS "${CFLAGS} ${ASM_OPTIONS}" )
+@@ -43,3 +43,4 @@ add_subdirectory(src)
+ add_subdirectory(nist)
+ add_subdirectory(bench)
+ add_subdirectory(example)
++add_subdirectory(ct_tests)
+diff --git a/Reference_Implementation/ryde5ff/ct_tests/CMakeLists.txt b/Reference_Implementation/ryde5ff/ct_tests/CMakeLists.txt
+new file mode 100644
+index 0000000..b7375c9
+--- /dev/null
++++ b/Reference_Implementation/ryde5ff/ct_tests/CMakeLists.txt
+@@ -0,0 +1,34 @@
++enable_language(C)
++get_property(scheme_targets DIRECTORY ${CMAKE_SOURCE_DIR}/src PROPERTY BUILDSYSTEM_TARGETS)
++
++message(STATUS "${SCHEME} Timecop")
++
++set(TIMECOP_SIGN_SRC timecop/taint_crypto_sign.c ../nist/sign.c)
++set(TIMECOP_KEYGEN_SRC timecop/taint_crypto_sign_keypair.c ../nist/sign.c)
++set(TIMECOP_HDR ../nist/api.h)
++
++set(lib ${PROJECT_NAME}-${PARAMETER})
++set(TIMECOP_SIGN_APP timecop-sign-${lib})
++set(TIMECOP_KEYGEN_APP timecop-keygen-${lib})
++string(REPLACE - "" INSTANCE ${lib})
++string(TOUPPER "${INSTANCE}" PARAMETER_SET)
++
++message(STATUS "Creating test target: ${TIMECOP_SIGN_APP}")
++
++add_executable(${TIMECOP_SIGN_APP} ${TIMECOP_SIGN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_SIGN_APP} LINK_PUBLIC ${lib}-verbose)
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_SIGN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_SIGN_APP} ${lib}-verbose)
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
++
++message(STATUS "Creating test target: ${TIMECOP_KEYGEN_APP}")
++
++add_executable(${TIMECOP_KEYGEN_APP} ${TIMECOP_KEYGEN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_KEYGEN_APP} LINK_PUBLIC ${lib}-verbose)
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_KEYGEN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_KEYGEN_APP} ${lib}-verbose)
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
+diff --git a/Reference_Implementation/ryde5ff/ct_tests/timecop/taint_crypto_sign.c b/Reference_Implementation/ryde5ff/ct_tests/timecop/taint_crypto_sign.c
+new file mode 100644
+index 0000000..0b70826
+--- /dev/null
++++ b/Reference_Implementation/ryde5ff/ct_tests/timecop/taint_crypto_sign.c
+@@ -0,0 +1,39 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++#include "toolchain_randombytes.h"
++
++#define TIMECOP_NUMBER_OF_EXECUTION 1
++#define max_message_length 3300
++
++int main(void) {
++	unsigned char *sm;
++	unsigned long smlen = 0;
++	//unsigned long *smlen;
++	unsigned char *m;
++	unsigned long long mlen = 0;
++	unsigned char sk[CRYPTO_SECRETKEYBYTES] = {0};
++	int result = 2 ; 
++	for (int i = 0; i < TIMECOP_NUMBER_OF_EXECUTION; i++) {
++		mlen = 33*(i+1);
++		m = (unsigned char *)calloc(mlen, sizeof(unsigned char));
++		sm = (unsigned char *)calloc(mlen+CRYPTO_BYTES, sizeof(unsigned char));
++
++		ct_randombytes(m, mlen);
++		unsigned char public_key[CRYPTO_PUBLICKEYBYTES] = {0};
++		(void)crypto_sign_keypair(public_key, sk);
++
++		poison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		result = crypto_sign(sm, &smlen, m, mlen, sk);
++		unpoison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		free(sm);
++		free(m);
++	}
++	return result;
++}
+diff --git a/Reference_Implementation/ryde5ff/ct_tests/timecop/taint_crypto_sign_keypair.c b/Reference_Implementation/ryde5ff/ct_tests/timecop/taint_crypto_sign_keypair.c
+new file mode 100644
+index 0000000..c093a6d
+--- /dev/null
++++ b/Reference_Implementation/ryde5ff/ct_tests/timecop/taint_crypto_sign_keypair.c
+@@ -0,0 +1,26 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++
++
++unsigned char *pk;
++unsigned char *sk;
++
++int main(void) {
++	pk = calloc(CRYPTO_PUBLICKEYBYTES, sizeof(unsigned char)); 
++	sk = calloc(CRYPTO_SECRETKEYBYTES, sizeof(unsigned char));
++
++	int result = 2 ;
++	poison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char));
++	result = crypto_sign_keypair(pk,sk); 
++	unpoison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char)); 
++	free(pk);
++	free(sk);
++	return result; 
++}
+diff --git a/Reference_Implementation/ryde5ff/src/keygen.c b/Reference_Implementation/ryde5ff/src/keygen.c
+index ee6b45a..e6b9347 100644
+--- a/Reference_Implementation/ryde5ff/src/keygen.c
++++ b/Reference_Implementation/ryde5ff/src/keygen.c
+@@ -9,6 +9,7 @@
+ #include "parameters.h"
+ #include "parsing.h"
+ #include "ryde.h"
++#include "poison.h"
+ 
+ 
+ /**
+@@ -52,6 +53,7 @@ int ryde_keygen(uint8_t* pk, uint8_t* sk) {
+         memset(pk_seed, 0, RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(pk_seed, RYDE_SECURITY_BYTES);
+ 
+     seedexpander_shake_init(&sk_seedexpander, sk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+     seedexpander_shake_init(&pk_seedexpander, pk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+diff --git a/Reference_Implementation/ryde5ff/src/library/rng/rng.c b/Reference_Implementation/ryde5ff/src/library/rng/rng.c
+index 01f6d66..0523967 100644
+--- a/Reference_Implementation/ryde5ff/src/library/rng/rng.c
++++ b/Reference_Implementation/ryde5ff/src/library/rng/rng.c
+@@ -10,6 +10,7 @@
+ #include <openssl/conf.h>
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
++#include "poison.h"
+ 
+ 
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+@@ -93,6 +94,7 @@ void randombytes_init(unsigned char *entropy_input, unsigned char *personalizati
+ 
+ 
+ int randombytes(unsigned char *x, unsigned long long xlen) {
++    unsigned long long xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+     
+@@ -119,7 +121,8 @@ int randombytes(unsigned char *x, unsigned long long xlen) {
+     }
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
++
++    poison(x, xlen_org);
+     
+     return RNG_SUCCESS;
+ }
+-
+diff --git a/Reference_Implementation/ryde5ff/src/reference/field_ur_61.h b/Reference_Implementation/ryde5ff/src/reference/field_ur_61.h
+index 2e7f68f..99e624a 100644
+--- a/Reference_Implementation/ryde5ff/src/reference/field_ur_61.h
++++ b/Reference_Implementation/ryde5ff/src/reference/field_ur_61.h
+@@ -42,6 +42,10 @@ static inline void field_ur_mul(uint64_t o[2 * RYDE_FIELD_UR_WORDS], const uint6
+         uint8_t shift = i % 64;
+         uint8_t offset = i / 64;
+         uint64_t multiplier = (e1[offset] >> shift) & 0x1;
++        #if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(multiplier) : /* no inputs */);
++		#endif
++
+         for(uint8_t j=0 ; j<RYDE_FIELD_UR_WORDS + 1 ; j++) {
+             o[j+offset] ^= multiplier * shifts[shift][j];
+         }
+diff --git a/Reference_Implementation/ryde5ff/src/tcith_sign.c b/Reference_Implementation/ryde5ff/src/tcith_sign.c
+index 04055fa..42605df 100644
+--- a/Reference_Implementation/ryde5ff/src/tcith_sign.c
++++ b/Reference_Implementation/ryde5ff/src/tcith_sign.c
+@@ -14,6 +14,7 @@
+ #include "tcith.h"
+ #include "ggm_tree.h"
+ #include "ryde.h"
++#include "poison.h"
+  
+ #ifdef _SHAKE_TIMES4_
+ #include "hash_sha3_x4.h"
+@@ -131,6 +132,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         memset(salt_and_rseed, 0, RYDE_SALT_BYTES + RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(salt_and_rseed, RYDE_SALT_BYTES);
+ 
+     // Initialize tree
+ 
+@@ -271,6 +273,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         hash_sha3_absorb(&ctx_h2, mid_a_str[e], RYDE_VEC_RHO_BYTES);
+     }
+     hash_sha3_finalize(h2, &ctx_h2);
++    unpoison(h2, RYDE_HASH_BYTES);
+ 
+     // SHAKE input (fixed prefix)
+     uint8_t shake_input[SHAKE_STEP * (RYDE_HASH_BYTES + sizeof(uint64_t))] = {0};
+diff --git a/Reference_Implementation/ryde5s/CMakeLists.txt b/Reference_Implementation/ryde5s/CMakeLists.txt
+index a88fc80..07e4111 100644
+--- a/Reference_Implementation/ryde5s/CMakeLists.txt
++++ b/Reference_Implementation/ryde5s/CMakeLists.txt
+@@ -20,7 +20,7 @@ endif()
+ set(ALLOWED_WARNINGS " -Wall -Wextra -Wno-unused-function -flto=auto")
+ set(NEEDED_OPT_FLAGS "")
+ set(CMAKE_C_FLAGS_DEBUG "-g -O0 -gdwarf-5 -Wall ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+-set(CMAKE_C_FLAGS_RELEASE "-O3 -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
++set(CMAKE_C_FLAGS_RELEASE "-O3 -g -flto -Wall -ftree-vectorize -funroll-loops ${ALLOWED_WARNINGS} ${NEEDED_OPT_FLAGS}")
+ 
+ set(ASM_OPTIONS "-x assembler-with-cpp -Wa,-defsym,old_gas_syntax=1 -Wa,-defsym,no_plt=1")
+ set(CMAKE_ASM_FLAGS "${CFLAGS} ${ASM_OPTIONS}" )
+@@ -43,3 +43,4 @@ add_subdirectory(src)
+ add_subdirectory(nist)
+ add_subdirectory(bench)
+ add_subdirectory(example)
++add_subdirectory(ct_tests)
+diff --git a/Reference_Implementation/ryde5s/ct_tests/CMakeLists.txt b/Reference_Implementation/ryde5s/ct_tests/CMakeLists.txt
+new file mode 100644
+index 0000000..c8cfcdd
+--- /dev/null
++++ b/Reference_Implementation/ryde5s/ct_tests/CMakeLists.txt
+@@ -0,0 +1,34 @@
++enable_language(C)
++get_property(scheme_targets DIRECTORY ${CMAKE_SOURCE_DIR}/src PROPERTY BUILDSYSTEM_TARGETS)
++
++message(STATUS "${SCHEME} Timecop")
++
++set(TIMECOP_SIGN_SRC timecop/taint_crypto_sign.c ../nist/sign.c)
++set(TIMECOP_KEYGEN_SRC timecop/taint_crypto_sign_keypair.c ../nist/sign.c)
++set(TIMECOP_HDR ../nist/api.h)
++
++set(lib ${PROJECT_NAME}-${PARAMETER})
++set(TIMECOP_SIGN_APP timecop-sign-${lib})
++set(TIMECOP_KEYGEN_APP timecop-keygen-${lib})
++string(REPLACE - "" INSTANCE ${lib})
++string(TOUPPER "${INSTANCE}" PARAMETER_SET)
++
++message(STATUS "Creating test target: ${TIMECOP_SIGN_APP}")
++
++add_executable(${TIMECOP_SIGN_APP} ${TIMECOP_SIGN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_SIGN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_SIGN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_SIGN_APP} ${lib})
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_SIGN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
++
++message(STATUS "Creating test target: ${TIMECOP_KEYGEN_APP}")
++
++add_executable(${TIMECOP_KEYGEN_APP} ${TIMECOP_KEYGEN_SRC} ${TIMECOP_HDR})
++target_link_libraries(${TIMECOP_KEYGEN_APP} LINK_PUBLIC ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC -D_${PARAMETER_SET}_ ${VERBOSE_MODE})
++target_include_directories(${TIMECOP_KEYGEN_APP} PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/library ${CMAKE_SOURCE_DIR}/src/library/rng ${CMAKE_SOURCE_DIR}/src/tcith ${CMAKE_SOURCE_DIR}/src/${SRCA} ${CMAKE_SOURCE_DIR}/nist)
++add_dependencies(${TIMECOP_KEYGEN_APP} ${lib})
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:DEBUG>:${DEBUG_FLAGS}>")
++target_compile_options(${TIMECOP_KEYGEN_APP} PUBLIC "$<$<CONFIG:RELEASE>:${RELEASE_FLAGS}>")
+diff --git a/Reference_Implementation/ryde5s/ct_tests/timecop/taint_crypto_sign.c b/Reference_Implementation/ryde5s/ct_tests/timecop/taint_crypto_sign.c
+new file mode 100644
+index 0000000..0b70826
+--- /dev/null
++++ b/Reference_Implementation/ryde5s/ct_tests/timecop/taint_crypto_sign.c
+@@ -0,0 +1,39 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++#include "toolchain_randombytes.h"
++
++#define TIMECOP_NUMBER_OF_EXECUTION 1
++#define max_message_length 3300
++
++int main(void) {
++	unsigned char *sm;
++	unsigned long smlen = 0;
++	//unsigned long *smlen;
++	unsigned char *m;
++	unsigned long long mlen = 0;
++	unsigned char sk[CRYPTO_SECRETKEYBYTES] = {0};
++	int result = 2 ; 
++	for (int i = 0; i < TIMECOP_NUMBER_OF_EXECUTION; i++) {
++		mlen = 33*(i+1);
++		m = (unsigned char *)calloc(mlen, sizeof(unsigned char));
++		sm = (unsigned char *)calloc(mlen+CRYPTO_BYTES, sizeof(unsigned char));
++
++		ct_randombytes(m, mlen);
++		unsigned char public_key[CRYPTO_PUBLICKEYBYTES] = {0};
++		(void)crypto_sign_keypair(public_key, sk);
++
++		poison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		result = crypto_sign(sm, &smlen, m, mlen, sk);
++		unpoison(sk, (CRYPTO_SECRETKEYBYTES) * sizeof(unsigned char));
++		free(sm);
++		free(m);
++	}
++	return result;
++}
+diff --git a/Reference_Implementation/ryde5s/ct_tests/timecop/taint_crypto_sign_keypair.c b/Reference_Implementation/ryde5s/ct_tests/timecop/taint_crypto_sign_keypair.c
+new file mode 100644
+index 0000000..c093a6d
+--- /dev/null
++++ b/Reference_Implementation/ryde5s/ct_tests/timecop/taint_crypto_sign_keypair.c
+@@ -0,0 +1,26 @@
++
++#include <stdio.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <string.h>
++#include <stdlib.h>
++
++#include "poison.h"
++#include "api.h"
++
++
++unsigned char *pk;
++unsigned char *sk;
++
++int main(void) {
++	pk = calloc(CRYPTO_PUBLICKEYBYTES, sizeof(unsigned char)); 
++	sk = calloc(CRYPTO_SECRETKEYBYTES, sizeof(unsigned char));
++
++	int result = 2 ;
++	poison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char));
++	result = crypto_sign_keypair(pk,sk); 
++	unpoison(sk, CRYPTO_SECRETKEYBYTES * sizeof(unsigned char)); 
++	free(pk);
++	free(sk);
++	return result; 
++}
+diff --git a/Reference_Implementation/ryde5s/src/keygen.c b/Reference_Implementation/ryde5s/src/keygen.c
+index ee6b45a..e6b9347 100644
+--- a/Reference_Implementation/ryde5s/src/keygen.c
++++ b/Reference_Implementation/ryde5s/src/keygen.c
+@@ -9,6 +9,7 @@
+ #include "parameters.h"
+ #include "parsing.h"
+ #include "ryde.h"
++#include "poison.h"
+ 
+ 
+ /**
+@@ -52,6 +53,7 @@ int ryde_keygen(uint8_t* pk, uint8_t* sk) {
+         memset(pk_seed, 0, RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(pk_seed, RYDE_SECURITY_BYTES);
+ 
+     seedexpander_shake_init(&sk_seedexpander, sk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+     seedexpander_shake_init(&pk_seedexpander, pk_seed, RYDE_SECURITY_BYTES, NULL, 0);
+diff --git a/Reference_Implementation/ryde5s/src/library/rng/rng.c b/Reference_Implementation/ryde5s/src/library/rng/rng.c
+index 01f6d66..0523967 100644
+--- a/Reference_Implementation/ryde5s/src/library/rng/rng.c
++++ b/Reference_Implementation/ryde5s/src/library/rng/rng.c
+@@ -10,6 +10,7 @@
+ #include <openssl/conf.h>
+ #include <openssl/evp.h>
+ #include <openssl/err.h>
++#include "poison.h"
+ 
+ 
+ AES256_CTR_DRBG_struct  DRBG_ctx;
+@@ -93,6 +94,7 @@ void randombytes_init(unsigned char *entropy_input, unsigned char *personalizati
+ 
+ 
+ int randombytes(unsigned char *x, unsigned long long xlen) {
++    unsigned long long xlen_org = xlen;
+     unsigned char   block[16];
+     int             i = 0;
+     
+@@ -119,7 +121,8 @@ int randombytes(unsigned char *x, unsigned long long xlen) {
+     }
+     AES256_CTR_DRBG_Update(NULL, DRBG_ctx.Key, DRBG_ctx.V);
+     DRBG_ctx.reseed_counter++;
++
++    poison(x, xlen_org);
+     
+     return RNG_SUCCESS;
+ }
+-
+diff --git a/Reference_Implementation/ryde5s/src/reference/field_ur_61.h b/Reference_Implementation/ryde5s/src/reference/field_ur_61.h
+index 2e7f68f..99e624a 100644
+--- a/Reference_Implementation/ryde5s/src/reference/field_ur_61.h
++++ b/Reference_Implementation/ryde5s/src/reference/field_ur_61.h
+@@ -42,6 +42,10 @@ static inline void field_ur_mul(uint64_t o[2 * RYDE_FIELD_UR_WORDS], const uint6
+         uint8_t shift = i % 64;
+         uint8_t offset = i / 64;
+         uint64_t multiplier = (e1[offset] >> shift) & 0x1;
++        #if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(multiplier) : /* no inputs */);
++		#endif
++
+         for(uint8_t j=0 ; j<RYDE_FIELD_UR_WORDS + 1 ; j++) {
+             o[j+offset] ^= multiplier * shifts[shift][j];
+         }
+diff --git a/Reference_Implementation/ryde5s/src/tcith_sign.c b/Reference_Implementation/ryde5s/src/tcith_sign.c
+index 04055fa..42605df 100644
+--- a/Reference_Implementation/ryde5s/src/tcith_sign.c
++++ b/Reference_Implementation/ryde5s/src/tcith_sign.c
+@@ -14,6 +14,7 @@
+ #include "tcith.h"
+ #include "ggm_tree.h"
+ #include "ryde.h"
++#include "poison.h"
+  
+ #ifdef _SHAKE_TIMES4_
+ #include "hash_sha3_x4.h"
+@@ -131,6 +132,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         memset(salt_and_rseed, 0, RYDE_SALT_BYTES + RYDE_SECURITY_BYTES);
+         return EXIT_FAILURE;
+     }
++    unpoison(salt_and_rseed, RYDE_SALT_BYTES);
+ 
+     // Initialize tree
+ 
+@@ -271,6 +273,7 @@ int ryde_sign(uint8_t* signature, const uint8_t* message, size_t message_size, c
+         hash_sha3_absorb(&ctx_h2, mid_a_str[e], RYDE_VEC_RHO_BYTES);
+     }
+     hash_sha3_finalize(h2, &ctx_h2);
++    unpoison(h2, RYDE_HASH_BYTES);
+ 
+     // SHAKE input (fixed prefix)
+     uint8_t shake_input[SHAKE_STEP * (RYDE_HASH_BYTES + sizeof(uint64_t))] = {0};
+diff --git a/run_valgrind_all_variants.sh b/run_valgrind_all_variants.sh
+new file mode 100755
+index 0000000..2590036
+--- /dev/null
++++ b/run_valgrind_all_variants.sh
+@@ -0,0 +1,439 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
++LOG_DIR_BASE="$ROOT_DIR/valgrind_logs"
++
++# Defaults (override via env or CLI)
++C_COMPILER="${C_COMPILER:-${CC:-clang}}"
++BUILD_TYPE="${BUILD_TYPE:-Release}"
++OPT_FLAGS="${OPT_FLAGS:--O0}"
++EXTRA_CMAKE_ARGS="${EXTRA_CMAKE_ARGS:-}"
++
++usage() {
++  printf '%s\n' "Usage: $(basename "$0") [options]"
++  printf '\n'
++  printf '%s\n' "Options:"
++  printf '%s\n' "  --cc <compiler>         C compiler to use for CMake (default: $C_COMPILER)"
++  printf '%s\n' "  --opt <opt_flags>       Optimization flags passed via CMAKE_C_FLAGS (default: '$OPT_FLAGS')"
++  printf '%s\n' "  --build-type <type>     CMake build type (default: $BUILD_TYPE)"
++  printf '%s\n' "  --extra-cmake <args>    Extra CMake args (quoted string)"
++  printf '%s\n' "  -h, --help              Show this help"
++  printf '\n'
++  printf '%s\n' "Env overrides:"
++  printf '%s\n' "  C_COMPILER, CC, OPT_FLAGS, BUILD_TYPE, EXTRA_CMAKE_ARGS"
++  printf '\n'
++  printf '%s\n' "Examples:"
++  printf '%s\n' "  $(basename "$0") --cc gcc --opt \"-O2 -g\""
++  printf '%s\n' "  C_COMPILER=clang OPT_FLAGS=\"-O2 -g\" $(basename "$0")"
++}
++
++while [[ $# -gt 0 ]]; do
++  case "$1" in
++    --cc)
++      C_COMPILER="$2"
++      shift 2
++      ;;
++    --opt)
++      OPT_FLAGS="$2"
++      shift 2
++      ;;
++    --build-type)
++      BUILD_TYPE="$2"
++      shift 2
++      ;;
++    --extra-cmake)
++      EXTRA_CMAKE_ARGS="$2"
++      shift 2
++      ;;
++    -h|--help)
++      usage
++      exit 0
++      ;;
++    *)
++      echo "Unknown option: $1" >&2
++      usage
++      exit 2
++      ;;
++  esac
++done
++
++LOG_DIR="${LOG_DIR_BASE}-$C_COMPILER$OPT_FLAGS"
++BUILD_TAG="$C_COMPILER$OPT_FLAGS"
++
++mkdir -p "$LOG_DIR"
++
++if ! command -v valgrind >/dev/null 2>&1; then
++  echo "Error: valgrind is not installed or not in PATH."
++  exit 1
++fi
++
++if ! command -v cmake >/dev/null 2>&1; then
++  echo "Error: cmake is not installed or not in PATH."
++  exit 1
++fi
++
++pause_on_issue() {
++  local variant="$1"
++  local cfg_name="$2"
++  local target="$3"
++  local log_file="$4"
++
++  echo
++  echo "[!] Valgrind reported issues"
++  echo "    variant: $variant"
++  echo "    config : $cfg_name"
++  echo "    target : $target"
++  echo "    log    : $log_file"
++  print_error_locations "$log_file"
++#  read -r -p "Press Enter to continue (Ctrl-C to stop)... " _
++}
++
++print_error_locations() {
++  local log_file="$1"
++  local locations
++
++  locations="$(
++    awk '
++      function flush_ctx(   i, ctx, last) {
++        if (n_frames == 0) return;
++        ctx = "";
++        for (i = 1; i <= n_frames; i++) {
++          ctx = ctx "|" frames[i];
++        }
++        if (!(ctx in seen_ctx)) {
++          seen_ctx[ctx] = 1;
++          last = frames[n_frames];
++          if (!(last in seen_last)) {
++            seen_last[last] = 1;
++            ordered[++n_out] = last;
++          }
++        }
++        n_frames = 0;
++      }
++
++      # Stack trace frame lines from Valgrind:
++      # ==PID==    at 0x...: fn (file.c:123)
++      # ==PID==    by 0x...: fn2 (file2.c:45)
++      /^==[0-9]+==[[:space:]]+(at|by)[[:space:]]/ {
++        if (match($0, /\([^()]+:[0-9]+\)/)) {
++          loc = substr($0, RSTART + 1, RLENGTH - 2);
++          frames[++n_frames] = loc;
++        }
++        next;
++      }
++
++      # Any non-frame line ends the current context.
++      { flush_ctx(); }
++
++      END {
++        flush_ctx();
++        for (i = 1; i <= n_out; i++) {
++          print ordered[i];
++        }
++      }
++    ' "$log_file"
++  )"
++
++  echo "    error locations (distinct file:line):"
++  if [[ -n "$locations" ]]; then
++    while IFS= read -r loc; do
++      echo "      - $loc"
++    done <<< "$locations"
++  else
++    echo "      - none found in log"
++  fi
++}
++
++run_valgrind() {
++  local variant="$1"
++  local cfg_name="$2"
++  local target="$3"
++  local extra_args="$4"
++  local log_file="$5"
++  local bin_path="$6"
++
++  local -a common_args=(
++    --tool=memcheck
++    --track-origins=yes
++    --read-var-info=yes
++    --num-callers=50
++    --keep-stacktraces=alloc-and-free
++    --leak-check=full
++    --show-leak-kinds=all
++    --errors-for-leak-kinds=all
++    --error-exitcode=99
++    -s
++  )
++
++  echo "    -> valgrind $target"
++
++  set +e
++  if [[ -n "$extra_args" ]]; then
++    # shellcheck disable=SC2086
++    valgrind "${common_args[@]}" $extra_args "$bin_path" >"$log_file" 2>&1
++  else
++    valgrind "${common_args[@]}" "$bin_path" >"$log_file" 2>&1
++  fi
++  local rc=$?
++  set -e
++
++  # Pause only for this command when Memcheck actually reported errors.
++  # This avoids cascading pauses on unrelated non-zero process exits.
++  if grep -Eq "ERROR SUMMARY: [1-9][0-9]* errors" "$log_file"; then
++    pause_on_issue "$variant" "$cfg_name" "$target" "$log_file"
++  elif [[ $rc -ne 0 ]]; then
++    echo "    !! command exited with code $rc (no Memcheck errors found in log)"
++  fi
++}
++
++strip_verbose_define_in_build_dir() {
++  local build_dir="$1"
++  local file
++  local tmp
++  local -a candidate_files=()
++
++  if [[ -f "$build_dir/build.ninja" ]]; then
++    candidate_files+=("$build_dir/build.ninja")
++  fi
++  if [[ -f "$build_dir/compile_commands.json" ]]; then
++    candidate_files+=("$build_dir/compile_commands.json")
++  fi
++  while IFS= read -r file; do
++    candidate_files+=("$file")
++  done < <(find "$build_dir" -type f -name "flags.make" 2>/dev/null || true)
++
++  for file in "${candidate_files[@]}"; do
++    tmp="${file}.tmp.$$"
++    sed -E 's/(^|[[:space:]])-DVERBOSE([[:space:]]|$)/ /g' "$file" > "$tmp"
++    mv "$tmp" "$file"
++  done
++}
++
++# name|extra cmake args
++cmake_configs=(
++  "default|"
++  "sha3|-DCMT_IMPL=SHA3"
++)
++
++collect_variants() {
++  find "$ROOT_DIR/Optimized_Implementation" "$ROOT_DIR/Reference_Implementation" \
++    -type f -path "*/ct_tests/CMakeLists.txt" -print | sort
++}
++
++variant_has_timecop_targets() {
++  local cmakelists="$1"
++  grep -q "TIMECOP_SIGN_APP" "$cmakelists" && \
++    grep -q "TIMECOP_KEYGEN_APP" "$cmakelists"
++}
++
++has_optimization_flag() {
++  local flags="$1"
++  [[ "$flags" =~ (^|[[:space:]])-O([[:alnum:]_]+)([[:space:]]|$) ]]
++}
++
++normalize_flags() {
++  printf '%s\n' "$1" | awk '{$1=$1; print}'
++}
++
++strip_optimization_flags() {
++  local flags="$1"
++  normalize_flags "$(printf '%s\n' "$flags" | sed -E 's/(^|[[:space:]])-O[[:alnum:]_]+([[:space:]]|$)/ /g')"
++}
++
++is_standard_build_type() {
++  local build_type_lc
++  build_type_lc="$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')"
++  case "$build_type_lc" in
++    debug|release|relwithdebinfo|minsizerel) return 0 ;;
++    *) return 1 ;;
++  esac
++}
++
++build_type_to_cflags_suffix() {
++  local build_type_lc
++  build_type_lc="$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')"
++  case "$build_type_lc" in
++    debug) echo "DEBUG" ;;
++    release) echo "RELEASE" ;;
++    relwithdebinfo) echo "RELWITHDEBINFO" ;;
++    minsizerel) echo "MINSIZEREL" ;;
++    *) return 1 ;;
++  esac
++}
++
++derive_project_config_flags() {
++  local variant_cmakelists="$1"
++  local cflags_suffix="$2"
++  local raw_config_flags
++  local allowed_warnings
++  local needed_opt_flags
++  local expanded
++
++  raw_config_flags="$(
++    sed -n "s/^[[:space:]]*set(CMAKE_C_FLAGS_${cflags_suffix}[[:space:]]*\"\\(.*\\)\")[[:space:]]*$/\\1/p" "$variant_cmakelists" | head -n1
++  )"
++  if [[ -z "$raw_config_flags" ]]; then
++    return 1
++  fi
++
++  allowed_warnings="$(
++    sed -n 's/^[[:space:]]*set(ALLOWED_WARNINGS[[:space:]]*"\(.*\)")[[:space:]]*$/\1/p' "$variant_cmakelists" | head -n1
++  )"
++  needed_opt_flags="$(
++    sed -n 's/^[[:space:]]*set(NEEDED_OPT_FLAGS[[:space:]]*"\(.*\)")[[:space:]]*$/\1/p' "$variant_cmakelists" | head -n1
++  )"
++
++  expanded="${raw_config_flags//\$\{ALLOWED_WARNINGS\}/$allowed_warnings}"
++  expanded="${expanded//\$\{NEEDED_OPT_FLAGS\}/$needed_opt_flags}"
++  normalize_flags "$expanded"
++}
++
++echo "[+] Root: $ROOT_DIR"
++echo "[+] Logs: $LOG_DIR"
++echo "[+] Compiler: $C_COMPILER"
++echo "[+] Build type: $BUILD_TYPE"
++echo "[+] Opt flags: $OPT_FLAGS"
++echo "[+] AVX flags: $AVX_REQUIRED_FLAGS"
++if [[ -n "$EXTRA_CMAKE_ARGS" ]]; then
++  echo "[+] Extra CMake args: $EXTRA_CMAKE_ARGS"
++fi
++
++echo "[+] Note: AVX variants require an x86_64 host/toolchain."
++
++while IFS= read -r cmakelists; do
++  variant_dir="$(dirname "$(dirname "$cmakelists")")"
++  variant_name="$(basename "$variant_dir")"
++  impl_name="$(basename "$(dirname "$variant_dir")")"
++  variant_top_cmakelists="$variant_dir/CMakeLists.txt"
++
++  project_name="$(sed -n 's/^project(\([^ )]*\).*/\1/p' "$variant_top_cmakelists" | head -n1)"
++  parameter="$(sed -n 's/^set(PARAMETER \([^ )]*\)).*/\1/p' "$variant_top_cmakelists" | head -n1)"
++  if [[ -z "$project_name" || -z "$parameter" ]]; then
++    echo "[!] Could not derive target prefix from: $variant_top_cmakelists"
++    echo "    expected lines like: project(<name> ...) and set(PARAMETER <value>)"
++    continue
++  fi
++
++  if ! variant_has_timecop_targets "$cmakelists"; then
++    continue
++  fi
++
++  lib_name="${project_name}-${parameter}"
++  sign_target="timecop-sign-${lib_name}"
++  keygen_target="timecop-keygen-${lib_name}"
++
++  echo
++  echo "================================================================="
++  echo "[+] Variant: $impl_name/$variant_name"
++  echo "================================================================="
++
++  for cfg in "${cmake_configs[@]}"; do
++    cfg_name="${cfg%%|*}"
++    cfg_args="${cfg#*|}"
++    build_dir="$variant_dir/build_valgrind_${cfg_name}_${BUILD_TAG}"
++    effective_c_flags="$OPT_FLAGS"
++    opt_impl_arg=""
++    cmake_build_type="$BUILD_TYPE"
++    cmake_c_flags="$effective_c_flags"
++    cmake_config_flags_override_arg=""
++
++    # Select implementation flavor so src/CMakeLists picks a valid include tree.
++    if [[ "$impl_name" == "Optimized_Implementation" ]]; then
++      opt_impl_arg="-DOPT_IMPL=avx"
++    else
++      opt_impl_arg="-DOPT_IMPL=ref"
++    fi
++
++    # AVX implementations include AVX2/BMI intrinsics and must be compiled with ISA flags even in Debug/-O0.
++    if [[ "$variant_dir" == *"/avx/"* ]]; then
++      effective_c_flags="$effective_c_flags $AVX_REQUIRED_FLAGS"
++      cmake_c_flags="$effective_c_flags"
++    fi
++
++    # Keep standard build types (especially Release) and override only the
++    # optimization level in config-specific flags.
++    if is_standard_build_type "$BUILD_TYPE" && has_optimization_flag "$effective_c_flags"; then
++      cflags_suffix="$(build_type_to_cflags_suffix "$BUILD_TYPE")"
++      project_config_flags="$(derive_project_config_flags "$variant_top_cmakelists" "$cflags_suffix" || true)"
++      project_config_flags_no_opt="$(strip_optimization_flags "$project_config_flags")"
++      merged_config_flags="$(normalize_flags "$effective_c_flags $project_config_flags_no_opt")"
++      cmake_c_flags=""
++      cmake_config_flags_override_arg="-DCMAKE_C_FLAGS_${cflags_suffix}=${merged_config_flags}"
++    fi
++
++    echo
++    echo "  [*] Config: $cfg_name"
++    if [[ -n "$cmake_config_flags_override_arg" ]]; then
++      echo "    -> configure: cmake -S $variant_dir -B $build_dir -DCMAKE_BUILD_TYPE=$cmake_build_type -DCMAKE_C_COMPILER=$C_COMPILER -DCMAKE_C_FLAGS= $opt_impl_arg $cmake_config_flags_override_arg $cfg_args $EXTRA_CMAKE_ARGS"
++    else
++      echo "    -> configure: cmake -S $variant_dir -B $build_dir -DCMAKE_BUILD_TYPE=$cmake_build_type -DCMAKE_C_COMPILER=$C_COMPILER -DCMAKE_C_FLAGS=$cmake_c_flags $opt_impl_arg $cfg_args $EXTRA_CMAKE_ARGS"
++    fi
++
++    cmake_cmd=(
++      -S "$variant_dir"
++      -B "$build_dir"
++      "-DCMAKE_BUILD_TYPE=$cmake_build_type"
++      "-DCMAKE_C_COMPILER=$C_COMPILER"
++      "-DCMAKE_C_FLAGS=$cmake_c_flags"
++      "$opt_impl_arg"
++    )
++    if [[ -n "$cmake_config_flags_override_arg" ]]; then
++      cmake_cmd+=("$cmake_config_flags_override_arg")
++    fi
++
++    set +e
++    # shellcheck disable=SC2086
++    cmake "${cmake_cmd[@]}" $cfg_args $EXTRA_CMAKE_ARGS
++    cfg_rc=$?
++    set -e
++
++    if [[ $cfg_rc -ne 0 ]]; then
++      echo "    !! configure failed, skipping valgrind for this config"
++      continue
++    fi
++
++    strip_verbose_define_in_build_dir "$build_dir"
++
++    echo "    -> build: cmake --build $build_dir --target $keygen_target $sign_target"
++    set +e
++    cmake --build "$build_dir" --target "$keygen_target" "$sign_target"
++    build_rc=$?
++    set -e
++    if [[ $build_rc -ne 0 ]]; then
++      echo "    !! build failed, skipping valgrind for this config"
++      continue
++    fi
++
++    keygen_bin="$build_dir/$keygen_target"
++    sign_bin="$build_dir/$sign_target"
++
++    if [[ ! -x "$keygen_bin" || ! -x "$sign_bin" ]]; then
++      keygen_alt="$(find "$build_dir" -type f -name "$keygen_target" -perm -111 2>/dev/null | head -n1 || true)"
++      sign_alt="$(find "$build_dir" -type f -name "$sign_target" -perm -111 2>/dev/null | head -n1 || true)"
++      if [[ -n "$keygen_alt" ]]; then
++        keygen_bin="$keygen_alt"
++      fi
++      if [[ -n "$sign_alt" ]]; then
++        sign_bin="$sign_alt"
++      fi
++    fi
++
++    if [[ ! -x "$keygen_bin" || ! -x "$sign_bin" ]]; then
++      echo "    !! expected binaries not found/executable, skipping"
++      echo "       looked for:"
++      echo "         - $build_dir/$keygen_target"
++      echo "         - $build_dir/$sign_target"
++      continue
++    fi
++
++    keygen_log="$LOG_DIR/${impl_name}_${variant_name}_${cfg_name}_timecop_keygen.log"
++    sign_log="$LOG_DIR/${impl_name}_${variant_name}_${cfg_name}_timecop_sign.log"
++
++    run_valgrind "$impl_name/$variant_name" "$cfg_name" "$keygen_target" "" "$keygen_log" "$keygen_bin"
++    run_valgrind "$impl_name/$variant_name" "$cfg_name" "$sign_target" "--max-stackframe=13743760 --main-stacksize=18388608" "$sign_log" "$sign_bin"
++  done
++done < <(collect_variants)
++
++echo
++echo "[+] Done. Logs are in: $LOG_DIR"

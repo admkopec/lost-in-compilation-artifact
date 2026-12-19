@@ -1,0 +1,900 @@
+diff --git a/Optimized_Implementation/ryde1f/src/binary_matrix.c b/Optimized_Implementation/ryde1f/src/binary_matrix.c
+index 90d2217..212ed04 100644
+--- a/Optimized_Implementation/ryde1f/src/binary_matrix.c
++++ b/Optimized_Implementation/ryde1f/src/binary_matrix.c
+@@ -1,6 +1,8 @@
+ /**
+  * @file binary_matrix.c
+  * @brief Implementation of binary_matrix.h
++ * @note Modified on 2026-09-18 by Adam Kopeć for the Lost in Compilation
++ *       artifact: added compiler barriers to preserve constant-time masking.
+  */
+ 
+ #include "binary_matrix.h"
+@@ -45,6 +47,9 @@ void binary_matrix_mul_by_constant(field_matrix_t *o, const binary_matrix_t *m,
+         for(size_t k = 0 ; k < rows ; ++k) {
+             mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = c[l] & mask;
+             }
+@@ -153,6 +158,9 @@ void binary_matrix_mul_by_vector_right(field_vector_t *o, const binary_matrix_t
+         for(size_t j = 0 ; j < columns ; ++j) {
+             mask = (uint64_t)(m[i][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = v[j][l] & mask;
+             }
+@@ -181,6 +189,9 @@ void binary_matrix_mul_by_vector_left(field_vector_t *o, const binary_matrix_t *
+         for(size_t k = 0 ; k < rows ; ++k) {
+         mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+         mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+         for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+             tmp[l] = v[k][l] & mask;
+         }
+@@ -251,4 +262,4 @@ void binary_matrix_print(const binary_matrix_t *m, uint32_t rows, uint32_t colum
+         printf("]\n");
+     }
+     printf("]\n");
+-}
+\ No newline at end of file
++}
+diff --git a/Optimized_Implementation/ryde1ff/src/binary_matrix.c b/Optimized_Implementation/ryde1ff/src/binary_matrix.c
+index 90d2217..212ed04 100644
+--- a/Optimized_Implementation/ryde1ff/src/binary_matrix.c
++++ b/Optimized_Implementation/ryde1ff/src/binary_matrix.c
+@@ -1,6 +1,8 @@
+ /**
+  * @file binary_matrix.c
+  * @brief Implementation of binary_matrix.h
++ * @note Modified on 2026-09-18 by Adam Kopeć for the Lost in Compilation
++ *       artifact: added compiler barriers to preserve constant-time masking.
+  */
+ 
+ #include "binary_matrix.h"
+@@ -45,6 +47,9 @@ void binary_matrix_mul_by_constant(field_matrix_t *o, const binary_matrix_t *m,
+         for(size_t k = 0 ; k < rows ; ++k) {
+             mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = c[l] & mask;
+             }
+@@ -153,6 +158,9 @@ void binary_matrix_mul_by_vector_right(field_vector_t *o, const binary_matrix_t
+         for(size_t j = 0 ; j < columns ; ++j) {
+             mask = (uint64_t)(m[i][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = v[j][l] & mask;
+             }
+@@ -181,6 +189,9 @@ void binary_matrix_mul_by_vector_left(field_vector_t *o, const binary_matrix_t *
+         for(size_t k = 0 ; k < rows ; ++k) {
+         mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+         mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+         for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+             tmp[l] = v[k][l] & mask;
+         }
+@@ -251,4 +262,4 @@ void binary_matrix_print(const binary_matrix_t *m, uint32_t rows, uint32_t colum
+         printf("]\n");
+     }
+     printf("]\n");
+-}
+\ No newline at end of file
++}
+diff --git a/Optimized_Implementation/ryde1s/src/binary_matrix.c b/Optimized_Implementation/ryde1s/src/binary_matrix.c
+index 90d2217..212ed04 100644
+--- a/Optimized_Implementation/ryde1s/src/binary_matrix.c
++++ b/Optimized_Implementation/ryde1s/src/binary_matrix.c
+@@ -1,6 +1,8 @@
+ /**
+  * @file binary_matrix.c
+  * @brief Implementation of binary_matrix.h
++ * @note Modified on 2026-09-18 by Adam Kopeć for the Lost in Compilation
++ *       artifact: added compiler barriers to preserve constant-time masking.
+  */
+ 
+ #include "binary_matrix.h"
+@@ -45,6 +47,9 @@ void binary_matrix_mul_by_constant(field_matrix_t *o, const binary_matrix_t *m,
+         for(size_t k = 0 ; k < rows ; ++k) {
+             mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = c[l] & mask;
+             }
+@@ -153,6 +158,9 @@ void binary_matrix_mul_by_vector_right(field_vector_t *o, const binary_matrix_t
+         for(size_t j = 0 ; j < columns ; ++j) {
+             mask = (uint64_t)(m[i][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = v[j][l] & mask;
+             }
+@@ -181,6 +189,9 @@ void binary_matrix_mul_by_vector_left(field_vector_t *o, const binary_matrix_t *
+         for(size_t k = 0 ; k < rows ; ++k) {
+         mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+         mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+         for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+             tmp[l] = v[k][l] & mask;
+         }
+@@ -251,4 +262,4 @@ void binary_matrix_print(const binary_matrix_t *m, uint32_t rows, uint32_t colum
+         printf("]\n");
+     }
+     printf("]\n");
+-}
+\ No newline at end of file
++}
+diff --git a/Optimized_Implementation/ryde3f/src/binary_matrix.c b/Optimized_Implementation/ryde3f/src/binary_matrix.c
+index 90d2217..212ed04 100644
+--- a/Optimized_Implementation/ryde3f/src/binary_matrix.c
++++ b/Optimized_Implementation/ryde3f/src/binary_matrix.c
+@@ -1,6 +1,8 @@
+ /**
+  * @file binary_matrix.c
+  * @brief Implementation of binary_matrix.h
++ * @note Modified on 2026-09-18 by Adam Kopeć for the Lost in Compilation
++ *       artifact: added compiler barriers to preserve constant-time masking.
+  */
+ 
+ #include "binary_matrix.h"
+@@ -45,6 +47,9 @@ void binary_matrix_mul_by_constant(field_matrix_t *o, const binary_matrix_t *m,
+         for(size_t k = 0 ; k < rows ; ++k) {
+             mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = c[l] & mask;
+             }
+@@ -153,6 +158,9 @@ void binary_matrix_mul_by_vector_right(field_vector_t *o, const binary_matrix_t
+         for(size_t j = 0 ; j < columns ; ++j) {
+             mask = (uint64_t)(m[i][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = v[j][l] & mask;
+             }
+@@ -181,6 +189,9 @@ void binary_matrix_mul_by_vector_left(field_vector_t *o, const binary_matrix_t *
+         for(size_t k = 0 ; k < rows ; ++k) {
+         mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+         mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+         for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+             tmp[l] = v[k][l] & mask;
+         }
+@@ -251,4 +262,4 @@ void binary_matrix_print(const binary_matrix_t *m, uint32_t rows, uint32_t colum
+         printf("]\n");
+     }
+     printf("]\n");
+-}
+\ No newline at end of file
++}
+diff --git a/Optimized_Implementation/ryde3ff/src/binary_matrix.c b/Optimized_Implementation/ryde3ff/src/binary_matrix.c
+index 90d2217..212ed04 100644
+--- a/Optimized_Implementation/ryde3ff/src/binary_matrix.c
++++ b/Optimized_Implementation/ryde3ff/src/binary_matrix.c
+@@ -1,6 +1,8 @@
+ /**
+  * @file binary_matrix.c
+  * @brief Implementation of binary_matrix.h
++ * @note Modified on 2026-09-18 by Adam Kopeć for the Lost in Compilation
++ *       artifact: added compiler barriers to preserve constant-time masking.
+  */
+ 
+ #include "binary_matrix.h"
+@@ -45,6 +47,9 @@ void binary_matrix_mul_by_constant(field_matrix_t *o, const binary_matrix_t *m,
+         for(size_t k = 0 ; k < rows ; ++k) {
+             mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = c[l] & mask;
+             }
+@@ -153,6 +158,9 @@ void binary_matrix_mul_by_vector_right(field_vector_t *o, const binary_matrix_t
+         for(size_t j = 0 ; j < columns ; ++j) {
+             mask = (uint64_t)(m[i][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = v[j][l] & mask;
+             }
+@@ -181,6 +189,9 @@ void binary_matrix_mul_by_vector_left(field_vector_t *o, const binary_matrix_t *
+         for(size_t k = 0 ; k < rows ; ++k) {
+         mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+         mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+         for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+             tmp[l] = v[k][l] & mask;
+         }
+@@ -251,4 +262,4 @@ void binary_matrix_print(const binary_matrix_t *m, uint32_t rows, uint32_t colum
+         printf("]\n");
+     }
+     printf("]\n");
+-}
+\ No newline at end of file
++}
+diff --git a/Optimized_Implementation/ryde3s/src/binary_matrix.c b/Optimized_Implementation/ryde3s/src/binary_matrix.c
+index 90d2217..212ed04 100644
+--- a/Optimized_Implementation/ryde3s/src/binary_matrix.c
++++ b/Optimized_Implementation/ryde3s/src/binary_matrix.c
+@@ -1,6 +1,8 @@
+ /**
+  * @file binary_matrix.c
+  * @brief Implementation of binary_matrix.h
++ * @note Modified on 2026-09-18 by Adam Kopeć for the Lost in Compilation
++ *       artifact: added compiler barriers to preserve constant-time masking.
+  */
+ 
+ #include "binary_matrix.h"
+@@ -45,6 +47,9 @@ void binary_matrix_mul_by_constant(field_matrix_t *o, const binary_matrix_t *m,
+         for(size_t k = 0 ; k < rows ; ++k) {
+             mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = c[l] & mask;
+             }
+@@ -153,6 +158,9 @@ void binary_matrix_mul_by_vector_right(field_vector_t *o, const binary_matrix_t
+         for(size_t j = 0 ; j < columns ; ++j) {
+             mask = (uint64_t)(m[i][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = v[j][l] & mask;
+             }
+@@ -181,6 +189,9 @@ void binary_matrix_mul_by_vector_left(field_vector_t *o, const binary_matrix_t *
+         for(size_t k = 0 ; k < rows ; ++k) {
+         mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+         mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+         for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+             tmp[l] = v[k][l] & mask;
+         }
+@@ -251,4 +262,4 @@ void binary_matrix_print(const binary_matrix_t *m, uint32_t rows, uint32_t colum
+         printf("]\n");
+     }
+     printf("]\n");
+-}
+\ No newline at end of file
++}
+diff --git a/Optimized_Implementation/ryde5f/src/binary_matrix.c b/Optimized_Implementation/ryde5f/src/binary_matrix.c
+index 90d2217..212ed04 100644
+--- a/Optimized_Implementation/ryde5f/src/binary_matrix.c
++++ b/Optimized_Implementation/ryde5f/src/binary_matrix.c
+@@ -1,6 +1,8 @@
+ /**
+  * @file binary_matrix.c
+  * @brief Implementation of binary_matrix.h
++ * @note Modified on 2026-09-18 by Adam Kopeć for the Lost in Compilation
++ *       artifact: added compiler barriers to preserve constant-time masking.
+  */
+ 
+ #include "binary_matrix.h"
+@@ -45,6 +47,9 @@ void binary_matrix_mul_by_constant(field_matrix_t *o, const binary_matrix_t *m,
+         for(size_t k = 0 ; k < rows ; ++k) {
+             mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = c[l] & mask;
+             }
+@@ -153,6 +158,9 @@ void binary_matrix_mul_by_vector_right(field_vector_t *o, const binary_matrix_t
+         for(size_t j = 0 ; j < columns ; ++j) {
+             mask = (uint64_t)(m[i][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = v[j][l] & mask;
+             }
+@@ -181,6 +189,9 @@ void binary_matrix_mul_by_vector_left(field_vector_t *o, const binary_matrix_t *
+         for(size_t k = 0 ; k < rows ; ++k) {
+         mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+         mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+         for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+             tmp[l] = v[k][l] & mask;
+         }
+@@ -251,4 +262,4 @@ void binary_matrix_print(const binary_matrix_t *m, uint32_t rows, uint32_t colum
+         printf("]\n");
+     }
+     printf("]\n");
+-}
+\ No newline at end of file
++}
+diff --git a/Optimized_Implementation/ryde5ff/src/binary_matrix.c b/Optimized_Implementation/ryde5ff/src/binary_matrix.c
+index 90d2217..212ed04 100644
+--- a/Optimized_Implementation/ryde5ff/src/binary_matrix.c
++++ b/Optimized_Implementation/ryde5ff/src/binary_matrix.c
+@@ -1,6 +1,8 @@
+ /**
+  * @file binary_matrix.c
+  * @brief Implementation of binary_matrix.h
++ * @note Modified on 2026-09-18 by Adam Kopeć for the Lost in Compilation
++ *       artifact: added compiler barriers to preserve constant-time masking.
+  */
+ 
+ #include "binary_matrix.h"
+@@ -45,6 +47,9 @@ void binary_matrix_mul_by_constant(field_matrix_t *o, const binary_matrix_t *m,
+         for(size_t k = 0 ; k < rows ; ++k) {
+             mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = c[l] & mask;
+             }
+@@ -153,6 +158,9 @@ void binary_matrix_mul_by_vector_right(field_vector_t *o, const binary_matrix_t
+         for(size_t j = 0 ; j < columns ; ++j) {
+             mask = (uint64_t)(m[i][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = v[j][l] & mask;
+             }
+@@ -181,6 +189,9 @@ void binary_matrix_mul_by_vector_left(field_vector_t *o, const binary_matrix_t *
+         for(size_t k = 0 ; k < rows ; ++k) {
+         mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+         mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+         for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+             tmp[l] = v[k][l] & mask;
+         }
+@@ -251,4 +262,4 @@ void binary_matrix_print(const binary_matrix_t *m, uint32_t rows, uint32_t colum
+         printf("]\n");
+     }
+     printf("]\n");
+-}
+\ No newline at end of file
++}
+diff --git a/Optimized_Implementation/ryde5s/src/binary_matrix.c b/Optimized_Implementation/ryde5s/src/binary_matrix.c
+index 90d2217..212ed04 100644
+--- a/Optimized_Implementation/ryde5s/src/binary_matrix.c
++++ b/Optimized_Implementation/ryde5s/src/binary_matrix.c
+@@ -1,6 +1,8 @@
+ /**
+  * @file binary_matrix.c
+  * @brief Implementation of binary_matrix.h
++ * @note Modified on 2026-09-18 by Adam Kopeć for the Lost in Compilation
++ *       artifact: added compiler barriers to preserve constant-time masking.
+  */
+ 
+ #include "binary_matrix.h"
+@@ -45,6 +47,9 @@ void binary_matrix_mul_by_constant(field_matrix_t *o, const binary_matrix_t *m,
+         for(size_t k = 0 ; k < rows ; ++k) {
+             mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = c[l] & mask;
+             }
+@@ -153,6 +158,9 @@ void binary_matrix_mul_by_vector_right(field_vector_t *o, const binary_matrix_t
+         for(size_t j = 0 ; j < columns ; ++j) {
+             mask = (uint64_t)(m[i][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = v[j][l] & mask;
+             }
+@@ -181,6 +189,9 @@ void binary_matrix_mul_by_vector_left(field_vector_t *o, const binary_matrix_t *
+         for(size_t k = 0 ; k < rows ; ++k) {
+         mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+         mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+         for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+             tmp[l] = v[k][l] & mask;
+         }
+@@ -251,4 +262,4 @@ void binary_matrix_print(const binary_matrix_t *m, uint32_t rows, uint32_t colum
+         printf("]\n");
+     }
+     printf("]\n");
+-}
+\ No newline at end of file
++}
+diff --git a/Reference_Implementation/ryde1f/src/binary_matrix.c b/Reference_Implementation/ryde1f/src/binary_matrix.c
+index 90d2217..212ed04 100644
+--- a/Reference_Implementation/ryde1f/src/binary_matrix.c
++++ b/Reference_Implementation/ryde1f/src/binary_matrix.c
+@@ -1,6 +1,8 @@
+ /**
+  * @file binary_matrix.c
+  * @brief Implementation of binary_matrix.h
++ * @note Modified on 2026-09-18 by Adam Kopeć for the Lost in Compilation
++ *       artifact: added compiler barriers to preserve constant-time masking.
+  */
+ 
+ #include "binary_matrix.h"
+@@ -45,6 +47,9 @@ void binary_matrix_mul_by_constant(field_matrix_t *o, const binary_matrix_t *m,
+         for(size_t k = 0 ; k < rows ; ++k) {
+             mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = c[l] & mask;
+             }
+@@ -153,6 +158,9 @@ void binary_matrix_mul_by_vector_right(field_vector_t *o, const binary_matrix_t
+         for(size_t j = 0 ; j < columns ; ++j) {
+             mask = (uint64_t)(m[i][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = v[j][l] & mask;
+             }
+@@ -181,6 +189,9 @@ void binary_matrix_mul_by_vector_left(field_vector_t *o, const binary_matrix_t *
+         for(size_t k = 0 ; k < rows ; ++k) {
+         mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+         mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+         for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+             tmp[l] = v[k][l] & mask;
+         }
+@@ -251,4 +262,4 @@ void binary_matrix_print(const binary_matrix_t *m, uint32_t rows, uint32_t colum
+         printf("]\n");
+     }
+     printf("]\n");
+-}
+\ No newline at end of file
++}
+diff --git a/Reference_Implementation/ryde1ff/src/binary_matrix.c b/Reference_Implementation/ryde1ff/src/binary_matrix.c
+index 90d2217..212ed04 100644
+--- a/Reference_Implementation/ryde1ff/src/binary_matrix.c
++++ b/Reference_Implementation/ryde1ff/src/binary_matrix.c
+@@ -1,6 +1,8 @@
+ /**
+  * @file binary_matrix.c
+  * @brief Implementation of binary_matrix.h
++ * @note Modified on 2026-09-18 by Adam Kopeć for the Lost in Compilation
++ *       artifact: added compiler barriers to preserve constant-time masking.
+  */
+ 
+ #include "binary_matrix.h"
+@@ -45,6 +47,9 @@ void binary_matrix_mul_by_constant(field_matrix_t *o, const binary_matrix_t *m,
+         for(size_t k = 0 ; k < rows ; ++k) {
+             mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = c[l] & mask;
+             }
+@@ -153,6 +158,9 @@ void binary_matrix_mul_by_vector_right(field_vector_t *o, const binary_matrix_t
+         for(size_t j = 0 ; j < columns ; ++j) {
+             mask = (uint64_t)(m[i][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = v[j][l] & mask;
+             }
+@@ -181,6 +189,9 @@ void binary_matrix_mul_by_vector_left(field_vector_t *o, const binary_matrix_t *
+         for(size_t k = 0 ; k < rows ; ++k) {
+         mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+         mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+         for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+             tmp[l] = v[k][l] & mask;
+         }
+@@ -251,4 +262,4 @@ void binary_matrix_print(const binary_matrix_t *m, uint32_t rows, uint32_t colum
+         printf("]\n");
+     }
+     printf("]\n");
+-}
+\ No newline at end of file
++}
+diff --git a/Reference_Implementation/ryde1s/src/binary_matrix.c b/Reference_Implementation/ryde1s/src/binary_matrix.c
+index 90d2217..212ed04 100644
+--- a/Reference_Implementation/ryde1s/src/binary_matrix.c
++++ b/Reference_Implementation/ryde1s/src/binary_matrix.c
+@@ -1,6 +1,8 @@
+ /**
+  * @file binary_matrix.c
+  * @brief Implementation of binary_matrix.h
++ * @note Modified on 2026-09-18 by Adam Kopeć for the Lost in Compilation
++ *       artifact: added compiler barriers to preserve constant-time masking.
+  */
+ 
+ #include "binary_matrix.h"
+@@ -45,6 +47,9 @@ void binary_matrix_mul_by_constant(field_matrix_t *o, const binary_matrix_t *m,
+         for(size_t k = 0 ; k < rows ; ++k) {
+             mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = c[l] & mask;
+             }
+@@ -153,6 +158,9 @@ void binary_matrix_mul_by_vector_right(field_vector_t *o, const binary_matrix_t
+         for(size_t j = 0 ; j < columns ; ++j) {
+             mask = (uint64_t)(m[i][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = v[j][l] & mask;
+             }
+@@ -181,6 +189,9 @@ void binary_matrix_mul_by_vector_left(field_vector_t *o, const binary_matrix_t *
+         for(size_t k = 0 ; k < rows ; ++k) {
+         mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+         mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+         for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+             tmp[l] = v[k][l] & mask;
+         }
+@@ -251,4 +262,4 @@ void binary_matrix_print(const binary_matrix_t *m, uint32_t rows, uint32_t colum
+         printf("]\n");
+     }
+     printf("]\n");
+-}
+\ No newline at end of file
++}
+diff --git a/Reference_Implementation/ryde3f/src/binary_matrix.c b/Reference_Implementation/ryde3f/src/binary_matrix.c
+index 90d2217..212ed04 100644
+--- a/Reference_Implementation/ryde3f/src/binary_matrix.c
++++ b/Reference_Implementation/ryde3f/src/binary_matrix.c
+@@ -1,6 +1,8 @@
+ /**
+  * @file binary_matrix.c
+  * @brief Implementation of binary_matrix.h
++ * @note Modified on 2026-09-18 by Adam Kopeć for the Lost in Compilation
++ *       artifact: added compiler barriers to preserve constant-time masking.
+  */
+ 
+ #include "binary_matrix.h"
+@@ -45,6 +47,9 @@ void binary_matrix_mul_by_constant(field_matrix_t *o, const binary_matrix_t *m,
+         for(size_t k = 0 ; k < rows ; ++k) {
+             mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = c[l] & mask;
+             }
+@@ -153,6 +158,9 @@ void binary_matrix_mul_by_vector_right(field_vector_t *o, const binary_matrix_t
+         for(size_t j = 0 ; j < columns ; ++j) {
+             mask = (uint64_t)(m[i][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = v[j][l] & mask;
+             }
+@@ -181,6 +189,9 @@ void binary_matrix_mul_by_vector_left(field_vector_t *o, const binary_matrix_t *
+         for(size_t k = 0 ; k < rows ; ++k) {
+         mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+         mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+         for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+             tmp[l] = v[k][l] & mask;
+         }
+@@ -251,4 +262,4 @@ void binary_matrix_print(const binary_matrix_t *m, uint32_t rows, uint32_t colum
+         printf("]\n");
+     }
+     printf("]\n");
+-}
+\ No newline at end of file
++}
+diff --git a/Reference_Implementation/ryde3ff/src/binary_matrix.c b/Reference_Implementation/ryde3ff/src/binary_matrix.c
+index 90d2217..212ed04 100644
+--- a/Reference_Implementation/ryde3ff/src/binary_matrix.c
++++ b/Reference_Implementation/ryde3ff/src/binary_matrix.c
+@@ -1,6 +1,8 @@
+ /**
+  * @file binary_matrix.c
+  * @brief Implementation of binary_matrix.h
++ * @note Modified on 2026-09-18 by Adam Kopeć for the Lost in Compilation
++ *       artifact: added compiler barriers to preserve constant-time masking.
+  */
+ 
+ #include "binary_matrix.h"
+@@ -45,6 +47,9 @@ void binary_matrix_mul_by_constant(field_matrix_t *o, const binary_matrix_t *m,
+         for(size_t k = 0 ; k < rows ; ++k) {
+             mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = c[l] & mask;
+             }
+@@ -153,6 +158,9 @@ void binary_matrix_mul_by_vector_right(field_vector_t *o, const binary_matrix_t
+         for(size_t j = 0 ; j < columns ; ++j) {
+             mask = (uint64_t)(m[i][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = v[j][l] & mask;
+             }
+@@ -181,6 +189,9 @@ void binary_matrix_mul_by_vector_left(field_vector_t *o, const binary_matrix_t *
+         for(size_t k = 0 ; k < rows ; ++k) {
+         mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+         mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+         for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+             tmp[l] = v[k][l] & mask;
+         }
+@@ -251,4 +262,4 @@ void binary_matrix_print(const binary_matrix_t *m, uint32_t rows, uint32_t colum
+         printf("]\n");
+     }
+     printf("]\n");
+-}
+\ No newline at end of file
++}
+diff --git a/Reference_Implementation/ryde3s/src/binary_matrix.c b/Reference_Implementation/ryde3s/src/binary_matrix.c
+index 90d2217..212ed04 100644
+--- a/Reference_Implementation/ryde3s/src/binary_matrix.c
++++ b/Reference_Implementation/ryde3s/src/binary_matrix.c
+@@ -1,6 +1,8 @@
+ /**
+  * @file binary_matrix.c
+  * @brief Implementation of binary_matrix.h
++ * @note Modified on 2026-09-18 by Adam Kopeć for the Lost in Compilation
++ *       artifact: added compiler barriers to preserve constant-time masking.
+  */
+ 
+ #include "binary_matrix.h"
+@@ -45,6 +47,9 @@ void binary_matrix_mul_by_constant(field_matrix_t *o, const binary_matrix_t *m,
+         for(size_t k = 0 ; k < rows ; ++k) {
+             mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = c[l] & mask;
+             }
+@@ -153,6 +158,9 @@ void binary_matrix_mul_by_vector_right(field_vector_t *o, const binary_matrix_t
+         for(size_t j = 0 ; j < columns ; ++j) {
+             mask = (uint64_t)(m[i][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = v[j][l] & mask;
+             }
+@@ -181,6 +189,9 @@ void binary_matrix_mul_by_vector_left(field_vector_t *o, const binary_matrix_t *
+         for(size_t k = 0 ; k < rows ; ++k) {
+         mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+         mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+         for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+             tmp[l] = v[k][l] & mask;
+         }
+@@ -251,4 +262,4 @@ void binary_matrix_print(const binary_matrix_t *m, uint32_t rows, uint32_t colum
+         printf("]\n");
+     }
+     printf("]\n");
+-}
+\ No newline at end of file
++}
+diff --git a/Reference_Implementation/ryde5f/src/binary_matrix.c b/Reference_Implementation/ryde5f/src/binary_matrix.c
+index 90d2217..212ed04 100644
+--- a/Reference_Implementation/ryde5f/src/binary_matrix.c
++++ b/Reference_Implementation/ryde5f/src/binary_matrix.c
+@@ -1,6 +1,8 @@
+ /**
+  * @file binary_matrix.c
+  * @brief Implementation of binary_matrix.h
++ * @note Modified on 2026-09-18 by Adam Kopeć for the Lost in Compilation
++ *       artifact: added compiler barriers to preserve constant-time masking.
+  */
+ 
+ #include "binary_matrix.h"
+@@ -45,6 +47,9 @@ void binary_matrix_mul_by_constant(field_matrix_t *o, const binary_matrix_t *m,
+         for(size_t k = 0 ; k < rows ; ++k) {
+             mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = c[l] & mask;
+             }
+@@ -153,6 +158,9 @@ void binary_matrix_mul_by_vector_right(field_vector_t *o, const binary_matrix_t
+         for(size_t j = 0 ; j < columns ; ++j) {
+             mask = (uint64_t)(m[i][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = v[j][l] & mask;
+             }
+@@ -181,6 +189,9 @@ void binary_matrix_mul_by_vector_left(field_vector_t *o, const binary_matrix_t *
+         for(size_t k = 0 ; k < rows ; ++k) {
+         mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+         mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+         for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+             tmp[l] = v[k][l] & mask;
+         }
+@@ -251,4 +262,4 @@ void binary_matrix_print(const binary_matrix_t *m, uint32_t rows, uint32_t colum
+         printf("]\n");
+     }
+     printf("]\n");
+-}
+\ No newline at end of file
++}
+diff --git a/Reference_Implementation/ryde5ff/src/binary_matrix.c b/Reference_Implementation/ryde5ff/src/binary_matrix.c
+index 90d2217..212ed04 100644
+--- a/Reference_Implementation/ryde5ff/src/binary_matrix.c
++++ b/Reference_Implementation/ryde5ff/src/binary_matrix.c
+@@ -1,6 +1,8 @@
+ /**
+  * @file binary_matrix.c
+  * @brief Implementation of binary_matrix.h
++ * @note Modified on 2026-09-18 by Adam Kopeć for the Lost in Compilation
++ *       artifact: added compiler barriers to preserve constant-time masking.
+  */
+ 
+ #include "binary_matrix.h"
+@@ -45,6 +47,9 @@ void binary_matrix_mul_by_constant(field_matrix_t *o, const binary_matrix_t *m,
+         for(size_t k = 0 ; k < rows ; ++k) {
+             mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = c[l] & mask;
+             }
+@@ -153,6 +158,9 @@ void binary_matrix_mul_by_vector_right(field_vector_t *o, const binary_matrix_t
+         for(size_t j = 0 ; j < columns ; ++j) {
+             mask = (uint64_t)(m[i][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = v[j][l] & mask;
+             }
+@@ -181,6 +189,9 @@ void binary_matrix_mul_by_vector_left(field_vector_t *o, const binary_matrix_t *
+         for(size_t k = 0 ; k < rows ; ++k) {
+         mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+         mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+         for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+             tmp[l] = v[k][l] & mask;
+         }
+@@ -251,4 +262,4 @@ void binary_matrix_print(const binary_matrix_t *m, uint32_t rows, uint32_t colum
+         printf("]\n");
+     }
+     printf("]\n");
+-}
+\ No newline at end of file
++}
+diff --git a/Reference_Implementation/ryde5s/src/binary_matrix.c b/Reference_Implementation/ryde5s/src/binary_matrix.c
+index 90d2217..212ed04 100644
+--- a/Reference_Implementation/ryde5s/src/binary_matrix.c
++++ b/Reference_Implementation/ryde5s/src/binary_matrix.c
+@@ -1,6 +1,8 @@
+ /**
+  * @file binary_matrix.c
+  * @brief Implementation of binary_matrix.h
++ * @note Modified on 2026-09-18 by Adam Kopeć for the Lost in Compilation
++ *       artifact: added compiler barriers to preserve constant-time masking.
+  */
+ 
+ #include "binary_matrix.h"
+@@ -45,6 +47,9 @@ void binary_matrix_mul_by_constant(field_matrix_t *o, const binary_matrix_t *m,
+         for(size_t k = 0 ; k < rows ; ++k) {
+             mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = c[l] & mask;
+             }
+@@ -153,6 +158,9 @@ void binary_matrix_mul_by_vector_right(field_vector_t *o, const binary_matrix_t
+         for(size_t j = 0 ; j < columns ; ++j) {
+             mask = (uint64_t)(m[i][j / 64] >> (j % 64));
+             mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+             for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+                 tmp[l] = v[j][l] & mask;
+             }
+@@ -181,6 +189,9 @@ void binary_matrix_mul_by_vector_left(field_vector_t *o, const binary_matrix_t *
+         for(size_t k = 0 ; k < rows ; ++k) {
+         mask = (uint64_t)(m[k][j / 64] >> (j % 64));
+         mask = -(mask & 1);
++		#if defined(__GNUC__) || defined(__clang__)
++		__asm__("" : "+r"(mask) : /* no inputs */);
++		#endif
+         for(size_t l = 0 ; l < RYDE_FIELD_WORDS; ++l) {
+             tmp[l] = v[k][l] & mask;
+         }
+@@ -251,4 +262,4 @@ void binary_matrix_print(const binary_matrix_t *m, uint32_t rows, uint32_t colum
+         printf("]\n");
+     }
+     printf("]\n");
+-}
+\ No newline at end of file
++}

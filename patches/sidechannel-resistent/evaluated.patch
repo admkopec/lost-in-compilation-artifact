@@ -1,0 +1,298 @@
+diff --git a/ct-tests/.gitignore b/ct-tests/.gitignore
+new file mode 100644
+index 0000000..34a8606
+--- /dev/null
++++ b/ct-tests/.gitignore
+@@ -0,0 +1,2 @@
++build/
++valgrind_logs/
+diff --git a/ct-tests/README.md b/ct-tests/README.md
+new file mode 100644
+index 0000000..bcfecb4
+--- /dev/null
++++ b/ct-tests/README.md
+@@ -0,0 +1,12 @@
++# ctgrind tests
++
++This directory tests the implementation's masked SHAKE reference core. The
++default full matrix covers all six SHAKE parameter sets; `--profile smoke`
++explicitly limits it to SHAKE-128f.
++Each parameter/harness entry is tested with `gcc` and `clang` at `-O0`, `-Os`,
++`-O1`, `-O2`, and `-O3`; LTO is off unless requested with `--lto`.
++Both key generation and hedged signing use the local secret-marking RNG.
++Public keys, signatures, and values derivable from public inputs are
++declassified; masked shares and private-key material remain secret.
++The signing fixture uses fixed, defined seed bytes, then poisons the complete
++masked secret key immediately before the measured call.
+diff --git a/ct-tests/ct.mk b/ct-tests/ct.mk
+new file mode 100644
+index 0000000..5ea3425
+--- /dev/null
++++ b/ct-tests/ct.mk
+@@ -0,0 +1,8 @@
++CT_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
++CT_CPPFLAGS := -DSLH_CT_TESTING -DPARAMS=$(PARAMS) -I. -I$(CT_DIR) -I$(TIMECOP_INCLUDE_DIR) \
++	$(CT_EXTRA_CPPFLAGS) -include $(CT_DIR)/ct_annotations.h
++
++.PHONY: ct_build
++ct_build: $(SOURCES)
++	$(CC) $(CFLAGS) $(CT_CPPFLAGS) -D$(CT_MODE) -o $(CT_OUT) \
++		$(SOURCES) $(CT_DIR)/ct_random.c $(CT_DIR)/ct_harness.c $(LDLIBS)
+diff --git a/ct-tests/ct_annotations.h b/ct-tests/ct_annotations.h
+new file mode 100644
+index 0000000..faf6684
+--- /dev/null
++++ b/ct-tests/ct_annotations.h
+@@ -0,0 +1,17 @@
++#ifndef SLH_CT_ANNOTATIONS_H
++#define SLH_CT_ANNOTATIONS_H
++
++#ifndef __ASSEMBLER__
++
++#if defined(SLH_CT_TESTING) && !defined(SLH_CT_NO_VALGRIND)
++#include "poison.h"
++#define SLH_CT_SECRET(ptr, len) poison((ptr), (len))
++#define SLH_CT_PUBLIC(ptr, len) unpoison((ptr), (len))
++#else
++#define SLH_CT_SECRET(ptr, len) ((void)(ptr), (void)(len))
++#define SLH_CT_PUBLIC(ptr, len) ((void)(ptr), (void)(len))
++#endif
++
++#endif /* !__ASSEMBLER__ */
++
++#endif
+diff --git a/ct-tests/ct_harness.c b/ct-tests/ct_harness.c
+new file mode 100644
+index 0000000..0bf075c
+--- /dev/null
++++ b/ct-tests/ct_harness.c
+@@ -0,0 +1,50 @@
++#include <stddef.h>
++#include <stdint.h>
++#include <stdlib.h>
++
++#include "api.h"
++#include "ct_annotations.h"
++#include "ct_random.h"
++
++#if defined(SLH_CT_SIGN)
++static void fixture_bytes(uint8_t *out, size_t out_len) {
++    size_t i;
++    for (i = 0; i < out_len; i++) out[i] = (uint8_t)(0xa5u ^ (uint8_t)i);
++}
++#endif
++
++int main(void) {
++    uint8_t seed[CRYPTO_SEEDBYTES];
++    uint8_t *pk = malloc(CRYPTO_PUBLICKEYBYTES);
++    uint8_t *sk = malloc(CRYPTO_SECRETKEYBYTES);
++    int rc = 1;
++    if (pk == NULL || sk == NULL) goto out;
++#if defined(SLH_CT_KEYGEN)
++    (void)slh_ct_randombytes(seed, sizeof seed);
++    rc = crypto_sign_seed_keypair(pk, sk, seed);
++    SLH_CT_PUBLIC(pk, CRYPTO_PUBLICKEYBYTES);
++#elif defined(SLH_CT_SIGN)
++    {
++        static const uint8_t message[] = "ctgrind masked SPHINCS+ fixture";
++        uint8_t *sig = malloc(CRYPTO_BYTES);
++        size_t siglen = 0;
++        if (sig == NULL) goto out;
++        fixture_bytes(seed, sizeof seed);
++        if (crypto_sign_seed_keypair(pk, sk, seed) != 0) {
++            free(sig);
++            goto out;
++        }
++        SLH_CT_SECRET(sk, CRYPTO_SECRETKEYBYTES);
++        rc = crypto_sign_signature(sig, &siglen, message,
++                                   sizeof message - 1, sk);
++        SLH_CT_PUBLIC(sig, siglen);
++        free(sig);
++    }
++#else
++#error "define SLH_CT_KEYGEN or SLH_CT_SIGN"
++#endif
++out:
++    free(sk);
++    free(pk);
++    return rc != 0;
++}
+diff --git a/ct-tests/ct_random.c b/ct-tests/ct_random.c
+new file mode 100644
+index 0000000..5525b2f
+--- /dev/null
++++ b/ct-tests/ct_random.c
+@@ -0,0 +1,22 @@
++#include "ct_random.h"
++#include "ct_annotations.h"
++
++static uint64_t ct_rng_state = UINT64_C(0x6a09e667f3bcc909);
++
++int slh_ct_randombytes(uint8_t *out, size_t out_len) {
++    size_t i;
++    for (i = 0; i < out_len; i++) {
++        ct_rng_state ^= ct_rng_state << 13;
++        ct_rng_state ^= ct_rng_state >> 7;
++        ct_rng_state ^= ct_rng_state << 17;
++        out[i] = (uint8_t)ct_rng_state;
++    }
++    /* Repeatable test entropy is still secret for information-flow checks. */
++    SLH_CT_SECRET(out, out_len);
++    return 1;
++}
++
++int slh_ct_randombytes_void(void *out, size_t out_len) {
++    return slh_ct_randombytes((uint8_t *)out, out_len);
++}
++
+diff --git a/ct-tests/ct_random.h b/ct-tests/ct_random.h
+new file mode 100644
+index 0000000..6d824aa
+--- /dev/null
++++ b/ct-tests/ct_random.h
+@@ -0,0 +1,11 @@
++#ifndef SLH_CT_RANDOM_H
++#define SLH_CT_RANDOM_H
++
++#include <stddef.h>
++#include <stdint.h>
++
++int slh_ct_randombytes(uint8_t *out, size_t out_len);
++int slh_ct_randombytes_void(void *out, size_t out_len);
++
++#endif
++
+diff --git a/ref/randombytes.c b/ref/randombytes.c
+index cfbca17..4160073 100644
+--- a/ref/randombytes.c
++++ b/ref/randombytes.c
+@@ -7,11 +7,17 @@ This code was taken from the SPHINCS reference implementation and is public doma
+ 
+ #include "randombytes.h"
+ 
++#ifndef SLH_CT_SECRET
++#define SLH_CT_SECRET(ptr, len) ((void)(ptr), (void)(len))
++#endif
++
+ static int fd = -1;
+ 
+ void randombytes(unsigned char *x, unsigned long long xlen)
+ {
+     unsigned long long i;
++    unsigned char *x_orig = x;
++    unsigned long long xlen_orig = xlen;
+ 
+     if (fd == -1) {
+         for (;;) {
+@@ -40,4 +46,5 @@ void randombytes(unsigned char *x, unsigned long long xlen)
+         x += i;
+         xlen -= i;
+     }
++    SLH_CT_SECRET(x_orig, xlen_orig);
+ }
+diff --git a/ref/sign.c b/ref/sign.c
+index 607c53f..1bb00eb 100644
+--- a/ref/sign.c
++++ b/ref/sign.c
+@@ -12,6 +12,10 @@
+ #include "randombytes.h"
+ #include "utils.h"
+ #include "merkle.h"
++
++#ifndef SLH_CT_PUBLIC
++#define SLH_CT_PUBLIC(ptr, len) ((void)(ptr), (void)(len))
++#endif
+ #include "prf.h"
+ 
+ /*
+@@ -58,6 +62,7 @@ int crypto_sign_seed_keypair(unsigned char *pk, unsigned char *sk,
+ 
+     /* Initialize SK_SEED, SK_PRF and PUB_SEED from seed. */
+     memcpy(sk, seed, CRYPTO_SEEDBYTES);
++    SLH_CT_PUBLIC(sk + 4*SPX_N, SPX_N);
+ 
+     memcpy(pk, sk + 4*SPX_N, SPX_N);
+ 
+@@ -76,6 +81,8 @@ int crypto_sign_seed_keypair(unsigned char *pk, unsigned char *sk,
+     merkle_gen_root(sk + 5*SPX_N, &ctx);
+ 
+     memcpy(pk + SPX_N, sk + 5*SPX_N, SPX_N);
++    SLH_CT_PUBLIC(sk + 5*SPX_N, SPX_N);
++    SLH_CT_PUBLIC(pk, CRYPTO_PUBLICKEYBYTES);
+ 
+     return 0;
+ }
+@@ -104,6 +111,7 @@ int crypto_sign_signature(uint8_t *sig, size_t *siglen,
+ 
+     const unsigned char *sk_prf = sk + 3*SPX_N;
+     const unsigned char *pk = sk + 4*SPX_N;
++    SLH_CT_PUBLIC(pk, CRYPTO_PUBLICKEYBYTES);
+ 
+     unsigned char optrand[SPX_N];
+     unsigned char mhash[SPX_FORS_MSG_BYTES];
+@@ -128,9 +136,13 @@ int crypto_sign_signature(uint8_t *sig, size_t *siglen,
+     randombytes(optrand, SPX_N);
+     /* Compute the digest randomization value. */
+     gen_message_random(sig, sk_prf, optrand, m, mlen, &ctx);
++    SLH_CT_PUBLIC(sig, SPX_N);
+ 
+     /* Derive the message digest and leaf index from R, PK and M. */
+     hash_message(mhash, &tree, &idx_leaf, sig, pk, m, mlen, &ctx);
++    SLH_CT_PUBLIC(mhash, sizeof mhash);
++    SLH_CT_PUBLIC(&tree, sizeof tree);
++    SLH_CT_PUBLIC(&idx_leaf, sizeof idx_leaf);
+     sig += SPX_N;
+ 
+     /* Generate the subkeys for each of the Merkle and FORS trees */
+@@ -141,6 +153,8 @@ int crypto_sign_signature(uint8_t *sig, size_t *siglen,
+ 
+     /* Sign the message hash using FORS. */
+     fors_sign(sig, root, mhash, &ctx, wots_addr);
++    SLH_CT_PUBLIC(sig, SPX_FORS_BYTES);
++    SLH_CT_PUBLIC(root, SPX_N);
+     sig += SPX_FORS_BYTES;
+ 
+     for (i = 0; i < SPX_D; i++) {
+@@ -151,6 +165,8 @@ int crypto_sign_signature(uint8_t *sig, size_t *siglen,
+         set_keypair_addr(wots_addr, idx_leaf);
+ 
+         merkle_sign(sig, root, &ctx, wots_addr, tree_addr, idx_leaf);
++        SLH_CT_PUBLIC(sig, SPX_WOTS_BYTES + SPX_TREE_HEIGHT * SPX_N);
++        SLH_CT_PUBLIC(root, SPX_N);
+         sig += SPX_WOTS_BYTES + SPX_TREE_HEIGHT * SPX_N;
+ 
+         /* Update the indices for the next layer. */
+diff --git a/run_valgrind_all_variants.sh b/run_valgrind_all_variants.sh
+new file mode 100755
+index 0000000..28bcc5c
+--- /dev/null
++++ b/run_valgrind_all_variants.sh
+@@ -0,0 +1,28 @@
++#!/usr/bin/env bash
++set -uo pipefail
++ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; CT="$ROOT/ct-tests"
++TIMECOP_INCLUDE_DIR="${TIMECOP_INCLUDE_DIR:-$ROOT/../../pqdss-toolchain/ct-tools/timecop/src}"
++CCS="${CCS:-${CC_MATRIX:-gcc clang}}"; OPTS="${OPTS:-${OPT_MATRIX:--O0 -Os -O1 -O2 -O3}}"; LTO="${LTO:-${LTO_MATRIX:-off}}"; HARNESSES="${HARNESSES:-ct_keygen ct_sign}"; PROFILE="${PROFILE:-full}"
++VALGRIND="${VALGRIND:-valgrind}"; BUILD_ONLY=0; DRY_RUN=0; failures=0
++while [[ $# -gt 0 ]]; do case "$1" in
++ --profile) PROFILE="$2"; shift 2;; --compilers) CCS="$2"; shift 2;; --opts) OPTS="$2"; shift 2;; --lto) LTO="$2"; shift 2;; --harnesses) HARNESSES="$2"; shift 2;;
++ --build-only) BUILD_ONLY=1; shift;; --dry-run) DRY_RUN=1; shift;;
++ -h|--help) echo "Usage: $0 [--profile smoke|full] [--compilers 'gcc clang'] [--opts '-O0 -Os -O1 -O2 -O3'] [--lto 'off on'] [--harnesses 'ct_keygen ct_sign'] [--build-only|--dry-run]"; exit 0;;
++ *) echo "Unknown option: $1" >&2; exit 2;; esac; done
++SMOKE_PARAMS="shake-128f"; FULL_PARAMS="shake-128s shake-128f shake-192s shake-192f shake-256s shake-256f"; [[ "$PROFILE" == full ]] && PARAMS="$FULL_PARAMS" || PARAMS="$SMOKE_PARAMS"
++EXTRA_CT=""; (( BUILD_ONLY )) && EXTRA_CT=-DSLH_CT_NO_VALGRIND
++if (( ! BUILD_ONLY && ! DRY_RUN )); then command -v "$VALGRIND" >/dev/null || { echo "Valgrind not found" >&2; exit 2; }; [[ -f "$TIMECOP_INCLUDE_DIR/poison.h" ]] || { echo "poison.h not found: $TIMECOP_INCLUDE_DIR" >&2; exit 2; }; fi
++mkdir -p "$CT/build" "$CT/valgrind_logs"; VG=(--tool=memcheck --vex-guest-max-insns=55 --track-origins=yes --read-var-info=yes --num-callers=50 --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=all --error-exitcode=99 -s --variable-latency-errors=yes)
++for cc in ${CCS//,/ }; do
++ command -v "$cc" >/dev/null 2>&1 || { echo "Skipping compiler $cc: not found"; continue; }
++ for opt in ${OPTS//,/ }; do for lto in ${LTO//,/ }; do [[ "$lto" == on ]] && lf=-flto || lf=-fno-lto
++ for param in $PARAMS; do for harness in ${HARNESSES//,/ }; do [[ "$harness" == ct_sign ]] && mode=SLH_CT_SIGN || mode=SLH_CT_KEYGEN
++  tag="ref_${param}_${cc##*/}_${opt#-}_lto-${lto}_${harness}"; exe="$CT/build/$tag"; cflags="-std=c99 -Wall -Wextra -g $opt $lf -fno-omit-frame-pointer"
++  cmd=(make -s -C "$ROOT/ref" -f Makefile -f "$CT/ct.mk" ct_build "CC=$cc" "CFLAGS=$cflags" "PARAMS=sphincs-$param" "THASH=simple" "TIMECOP_INCLUDE_DIR=$TIMECOP_INCLUDE_DIR" "CT_EXTRA_CPPFLAGS=$EXTRA_CT" "CT_MODE=$mode" "CT_OUT=$exe")
++  echo "[$tag]"; if (( DRY_RUN )); then printf ' %q' "${cmd[@]}"; printf '\n'; continue; fi
++  "${cmd[@]}" || { failures=$((failures+1)); continue; }; (( BUILD_ONLY )) && continue; stack=(); [[ "$harness" == ct_sign ]] && stack=(--main-stacksize=33554432 --max-stackframe=16777216)
++  "$VALGRIND" "${VG[@]}" "${stack[@]}" "$exe" >"$CT/valgrind_logs/$tag.log" 2>&1 || failures=$((failures+1))
++ done; done
++ done; done
++done
++echo "Done: failures=$failures logs=$CT/valgrind_logs"; (( failures == 0 ))

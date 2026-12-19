@@ -1,0 +1,325 @@
+diff --git a/ct-tests/README.md b/ct-tests/README.md
+new file mode 100644
+index 0000000..2195745
+--- /dev/null
++++ b/ct-tests/README.md
+@@ -0,0 +1,17 @@
++# ctgrind tests
++
++The local runner exercises the implementation's existing header-only API. It
++builds `ct_keygen` and the API's existing randomized `ct_sign`; no new signing
++mode or implementation entry point is introduced. The default full matrix
++covers all twelve supplied simple/robust SHAKE parameter headers;
++`--profile smoke` explicitly limits it to SPHINCS+-SHAKE-128f-simple.
++
++Every parameter/harness entry is crossed with `g++` and `clang++` and with
++`-O0`, `-Os`, `-O1`, `-O2`, and `-O3`. LTO is disabled unless explicitly
++enabled with `--lto`.
++
++Measured key-generation seeds and randomized-signing bytes are poisoned at
++their source. Signing fixtures use fixed, defined seeds, then poison the whole
++secret key immediately before signing. Public-key fields, `R`, the message
++digest, exact signature components, and verifier-reconstructible FORS/XMSS
++roots are declassified; unrelated internal tree nodes remain poisoned.
+diff --git a/ct-tests/ct_annotations.h b/ct-tests/ct_annotations.h
+new file mode 100644
+index 0000000..5e40fc4
+--- /dev/null
++++ b/ct-tests/ct_annotations.h
+@@ -0,0 +1,10 @@
++#pragma once
++
++#if defined(SLH_CT_TESTING) && !defined(SLH_CT_NO_VALGRIND)
++#include "poison.h"
++#define SLH_CT_SECRET(ptr, len) poison((ptr), (len))
++#define SLH_CT_PUBLIC(ptr, len) unpoison((ptr), (len))
++#else
++#define SLH_CT_SECRET(ptr, len) ((void)(ptr), (void)(len))
++#define SLH_CT_PUBLIC(ptr, len) ((void)(ptr), (void)(len))
++#endif
+diff --git a/ct-tests/ct_harness.cpp b/ct-tests/ct_harness.cpp
+new file mode 100644
+index 0000000..f1366dc
+--- /dev/null
++++ b/ct-tests/ct_harness.cpp
+@@ -0,0 +1,63 @@
++#include <array>
++#include <cstddef>
++#include <cstdint>
++
++#include "ct_annotations.h"
++#include "ct_random.hpp"
++
++#ifndef SLH_CT_PARAM_HEADER
++#define SLH_CT_PARAM_HEADER "sphincs+_128f_simple.hpp"
++#endif
++#ifndef SLH_CT_NAMESPACE
++#define SLH_CT_NAMESPACE sphincs_plus_128f_simple
++#endif
++
++#include SLH_CT_PARAM_HEADER
++
++namespace ct_param = SLH_CT_NAMESPACE;
++
++#if defined(SLH_CT_SIGN)
++static void fixture_bytes(std::uint8_t *out, std::size_t out_len,
++                          std::uint8_t domain) {
++  for (std::size_t i = 0; i < out_len; i++) {
++    out[i] = static_cast<std::uint8_t>(0xa5u ^ domain ^ i);
++  }
++}
++#endif
++
++int main() {
++  std::array<std::uint8_t, ct_param::n> sk_seed{};
++  std::array<std::uint8_t, ct_param::n> sk_prf{};
++  std::array<std::uint8_t, ct_param::n> pk_seed{};
++  std::array<std::uint8_t, ct_param::SecKeyLen> skey{};
++  std::array<std::uint8_t, ct_param::PubKeyLen> pkey{};
++
++#if defined(SLH_CT_KEYGEN)
++  slh_ct_randombytes(sk_seed.data(), sk_seed.size());
++  slh_ct_randombytes(sk_prf.data(), sk_prf.size());
++  slh_ct_randombytes(pk_seed.data(), pk_seed.size());
++  ct_param::keygen(sk_seed, sk_prf, pk_seed, skey, pkey);
++  SLH_CT_PUBLIC(pkey.data(), pkey.size());
++  return 0;
++#elif defined(SLH_CT_SIGN)
++  static constexpr std::array<std::uint8_t, 27> message{
++    'c', 't', 'g', 'r', 'i', 'n', 'd', ' ', 'S', 'P', 'H', 'I', 'N', 'C',
++    'S', '+', ' ', 'f', 'i', 'x', 't', 'u', 'r', 'e', ' ', 'v', '1'
++  };
++  std::array<std::uint8_t, ct_param::n> addrnd{};
++  std::array<std::uint8_t, ct_param::SigLen> sig{};
++
++  fixture_bytes(sk_seed.data(), sk_seed.size(), 0u);
++  fixture_bytes(sk_prf.data(), sk_prf.size(), 1u);
++  fixture_bytes(pk_seed.data(), pk_seed.size(), 2u);
++  ct_param::keygen(sk_seed, sk_prf, pk_seed, skey, pkey);
++
++  slh_ct_randombytes(addrnd.data(), addrnd.size());
++  SLH_CT_SECRET(skey.data(), skey.size());
++  ct_param::sign<true>(message, skey, addrnd, sig);
++  SLH_CT_PUBLIC(sig.data(), sig.size());
++  return 0;
++#else
++#error "define SLH_CT_KEYGEN or SLH_CT_SIGN"
++#endif
++}
+diff --git a/ct-tests/ct_random.cpp b/ct-tests/ct_random.cpp
+new file mode 100644
+index 0000000..e138018
+--- /dev/null
++++ b/ct-tests/ct_random.cpp
+@@ -0,0 +1,14 @@
++#include "ct_random.hpp"
++#include "ct_annotations.h"
++
++static std::uint64_t ct_rng_state = UINT64_C(0x6a09e667f3bcc909);
++
++void slh_ct_randombytes(std::uint8_t *out, std::size_t out_len) {
++  for (std::size_t i = 0; i < out_len; i++) {
++    ct_rng_state ^= ct_rng_state << 13;
++    ct_rng_state ^= ct_rng_state >> 7;
++    ct_rng_state ^= ct_rng_state << 17;
++    out[i] = static_cast<std::uint8_t>(ct_rng_state);
++  }
++  SLH_CT_SECRET(out, out_len);
++}
+diff --git a/ct-tests/ct_random.hpp b/ct-tests/ct_random.hpp
+new file mode 100644
+index 0000000..b60bdd6
+--- /dev/null
++++ b/ct-tests/ct_random.hpp
+@@ -0,0 +1,6 @@
++#pragma once
++
++#include <cstddef>
++#include <cstdint>
++
++void slh_ct_randombytes(std::uint8_t *out, std::size_t out_len);
+diff --git a/include/hypertree.hpp b/include/hypertree.hpp
+index 0057a53..9b3938e 100644
+--- a/include/hypertree.hpp
++++ b/include/hypertree.hpp
+@@ -1,6 +1,10 @@
+ #pragma once
+ #include "xmss.hpp"
+ 
++#ifndef SLH_CT_PUBLIC
++#define SLH_CT_PUBLIC(ptr, len) ((void)(ptr), (void)(len))
++#endif
++
+ // HT: The Hypertree, used in SPHINCS+
+ namespace sphincs_plus_ht {
+ 
+@@ -56,7 +60,9 @@ sign(std::span<const uint8_t, n> msg,
+   adrs.set_tree_address(idx_tree);
+ 
+   sphincs_plus_xmss::sign<h_, n, w, v>(msg, sk_seed, idx_leaf, pk_seed, adrs, xmss_sig);
++  SLH_CT_PUBLIC(xmss_sig.data(), xmss_sig.size());
+   sphincs_plus_xmss::pk_from_sig<h_, n, w, v>(idx_leaf, xmss_sig, msg, pk_seed, adrs, rt);
++  SLH_CT_PUBLIC(rt.data(), rt.size());
+ 
+   uint64_t itree = idx_tree;
+   uint32_t ileaf = idx_leaf;
+@@ -72,11 +78,13 @@ sign(std::span<const uint8_t, n> msg,
+     adrs.set_tree_address(itree);
+ 
+     sphincs_plus_xmss::sign<h_, n, w, v>(rt, sk_seed, ileaf, pk_seed, adrs, _sig);
++    SLH_CT_PUBLIC(_sig.data(), _sig.size());
+ 
+     if (j < (d - 1u)) {
+       std::array<uint8_t, n> t{};
+ 
+       sphincs_plus_xmss::pk_from_sig<h_, n, w, v>(ileaf, _sig, rt, pk_seed, adrs, t);
++      SLH_CT_PUBLIC(t.data(), t.size());
+       std::copy(t.begin(), t.end(), rt.begin());
+     }
+   }
+diff --git a/include/sphincs+.hpp b/include/sphincs+.hpp
+index b5c892e..6b7c59f 100644
+--- a/include/sphincs+.hpp
++++ b/include/sphincs+.hpp
+@@ -2,6 +2,10 @@
+ #include "fors.hpp"
+ #include "hypertree.hpp"
+ 
++#ifndef SLH_CT_PUBLIC
++#define SLH_CT_PUBLIC(ptr, len) ((void)(ptr), (void)(len))
++#endif
++
+ // SPHINCS+ Signature Scheme, with generic API
+ namespace sphincs_plus {
+ 
+@@ -44,6 +48,9 @@ keygen(std::span<const uint8_t, n> sk_seed,
+   std::copy(sk_seed.begin(), sk_seed.end(), skey.template subspan<0, n>().begin());
+   std::copy(sk_prf.begin(), sk_prf.end(), skey.template subspan<n, n>().begin());
+   std::copy(pkey.begin(), pkey.end(), skey.template subspan<2 * n, pkey.size()>().begin());
++
++  SLH_CT_PUBLIC(pkey.data(), pkey.size());
++  SLH_CT_PUBLIC(skey.data() + 2 * n, 2 * n);
+ }
+ 
+ // Computes SPHINCS+ signature over message of length mlen -bytes, while using
+@@ -86,6 +93,8 @@ sign(std::span<const uint8_t> msg,
+   auto pk_seed = skey.template subspan<2 * n, n>();
+   auto pk_root = skey.template subspan<3 * n, n>();
+ 
++  SLH_CT_PUBLIC(pk_seed.data(), pk_seed.size() + pk_root.size());
++
+   constexpr uint32_t h_ = h - (h / d);
+   constexpr bool flg = h_ == 64u;
+ 
+@@ -103,7 +112,9 @@ sign(std::span<const uint8_t> msg,
+   }
+ 
+   sphincs_plus_hashing::prf_msg<n>(sk_prf, opt, msg, _sig0);
++  SLH_CT_PUBLIC(_sig0.data(), _sig0.size());
+   sphincs_plus_hashing::h_msg<n, m>(_sig0, pk_seed, pk_root, msg, _dig);
++  SLH_CT_PUBLIC(_dig.data(), _dig.size());
+ 
+   auto md = _dig.template subspan<0, md_len>();
+   auto tmp_itree = _dig.template subspan<md_len, itree_len>();
+@@ -132,7 +143,9 @@ sign(std::span<const uint8_t> msg,
+   std::array<uint8_t, n> tmp{};
+ 
+   sphincs_plus_fors::sign<n, a, k, v>(md, sk_seed, pk_seed, adrs, _sig1);
++  SLH_CT_PUBLIC(_sig1.data(), _sig1.size());
+   sphincs_plus_fors::pk_from_sig<n, a, k, v>(_sig1, md, pk_seed, adrs, tmp);
++  SLH_CT_PUBLIC(tmp.data(), tmp.size());
+   sphincs_plus_ht::sign<h, d, n, w, v>(tmp, sk_seed, pk_seed, itree, ileaf, _sig2);
+ }
+ 
+diff --git a/run_valgrind_all_variants.sh b/run_valgrind_all_variants.sh
+new file mode 100755
+index 0000000..5647a3b
+--- /dev/null
++++ b/run_valgrind_all_variants.sh
+@@ -0,0 +1,86 @@
++#!/usr/bin/env bash
++set -uo pipefail
++
++ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
++CT="$ROOT/ct-tests"
++TIMECOP_INCLUDE_DIR="${TIMECOP_INCLUDE_DIR:-$ROOT/../../pqdss-toolchain/ct-tools/timecop/src}"
++CXXS="${CXXS:-${CXX_MATRIX:-g++ clang++}}"
++OPTS="${OPTS:-${OPT_MATRIX:--O0 -Os -O1 -O2 -O3}}"
++LTO="${LTO:-${LTO_MATRIX:-off}}"
++HARNESSES="${HARNESSES:-ct_keygen ct_sign}"
++PROFILE="${PROFILE:-full}"
++VALGRIND="${VALGRIND:-valgrind}"
++BUILD_ONLY=0
++DRY_RUN=0
++failures=0
++
++while [[ $# -gt 0 ]]; do
++  case "$1" in
++    --profile) PROFILE="$2"; shift 2 ;;
++    --compilers) CXXS="$2"; shift 2 ;;
++    --opts) OPTS="$2"; shift 2 ;;
++    --lto) LTO="$2"; shift 2 ;;
++    --harnesses) HARNESSES="$2"; shift 2 ;;
++    --build-only) BUILD_ONLY=1; shift ;;
++    --dry-run) DRY_RUN=1; shift ;;
++    -h|--help)
++      echo "Usage: $0 [--profile smoke|full] [--compilers 'g++ clang++'] [--opts '-O0 -Os -O1 -O2 -O3'] [--lto 'off on'] [--harnesses 'ct_keygen ct_sign'] [--build-only|--dry-run]"
++      exit 0 ;;
++    *) echo "Unknown option: $1" >&2; exit 2 ;;
++  esac
++done
++
++SMOKE_PARAMS="128f_simple"
++FULL_PARAMS="128s_simple 128s_robust 128f_simple 128f_robust 192s_simple 192s_robust 192f_simple 192f_robust 256s_simple 256s_robust 256f_simple 256f_robust"
++case "$PROFILE" in
++  smoke) PARAMS="$SMOKE_PARAMS" ;;
++  full) PARAMS="$FULL_PARAMS" ;;
++  *) echo "Unknown profile: $PROFILE" >&2; exit 2 ;;
++esac
++
++EXTRA_CT=""
++(( BUILD_ONLY )) && EXTRA_CT=-DSLH_CT_NO_VALGRIND
++if (( ! BUILD_ONLY && ! DRY_RUN )); then
++  command -v "$VALGRIND" >/dev/null || { echo "Valgrind not found" >&2; exit 2; }
++  [[ -f "$TIMECOP_INCLUDE_DIR/poison.h" ]] || { echo "poison.h not found: $TIMECOP_INCLUDE_DIR" >&2; exit 2; }
++fi
++mkdir -p "$CT/build" "$CT/valgrind_logs"
++
++VG=(--tool=memcheck --vex-guest-max-insns=55 --track-origins=yes --read-var-info=yes --num-callers=50 --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=all --error-exitcode=99 -s --variable-latency-errors=yes)
++
++for cxx in ${CXXS//,/ }; do
++  command -v "$cxx" >/dev/null 2>&1 || { echo "Skipping compiler $cxx: not found"; continue; }
++  for opt in ${OPTS//,/ }; do
++    for lto in ${LTO//,/ }; do
++      [[ "$lto" == on ]] && lf=-flto || lf=-fno-lto
++      for param in $PARAMS; do
++        for harness in ${HARNESSES//,/ }; do
++          [[ "$harness" == ct_sign ]] && mode=SLH_CT_SIGN || mode=SLH_CT_KEYGEN
++          tag="portable_${param}_${cxx##*/}_${opt#-}_lto-${lto}_${harness}"
++          exe="$CT/build/$tag"
++          header="sphincs+_${param}.hpp"
++          namespace="sphincs_plus_${param}"
++          cmd=("$cxx" -std=c++20 -Wall -Wextra -pedantic -g "$opt" "$lf" -fno-omit-frame-pointer -DSLH_CT_TESTING)
++          [[ -n "$EXTRA_CT" ]] && cmd+=("$EXTRA_CT")
++          cmd+=(-D"$mode" -D"SLH_CT_PARAM_HEADER=\"$header\"" -D"SLH_CT_NAMESPACE=$namespace"
++                -I"$ROOT/include" -I"$ROOT/sha3/include" -I"$CT" -I"$TIMECOP_INCLUDE_DIR"
++                -include "$CT/ct_annotations.h" "$CT/ct_random.cpp" "$CT/ct_harness.cpp" -o "$exe")
++          echo "[$tag]"
++          if (( DRY_RUN )); then
++            printf ' %q' "${cmd[@]}"
++            printf '\n'
++            continue
++          fi
++          "${cmd[@]}" || { failures=$((failures + 1)); continue; }
++          (( BUILD_ONLY )) && continue
++          stack=()
++          [[ "$harness" == ct_sign ]] && stack=(--main-stacksize=33554432 --max-stackframe=16777216)
++          "$VALGRIND" "${VG[@]}" "${stack[@]}" "$exe" >"$CT/valgrind_logs/$tag.log" 2>&1 || failures=$((failures + 1))
++        done
++      done
++    done
++  done
++done
++
++echo "Done: failures=$failures logs=$CT/valgrind_logs"
++(( failures == 0 ))
